@@ -1,0 +1,665 @@
+{
+  "abstract": "Pure-kernel Lean 4 + Mathlib formalization (zero sorry in Solution.lean and the ConsecutiveComposites/ proof library; Challenge.lean holds the 15 expected Palomar statement placeholders; zero native_decide; standard axioms propext, Quot.sound, Classical.choice only; 381 audited public theorems and lemmas in ConsecutiveComposites, 15 compared statements in comparator.json) for the companion paper classifying blocks of two or more consecutive composite integers whose product is a perfect l-th power with l >= 3 (uniquely 4 * 6 * 8 * 9 = 1728 = 12^3). Main results covered in this package's comparison: all 7 of 7 main results of the companion paper (4 completely hypothesis-free, 1 conditional on Phase45BaseHyp, and 2 — Theorem 1 and Proposition 7 — conditional solely on AtomicLiteratureHyp, 7 published theorems not yet in Mathlib; 8 of 8 proved abstract claims; 13 of 17 proved claims in the companion paper's trust boundary directly compared in comparator.json, plus the interval form of Theorem 1 combining Corollary 4 and Proposition 7 and the sharpness witness for Theorem 9, giving 15 compared statements total; 3 additional supporting lemmas—Lemmas 15, 16, and 17—are proved inside the library, while Proposition 20 on archived Draft-1 script outputs is superseded by the pure-kernel Lean proofs), with zero external compute certificates and zero unformalized original proof glue. This package extends the companion paper's initial 5-of-7 / 193-theorem Lean formalization to all 7 main results. All five Phase-5 computations (exact.c on 6 <= k <= 23, geom.c on 24 <= k <= 54, count_bound.py on 55 <= k <= 99999, size_bound.py l = 4 on 2185 <= k <= 99999, and size_bound.py odd l >= 5 on 319 <= k <= 99999) and all five upstream reductions (H1)-(H5) of Phase45BaseHyp (Definition 2; Proposition 7, phase45BaseHyp_of_literature) are proved inside Lean 4's pure kernel solely from AtomicLiteratureHyp, an explicit 7-field structure bundling the seven published analytic and Diophantine theorems not yet in Mathlib (Erdős and Selfridge 1975 Thm 1, Bennett 2004 Thm 1.2, Saradha and Shorey one-omitted theorem, Saradha and Shorey 2008 Cor 2, Dusart 2010 Prop 6.8 and Thm 6.9, and explicit Brun-Titchmarsh quoted from Heath-Brown 2002 Sec. 3 / Montgomery and Vaughan 1973, original 1973 paper unread [to check]). Consequently Theorem 1 (theorem1_unique_composite_power_from_literature) and its interval form (theorem1_interval_endpoints_from_literature, combining Corollary 4 and Proposition 7) depend solely on AtomicLiteratureHyp with zero external compute certificates. The earlier conditional reduction interface over Phase45BaseHyp (Theorem 3, theorem5_unique_composite_power_from_phase45, and Corollary 4, theorem5_interval_endpoints_from_phase45) is retained alongside ten completely hypothesis-free compared statements covering the 10,658-pair finite box (Theorem 5, theoremG_unconditional, and Corollary 6, theorem4_unconditional), signed-combination packing (Theorem 8, lemmaP_packing_bound) and distinct class sums (Lemma 14, lemmaS_distinct_class_sums), the sharp B_3-set bound |A| <= 4 and witness {0, e_0, e_1, e_2} in (Z/4Z)^3 (Theorem 9), the counterexample A = {0, 1, 4} in Z/13Z to Theorem C.8 as printed in Bajnok (2017, arXiv:1705.07444v2; cited sections Chapter C pp. 149-172, Chapter G p. 337, and proofs pp. 385-396 read in full; unrelated chapters and 2018 CRC Press print edition unchecked) (Proposition 10, bajnok_thm_C8_refuted), small range b <= 500 (Proposition 12), and witnesses [4, 9] and [14, 21] (Lemmas 11 and 13). The square case l = 2 and arbitrary-span rough-deleted windows remain open.",
+  "authors": [
+    {
+      "name": "Tyler B. Hughes"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-11-28-000108-v1/571a941e21478ba75accf195f7ad0fa24146253ed0f667e11ea20e2751db3224/",
+    "artifact_tree_sha256": "571a941e21478ba75accf195f7ad0fa24146253ed0f667e11ea20e2751db3224",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-11-28T21:41:03Z",
+    "renderer_commit": "952cc3697b3f335c6cc0c21932e55ee92921dd35",
+    "verso_commit": "304b8561790c50222551c937ce02928df0d5b445"
+  },
+  "classification": {
+    "arxiv": [
+      "math.NT",
+      "math.CO"
+    ],
+    "msc2020": [
+      "11D61",
+      "11A41",
+      "11B75",
+      "11Y50",
+      "68V20"
+    ]
+  },
+  "first_registered_on": "2026-11-28",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "ConsecutiveCompositesChallenge.phase45BaseHyp_of_literature",
+      "ConsecutiveCompositesChallenge.theorem1_unique_composite_power_from_literature",
+      "ConsecutiveCompositesChallenge.theorem1_interval_endpoints_from_literature",
+      "ConsecutiveCompositesChallenge.theorem5_unique_composite_power_from_phase45",
+      "ConsecutiveCompositesChallenge.theorem5_interval_endpoints_from_phase45",
+      "ConsecutiveCompositesChallenge.unique_composite_power_le_500",
+      "ConsecutiveCompositesChallenge.theoremG_unconditional",
+      "ConsecutiveCompositesChallenge.theorem4_unconditional",
+      "ConsecutiveCompositesChallenge.lemmaP_packing_bound",
+      "ConsecutiveCompositesChallenge.lemmaS_distinct_class_sums",
+      "ConsecutiveCompositesChallenge.b3Set_zmod4_cube_card_le_four",
+      "ConsecutiveCompositesChallenge.b3Set_zmod4_cube_witness_four",
+      "ConsecutiveCompositesChallenge.witness_4_9_cube",
+      "ConsecutiveCompositesChallenge.witness_14_21_square",
+      "ConsecutiveCompositesChallenge.bajnok_thm_C8_refuted"
+    ]
+  },
+  "id": "PALOMAR-2026-11-28-000108",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-11-28T22:10:43Z",
+    "receipt_sha256": "2b82dcc73c682a27afeb923143fc5fd5fe37ca94265e10597f6c921a7ca6b551",
+    "repositories": [
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-28-000108-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-28-000108-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-28-000108-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-28-000108-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-28-000108-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-28-000108-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-28-000108-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-28-000108-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-28-000108-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "ec4841fa796493748411a456a6071f667a09485e",
+        "fork_repository": "PalomarArchive/mathdiscoveries--consecutive-composites-perfect-power--41f4b27cf1b9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-28-000108-v1/ec4841fa796493748411a456a6071f667a09485e",
+        "source_repository": "mathdiscoveries/consecutive-composites-perfect-power"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Tyler B. Hughes"
+          }
+        ],
+        "identifier": "https://mathdiscoveries.org/results/consecutive-composites-perfect-power",
+        "location": "https://mathdiscoveries.org/results/consecutive-composites-perfect-power",
+        "relationship": "formalizes",
+        "title": "Products of Consecutive Composite Integers as Perfect l-th Powers (l >= 3): Uniquely 4 * 6 * 8 * 9 = 12^3",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "P. Erdős"
+          },
+          {
+            "name": "J. L. Selfridge"
+          }
+        ],
+        "identifier": "https://doi.org/10.1215/ijm/1256050816",
+        "location": "Illinois Journal of Mathematics 19 (1975), 292-301",
+        "relationship": "adapts",
+        "title": "The product of consecutive integers is never a power",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "P. Erdős"
+          }
+        ],
+        "identifier": "https://doi.org/10.1016/S1385-7258(55)50012-6",
+        "location": "Indag. Math. (Proceedings) 58 (1955), 85-90",
+        "relationship": "adapts",
+        "title": "On the product of consecutive integers III",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "T. N. Shorey"
+          }
+        ],
+        "identifier": "https://doi.org/10.4064/aa-49-1-71-79",
+        "location": "Acta Arith. 49 (1987), 71-79",
+        "relationship": "independently-proves",
+        "title": "Perfect powers in products of integers from a block of consecutive integers",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "N. Saradha"
+          },
+          {
+            "name": "T. N. Shorey"
+          }
+        ],
+        "identifier": "https://doi.org/10.1016/S0019-3577(08)80027-4",
+        "location": "Indagationes Mathematicae (N.S.) 19 (2008), 649-658",
+        "relationship": "independently-proves",
+        "title": "Almost perfect powers in consecutive integers (II)",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "A. Mukhopadhyay"
+          },
+          {
+            "name": "T. N. Shorey"
+          }
+        ],
+        "identifier": "https://doi.org/10.5486/PMD.2004.2881",
+        "location": "Publicationes Mathematicae Debrecen 64 (2004), 79-99",
+        "relationship": "independently-proves",
+        "title": "Square free part of products of consecutive integers",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "M. A. Bennett"
+          }
+        ],
+        "identifier": "https://doi.org/10.1112/S0024609304003480",
+        "location": "Bull. London Math. Soc. 36 (2004), 683-694",
+        "relationship": "independently-proves",
+        "title": "Products of consecutive integers",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "N. Saradha"
+          },
+          {
+            "name": "T. N. Shorey"
+          }
+        ],
+        "identifier": "https://doi.org/10.4064/aa99-4-5",
+        "location": "Acta Arith. 99 (2001), 363-388",
+        "relationship": "independently-proves",
+        "title": "Almost perfect powers in arithmetic progression",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "G. Hanrot"
+          },
+          {
+            "name": "N. Saradha"
+          },
+          {
+            "name": "T. N. Shorey"
+          }
+        ],
+        "identifier": "https://doi.org/10.4064/aa99-1-2",
+        "location": "Acta Arith. 99 (2001), 13-25",
+        "relationship": "independently-proves",
+        "title": "Almost perfect powers in consecutive integers",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "N. Saradha"
+          },
+          {
+            "name": "T. N. Shorey"
+          }
+        ],
+        "identifier": "https://doi.org/10.1023/A:1025480729778",
+        "location": "Compos. Math. 138 (2003), 113-124",
+        "relationship": "independently-proves",
+        "title": "Almost squares and factorisations in consecutive integers",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "K. Pratt"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2512.17821",
+        "location": "arXiv:2512.17821v1 (2025)",
+        "relationship": "independently-proves",
+        "title": "Cubes from products of terms in progression with one term missing",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Pranabesh Das"
+          },
+          {
+            "name": "Shanta Laishram"
+          },
+          {
+            "name": "N. Saradha"
+          },
+          {
+            "name": "Divyum Sharma"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2105.02792",
+        "location": "arXiv:2105.02792v4 (2023), 39 pp. (published in Int. J. Number Theory 19 (2023), 1707-1744)",
+        "relationship": "independently-proves",
+        "title": "Rational solutions to the variants of Erdős–Selfridge superelliptic curves",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "M. A. Bennett"
+          },
+          {
+            "name": "N. Bruin"
+          },
+          {
+            "name": "K. Győry"
+          },
+          {
+            "name": "L. Hajdu"
+          }
+        ],
+        "identifier": "https://doi.org/10.1112/S0024611505015625",
+        "location": "Proc. London Math. Soc. (3) 92 (2006), 273-306",
+        "relationship": "independently-proves",
+        "title": "Powers from products of consecutive terms in arithmetic progression",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "K. Győry"
+          },
+          {
+            "name": "L. Hajdu"
+          },
+          {
+            "name": "Á. Pintér"
+          }
+        ],
+        "identifier": "https://doi.org/10.1112/S0010437X09004114",
+        "location": "Compos. Math. 145 (2009), 845-864",
+        "relationship": "independently-proves",
+        "title": "Perfect powers from products of consecutive terms in arithmetic progression",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "L. Hajdu"
+          },
+          {
+            "name": "T. Kovács"
+          }
+        ],
+        "identifier": "https://doi.org/10.1016/j.jnt.2011.04.009",
+        "location": "J. Number Theory 131 (2011), 1912-1923",
+        "relationship": "independently-proves",
+        "title": "Almost fifth powers in arithmetic progression",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "L. Hajdu"
+          },
+          {
+            "name": "Sz. Tengely"
+          },
+          {
+            "name": "R. Tijdeman"
+          }
+        ],
+        "identifier": "https://doi.org/10.5486/PMD.2009.4453",
+        "location": "Publ. Math. Debrecen 74 (2009), 215-232",
+        "relationship": "independently-proves",
+        "title": "Cubes in products of terms in arithmetic progression",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "M. A. Bennett"
+          }
+        ],
+        "identifier": "https://doi.org/10.4064/aa220811-13-9",
+        "location": "Acta Arith. 210 (2023), 205-222",
+        "relationship": "independently-proves",
+        "title": "Powers from products of terms in progressions with gaps",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "N. Saradha"
+          }
+        ],
+        "identifier": "https://doi.org/10.4064/aa-82-2-147-172",
+        "location": "Acta Arith. 82 (1997), 147-172",
+        "relationship": "independently-proves",
+        "title": "On perfect powers in products with terms from arithmetic progressions",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Béla Bajnok"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/1705.07444",
+        "location": "arXiv:1705.07444v2 (2017), Section C.1, Theorem C.8 (p. 152), computer-search report (p. 158), and Chapter G (p. 337)",
+        "relationship": "independently-proves",
+        "title": "Additive Combinatorics: A Menu of Research Problems",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "J. J. Bravo"
+          },
+          {
+            "name": "D. F. Ruiz"
+          },
+          {
+            "name": "C. A. Trujillo"
+          }
+        ],
+        "identifier": "https://revistas.unal.edu.co/index.php/recolma/article/view/31840",
+        "location": "Rev. Colomb. Mat. (Revista Colombiana de Matemáticas) 46 (2012), 27-37",
+        "relationship": "independently-proves",
+        "title": "Cardinality of sets associated to B_3 and B_4 sets",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "P. Dusart"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/1002.0442",
+        "location": "arXiv:1002.0442 (2010), 20 pp., Proposition 6.8 and Theorem 6.9",
+        "relationship": "background",
+        "title": "Estimates of some functions over primes without R.H.",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "D. R. Heath-Brown"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/math/0209360",
+        "location": "arXiv:math/0209360 (2002), 50 pp., Section 3",
+        "relationship": "background",
+        "title": "Lectures on sieves",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "H. L. Montgomery"
+          },
+          {
+            "name": "R. C. Vaughan"
+          }
+        ],
+        "identifier": "https://doi.org/10.1112/S0025579300004708",
+        "location": "Mathematika 20 (1973), 119-134",
+        "relationship": "background",
+        "title": "The large sieve",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "OEIS Foundation Inc."
+          }
+        ],
+        "identifier": "https://oeis.org/A036691",
+        "location": "The On-Line Encyclopedia of Integer Sequences, https://oeis.org/A036691",
+        "relationship": "background",
+        "title": "OEIS A036691: Compositorial numbers",
+        "type": "other"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Tyler B. Hughes"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-11-28T22:10:18Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "5bd35cddcfc940532bb5f55e399d68b49b0986a5",
+    "report": {
+      "sha256": "2a30e6b5c491f56ec046bea6c3c152b9fe79185740d5d360239cb06dae0c2909"
+    },
+    "reviewed_at": "2026-11-28T21:57:26Z",
+    "reviewer_models": [
+      "codex:gpt-6-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "ec4841fa796493748411a456a6071f667a09485e",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "repository": "mathdiscoveries/consecutive-composites-perfect-power",
+    "repository_url": "https://github.com/mathdiscoveries/consecutive-composites-perfect-power",
+    "tree_url": "https://github.com/mathdiscoveries/consecutive-composites-perfect-power/tree/ec4841fa796493748411a456a6071f667a09485e"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "vdsivepk1i39"
+  },
+  "title": "Products of Consecutive Composite Integers as Perfect l-th Powers (l >= 3): Zero-Compute-Certificate Pure-Kernel Formalization",
+  "trust": {
+    "challenge_bytes": 20150,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+      "Mathlib.Data.Finset.Interval",
+      "Mathlib.Data.Finset.Sort",
+      "Mathlib.Data.Nat.Factorization.Basic",
+      "Mathlib.Data.Nat.Prime.Basic",
+      "Mathlib.Data.ZMod.Basic",
+      "Mathlib.Tactic"
+    ],
+    "challenge_lines": 384,
+    "level": "high",
+    "reasons": [
+      "Challenge exceeds the preferred audit surface"
+    ]
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "ab37551663c05d18599d62f9a01d9a80ad081dd0736415ac6b0957102702f637",
+    "evidence_path": "evidence/PALOMAR-2026-11-28-000108-v1/0e75bc3c9e703ad1b90ef9bb4333ee03d84d299a9b46106f28bace1d95d01738/",
+    "evidence_tree_sha256": "0e75bc3c9e703ad1b90ef9bb4333ee03d84d299a9b46106f28bace1d95d01738",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      },
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      }
+    ],
+    "mechanical_report_sha256": "f20cd46dba86e05bd5bfee5f50c362db6655204ad94853a56013f2a91187061a",
+    "protected_config_sha256": "31178d9cdc2f7a9bed83ae67c99489cc904a6f1cff02b7812f42ae2ea003e5bc",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 46188018313,
+    "solution_sha256": "ee5207c974883397a5d3b29c793e708f16160b5da9faa5dcae0fa9d7c1d1b2a1",
+    "tool_digests": {
+      "bwrap": "db0724812f35dceb88c1d074337edc124c2ec088e5c142997faee17ad08be264",
+      "con-ron": "4e5616d94374cae37324dad2594f6230c2bb2297240249fc78ff508f3bc5acef",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-11-28T21:26:16Z",
+    "workflow_commit": "952cc3697b3f335c6cc0c21932e55ee92921dd35",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/46188018313"
+  },
+  "version": 1
+}

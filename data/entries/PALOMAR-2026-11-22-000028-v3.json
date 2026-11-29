@@ -1,0 +1,336 @@
+{
+  "abstract": "Unconditional Lean 4 + Mathlib formalization of two explicit, disjoint infinite families x(m) (110+2m base-6 digits) and y(m) (108+2m digits) of base-6 Lychrel numbers under T(n)=n+rev_6(n), linked by digit complement d |-> 5-d. Both satisfy T^[12](x(m))=x(m+3) and T^[12](y(m))=y(m+3) without palindromes, giving six disjoint trajectories with exact count 12(D-110) below 6^D (D>=113), symbolic carry soundness, 12-step duality, and base-B (B>=2) automaton complement isomorphism. Main results: 9 of 10 in pure-kernel Lean 4 (90%, all 9 compared in Palomar: Theorems 1, 2, 5, 7, 8, Corollaries 3 and 9, Lemma 4, Proposition 6; 1 of 10 certificate-only, Proposition 10 external 287.7M-state BFS sweep; 0 written-only; Conjecture 11 open and not counted); abstract claims: 9 of 10 (90%). AI research agents built and directed by Tyler B. Hughes generated and checked this work; no human mathematician has yet refereed the proof. Companion paper, verification archive, and prior-work search logs: https://mathdiscoveries.org/results/lychrel-base-6-families.",
+  "authors": [
+    {
+      "name": "Tyler B. Hughes"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-11-22-000028-v3/728d152ecd51e65a3af3c7ff1d642de698496c242045facc72bc518211c1b23e/",
+    "artifact_tree_sha256": "728d152ecd51e65a3af3c7ff1d642de698496c242045facc72bc518211c1b23e",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-11-29T03:33:59Z",
+    "renderer_commit": "351a8fde2398f75215fc3e4ada37061d0ef4f151",
+    "verso_commit": "304b8561790c50222551c937ce02928df0d5b445"
+  },
+  "classification": {
+    "arxiv": [
+      "math.NT"
+    ],
+    "msc2020": [
+      "11A63",
+      "11B37"
+    ]
+  },
+  "first_registered_on": "2026-11-22",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "LychrelBase6.infinite_lychrel6",
+      "LychrelBase6.xValue_lychrel",
+      "LychrelBase6.xValue_step12",
+      "LychrelBase6.xValue_strictMono",
+      "LychrelBase6.xValue_zero_eq",
+      "LychrelBase6.yValue_lychrel",
+      "LychrelBase6.yValue_step12",
+      "LychrelBase6.yValue_strictMono",
+      "LychrelBase6.yValue_zero_eq",
+      "LychrelBase6.xValue_disjoint_yValue",
+      "LychrelBase6.xFam_cycle_and_no_pal",
+      "LychrelBase6.yFam_cycle_and_no_pal",
+      "LychrelBase6.sixSeedMap_pos_and_lychrel",
+      "LychrelBase6.stepForm_sound",
+      "LychrelBase6.stepFormN_xForm0_yForm0_duality",
+      "LychrelBase6.stepFormN_xForm0_yForm0_overflows",
+      "LychrelBase6.centerPath_phi",
+      "LychrelBase6.sixSeedMap_injective",
+      "LychrelBase6.mem_familyOrbitsFinset_iff",
+      "LychrelBase6.familyOrbitsFinset_card_of_ge",
+      "LychrelBase6.lychrel6_ncard_lt_pow_ge"
+    ]
+  },
+  "id": "PALOMAR-2026-11-22-000028",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-11-29T05:44:53Z",
+    "receipt_sha256": "41c24d2969a5125dacbeddba8f362c7df9a09db4f5d8c0f9b64905f6c86e62ea",
+    "repositories": [
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-22-000028-v3/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-22-000028-v3/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-22-000028-v3/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-22-000028-v3/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-22-000028-v3/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-22-000028-v3/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-22-000028-v3/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-22-000028-v3/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-22-000028-v3/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "89664a694d1fb3bd2b3186a644ab03f634e8323c",
+        "fork_repository": "PalomarArchive/mathdiscoveries--lychrel-base6--df9a6b794a34",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-22-000028-v3/89664a694d1fb3bd2b3186a644ab03f634e8323c",
+        "source_repository": "mathdiscoveries/lychrel-base6"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Tyler B. Hughes"
+          }
+        ],
+        "identifier": "https://mathdiscoveries.org/results/lychrel-base-6-families",
+        "location": "https://mathdiscoveries.org/results/lychrel-base-6-families",
+        "relationship": "formalizes",
+        "title": "Two Infinite Families of Base-6 Lychrel Numbers: Carry Proofs and Six-Orbit Counts",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Yuki Kusayama"
+          }
+        ],
+        "identifier": "https://doi.org/10.5281/zenodo.23289049",
+        "location": "GitHub dew-web/lychrel-self-similar (base9/RESULT.md, docs/METHOD.md); Zenodo first version, 10 October 2026",
+        "relationship": "adapts",
+        "title": "Self-similar reverse-and-add cycles and a base-9 Lychrel family",
+        "type": "other"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "David Seal"
+          }
+        ],
+        "identifier": "https://www.mathpages.com/home/dseal.htm",
+        "location": "Usenet rec.puzzles (January 1996), archived on MathPages",
+        "relationship": "background",
+        "title": "Sporadic solutions for reverse-sum iterations",
+        "type": "web discussion"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [],
+        "identifier": "https://oeis.org/A060382",
+        "relationship": "background",
+        "title": "OEIS A060382: Smallest Lychrel number in base n",
+        "type": "web discussion"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Tyler B. Hughes"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-11-29T05:44:35Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "5bd35cddcfc940532bb5f55e399d68b49b0986a5",
+    "report": {
+      "sha256": "b7fa51b8debeb39167b3d5f7bf072c35181bdeff830bd90b94cab35c90b0651c"
+    },
+    "reviewed_at": "2026-11-29T04:00:18Z",
+    "reviewer_models": [
+      "codex:gpt-6-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "89664a694d1fb3bd2b3186a644ab03f634e8323c",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "repository": "mathdiscoveries/lychrel-base6",
+    "repository_url": "https://github.com/mathdiscoveries/lychrel-base6",
+    "tree_url": "https://github.com/mathdiscoveries/lychrel-base6/tree/89664a694d1fb3bd2b3186a644ab03f634e8323c"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "fcqievsmajq6"
+  },
+  "title": "Two infinite families of base-6 Lychrel numbers",
+  "trust": {
+    "challenge_bytes": 18525,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Data.Nat.Digits.Defs",
+      "Mathlib.Data.Set.Card",
+      "Mathlib.Data.Set.Finite.Basic",
+      "Mathlib.Order.Monotone.Basic"
+    ],
+    "challenge_lines": 437,
+    "level": "high",
+    "reasons": [
+      "Challenge exceeds the preferred audit surface"
+    ]
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "4688c6b783571a57974d50465c648246880ff4f6870d7a7bdd2ae36b808f21b8",
+    "evidence_path": "evidence/PALOMAR-2026-11-22-000028-v3/3324b974d8959940ae65ff6657e66d2ba0883af38daa948aee7f1810aad0aa28/",
+    "evidence_tree_sha256": "3324b974d8959940ae65ff6657e66d2ba0883af38daa948aee7f1810aad0aa28",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      },
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      }
+    ],
+    "mechanical_report_sha256": "0812daa7d535457dc4f7adc0f984533559ee5e057e01c2043b5495f27a9ae590",
+    "protected_config_sha256": "a706e7dde7d895c985638edfc1ff3b79bc1cd6b7055472931d9b3a587d498ac1",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 46219167717,
+    "solution_sha256": "543acbfe630b91a3b09f03d849cf0fecf854a2825ac357f15284412b19f97972",
+    "tool_digests": {
+      "bwrap": "d571e0323b3a19eea732b74fb828a2c17e59590c849f7354fc19e7690a93bb5c",
+      "con-ron": "4e5616d94374cae37324dad2594f6230c2bb2297240249fc78ff508f3bc5acef",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-11-29T03:14:08Z",
+    "workflow_commit": "351a8fde2398f75215fc3e4ada37061d0ef4f151",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/46219167717"
+  },
+  "version": 3
+}

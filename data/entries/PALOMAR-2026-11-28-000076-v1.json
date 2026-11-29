@@ -1,0 +1,404 @@
+{
+  "abstract": "Unconditional Lean 4 (v4.35.0) + Mathlib formalization establishing exact Alon–Gujgiczer–Körner–Milojević–Simonyi (SIDMA 2023) graph-code capacities M_{K_3}(7) = M_{C_odd}(7) = 512 and M_{K_3}(8) = M_{C_odd}(8) = 4096 via explicit GF(2)-linear triangle codes, the exact all-n dual capacities D_{K_3}(n) = D_{C_odd}(n) = 2^{floor(n^2/4)} for every n >= 0 (via Kleitman compression, Zykov symmetrization, and vertex deletion), uniqueness of balanced complete bipartite subgraph spaces among extremal linear triangle-free families for all n != 3 (plus exact 4-family classification at n = 3), all-n symmetry no-go theorems for optimal linear triangle codes (no transposition for n >= 5, no 3-cycle for n >= 6, no double transposition for odd n >= 7), and two non-isomorphic order-7-symmetric optimal linear triangle codes on 8 vertices. Main results in the companion paper: 5 of 5 in Lean 4 (100%) · 5 of 5 abstract claims in Lean 4 (100%) · 16 of 17 all numbered claims in Lean 4 (94%) · 1 by external certificate (Proposition prop:seventypes, excluding a 7-cycle symmetry at n = 7 over 10,660 submodules in recompute.py) · 0 by written proof. All 17 compared paper-level theorems (backed by 341 audited declarations across TriangleFreeCodeCap.PaperMaxLean) compile with zero sorry, zero native_decide, and Lean's standard axioms only. Whether M_{K_3}(n) = 2^{C(n,2) - floor(n^2/4)} holds for n >= 9 remains open. Companion working paper and verification archives are hosted at https://mathdiscoveries.org/results/alon-korner-triangle-free-code-capacity.",
+  "authors": [
+    {
+      "name": "Tyler B. Hughes"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-11-28-000076-v1/d0128b0f500924a1c6323f46c6f8af7588bf02e5d5c01bbdb70501d6eae07924/",
+    "artifact_tree_sha256": "d0128b0f500924a1c6323f46c6f8af7588bf02e5d5c01bbdb70501d6eae07924",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-11-28T15:40:26Z",
+    "renderer_commit": "952cc3697b3f335c6cc0c21932e55ee92921dd35",
+    "verso_commit": "304b8561790c50222551c937ce02928df0d5b445"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO"
+    ],
+    "msc2020": [
+      "05D05",
+      "05C35",
+      "94B05",
+      "68V20"
+    ]
+  },
+  "first_registered_on": "2026-11-28",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "TriangleFreeCodeCapChallenge.paper_values",
+      "TriangleFreeCodeCapChallenge.paper_dual",
+      "TriangleFreeCodeCapChallenge.paper_lindual",
+      "TriangleFreeCodeCapChallenge.paper_lindual_n3",
+      "TriangleFreeCodeCapChallenge.paper_symmetry",
+      "TriangleFreeCodeCapChallenge.paper_two_codes",
+      "TriangleFreeCodeCapChallenge.paper_upper",
+      "TriangleFreeCodeCapChallenge.paper_small",
+      "TriangleFreeCodeCapChallenge.paper_compression",
+      "TriangleFreeCodeCapChallenge.paper_zykov",
+      "TriangleFreeCodeCapChallenge.paper_deletion",
+      "TriangleFreeCodeCapChallenge.paper_cor_lemma1",
+      "TriangleFreeCodeCapChallenge.paper_complement",
+      "TriangleFreeCodeCapChallenge.paper_orbit",
+      "TriangleFreeCodeCapChallenge.no_perm_with_forbidden_pow_n7",
+      "TriangleFreeCodeCapChallenge.paper_symmetric_seven",
+      "TriangleFreeCodeCapChallenge.paper_weights"
+    ]
+  },
+  "id": "PALOMAR-2026-11-28-000076",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-11-28T18:25:45Z",
+    "receipt_sha256": "edd61da2895fb98059af0383bd567fde5c37a69f8ea1e18a9ad6aa0d55ee587b",
+    "repositories": [
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-28-000076-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-28-000076-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-28-000076-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-28-000076-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-28-000076-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-28-000076-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-28-000076-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-28-000076-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-28-000076-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "e5e616fb1a1e2019dcf46267f70a532fd212471c",
+        "fork_repository": "PalomarArchive/mathdiscoveries--alon-korner-triangle-free-code-capacity--e21482949629",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-28-000076-v1/e5e616fb1a1e2019dcf46267f70a532fd212471c",
+        "source_repository": "mathdiscoveries/alon-korner-triangle-free-code-capacity"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Tyler B. Hughes"
+          }
+        ],
+        "identifier": "https://mathdiscoveries.org/results/alon-korner-triangle-free-code-capacity",
+        "location": "Companion page, Draft 2 working paper (19 pp.), verification archives, and prior-work notes at https://mathdiscoveries.org/results/alon-korner-triangle-free-code-capacity",
+        "relationship": "formalizes",
+        "title": "Triangle Codes of Graphs: Exact Values on Seven and Eight Vertices, and the Dual Problem on n Vertices",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Noga Alon"
+          },
+          {
+            "name": "Anna Gujgiczer"
+          },
+          {
+            "name": "János Körner"
+          },
+          {
+            "name": "Aleksa Milojević"
+          },
+          {
+            "name": "Gábor Simonyi"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2202.06810",
+        "location": "SIAM J. Discrete Math. (SIDMA) 37 (2023), 379-403; arXiv:2202.06810",
+        "relationship": "background",
+        "title": "Structured codes of graphs",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "József Balogh"
+          }
+        ],
+        "identifier": "https://doi.org/10.1016/j.ejc.2004.12.004",
+        "location": "European J. Combin. 27 (2006), 565-573",
+        "relationship": "background",
+        "title": "A remark on the number of edge colorings of graphs",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Lies Beers"
+          },
+          {
+            "name": "Magnus Bakke Botnan"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2502.21294",
+        "location": "arXiv:2502.21294 (2025)",
+        "relationship": "background",
+        "title": "Extremal Betti numbers and persistence in flag complexes",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Willem Mantel"
+          }
+        ],
+        "identifier": "https://zbmath.org/2643703",
+        "location": "Wiskundige Opgaven 10 (1907), 60-61 (JFM 38.0270.01)",
+        "relationship": "background",
+        "title": "Vraagstuk XXVIII",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Noga Alon"
+          }
+        ],
+        "identifier": "https://doi.org/10.1007/s11537-026-2536-1",
+        "location": "Japanese Journal of Mathematics (2026)",
+        "relationship": "background",
+        "title": "Graph-codes: questions, results and methods",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Bo Bai"
+          },
+          {
+            "name": "Yu Gao"
+          },
+          {
+            "name": "Jie Ma"
+          },
+          {
+            "name": "Yuze Wu"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2307.08266",
+        "location": "arXiv:2307.08266 (2023)",
+        "relationship": "background",
+        "title": "Phase transitions of structured codes of graphs",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Tyler B. Hughes"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-11-28T18:25:20Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "5bd35cddcfc940532bb5f55e399d68b49b0986a5",
+    "report": {
+      "sha256": "ed701c87c7340a7a48409a102e271343baa75666ce48fe793ebb542b4f0f2fac"
+    },
+    "reviewed_at": "2026-11-28T16:28:53Z",
+    "reviewer_models": [
+      "codex:gpt-6-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "e5e616fb1a1e2019dcf46267f70a532fd212471c",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "repository": "mathdiscoveries/alon-korner-triangle-free-code-capacity",
+    "repository_url": "https://github.com/mathdiscoveries/alon-korner-triangle-free-code-capacity",
+    "tree_url": "https://github.com/mathdiscoveries/alon-korner-triangle-free-code-capacity/tree/e5e616fb1a1e2019dcf46267f70a532fd212471c"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "3siqx2rtil44"
+  },
+  "title": "Triangle Codes of Graphs: Exact Values on Seven and Eight Vertices, and the Dual Problem on n Vertices",
+  "trust": {
+    "challenge_bytes": 23317,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Algebra.Field.ZMod",
+      "Mathlib.Data.Finset.Sym",
+      "Mathlib.Data.Fintype.BigOperators",
+      "Mathlib.Data.Fintype.Perm",
+      "Mathlib.Data.Fintype.Pi",
+      "Mathlib.Data.Fintype.Powerset",
+      "Mathlib.Data.Nat.Choose.Basic",
+      "Mathlib.Data.Sym.Sym2",
+      "Mathlib.Data.ZMod.Basic",
+      "Mathlib.GroupTheory.OrderOfElement",
+      "Mathlib.GroupTheory.Perm.Basic",
+      "Mathlib.LinearAlgebra.Dimension.Finrank"
+    ],
+    "challenge_lines": 465,
+    "level": "high",
+    "reasons": [
+      "Challenge exceeds the preferred audit surface"
+    ]
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "40c0c5f277538ea988aac1dc29475f63cc2cd852e4779c4b6640a1c5fcce637d",
+    "evidence_path": "evidence/PALOMAR-2026-11-28-000076-v1/8c856d92ed290b0d2e2d2af2ce8f502bcb239f63e44e4217869c794d03560d43/",
+    "evidence_tree_sha256": "8c856d92ed290b0d2e2d2af2ce8f502bcb239f63e44e4217869c794d03560d43",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      },
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      }
+    ],
+    "mechanical_report_sha256": "a1b0d9eea222bd6867477133c992fe46257515e96311147017c04e84f3816fa9",
+    "protected_config_sha256": "5fbb9e6f93e55b7b35497d7de5b4be5f594a8005da5a2f3f469e4552c3b8c947",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 46158692339,
+    "solution_sha256": "fc169aedfec1315716a7a961fe0a2f64d403f30aa83c83c8266e7153763cd354",
+    "tool_digests": {
+      "bwrap": "d54725c7a0dd4f199bd2ac7c8cdc6e4596b55435f7d3f5b5bb1db83514107b54",
+      "con-ron": "4e5616d94374cae37324dad2594f6230c2bb2297240249fc78ff508f3bc5acef",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-11-28T15:17:14Z",
+    "workflow_commit": "952cc3697b3f335c6cc0c21932e55ee92921dd35",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/46158692339"
+  },
+  "version": 1
+}
