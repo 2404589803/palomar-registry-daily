@@ -1,0 +1,332 @@
+{
+  "abstract": "A hexagonal system (benzenoid system) is a finite connected plane graph without cut vertices in which every interior face is a regular hexagon of side length 1. A Clar cover of a hexagonal system H is a spanning subgraph such that each component is a hexagon or an edge. c(H, k) is the number of Clar covers with exactly k hexagons. The Clar covering polynomial (Zhang-Zhang polynomial) is the sum of c(H, k) x^k. G. Li, L. L. Liu and Y. Wang (arXiv:1912.03680, Section 4, third conjecture, number 4.3 in the arXiv version) conjectured that the Clar covering polynomial of a hexagonal system has log-concave coefficients. This formalization proves in Lean 4 that the Lean form of the conjecture is false. The Lean form has the hypothesis that the system has a Kekule structure, as in the paper, where Clar covers are defined for these systems. The counterexample is a set C52 of 52 hexagons with 210 vertices and 261 edges. Lean proves c(C52, 27) = 1, c(C52, 26) <= 201 and c(C52, 25) >= 57957. Thus c(C52, 26)^2 < c(C52, 25) c(C52, 27). A computer program outside Lean gives the exact values c(C52, 25) = 62832 and c(C52, 26) = 201, the degree 27, and the fact that C52 is cata-condensed. Lean does not prove these four facts. A hexagonal system is given in Lean by the finite set of the centres of its hexagons in the triangular lattice. The Lean predicate IsHexagonalSystem is the conjunction of four conditions: the set is not empty, each element is the centre of a lattice hexagon (3 divides a - b), the hexagons are connected by shared edges, and 2V + 2h = card(dedges) + 2, which is the Euler formula V - E + h = 1. We read the Euler formula as the condition that the union of the hexagons has no hole. The equivalence of the four conditions with the definition of the paper is not formalized. The argument that each hexagon component of a Clar cover is a hexagon of the system is not formalized. The Lean statement and the Lean proof are adapted from the Lean disproof of Conjecture 4.1 of the same paper (sextet polynomials) in pull requests 81538 and 81549 of lefttosolve2/open-math-agents by the GitHub user xor2k (Apache-2.0). Six definitions are copied. Three definitions and 41 declarations of the proof files are adapted (8 in General.lean, 27 in Witness.lean, 5 in Data.lean, 1 in Main.lean). The layout of the files Lower1.lean to Lower6.lean and the plan of the proof are adapted too. The counterexample, the count of Clar covers as pairs of a set of hexagons and a perfect matching, and the bound for perfect matchings are new. The unimodal conjecture of Zhang and Zhang for the same polynomial is not refuted. No infinite family of counterexamples is proved. The Lean kernel does each finite check. The proof does not use native_decide.",
+  "authors": [
+    {
+      "name": "Mike Sellitto"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-11-30-000018-v1/0f491c40129f45f7497809bc1363a89b3efdc2461a83f221edceee3de2458d72/",
+    "artifact_tree_sha256": "0f491c40129f45f7497809bc1363a89b3efdc2461a83f221edceee3de2458d72",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-11-29T22:34:29Z",
+    "renderer_commit": "351a8fde2398f75215fc3e4ada37061d0ef4f151",
+    "verso_commit": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO"
+    ],
+    "msc2020": [
+      "05C31",
+      "05C70",
+      "92E10",
+      "05A20"
+    ]
+  },
+  "first_registered_on": "2026-11-30",
+  "formalization": {
+    "challenge_path": "lean/Challenge.lean",
+    "comparator_config_path": "lean/comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "lean/formalization.yaml",
+    "lakefile_path": "lean/lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+      }
+    ],
+    "solution_path": "lean/ClarCovering.lean",
+    "theorem_names": [
+      "ClarCovering.C52_card",
+      "ClarCovering.C52_verts_card",
+      "ClarCovering.C52_dedges_card",
+      "ClarCovering.C52_isHexagonalSystem",
+      "ClarCovering.clarCount_C52_zero_pos",
+      "ClarCovering.clarCount_C52_27",
+      "ClarCovering.clarCount_C52_26_le",
+      "ClarCovering.le_clarCount_C52_25",
+      "ClarCovering.C52_not_logConcave",
+      "ClarCovering.clarLogConcaveConjecture_false"
+    ]
+  },
+  "id": "PALOMAR-2026-11-30-000018",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-11-30T02:37:11Z",
+    "receipt_sha256": "f66458d6e6643ecee33290fe75f019109b89cdcb79cfa00072de048a6e855ddc",
+    "repositories": [
+      {
+        "commit": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-30-000018-v1/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-30-000018-v1/b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-30-000018-v1/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-30-000018-v1/4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-30-000018-v1/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-30-000018-v1/054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-30-000018-v1/2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-30-000018-v1/ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "50810f72af7618bee62fe9800dc26e806c188703",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-30-000018-v1/50810f72af7618bee62fe9800dc26e806c188703",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "6f13a0c3f2a20130afefe1b8278dce660bf5b30d",
+        "fork_repository": "PalomarArchive/mikesellitto--clar-covering-polynomial--bf7e919a1ed6",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-30-000018-v1/6f13a0c3f2a20130afefe1b8278dce660bf5b30d",
+        "source_repository": "mikesellitto/clar-covering-polynomial"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "xor2k (GitHub user)"
+          }
+        ],
+        "identifier": "https://github.com/lefttosolve2/open-math-agents/pull/81549",
+        "license": "Apache-2.0",
+        "relationship": "adapts",
+        "title": "Pull requests 81538 and 81549 of lefttosolve2/open-math-agents: Lean disproof of Conjecture 4.1 of arXiv:1912.03680",
+        "type": "lean-formalization"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Guanru Li"
+          },
+          {
+            "name": "Lily Li Liu"
+          },
+          {
+            "name": "Yi Wang"
+          }
+        ],
+        "identifier": "arXiv:1912.03680",
+        "location": "Section 4, third conjecture (TeX label ccp-lc, number 4.3 in arXiv v2)",
+        "relationship": "background",
+        "title": "Analytic properties of sextet polynomials of hexagonal systems",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Yan-Ting Xie"
+          },
+          {
+            "name": "Yong-De Feng"
+          },
+          {
+            "name": "Shou-Jun Xu"
+          }
+        ],
+        "identifier": "arXiv:2303.14671",
+        "relationship": "background",
+        "title": "A relation between the cube polynomials of partial cubes and the clique polynomials of their crossing graphs",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/lefttosolve2/open-math-agents/pull/81549",
+        "note": "Lean disproof of Conjecture 4.1 of the same paper (sextet polynomials) by the GitHub user xor2k, Apache-2.0. The statement file is in pull request 81538. The Lean statement and the Lean proof of this entry are adapted from these two files. The README has the exact inventory.",
+        "relationship": "adapts"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Mike Sellitto"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-11-30T02:36:50Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "5bd35cddcfc940532bb5f55e399d68b49b0986a5",
+    "report": {
+      "sha256": "3493cc82a77fa7c98402481fcb23f9b3a09482029bea90451f9c0daa37f30011"
+    },
+    "reviewed_at": "2026-11-29T22:53:31Z",
+    "reviewer_models": [
+      "codex:gpt-6-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "6f13a0c3f2a20130afefe1b8278dce660bf5b30d",
+    "license": {
+      "declared_identifier": "MIT",
+      "detected_identifier": "MIT",
+      "path": "LICENSE",
+      "sha256": "bcbec6afe99d83aaeb4a7d7fb2c2c5385f3f49f9b114aabe17c21b3484e79c73"
+    },
+    "project_path": "lean",
+    "repository": "mikesellitto/clar-covering-polynomial",
+    "repository_url": "https://github.com/mikesellitto/clar-covering-polynomial",
+    "tree_url": "https://github.com/mikesellitto/clar-covering-polynomial/tree/6f13a0c3f2a20130afefe1b8278dce660bf5b30d/lean"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "kfubzgdnn790"
+  },
+  "title": "A counterexample to the log-concavity conjecture of Li, Liu and Wang for Clar covering polynomials",
+  "trust": {
+    "challenge_bytes": 10842,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib"
+    ],
+    "challenge_lines": 197,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "4e519cf14ac0d85dc6031d2bd636cc9e8544bfb41d74729159ebf9109a414631",
+    "evidence_path": "evidence/PALOMAR-2026-11-30-000018-v1/a719553ff486384aafb1c09183f145b7936d1ebd4b2b60559b966110e3164787/",
+    "evidence_tree_sha256": "a719553ff486384aafb1c09183f145b7936d1ebd4b2b60559b966110e3164787",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      }
+    ],
+    "mechanical_report_sha256": "3941e0679ca40ef3b42f52ce75a5ac807e7c53ebb15f6ff92d4c7515eb584443",
+    "protected_config_sha256": "0a9da0f0dcf65b4f8effef5d95e0c520488a831776ff200f90f2e6a466e5fa98",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 46314916258,
+    "solution_sha256": "c8835543b6fad6c38b68d0572213fefd46b1958374e58d04edff33d832488827",
+    "tool_digests": {
+      "bwrap": "b06f4e340ac819a5458e30118eea0f238c68f3edb8c11fdebf233f5c89fa618c",
+      "con-ron": "4e5616d94374cae37324dad2594f6230c2bb2297240249fc78ff508f3bc5acef",
+      "lake": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2",
+      "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "verified_at": "2026-11-29T22:17:43Z",
+    "workflow_commit": "351a8fde2398f75215fc3e4ada37061d0ef4f151",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/46314916258"
+  },
+  "version": 1
+}

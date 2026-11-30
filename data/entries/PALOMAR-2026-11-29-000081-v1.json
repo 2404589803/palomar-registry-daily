@@ -1,0 +1,293 @@
+{
+  "abstract": "A Lean 4 / Mathlib formalization of the mathematical results of the paper \"Reliability of particle-shape rankings in nanofluid boundary-layer models: conductivity sensitivity, internal heating and far-field consistency\". The central object is the energy equation H'' + eps F H' + eps mu H = 0 on [0, infinity) with eps > 0 and a drift F asymptotic to xi + delta. Every solution splits into a slow mode (xi+delta)^(-mu) and a fast mode. When q = eps mu > 0, all solutions decay, so the condition H(infinity) = 0 does not determine H. The selected problem (H(0) = 1, zero slow amplitude) is solvable exactly when the fast mode does not vanish at the wall, and finite-domain truncations converge to it in C^1. The resonances are the Dirichlet eigenvalues in the weighted space L^2(e^(eps Phi)). For every admissible drift they form an infinite sequence q1 < q2 < ... tending to infinity, all simple, with a positive ground state; this is proved by Sturm oscillation theory and shooting, without operator theory. The selected solution is positive below q1 and changes sign above it. For the start-up problem H_t = H'' + eps F H' + eps mu H with a cold initial state, uniqueness is proved for every drift by a cut-off energy argument. For F = xi the solution is constructed explicitly with the half-line heat kernel, and converges to the selected solution at the sharp rate exp(-(q1 - q) t) with an identified limit profile. Truncated domains are treated for every drift. For F = xi + S the selected solution is given by Hermite functions of every real order, defined here. This yields the closed-form Nusselt number sqrt(2cD) Gamma(1 - mu/2)/Gamma((1 - mu)/2), an exact conductivity-reversal threshold, and certified numerical enclosures of the values quoted in the paper. Further results are a sensitivity bound for the Nusselt number, far-field non-existence results for a curved stagnation flow, and algebraic facts about effective-conductivity closures. The repository also contains general Mathlib-style results on second-order linear ODEs: global existence, Sturm comparison and separation, Sturm-Picone, Picone's inequality, Kneser's theorem and Lyapunov's inequality. The Palomar challenge (Challenge.lean) states seven headline theorems: the fast mode, the selected problem, eigenvalues and resonances, ground-state comparison, the spectrum for a general drift, the exact solution for F = xi, and the eigenvalues for F = xi. Not formalized are Remark 1 (Levinson), part of Remark 2, Remark 3, a probabilistic representation, and existence of the start-up solution for a general drift. The paper's open problems (Corollary 2 for S > 0, Proposition 6 for M > 0) are not claimed. Only the axioms propext, Classical.choice and Quot.sound are used. The Lean code was written by an AI agent under the maintainer's direction (see automation and AI_DISCLOSURE.md).",
+  "authors": [
+    {
+      "name": "Bibek Nagpal"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-11-29-000081-v1/d1ca020f07a33c8e97f29cdcf348f1b00c2662f0b64a3a4d65a93dfdd9e7ce44/",
+    "artifact_tree_sha256": "d1ca020f07a33c8e97f29cdcf348f1b00c2662f0b64a3a4d65a93dfdd9e7ce44",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-11-29T11:23:22Z",
+    "renderer_commit": "351a8fde2398f75215fc3e4ada37061d0ef4f151",
+    "verso_commit": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CA",
+      "math.AP",
+      "physics.flu-dyn"
+    ],
+    "msc2020": [
+      "34B40",
+      "34B24",
+      "34E05",
+      "35K20",
+      "33C15",
+      "76D10",
+      "80A19"
+    ]
+  },
+  "first_registered_on": "2026-11-29",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "NanofluidChallenge.fast_mode",
+      "NanofluidChallenge.selected_problem",
+      "NanofluidChallenge.eigenvalue_iff",
+      "NanofluidChallenge.ground_state_comparison",
+      "NanofluidChallenge.spectrum",
+      "NanofluidChallenge.exact_selected",
+      "NanofluidChallenge.eigenvalues_linear"
+    ]
+  },
+  "id": "PALOMAR-2026-11-29-000081",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-11-29T14:40:26Z",
+    "receipt_sha256": "e331ea729c6d2c3a5a019928480ed541a2cd50c0af347d9c5a62b8804bafb2f9",
+    "repositories": [
+      {
+        "commit": "1ddc38b1075a833abe5242d6e2a5d864d8f979cf",
+        "fork_repository": "PalomarArchive/bibek-nagpal--nanofluid-formalization-lean--58afcce40c2f",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-29-000081-v1/1ddc38b1075a833abe5242d6e2a5d864d8f979cf",
+        "source_repository": "bibek-nagpal/nanofluid-formalization-lean"
+      },
+      {
+        "commit": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-29-000081-v1/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-29-000081-v1/b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-29-000081-v1/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-29-000081-v1/4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-29-000081-v1/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-29-000081-v1/054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-29-000081-v1/2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-29-000081-v1/ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "50810f72af7618bee62fe9800dc26e806c188703",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-29-000081-v1/50810f72af7618bee62fe9800dc26e806c188703",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Bibek Nagpal"
+          }
+        ],
+        "relationship": "formalizes",
+        "title": "Reliability of particle-shape rankings in nanofluid boundary-layer models: conductivity sensitivity, internal heating and far-field consistency",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Bibek Nagpal"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-11-29T14:40:07Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "5bd35cddcfc940532bb5f55e399d68b49b0986a5",
+    "report": {
+      "sha256": "03f4002620dc3e26d3809e25d5946e216b0c65c971ab8a6ea83ef4798ec2c472"
+    },
+    "reviewed_at": "2026-11-29T11:43:15Z",
+    "reviewer_models": [
+      "codex:gpt-6-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "1ddc38b1075a833abe5242d6e2a5d864d8f979cf",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+    },
+    "repository": "bibek-nagpal/nanofluid-formalization-lean",
+    "repository_url": "https://github.com/bibek-nagpal/nanofluid-formalization-lean",
+    "tree_url": "https://github.com/bibek-nagpal/nanofluid-formalization-lean/tree/1ddc38b1075a833abe5242d6e2a5d864d8f979cf"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "berms12tq61d"
+  },
+  "title": "Selection, resonance and start-up in nanofluid boundary-layer energy equations",
+  "trust": {
+    "challenge_bytes": 9926,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Analysis.Asymptotics.Defs",
+      "Mathlib.Analysis.Calculus.Deriv.Basic",
+      "Mathlib.Analysis.SpecialFunctions.Gamma.Basic",
+      "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+      "Mathlib.Analysis.SpecialFunctions.Sqrt",
+      "Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic"
+    ],
+    "challenge_lines": 166,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "4b8a9bfd808448869506a96f64fd2c961c8749696be9b7bf4acf86bb1d7860e3",
+    "evidence_path": "evidence/PALOMAR-2026-11-29-000081-v1/9d0b644f16494f143127db5554ad79240894591ff8e13e4a325eca0a4081b994/",
+    "evidence_tree_sha256": "9d0b644f16494f143127db5554ad79240894591ff8e13e4a325eca0a4081b994",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      }
+    ],
+    "mechanical_report_sha256": "b16fcb50020a1631274a14e8a88e6702b18d5e31365171f41e9e47039ba318bc",
+    "protected_config_sha256": "dab36f3bdcc2eb413f6686c64515927d82c5b4b0d9198a2983151a6a6f23aae2",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 46251281526,
+    "solution_sha256": "c4695092e52671aab3593d193b1a067804217fe136d59243fd816c04fa31234b",
+    "tool_digests": {
+      "bwrap": "73538c60576099e2c3dc46860b867f655b6ba23699c9e8c2c86371945474df1a",
+      "con-ron": "4e5616d94374cae37324dad2594f6230c2bb2297240249fc78ff508f3bc5acef",
+      "lake": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2",
+      "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "verified_at": "2026-11-29T10:19:33Z",
+    "workflow_commit": "351a8fde2398f75215fc3e4ada37061d0ef4f151",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/46251281526"
+  },
+  "version": 1
+}

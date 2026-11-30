@@ -1,0 +1,319 @@
+{
+  "abstract": "An index i is a peak of a permutation a_1 ... a_n if a_(i-1) < a_i > a_(i+1). P(S; n) is the set of the permutations of length n whose set of peaks is S. Billey, Burdzy and Sagan (J. Integer Sequences 16 (2013), Article 13.6.1, Conjecture 19; arXiv:1209.0693, Conjecture 6.1) conjectured for fixed n and s: (b) the sets with s elements that maximize #P(S; n) are precisely the sets whose composition is ((q+1)^m1, q^m2, (q+1)^m3) with as many of m1 and m3 positive as possible. An earlier entry (PALOMAR-2026-11-29-000089) proves that part (b) is false for n = 18 and s = 4. This formalization proves in Lean 4 that part (b) is false for n = 3m + 15 and s = m + 3, for each m >= 1. The set with the composition (4, 4, 3^m, 4, 4) has the form of part (b). The set with the composition (4, 3^m, 4, 4, 4) has more permutations. The exact relation is 89559 #P(4, 4, 3^m, 4, 4) = 89180 #P(4, 3^m, 4, 4, 4) for each m >= 1. Thus part (b) is false for infinitely many pairs (n, s). The case m = 1 is the case of the earlier entry. The proof uses a separation lemma for a dynamic program: after two consecutive peaks at the distance 3, the state of the dynamic program is a multiple of a fixed state. The separation property of a part equal to 3 is in a paper of Kasraoui (arXiv:1210.5869, Lemma 5.1), and Proposition 5.5 of that paper gives a product formula from which the relation above follows in one step. That paper does not compare these compositions and does not say that part (b) is false. The new parts here are the statement that part (b) is false for infinitely many pairs and the Lean proof. The formalization does not prove that the second set maximizes. It does not refute part (a). It proves only this one family. One program, which Lean does not check, calculated all pairs with n <= 120: there part (b) is false exactly if q >= 3 and the remainder is at least 4. A second program agrees for n <= 30. The proof does not use native_decide.",
+  "authors": [
+    {
+      "name": "Mike Sellitto"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-11-29-000132-v1/5c25b869d128ca6f22182efb536f95d9211308210e31bbbbba4305556be7552a/",
+    "artifact_tree_sha256": "5c25b869d128ca6f22182efb536f95d9211308210e31bbbbba4305556be7552a",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-11-29T17:40:02Z",
+    "renderer_commit": "351a8fde2398f75215fc3e4ada37061d0ef4f151",
+    "verso_commit": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO"
+    ],
+    "msc2020": [
+      "05A05",
+      "05A15"
+    ]
+  },
+  "first_registered_on": "2026-11-29",
+  "formalization": {
+    "challenge_path": "lean/ChallengeFamily.lean",
+    "comparator_config_path": "lean/comparator-family.json",
+    "definition_names": [],
+    "formalization_metadata_path": "lean/family/formalization.yaml",
+    "lakefile_path": "lean/lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+      }
+    ],
+    "solution_path": "lean/PeakSetsFamily.lean",
+    "theorem_names": [
+      "PeakSets.kappa_badSet",
+      "PeakSets.kappa_goodSet",
+      "PeakSets.card_badSet",
+      "PeakSets.card_goodSet",
+      "PeakSets.badSet_one",
+      "PeakSets.goodSet_one",
+      "PeakSets.isConjecturedForm_badSet",
+      "PeakSets.peakCount_ratio",
+      "PeakSets.peakCount_badSet_lt",
+      "PeakSets.not_isMaximizer_badSet",
+      "PeakSets.equidistributionB_family_false",
+      "PeakSets.equidistributionB_false_infinite"
+    ]
+  },
+  "id": "PALOMAR-2026-11-29-000132",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-11-29T21:59:29Z",
+    "receipt_sha256": "7358b0e5b7bc24debd0cc8921c3f60bf80263d096c360e3661f7a9ec640581ef",
+    "repositories": [
+      {
+        "commit": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-29-000132-v1/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-29-000132-v1/b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-29-000132-v1/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-29-000132-v1/4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-29-000132-v1/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-29-000132-v1/054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-29-000132-v1/2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-29-000132-v1/ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "50810f72af7618bee62fe9800dc26e806c188703",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-29-000132-v1/50810f72af7618bee62fe9800dc26e806c188703",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "58b050d1a4d0db9ea1ec1ae8da8bf4163e63ca48",
+        "fork_repository": "PalomarArchive/mikesellitto--peak-set-equidistribution--5c3b342eb6f8",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-29-000132-v1/58b050d1a4d0db9ea1ec1ae8da8bf4163e63ca48",
+        "source_repository": "mikesellitto/peak-set-equidistribution"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [],
+        "identifier": "https://github.com/mikesellitto/peak-set-equidistribution",
+        "relationship": "other",
+        "title": "Part (b) of the Equidistribution Conjecture for peak sets is false for infinitely many pairs (n, s)",
+        "type": "original-proof"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Sara Billey"
+          },
+          {
+            "name": "Krzysztof Burdzy"
+          },
+          {
+            "name": "Bruce E. Sagan"
+          }
+        ],
+        "identifier": "arXiv:1209.0693",
+        "relationship": "background",
+        "title": "Permutations with given peak set",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Anisse Kasraoui"
+          }
+        ],
+        "identifier": "arXiv:1210.5869",
+        "relationship": "background",
+        "title": "The most frequent peak set in a random permutation",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "PALOMAR-2026-11-29-000089",
+        "note": "The earlier entry from the same repository. It proves the case n = 18, s = 4 and the correctness of the dynamic program for all n. This entry uses the same definitions.",
+        "relationship": "builds-on"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Mike Sellitto"
+      }
+    ],
+    "result_origin": "original"
+  },
+  "registered_at": "2026-11-29T21:59:12Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "5bd35cddcfc940532bb5f55e399d68b49b0986a5",
+    "report": {
+      "sha256": "33f302588388ad1fbaf3f4522326e4a47d8814f4649598693ad4771f7e440822"
+    },
+    "reviewed_at": "2026-11-29T17:55:34Z",
+    "reviewer_models": [
+      "codex:gpt-6-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "58b050d1a4d0db9ea1ec1ae8da8bf4163e63ca48",
+    "license": {
+      "declared_identifier": "MIT",
+      "detected_identifier": "MIT",
+      "path": "LICENSE",
+      "sha256": "bcbec6afe99d83aaeb4a7d7fb2c2c5385f3f49f9b114aabe17c21b3484e79c73"
+    },
+    "project_path": "lean",
+    "repository": "mikesellitto/peak-set-equidistribution",
+    "repository_url": "https://github.com/mikesellitto/peak-set-equidistribution",
+    "tree_url": "https://github.com/mikesellitto/peak-set-equidistribution/tree/58b050d1a4d0db9ea1ec1ae8da8bf4163e63ca48/lean"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "rysw7jsatbh9"
+  },
+  "title": "Part (b) of the Equidistribution Conjecture for peak sets is false for infinitely many pairs (n, s)",
+  "trust": {
+    "challenge_bytes": 7883,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib"
+    ],
+    "challenge_lines": 171,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "e92761acc07b3c79181816b324323b63f6f847112a3accf46096099b406c2f88",
+    "evidence_path": "evidence/PALOMAR-2026-11-29-000132-v1/740367209f69c48663d29b6978383396001d85a44380e25aded5b8f150b88dbb/",
+    "evidence_tree_sha256": "740367209f69c48663d29b6978383396001d85a44380e25aded5b8f150b88dbb",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      }
+    ],
+    "mechanical_report_sha256": "dda139e3c262d229fdf94ca3f1a7218787b5d32aabc65712d3ec1d2639928c49",
+    "protected_config_sha256": "18ae192dece1d653968fa4b5d3e8eea6c50e9248a0ca0324fed7738b5a934339",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 46287870323,
+    "solution_sha256": "66d9d1a43c587cbbafd017d8ecda6831aae98bd886d21d2befa89ca522a107a1",
+    "tool_digests": {
+      "bwrap": "b58bd039a828ee4487d56e5703884a126be538aea2ef0329c725b3bf12789505",
+      "con-ron": "4e5616d94374cae37324dad2594f6230c2bb2297240249fc78ff508f3bc5acef",
+      "lake": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2",
+      "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "verified_at": "2026-11-29T17:11:34Z",
+    "workflow_commit": "351a8fde2398f75215fc3e4ada37061d0ef4f151",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/46287870323"
+  },
+  "version": 1
+}

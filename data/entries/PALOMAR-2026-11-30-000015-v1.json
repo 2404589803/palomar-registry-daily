@@ -1,0 +1,356 @@
+{
+  "abstract": "A fence is a poset whose Hasse diagram is a path. The fence F(a^t) has t segments and each segment has a - 1 unshared elements. Rowmotion on antichains maps an antichain A to the set of the minimal elements of the complement of the ideal that A generates. The statistic chi is the number of elements of an antichain. A statistic is homometric if two orbits of the same size have the same sum of the statistic. Elizalde, Plante, Roby and Sagan (Algebraic Combinatorics 6 (2023), no. 1, 17-36, arXiv:2108.12443, Conjecture 5.4) conjectured for each fence F(a^t): (a) the statistic chi is homometric, and (b) if t is odd, then the number of elements of an ideal is n/2-mesic. The authors verified the statements by computer for a + t <= 12. This formalization proves in Lean 4 that part (a) is false for a = 3 and t = 14. The fence F(3^14) has 41 elements. The orbit of the antichain {x12, x24, x35} has 90 antichains and the sum of chi is 792. The orbit of the antichain {x12, x19, x29, x36} has 90 antichains and the sum of chi is 798. Part (b) is not a result of this work. Two earlier works refuted part (b) for a = 3 and t = 11: the repository Aurantium-47/fence-rowmotion-counterexample (2026-10-13), and later a Lean proof in the repository aliromman/math (2026-11-25). Those works make no claim on part (a). Lean proves no infinite family of counterexamples. The program verify.py found no failure of part (a) for a + t <= 15 and found a failure for (a, t) = (4, 12). An earlier search program that is not in the repository found a failure for (a, t) = (3, 16). Lean does not check these computed statements. The Lean proof defines a relation le a on the natural numbers and proves for all a that it is the reflexive transitive closure of the relation Covers a. For a >= 2, Covers a is the cover relation of the paper for (a^t), continued to all natural numbers. The fence F(a^t) is the part 1, ..., a*t - 1. The Lean proof defines rowmotion from its definition. The Lean kernel calculates rowmotion on each of the 180 antichains of the two orbits. Eight theorems on F(3^4) and five theorems on F(2^2) are tests of the definitions. The theorems on F(3^4) give the orbits of the empty antichain and of {x1}. Their sizes and sums of chi agree with Theorem 4.5 of the paper for a = 3. The theorems on F(2^2) give five values of rowmotion. These values agree with Theorem 4.3 of the paper for a = b = 2. They are not new results. The proof does not use native_decide.",
+  "authors": [
+    {
+      "name": "Mike Sellitto"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-11-30-000015-v1/d8b3a56980db559dc0bcddc0da544fdb45c7fdb923663022c5e69a64f6666ad6/",
+    "artifact_tree_sha256": "d8b3a56980db559dc0bcddc0da544fdb45c7fdb923663022c5e69a64f6666ad6",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-11-29T21:57:39Z",
+    "renderer_commit": "351a8fde2398f75215fc3e4ada37061d0ef4f151",
+    "verso_commit": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO"
+    ],
+    "msc2020": [
+      "05E18",
+      "06A07",
+      "05A15"
+    ]
+  },
+  "first_registered_on": "2026-11-30",
+  "formalization": {
+    "challenge_path": "lean/Challenge.lean",
+    "comparator_config_path": "lean/comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "lean/formalization.yaml",
+    "lakefile_path": "lean/lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+      }
+    ],
+    "solution_path": "lean/FenceHomometry.lean",
+    "theorem_names": [
+      "FenceHomometry.le_iff_reflTransGen",
+      "FenceHomometry.rho_antichain",
+      "FenceHomometry.isOrbit_minimalPeriod",
+      "FenceHomometry.isOrbit_chiOrbit",
+      "FenceHomometry.rho_two_two_empty",
+      "FenceHomometry.rho_two_two_pair",
+      "FenceHomometry.rho_two_two_top",
+      "FenceHomometry.rho_two_two_left",
+      "FenceHomometry.rho_two_two_right",
+      "FenceHomometry.orbit13_isOrbit",
+      "FenceHomometry.orbit30_isOrbit",
+      "FenceHomometry.orbit13_head",
+      "FenceHomometry.orbit30_head",
+      "FenceHomometry.minimalPeriod_three_four_empty",
+      "FenceHomometry.chiOrbit_three_four_empty",
+      "FenceHomometry.minimalPeriod_three_four_one",
+      "FenceHomometry.chiOrbit_three_four_one",
+      "FenceHomometry.ground_three_fourteen",
+      "FenceHomometry.orbitA_isOrbit",
+      "FenceHomometry.orbitB_isOrbit",
+      "FenceHomometry.orbitA_head",
+      "FenceHomometry.orbitB_head",
+      "FenceHomometry.antichain_A",
+      "FenceHomometry.antichain_B",
+      "FenceHomometry.minimalPeriod_A",
+      "FenceHomometry.minimalPeriod_B",
+      "FenceHomometry.chiOrbit_A",
+      "FenceHomometry.chiOrbit_B",
+      "FenceHomometry.not_homometric_three_fourteen",
+      "FenceHomometry.conjecture54a_false"
+    ]
+  },
+  "id": "PALOMAR-2026-11-30-000015",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-11-30T01:49:05Z",
+    "receipt_sha256": "ecae5fb7b0f305ae5a21063bc77e5eb4f423de7b905553be4111c08b56b04a75",
+    "repositories": [
+      {
+        "commit": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-30-000015-v1/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-30-000015-v1/b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-30-000015-v1/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-30-000015-v1/4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-30-000015-v1/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-30-000015-v1/054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-30-000015-v1/2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-30-000015-v1/ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "50810f72af7618bee62fe9800dc26e806c188703",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-30-000015-v1/50810f72af7618bee62fe9800dc26e806c188703",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "e471d7e5a951b22f63f9ae93c6ce417771856ad0",
+        "fork_repository": "PalomarArchive/mikesellitto--fence-rowmotion-homometry--a506199d2e28",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-30-000015-v1/e471d7e5a951b22f63f9ae93c6ce417771856ad0",
+        "source_repository": "mikesellitto/fence-rowmotion-homometry"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [],
+        "identifier": "https://github.com/mikesellitto/fence-rowmotion-homometry",
+        "relationship": "other",
+        "title": "A counterexample to the homometry conjecture of Elizalde, Plante, Roby and Sagan for rowmotion on fences",
+        "type": "original-proof"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Sergi Elizalde"
+          },
+          {
+            "name": "Matthew Plante"
+          },
+          {
+            "name": "Tom Roby"
+          },
+          {
+            "name": "Bruce E. Sagan"
+          }
+        ],
+        "identifier": "arXiv:2108.12443",
+        "relationship": "background",
+        "title": "Rowmotion on fences",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [],
+        "identifier": "https://github.com/Aurantium-47/fence-rowmotion-counterexample",
+        "relationship": "other",
+        "title": "A finite counterexample to ideal-cardinality homomesy on fences",
+        "type": "repository"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [],
+        "identifier": "https://github.com/aliromman/math/tree/main/conjectures/FenceRowmotion",
+        "relationship": "other",
+        "title": "Disproof of Elizalde et al.'s Conjecture 5.4(b) on order-ideal sizes under fence rowmotion",
+        "type": "lean-formalization"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Alec Mertin"
+          },
+          {
+            "name": "Svetlana Poznanović"
+          }
+        ],
+        "identifier": "arXiv:2406.02493",
+        "relationship": "background",
+        "title": "Toggleability Spaces of Fences",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Mike Sellitto"
+      }
+    ],
+    "result_origin": "original"
+  },
+  "registered_at": "2026-11-30T01:48:43Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "5bd35cddcfc940532bb5f55e399d68b49b0986a5",
+    "report": {
+      "sha256": "758e17a1ba2c14a2dd3038af83a28eff797b904c7aeb5a99aa81cc28b7860489"
+    },
+    "reviewed_at": "2026-11-29T22:20:38Z",
+    "reviewer_models": [
+      "codex:gpt-6-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "e471d7e5a951b22f63f9ae93c6ce417771856ad0",
+    "license": {
+      "declared_identifier": "MIT",
+      "detected_identifier": "MIT",
+      "path": "LICENSE",
+      "sha256": "bcbec6afe99d83aaeb4a7d7fb2c2c5385f3f49f9b114aabe17c21b3484e79c73"
+    },
+    "project_path": "lean",
+    "repository": "mikesellitto/fence-rowmotion-homometry",
+    "repository_url": "https://github.com/mikesellitto/fence-rowmotion-homometry",
+    "tree_url": "https://github.com/mikesellitto/fence-rowmotion-homometry/tree/e471d7e5a951b22f63f9ae93c6ce417771856ad0/lean"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "cwkt3slxy7dx"
+  },
+  "title": "A counterexample to the homometry conjecture of Elizalde, Plante, Roby and Sagan for rowmotion on fences",
+  "trust": {
+    "challenge_bytes": 22556,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib"
+    ],
+    "challenge_lines": 538,
+    "level": "high",
+    "reasons": [
+      "Challenge exceeds the preferred audit surface"
+    ]
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "19a7620a18e099e44370ed5386d507d75d5dbcc84173001eb005c17bea9c46e3",
+    "evidence_path": "evidence/PALOMAR-2026-11-30-000015-v1/9a9bef8aade65fc35a48667ddde7b2a8b15ebd1b28d4ed8dfba49fb253806c77/",
+    "evidence_tree_sha256": "9a9bef8aade65fc35a48667ddde7b2a8b15ebd1b28d4ed8dfba49fb253806c77",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      }
+    ],
+    "mechanical_report_sha256": "bff9a1e7dcc82994ee4bbb65d627281e2abfa351c6bc32d967e3576940ce471f",
+    "protected_config_sha256": "319f851d99d0fbe67fccd367db6ad290992b1ce20db0df78958e114dd3938bef",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 46311489375,
+    "solution_sha256": "453e39e3351dcb255a0c986e253b936ccdfe2034ed24ba48398304642077dd94",
+    "tool_digests": {
+      "bwrap": "42a4dd9a440d21e4c009e139298f93facf5199c87be5ce803f0be30104b617b6",
+      "con-ron": "4e5616d94374cae37324dad2594f6230c2bb2297240249fc78ff508f3bc5acef",
+      "lake": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2",
+      "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "verified_at": "2026-11-29T21:26:17Z",
+    "workflow_commit": "351a8fde2398f75215fc3e4ada37061d0ef4f151",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/46311489375"
+  },
+  "version": 1
+}

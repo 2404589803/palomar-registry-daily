@@ -1,0 +1,328 @@
+{
+  "abstract": "A Lean 4 / Mathlib proof that Lemma 5.4 (label oct:lattice) of P. Keevash, \"The existence of designs II\" (arXiv:1802.05900v1), is false as stated. The lemma says: if Φ is an (ω,s)-extendable Σ-adapted R-complex, B ⊆ R with |B| = r, s = 3r², n = |V(Φ)| > n₀(r,G) and ω > n^(−1/2), H is a symmetric subgroup of G^(Σ^B) for a finite abelian group G, and J ∈ H^(Φ_B) is symmetric and null, then J = ∂Ψ = Σ_{ψ*} χ(Ψ_{ψ*},ψ*) for some Ψ ∈ H^(O^B(Φ)), where χ(v,ψ*)_{ψ*ψτ} = s(ψ)·vτ for ψ ∈ O^B_B, τ ∈ Σ^B_B. The Lean theorem DesignsII.oct_lattice_sym_false states: for every n₀ there is n ≥ n₀ such that, for R = B = Fin 2 (r = 2, s = 12), Σ = Sym(Fin 2), G = ZMod 2, H = the diagonal subgroup of G^Σ and Φ = the complete [2]-complex on Fin n (all injective labelled maps), Φ is Σ-adapted, (2^(−24),12)-extendable (Definition 2.9 of the paper, as in the dependency), |V(Φ)| = n, n^(−1/2) < 2^(−24), H is symmetric, and the conclusion of the lemma (with B = R) fails: there is a symmetric null J ∈ H^(Φ_R) that is not ∂Ψ for any Ψ ∈ H^(O^R(Φ)). The vector J is the constant 1 on the six ordered pairs of distinct vertices among 0, 1, 2 (a triangle); the linear functional ℓ(K) = Σ_{a<b} (K_{(a,b)})_{id} ∈ ZMod 2 vanishes on χ(v,ψ*) for every v ∈ H and every Φ-embedding ψ* of O^R (a 4-cycle, whose four edges are each counted once), while ℓ(J) = 3 = 1. Remarks that are not part of the formal statement: the same functional, read modulo 2, shows that the lemma also fails for G = ℤ with H = ℤ·(1,−1) (J the circulation of a triangle), which is outside the paper's finiteness assumption on G but torsion-free like the group ℤ^D for which the paper invokes the lemma (in the proof of Lemma lattice:null of Section 5.2, with H spanned by the type vectors of a vector system). Theorem 3.1 of the paper assumes that its vector system is elementary; neither example is of that form (ℤ/2 is not ℤ^D, and ℤ·(1,−1) is spanned by the two type vectors ±(1,−1), which an elementary system cannot both have). This entry makes no claim about Lemma lattice:null, Theorem 3.1 or the headline theorems. Mathlib does not contain this result.",
+  "authors": [
+    {
+      "name": "Juan Pablo Traverso Gianini"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-11-29-000097-v1/54a292dfeec4f429058fec4f1a44d9a3ae2b74566cdb7f9f80dcf0479e457c3d/",
+    "artifact_tree_sha256": "54a292dfeec4f429058fec4f1a44d9a3ae2b74566cdb7f9f80dcf0479e457c3d",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-11-29T12:24:42Z",
+    "renderer_commit": "351a8fde2398f75215fc3e4ada37061d0ef4f151",
+    "verso_commit": "8fc7a297f14d5adc1a551b5b4ecf283c08bd691f"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO"
+    ],
+    "msc2020": [
+      "05B05",
+      "05E18"
+    ]
+  },
+  "first_registered_on": "2026-11-29",
+  "formalization": {
+    "challenge_path": "DesignsIIOctSymChallenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0-rc3",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "c55e6e786f49471c72fbddbec5415808896aec1e"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "fb13df72ecefd8ddbf9291021d7f33a8673eb57b"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "29ff470276c725ae01505d55b17148c18fc7dfd3"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "7e81a29bda33a6b257bd37557a6aa6aebe175d96"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "c643bbb3c24f8a25f9c14e3a6b1ceb13d01f3de1"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "a90fbf7b02ff06a0deebf74088dff9e5fe02c9ea"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "37b0ba0b26109cf9f9c541f0f9557e50cfa1a3b9"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "3b7c8101932390d60e92a3f3d917901d5b5a773b"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "843844fa601dd56767b1eb22b7ada5b64d5e567a"
+      },
+      {
+        "name": "egj_pseudorandom",
+        "repository": "jtraverso/pseudorandom-hypergraph-matchings",
+        "revision": "3957f3c0dbc34fd310cb5fecf7941fddc9ef6c8f"
+      },
+      {
+        "name": "counting_sts",
+        "repository": "jtraverso/counting-steiner-triple-systems",
+        "revision": "52fda83038df7442c576e17edffba591db703cb8"
+      },
+      {
+        "name": "keevash_triangle",
+        "repository": "jtraverso/keevash-triangle-decompositions",
+        "revision": "274272da83ddb513437e4394bb79995c215954ee"
+      },
+      {
+        "name": "keevash_designs2_ext",
+        "repository": "jtraverso/keevash-designs-ii-extension-lemma",
+        "revision": "033861405884cecb052530b636e2f76e51aa21f5"
+      }
+    ],
+    "solution_path": "DesignsIIOctSymSolution.lean",
+    "theorem_names": [
+      "DesignsII.oct_lattice_sym_false"
+    ]
+  },
+  "id": "PALOMAR-2026-11-29-000097",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-11-29T17:14:24Z",
+    "receipt_sha256": "d5d75482a5c13c0611b0a6b32bbcd2e7440b42fc21e5f66168023d9f0008a03f",
+    "repositories": [
+      {
+        "commit": "52fda83038df7442c576e17edffba591db703cb8",
+        "fork_repository": "PalomarArchive/jtraverso--counting-steiner-triple-systems--25dd3ac3d9ea",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-29-000097-v1/52fda83038df7442c576e17edffba591db703cb8",
+        "source_repository": "jtraverso/counting-steiner-triple-systems"
+      },
+      {
+        "commit": "033861405884cecb052530b636e2f76e51aa21f5",
+        "fork_repository": "PalomarArchive/jtraverso--keevash-designs-ii-extension-lemma--34b2df4b4733",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-29-000097-v1/033861405884cecb052530b636e2f76e51aa21f5",
+        "source_repository": "jtraverso/keevash-designs-ii-extension-lemma"
+      },
+      {
+        "commit": "8e766a19c1bb9a79a2d42d31058e9b6ec72b56ed",
+        "fork_repository": "PalomarArchive/jtraverso--keevash-designs-ii-oct-lattice-counterexample--5428e4f406d9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-29-000097-v1/8e766a19c1bb9a79a2d42d31058e9b6ec72b56ed",
+        "source_repository": "jtraverso/keevash-designs-ii-oct-lattice-counterexample"
+      },
+      {
+        "commit": "274272da83ddb513437e4394bb79995c215954ee",
+        "fork_repository": "PalomarArchive/jtraverso--keevash-triangle-decompositions--8091ac93e742",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-29-000097-v1/274272da83ddb513437e4394bb79995c215954ee",
+        "source_repository": "jtraverso/keevash-triangle-decompositions"
+      },
+      {
+        "commit": "3957f3c0dbc34fd310cb5fecf7941fddc9ef6c8f",
+        "fork_repository": "PalomarArchive/jtraverso--pseudorandom-hypergraph-matchings--40c1ca802506",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-29-000097-v1/3957f3c0dbc34fd310cb5fecf7941fddc9ef6c8f",
+        "source_repository": "jtraverso/pseudorandom-hypergraph-matchings"
+      },
+      {
+        "commit": "a90fbf7b02ff06a0deebf74088dff9e5fe02c9ea",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-29-000097-v1/a90fbf7b02ff06a0deebf74088dff9e5fe02c9ea",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "3b7c8101932390d60e92a3f3d917901d5b5a773b",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-29-000097-v1/3b7c8101932390d60e92a3f3d917901d5b5a773b",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "7e81a29bda33a6b257bd37557a6aa6aebe175d96",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-29-000097-v1/7e81a29bda33a6b257bd37557a6aa6aebe175d96",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "29ff470276c725ae01505d55b17148c18fc7dfd3",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-29-000097-v1/29ff470276c725ae01505d55b17148c18fc7dfd3",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "c55e6e786f49471c72fbddbec5415808896aec1e",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-29-000097-v1/c55e6e786f49471c72fbddbec5415808896aec1e",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "fb13df72ecefd8ddbf9291021d7f33a8673eb57b",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-29-000097-v1/fb13df72ecefd8ddbf9291021d7f33a8673eb57b",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "c643bbb3c24f8a25f9c14e3a6b1ceb13d01f3de1",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-29-000097-v1/c643bbb3c24f8a25f9c14e3a6b1ceb13d01f3de1",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "37b0ba0b26109cf9f9c541f0f9557e50cfa1a3b9",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-29-000097-v1/37b0ba0b26109cf9f9c541f0f9557e50cfa1a3b9",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "843844fa601dd56767b1eb22b7ada5b64d5e567a",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-29-000097-v1/843844fa601dd56767b1eb22b7ada5b64d5e567a",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Peter Keevash"
+          }
+        ],
+        "identifier": "arXiv:1802.05900",
+        "license": "all rights reserved",
+        "location": "arXiv:1802.05900v1 (the only version): Section 5.1, Definitions 5.1 (null) and 5.2 (symmetric characteristic vectors), Lemma 5.4 (oct:lattice); Definitions 2.9 (extendability), 2.14 (adapted), 2.29 (the action on G^(Σ^B)) and 2.33 (symmetric)",
+        "relationship": "formalizes",
+        "title": "The existence of designs II",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "PALOMAR-2026-11-17-000009 v1 (jtraverso/keevash-designs-ii-extension-lemma @ 0338614)",
+        "note": "Pinned dependency: labelled complexes, adapted complexes, embeddings and (ω,s)-extendability (DesignsII/ExtDefs.lean, DesignsII/Extension.lean, DesignsII/Adapted.lean) are imported from this entry, not copied.",
+        "relationship": "builds-on"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Juan Pablo Traverso Gianini"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-11-29T17:14:00Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "5bd35cddcfc940532bb5f55e399d68b49b0986a5",
+    "report": {
+      "sha256": "600258e81f97afcdaf628c646e4343f211de9b8897bdf37f66ec5b19509256e1"
+    },
+    "reviewed_at": "2026-11-29T13:25:24Z",
+    "reviewer_models": [
+      "codex:gpt-6-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "8e766a19c1bb9a79a2d42d31058e9b6ec72b56ed",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "repository": "jtraverso/keevash-designs-ii-oct-lattice-counterexample",
+    "repository_url": "https://github.com/jtraverso/keevash-designs-ii-oct-lattice-counterexample",
+    "tree_url": "https://github.com/jtraverso/keevash-designs-ii-oct-lattice-counterexample/tree/8e766a19c1bb9a79a2d42d31058e9b6ec72b56ed"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "9uxx4694f215"
+  },
+  "title": "Keevash, The existence of designs II: a counterexample to the symmetric octahedral decomposition lemma (Lemma 5.4, oct:lattice)",
+  "trust": {
+    "challenge_bytes": 10455,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib"
+    ],
+    "challenge_lines": 259,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "281e43c73efb9ead191b13df82ce9ed00384aabc52368eac9cf1fad6fa34d618",
+    "evidence_path": "evidence/PALOMAR-2026-11-29-000097-v1/60ed0bc287757a55a6265dddbac5d87b7acfecba412d7ef137770c4dd6a9fd7d/",
+    "evidence_tree_sha256": "60ed0bc287757a55a6265dddbac5d87b7acfecba412d7ef137770c4dd6a9fd7d",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0-rc3/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      },
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      }
+    ],
+    "mechanical_report_sha256": "7fef41dec59e6f67e80dfcf0d407063996efd4db41524d9a690974546151be43",
+    "protected_config_sha256": "5b31c71e94cd51c7787bed9a799b78744d1871690b4595898cb927caa577b1cf",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 46261003820,
+    "solution_sha256": "faf88c8f1c019424a5af1d7e7494af06898745024f23662b4119913bc8c74be9",
+    "tool_digests": {
+      "bwrap": "4acf07300d6f70bfad28dbe5177e17f232523070c1eb598ccb3af36ac5d6250e",
+      "con-ron": "4e5616d94374cae37324dad2594f6230c2bb2297240249fc78ff508f3bc5acef",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "9e36e955a251b1313c8eb5b7fa101282d51df109d34d8bb7c1cfdf51985aba29",
+      "leanexport": "c5bc1a10a21e22cbb3671d65987cdef2076833b14182d823ccb2153adf2fa954",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "470d5ce1400764999581fd26d5d72b00d990b0f4",
+    "verified_at": "2026-11-29T12:15:28Z",
+    "workflow_commit": "351a8fde2398f75215fc3e4ada37061d0ef4f151",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/46261003820"
+  },
+  "version": 1
+}
