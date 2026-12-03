@@ -1,0 +1,573 @@
+{
+  "abstract": "A Lean formalisation of the paper “Classifying multiply connected wandering domains” by Gustavo Rodrigues Ferreira and Lasse Rempe, an updated version of arXiv:2405.12165v2 (included with the project for information). The paper classifies the internal dynamics of wandering Fatou components of meromorphic functions through hyperbolic distances, derivative norms and injectivity radii. It distinguishes essentially thick and essentially thin behaviour, constructs harmonic contracting and eventually isometric singular foliations in the thin case, and relates the classification to eventual connectivity. It also constructs a meromorphic wandering domain that is locally eventually isometric but not globally eventually isometric. Supporting results treat non-autonomous systems of holomorphic maps between hyperbolic Riemann surfaces, harmonic functions, ends and harmonic measure. The Palomar challenge contains formal versions of the six numbered results in the introduction and the lettered Theorem A, which is quoted from another paper but proved in the formalisation as a consequence of the more general results in the paper. All remaining numbered statements from the paper are also contained in the formalisation, but are not part of the Palomar challenge.",
+  "authors": [
+    {
+      "name": "Lasse Rempe",
+      "orcid": "0000-0001-8032-8580",
+      "orcid_record_checked_at": "2026-11-30T08:18:14Z"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-02-000006-v1/50f67b4d854075048a617bfc905127c53b2f0571fc690dcc6e580be2f8c137b9/",
+    "artifact_tree_sha256": "50f67b4d854075048a617bfc905127c53b2f0571fc690dcc6e580be2f8c137b9",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-11-30T08:53:40Z",
+    "renderer_commit": "351a8fde2398f75215fc3e4ada37061d0ef4f151",
+    "verso_commit": "9f8096e40b31715b1d8d5997f15a0bd832f7e37d"
+  },
+  "classification": {
+    "arxiv": [
+      "math.DS",
+      "math.CV"
+    ],
+    "msc2020": [
+      "37F10",
+      "30D05",
+      "30F45"
+    ]
+  },
+  "first_registered_on": "2026-12-02",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [
+      "MCWDClassificationPalomar.IsPlaneDiscCover",
+      "MCWDClassificationPalomar.hyperbolicDistance",
+      "MCWDClassificationPalomar.hyperbolicDensity",
+      "MCWDClassificationPalomar.fatouSet",
+      "MCWDClassificationPalomar.fatouComponent",
+      "MCWDClassificationPalomar.IsFatouComponent",
+      "MCWDClassificationPalomar.IsWanderingDomain",
+      "MCWDClassificationPalomar.forwardDomain",
+      "MCWDClassificationPalomar.IsMeromorphic",
+      "MCWDClassificationPalomar.orbitLambda",
+      "MCWDClassificationPalomar.IsInfinitesimallyContracting",
+      "MCWDClassificationPalomar.IsInfinitesimallySemiContracting",
+      "MCWDClassificationPalomar.IsInfinitesimallyEventuallyIsometric",
+      "MCWDClassificationPalomar.planePathLength",
+      "MCWDClassificationPalomar.planeInjectivityRadius",
+      "MCWDClassificationPalomar.orbitRadius",
+      "MCWDClassificationPalomar.IsEssentiallyThin",
+      "MCWDClassificationPalomar.IsEssentiallyThick",
+      "MCWDClassificationPalomar.orbitDistance",
+      "MCWDClassificationPalomar.IsRationalMeromorphic",
+      "MCWDClassificationPalomar.IsTranscendentalMeromorphic",
+      "MCWDClassificationPalomar.EventuallyCoincident",
+      "MCWDClassificationPalomar.IsGloballyContracting",
+      "MCWDClassificationPalomar.IsGloballySemiContracting",
+      "MCWDClassificationPalomar.IsGloballyEventuallyIsometric",
+      "MCWDClassificationPalomar.IsLocallyEventuallyIsometric",
+      "MCWDClassificationPalomar.sphereComplement",
+      "MCWDClassificationPalomar.connectivity",
+      "MCWDClassificationPalomar.HasEventualConnectivity",
+      "MCWDClassificationPalomar.IsBimodal",
+      "MCWDClassificationPalomar.IsTrimodal",
+      "MCWDClassificationPalomar.foliationModelSquare",
+      "MCWDClassificationPalomar.prongedModelDomain",
+      "MCWDClassificationPalomar.prongedModelLeaf",
+      "MCWDClassificationPalomar.SingularFoliation.leafSet",
+      "MCWDClassificationPalomar.planeHarmonicFoliation",
+      "MCWDClassificationPalomar.planeContractingFoliation",
+      "MCWDClassificationPalomar.planeEventuallyIsometricFoliation",
+      "MCWDClassificationPalomar.planeDynamicalFoliation",
+      "MCWDClassificationPalomar.IsDoublyConnected",
+      "MCWDClassificationPalomar.puncturedPlane",
+      "MCWDClassificationPalomar.roundAnnulus",
+      "MCWDClassificationPalomar.BiholomorphicTo",
+      "MCWDClassificationPalomar.annulusModulus",
+      "MCWDClassificationPalomar.homotopicallyNontrivialIn"
+    ],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0-rc2",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "065356127b1dc0016f66b7283ce0ce2c4055aa55"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "e50948299c4dc4a4c21b1c34b6a6a4fddc19f912"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "95e037bfdc31d3916ac615446847fb01960e2719"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "10930f8138f0462dbd744a91fc03a16fae0e046f"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "4c70ac059693669e5756e32a7a94b57ee1e99dc5"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "75d936c7af167cc93fac0d31237682fc2204591d"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "ed9b316aabe389fec1ef43c3326ab48c7e59be42"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "2842b9871b04862f944c032e34052cb9448ccb71"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "MCWDClassificationPalomar.proposition_1_1",
+      "MCWDClassificationPalomar.proposition_1_4",
+      "MCWDClassificationPalomar.theorem_1_5",
+      "MCWDClassificationPalomar.theorem_1_6",
+      "MCWDClassificationPalomar.theorem_1_8",
+      "MCWDClassificationPalomar.theorem_1_9",
+      "MCWDClassificationPalomar.theorem_A"
+    ]
+  },
+  "id": "PALOMAR-2026-12-02-000006",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-02T22:06:30Z",
+    "receipt_sha256": "e49b17488b6d7efd68f8bad2d2a508ac399e372a26d30c9310a1b2038f9ac998",
+    "repositories": [
+      {
+        "commit": "75d936c7af167cc93fac0d31237682fc2204591d",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-02-000006-v1/75d936c7af167cc93fac0d31237682fc2204591d",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "ed9b316aabe389fec1ef43c3326ab48c7e59be42",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-02-000006-v1/ed9b316aabe389fec1ef43c3326ab48c7e59be42",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "10930f8138f0462dbd744a91fc03a16fae0e046f",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-02-000006-v1/10930f8138f0462dbd744a91fc03a16fae0e046f",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "95e037bfdc31d3916ac615446847fb01960e2719",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-02-000006-v1/95e037bfdc31d3916ac615446847fb01960e2719",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "065356127b1dc0016f66b7283ce0ce2c4055aa55",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-02-000006-v1/065356127b1dc0016f66b7283ce0ce2c4055aa55",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "e50948299c4dc4a4c21b1c34b6a6a4fddc19f912",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-02-000006-v1/e50948299c4dc4a4c21b1c34b6a6a4fddc19f912",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "4c70ac059693669e5756e32a7a94b57ee1e99dc5",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-02-000006-v1/4c70ac059693669e5756e32a7a94b57ee1e99dc5",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-02-000006-v1/786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "2842b9871b04862f944c032e34052cb9448ccb71",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-02-000006-v1/2842b9871b04862f944c032e34052cb9448ccb71",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "34acf2b0764430e83ca208bc8f5edd26975e9fd0",
+        "fork_repository": "PalomarArchive/LR-UK--ClassifyingMCWD--bb0e0c428f16",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-02-000006-v1/34acf2b0764430e83ca208bc8f5edd26975e9fd0",
+        "source_repository": "LR-UK/ClassifyingMCWD"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "name": "Gustavo Rodrigues Ferreira"
+          },
+          {
+            "name": "Lasse Rempe"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2405.12165v2",
+        "location": "source/MCWD.pdf",
+        "relationship": "formalizes",
+        "title": "Classifying multiply connected wandering domains",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "A. Bolsch"
+          }
+        ],
+        "identifier": "https://doi.org/10.1112/S0024609399005950",
+        "location": "Bull. London Math. Soc. 31 (1999), 543–555; Theorem 3",
+        "relationship": "adapts",
+        "title": "Periodic Fatou Components of Meromorphic Functions",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Anna Miriam Benini"
+          },
+          {
+            "name": "Vasiliki Evdoridou"
+          },
+          {
+            "name": "Núria Fagella"
+          },
+          {
+            "name": "Philip J. Rippon"
+          },
+          {
+            "name": "Gwyneth M. Stallard"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/1910.04802",
+        "location": "Math. Ann. 383 (2022), 1127–1178; Theorem A",
+        "relationship": "independently-proves",
+        "title": "Classifying simply connected wandering domains",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Vasiliki Evdoridou"
+          },
+          {
+            "name": "David Martí-Pete"
+          },
+          {
+            "name": "Lasse Rempe"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2602.09952",
+        "location": "Realisation result restated as Theorem 2.1 of the supplied manuscript",
+        "relationship": "adapts",
+        "title": "Wandering dynamics of transcendental functions",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Gustavo Rodrigues Ferreira"
+          }
+        ],
+        "identifier": "https://doi.org/10.1112/jlms.12613",
+        "location": "J. London Math. Soc. 106 (2022), 1897–1919; Theorem 1.1",
+        "relationship": "background",
+        "title": "Multiply connected wandering domains of meromorphic functions: Internal dynamics and connectivity",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Riccardo Benedetti"
+          },
+          {
+            "name": "Carlo Petronio"
+          }
+        ],
+        "identifier": "https://doi.org/10.1007/978-3-642-58158-8",
+        "location": "Springer, 1992; Appendix E",
+        "relationship": "background",
+        "title": "Lectures on hyperbolic geometry",
+        "type": "book"
+      },
+      {
+        "authors": [
+          {
+            "name": "Farit G. Avkhadiev"
+          },
+          {
+            "name": "Karl-Joachim Wirths"
+          }
+        ],
+        "location": "Birkhäuser, 2009; Theorem 3.17",
+        "relationship": "background",
+        "title": "Schwarz–Pick type inequalities",
+        "type": "book"
+      },
+      {
+        "authors": [
+          {
+            "name": "Gustavo Rodrigues Ferreira"
+          }
+        ],
+        "location": "Bull. London Math. Soc. 55 (2023), 1143–1153; Theorem 1.1",
+        "relationship": "background",
+        "title": "A note on forward iteration of inner functions",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Masatsugu Tsuji"
+          }
+        ],
+        "location": "Second edition, Chelsea, 1975",
+        "relationship": "background",
+        "title": "Potential theory in modern function theory",
+        "type": "book"
+      },
+      {
+        "authors": [
+          {
+            "name": "Claus I. Doering"
+          },
+          {
+            "name": "Ricardo Mañé"
+          }
+        ],
+        "location": "Ensaios Matemáticos 3, Sociedade Brasileira de Matemática, 1991",
+        "relationship": "background",
+        "title": "The dynamics of inner functions",
+        "type": "book"
+      },
+      {
+        "authors": [
+          {
+            "name": "Katsuhiko Matsuzaki"
+          },
+          {
+            "name": "Masahiko Taniguchi"
+          }
+        ],
+        "location": "Oxford University Press, 1998",
+        "relationship": "background",
+        "title": "Hyperbolic manifolds and Kleinian groups",
+        "type": "book"
+      },
+      {
+        "authors": [
+          {
+            "name": "Curtis T. McMullen"
+          }
+        ],
+        "identifier": "https://doi.org/10.24033/asens.2237",
+        "location": "Ann. Sci. Éc. Norm. Supér. (4) 48 (2015), no. 1, 1–39; Section 3",
+        "relationship": "background",
+        "title": "Cascades in the dynamics of measured foliations",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/micah541/kaczynski-mathematical-works",
+        "note": "Two harmonic-analysis modules at f1836ae5f3cafb467a3553fe0848f2494ba1978a supply Poisson representation and almost-everywhere radial limits used in Section 5. Original Apache-2.0 attribution and the source licence are retained.",
+        "relationship": "adapts"
+      },
+      {
+        "identifier": "https://github.com/leanprover-community/mathlib4",
+        "note": "Pinned revision and toolchain are recorded in lake-manifest.json and portable-lock.json.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/TauCetiProject/TauCeti",
+        "note": "Selected modules with retained attribution; source pins and copied-file hashes are recorded in the provenance inventory.",
+        "relationship": "adapts"
+      },
+      {
+        "identifier": "https://github.com/will1491/RiemannDynamics",
+        "note": "Uniformisation, disc geometry, potential theory and other analytic infrastructure; retained source notices and exact copied-file hashes identify the snapshot.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://palomar-registry.org/entry?id=PALOMAR-2026-09-25-000001&version=1",
+        "note": "Hyperbolic geometry, covering surfaces, Fatou components and meromorphic dynamics.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "local-project:WanderingDynamics",
+        "note": "Realisation of prescribed wandering dynamics.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "local-project:FunctionTheory",
+        "note": "Complex analysis, harmonic and conformal geometry; includes attributed Ray and Tau Ceti adaptations.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "local-project:ComplexApproximation",
+        "note": "Approximation infrastructure.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "local-project:ComplexDynamics",
+        "note": "Normal-family and Fatou–Julia foundations.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "local-project:EremenkosConjecture",
+        "note": "Surface and complex-dynamics infrastructure, including attributed Schoenflies sources.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/girving/ray",
+        "note": "Sphere-atlas material reused through FunctionTheory; original credits and source pins are retained in THIRD_PARTY_NOTICES.md.",
+        "relationship": "adapts"
+      },
+      {
+        "identifier": "https://github.com/qinz1yang/differential-geometry",
+        "note": "Selected topology, homology, compact-surface and attachment sources pinned at bafefb7ce5ce7e40417641d67e6e95727b7bba1f for the genus-zero proper-map argument. Original attribution and Apache-2.0 licence are retained; no claim is made to formalise the whole upstream project.",
+        "relationship": "adapts"
+      },
+      {
+        "identifier": "https://github.com/mccorvie/classification-of-surfaces",
+        "note": "Selected Moise triangulation import closure at e3c7230fe78d7b056a415d9ecae6f77887046b32, with source attribution and Apache-2.0 retained. Local import/exposure and Lean-compatibility adaptations are recorded; the upstream project as a whole is not certified.",
+        "relationship": "adapts"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Lasse Rempe",
+        "orcid": "0000-0001-8032-8580",
+        "orcid_record_checked_at": "2026-11-30T08:18:14Z"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-02T22:06:02Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "4edd8c6c26840049501177ee876baa45d4cb998b",
+    "report": {
+      "sha256": "d7ce4e7ea4455b844e95adf817c266dea46896aeba9714d593268dfaf1414511"
+    },
+    "reviewed_at": "2026-12-02T20:36:06Z",
+    "reviewer_models": [
+      "codex:gpt-6-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "34acf2b0764430e83ca208bc8f5edd26975e9fd0",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+    },
+    "repository": "LR-UK/ClassifyingMCWD",
+    "repository_url": "https://github.com/LR-UK/ClassifyingMCWD",
+    "tree_url": "https://github.com/LR-UK/ClassifyingMCWD/tree/34acf2b0764430e83ca208bc8f5edd26975e9fd0"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "3drvmxy30uwq"
+  },
+  "title": "Classifying multiply connected wandering domains",
+  "trust": {
+    "challenge_bytes": 30481,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected",
+      "Mathlib.Analysis.InnerProductSpace.Harmonic.Basic",
+      "Mathlib.Analysis.Meromorphic.NormalForm",
+      "Mathlib.Analysis.SpecialFunctions.Arsinh",
+      "Mathlib.Geometry.Manifold.Complex",
+      "Mathlib.Geometry.Manifold.MFDeriv.Basic",
+      "Mathlib.Topology.CompactOpen",
+      "Mathlib.Topology.Compactification.OnePoint.Basic",
+      "Mathlib.Topology.Connected.LocallyConnected",
+      "Mathlib.Topology.Covering.Basic",
+      "Mathlib.Topology.EMetricSpace.BoundedVariation",
+      "Mathlib.Topology.Homotopy.Path"
+    ],
+    "challenge_lines": 558,
+    "level": "high",
+    "reasons": [
+      "Challenge exceeds the preferred audit surface"
+    ]
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "e4525875c4049ddae6a57430de5fbe4d19a194d4037868ffce244897176cb6c5",
+    "evidence_path": "evidence/PALOMAR-2026-12-02-000006-v1/4f7def3e813f042b7568b14d56e6b3d52fac567f2edc4edc551715a7df0f34b0/",
+    "evidence_tree_sha256": "4f7def3e813f042b7568b14d56e6b3d52fac567f2edc4edc551715a7df0f34b0",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0-rc2/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      },
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      }
+    ],
+    "mechanical_report_sha256": "b1c910eaf7de90be0e3acc3466b9a33d201fb2ba22d616239e6726e7a35c79b4",
+    "protected_config_sha256": "2703298c499cf145558df9a6540a547d5b140be4d757aebd96bed7696be90b35",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 46380434408,
+    "solution_sha256": "d2fddf581c80f7767035e89a324314706107a59214496282beb0772e31147915",
+    "tool_digests": {
+      "bwrap": "66eefcaad40d65e5d219daf37bc36e4002ccac9879005bd9dd91dffb30dbc951",
+      "con-ron": "4e5616d94374cae37324dad2594f6230c2bb2297240249fc78ff508f3bc5acef",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "9e36e955a251b1313c8eb5b7fa101282d51df109d34d8bb7c1cfdf51985aba29",
+      "leanexport": "c5bc1a10a21e22cbb3671d65987cdef2076833b14182d823ccb2153adf2fa954",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "11acb17ec6b07a8f9e9173e6845197929540936b",
+    "verified_at": "2026-11-30T08:38:31Z",
+    "workflow_commit": "351a8fde2398f75215fc3e4ada37061d0ef4f151",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/46380434408"
+  },
+  "version": 1
+}
