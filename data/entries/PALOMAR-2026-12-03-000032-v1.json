@@ -1,0 +1,347 @@
+{
+  "abstract": "For a field K, the tensor rank R_K(<n,l,m>) is the least number r of products in a bilinear algorithm A*B = sum_{t<r} alpha_t(A) beta_t(B) C_t for the product of an n x l and an l x m matrix over K (alpha_t, beta_t linear forms, C_t fixed matrices). This entry proves in Lean 4 with Mathlib that R_K(<3,2,8>) = 40 for every field K, with no assumption on the characteristic, finiteness or algebraic closedness of K. The upper bound 40 is the value of the formula ceil((3pn + max(n,p))/2) of Hopcroft and Kerr for p = 3, n = 8; it is formalised by an explicit algorithm with 40 products and coefficients in {-1, 0, 1}, whose tensor identity is checked by the Lean kernel over the integers. The lower bound 40 is, to our knowledge, proved here for the first time. The previously known proved lower bound was 39 = ceil((24m+2)/5) for m = 8 (J. Yang, arXiv:2609.14393, Theorem 1, which the development also formalises). Hopcroft and Kerr conjectured that their algorithm is optimal for all formats p x 2 x n; this entry confirms the conjecture for p = 3, n = 8. The proof excludes a decomposition of length 39. Lengths below 39 are excluded by Yang's Theorem 1. A decomposition of length 39 is read over an infinite extension field, and a change of basis followed by a rescaling gives one of the same length with Yang's normalisation (SN2), alpha_t(e_00) = 1 for every t (SC), the fibre property (FE) of entry PALOMAR-2026-11-30-000043, and in addition (FB): two indices t whose forms alpha_t have rank 2 and lie at different points (a_1(t), a_2(t)) have different values b_0(t) (Lean theorem `YangBounds.R328.frame_b0`, stated for all m and all lengths). Here a_i = (alpha_t(e_i0))_t and b_i = (alpha_t(e_i1))_t. Let K' be the kernel of x -> sum_t x_t C_t, K'' = K' + a_1 K' + a_2 K', Y the set of indices whose form alpha_t has rank 1, and V_0 and D_N the spaces of the earlier entries. The dimension analysis of the second family (entry submitted together with this one) leaves three cases: dim K' = 15 and either dim V_0 = 0 with |Y| = 30, or dim V_0 = 2 with |Y| in {28, 29}. New building blocks, stated for all m and all lengths, concern the space D of pairs (u, s) in K' x K' for which b_0 u - s vanishes on Y: dim D = 2 dim K' - |Y| (`d1`); linear maps F_lambda : D_N -> D for lambda in K^2 with an identity recovering c^2 h from F_lambda(h) and F_lambda(l h) for h in V_0 (`d2` to `d4`); if |Y| = 2 dim K', then 3 dim D_N <= m (`e0`); if |Y| + 1 = 2 dim K', then dim V_0 <= 1 (`e1`). These exclude the two side cases. In the main case |Y| = 28, equality in the module bound of the second family forces D = U x U, where U (the vectors of K' that vanish on Y) has dimension 1, all fibres of t -> (a_1(t), a_2(t)) on the rank-2 part to be single indices, and a generator of U to be nonzero there; by (FB), b_0 takes eleven distinct values on the rank-2 part, and the maps F_lambda give a matrix pencil X R - S of rank at most 1 at these values. A lemma on such pencils (`YangBounds.R328.pencil`, three distinct values suffice) leaves two alternatives, each contradicting dim V_0 = 2. The work was carried out by AI models directed by the repository owner; no human mathematician has reviewed the proof.",
+  "authors": [
+    {
+      "github": "Justus42",
+      "name": "Justus Jeserigk"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-03-000032-v1/c17557afed5cf0a96b3a11ed73cfbb2369f8305c574a5b167bfe5ea9473f5fef/",
+    "artifact_tree_sha256": "c17557afed5cf0a96b3a11ed73cfbb2369f8305c574a5b167bfe5ea9473f5fef",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-02T07:59:34Z",
+    "renderer_commit": "351a8fde2398f75215fc3e4ada37061d0ef4f151",
+    "verso_commit": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "classification": {
+    "arxiv": [
+      "cs.CC",
+      "math.AG",
+      "math.RA"
+    ],
+    "msc2020": [
+      "68Q17",
+      "15A69",
+      "14N07"
+    ]
+  },
+  "first_registered_on": "2026-12-03",
+  "formalization": {
+    "challenge_path": "lean/MatMulRank/Challenge328.lean",
+    "comparator_config_path": "lean/comparator328.json",
+    "definition_names": [],
+    "formalization_metadata_path": "lean/palomar328/formalization.yaml",
+    "lakefile_path": "lean/lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+      }
+    ],
+    "solution_path": "lean/MatMulRank/Solution328.lean",
+    "theorem_names": [
+      "MatMulRank.rank_three_two_eight_eq_40"
+    ]
+  },
+  "id": "PALOMAR-2026-12-03-000032",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-03T09:15:26Z",
+    "receipt_sha256": "ecde8630bc7287ace03fcb15b224b6f0c691b961ebdb194796d34a3aae63b16e",
+    "repositories": [
+      {
+        "commit": "f67037cec70e5164d8e637f07d1e0e9590ce7183",
+        "fork_repository": "PalomarArchive/Justus42--matmul-rank-n2m--2ed839fcfc64",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-03-000032-v1/f67037cec70e5164d8e637f07d1e0e9590ce7183",
+        "source_repository": "Justus42/matmul-rank-n2m"
+      },
+      {
+        "commit": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-03-000032-v1/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-03-000032-v1/b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-03-000032-v1/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-03-000032-v1/4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-03-000032-v1/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-03-000032-v1/054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-03-000032-v1/2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-03-000032-v1/ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "50810f72af7618bee62fe9800dc26e806c188703",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-03-000032-v1/50810f72af7618bee62fe9800dc26e806c188703",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [],
+        "relationship": "other",
+        "title": "The tensor rank of <3,2,8> is 40 over every field",
+        "type": "original-proof"
+      },
+      {
+        "authors": [
+          {
+            "name": "Jason Yang"
+          }
+        ],
+        "identifier": "arXiv:2609.14393",
+        "location": "version 3 of 12 October 2026; Theorem 1 and its proof for n = 3",
+        "relationship": "background",
+        "title": "New lower bounds on tensor rank of (n,2,m) matrix multiplication with GPT-6",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "J. E. Hopcroft"
+          },
+          {
+            "name": "L. R. Kerr"
+          }
+        ],
+        "identifier": "doi:10.1137/0120004",
+        "location": "SIAM J. Appl. Math. 20(1) (1971), 30-36; read in the form of Cornell University, Department of Computer Science, Technical Report 69-44 (September 1969), hdl:1813/5902, Theorem 1 (p. 8), pp. 27-28",
+        "relationship": "background",
+        "title": "On minimizing the number of multiplications necessary for matrix multiplication",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Tsyganov"
+          },
+          {
+            "name": "Parkina"
+          },
+          {
+            "name": "Samsonov"
+          },
+          {
+            "name": "Rakhuba"
+          }
+        ],
+        "identifier": "arXiv:2609.22054",
+        "relationship": "other",
+        "title": "A lower bound for <3,2,m> matrix multiplication",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "PALOMAR-2026-11-30-000043",
+        "note": "Entry of the same repository: 24k+11 <= R(<3,2,5k+2>). The frame theorem of this entry, YangBounds.R328.frame_b0, follows the proof of its frame theorem YangBounds.Fam.frame_gen with one more condition; this entry also uses its dimension bound YangBounds.S8.kpp_dim_bound_alg. Same definitions MatMulRank.BilinearAlgorithm and MatMulRank.tensorRank; the block of shared definitions of MatMulRank/Challenge328.lean is character for character that of the other statement files (checked in every build).",
+        "relationship": "other"
+      },
+      {
+        "identifier": "PALOMAR-2026-11-29-000120",
+        "note": "Entry of the same repository: the tensor rank of <3,2,7> is 35. Same definitions and shared library.",
+        "relationship": "other"
+      },
+      {
+        "identifier": "PALOMAR-2026-11-26-000064",
+        "note": "Entry of the same repository: the tensor rank of <4,2,4> is 26. Same definitions and shared library.",
+        "relationship": "other"
+      },
+      {
+        "identifier": "https://github.com/Justus42/matmul-rank-n2m/blob/main/lean/palomarFamily3/formalization.yaml",
+        "note": "Companion entry of the same repository, submitted together with this one: 24k+16 <= R(<3,2,5k+3>) for k >= 2. <3,2,8> is the case k = 1 of that family; the dimension analysis and Theorem (K) of that entry (YangBounds.Fam3) are used here.",
+        "relationship": "other"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "github": "Justus42",
+        "name": "Justus Jeserigk"
+      }
+    ],
+    "result_origin": "original"
+  },
+  "registered_at": "2026-12-03T09:15:06Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "4edd8c6c26840049501177ee876baa45d4cb998b",
+    "report": {
+      "sha256": "7f4514465ef6d4dda1b7b1b04c6f59f9f96555ca234efab559cac6428e41a136"
+    },
+    "reviewed_at": "2026-12-03T03:28:52Z",
+    "reviewer_models": [
+      "codex:gpt-6-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "f67037cec70e5164d8e637f07d1e0e9590ce7183",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "project_path": "lean",
+    "repository": "Justus42/matmul-rank-n2m",
+    "repository_url": "https://github.com/Justus42/matmul-rank-n2m",
+    "tree_url": "https://github.com/Justus42/matmul-rank-n2m/tree/f67037cec70e5164d8e637f07d1e0e9590ce7183/lean"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "3jnzmifc4a8m"
+  },
+  "title": "The tensor rank of 3x2x8 matrix multiplication is 40 over every field",
+  "trust": {
+    "challenge_bytes": 4530,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Algebra.Field.Defs",
+      "Mathlib.Algebra.Module.LinearMap.Defs",
+      "Mathlib.Data.Matrix.Mul",
+      "Mathlib.Order.Lattice.Nat"
+    ],
+    "challenge_lines": 100,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "70ca3978e5d83ed27e08ae81e379af9bc91a85ede40409fd46d522418daeb784",
+    "evidence_path": "evidence/PALOMAR-2026-12-03-000032-v1/6760715f85406811ed7957df1bbe5c2df15b9373bbb905cf3aa9bc861f8d37b7/",
+    "evidence_tree_sha256": "6760715f85406811ed7957df1bbe5c2df15b9373bbb905cf3aa9bc861f8d37b7",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      }
+    ],
+    "mechanical_report_sha256": "a36fecab50ca6b6f3f463169e8c04f676fc4d37f3e91321bd08bb1d5b930213f",
+    "protected_config_sha256": "a7a532a262897b78090ce52ceef57182a9621d5164ddce1d929639444554d944",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 46834245372,
+    "solution_sha256": "c62bd912b126fa256b64781763079cebe1f3666f80fc3db325b2feb4b1de634c",
+    "tool_digests": {
+      "bwrap": "bfd3ad63683b4dbf2453adbc4cc3a56e71c77a0e9b7bae754f95ca7f1fb4aa22",
+      "con-ron": "4e5616d94374cae37324dad2594f6230c2bb2297240249fc78ff508f3bc5acef",
+      "lake": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2",
+      "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "verified_at": "2026-12-02T07:42:43Z",
+    "workflow_commit": "351a8fde2398f75215fc3e4ada37061d0ef4f151",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/46834245372"
+  },
+  "version": 1
+}

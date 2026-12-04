@@ -1,0 +1,344 @@
+{
+  "abstract": "Machine-checked Lean 4 formalization establishing sharp Price of Anarchy (PoA) bounds and Tree-Conjecture threshold bounds for the 2-Neighborhood Maximization Game (2-NMG) introduced by De La Haye, Lenzner, Schmand, and Schröder (CIAC 2025, arXiv:2502.06561). The formalization proves nine theorems: (1) exact social optimality of the star graph (cost α(n - 1)) for all 0 < α <= n; (2) the connected-or-empty dichotomy for all Pure Nash Equilibria (NE); (3) a structural zero-indegree diameter-2 obstruction showing that no two agents with in-degree 0 can be at distance > 2 in a connected Pure NE (strictly strengthening Lemma 10 of CIAC 2025); (4) an existential Ω(√n) PoA lower bound for every finite field |K| = q >= 5 and 0 < α <= q - 1, proving the existence of a connected diameter-2 Pure NE on n = q² + q + 1 agents with outdegrees <= ⌊(q + 2) / 2⌋ and social cost >= ((q + 1) / 2) * α(n - 1) (constructed in the Solution via a balanced orientation of the Erdős–Rényi polarity graph G_q, exponentially improving CIAC 2025 Theorems 3 and 17 from Ω(log(n/α)) to Ω(√n) along n = q² + q + 1); (5) an existential strict Pure NE lower bound for every finite field |K| = q >= 7 and 0 < α < q - 1, proving the existence of a connected diameter-2 strict Pure NE (unique best response for every agent, zero tie-breaking) on n = q² + q + 1 agents with social cost >= ((q + 1) / 2) * α(n - 1) (likewise constructed in the Solution via a balanced orientation of G_q, though the compared statement asserts only existence with the listed properties and does not assert an outdegree bound or graph isomorphism); (6) arbitrarily large √(n - 1) / 2 PoA factor via connected diameter-2 strict Pure NEs for every fixed α > 0; (7) a nearly matching O(√(n log n)) edge and social-cost upper bound for all diameter-2 Pure NEs on n >= 2 agents via minimum-degree neighborhood domination and finite greedy dominating sets; and (8)-(9) linear-order bounds on the Section 5 Tree Conjecture threshold of CIAC 2025: for every n >= 3 and α > (n - 1) / 2 every Pure NE is a star or the empty graph (α_max(n) <= (n - 1) / 2 for all n >= 3), while along the infinite arithmetic progression n = 3r + 3 (r >= 3, i.e., n ≡ 0 (mod 3), n >= 12) there exists a connected non-star Pure NE at α = r = (n - 3) / 3 (establishing α_max(n) = Θ(n) along n ≡ 0 (mod 3)).",
+  "authors": [
+    {
+      "github": "sorukumar",
+      "name": "Saurabh Kumar",
+      "orcid": "0009-0004-7944-3492",
+      "orcid_record_checked_at": "2026-12-03T04:42:56Z"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-03-000075-v1/87af551ffdf37938cd42679a031853defaf420b4b2d575340345a0432808e9bd/",
+    "artifact_tree_sha256": "87af551ffdf37938cd42679a031853defaf420b4b2d575340345a0432808e9bd",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-03T07:53:39Z",
+    "renderer_commit": "351a8fde2398f75215fc3e4ada37061d0ef4f151",
+    "verso_commit": "304b8561790c50222551c937ce02928df0d5b445"
+  },
+  "classification": {
+    "arxiv": [
+      "cs.GT",
+      "math.CO",
+      "cs.DM"
+    ],
+    "msc2020": [
+      "91A43",
+      "91A10",
+      "05C35",
+      "05B25",
+      "05C12",
+      "05C05"
+    ]
+  },
+  "first_registered_on": "2026-12-03",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "TwoNMG.star_social_optimum",
+      "TwoNMG.connected_or_empty_of_isPureNE",
+      "TwoNMG.zero_indegree_dist_le_two",
+      "TwoNMG.polarity_graph_poa_lower_bound",
+      "TwoNMG.polarity_graph_strict_ne",
+      "TwoNMG.exists_large_poa_ne_for_all_alpha",
+      "TwoNMG.diam2_poa_upper_bound",
+      "TwoNMG.tree_conjecture_upper_bound",
+      "TwoNMG.tree_conjecture_lower_bound"
+    ]
+  },
+  "id": "PALOMAR-2026-12-03-000075",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-03T15:08:25Z",
+    "receipt_sha256": "f2ac478198bf32431c2b8d0123081c3533773dc56fae910aa7acfbb322d8ed28",
+    "repositories": [
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-03-000075-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-03-000075-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-03-000075-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-03-000075-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-03-000075-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-03-000075-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-03-000075-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-03-000075-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-03-000075-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "863763fc390433a2f4fc822bc9c799b0c535761b",
+        "fork_repository": "PalomarArchive/sorukumar--two-nmg-poa-lean--9b28e072187a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-03-000075-v1/863763fc390433a2f4fc822bc9c799b0c535761b",
+        "source_repository": "sorukumar/two-nmg-poa-lean"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Saurabh Kumar",
+            "orcid": "0009-0004-7944-3492",
+            "orcid_record_checked_at": "2026-12-03T04:42:56Z"
+          }
+        ],
+        "relationship": "other",
+        "title": "Sharp Price of Anarchy and Tree-Conjecture Thresholds for the 2-Neighborhood Maximization Game (original proof and Lean 4 formalization)",
+        "type": "original-proof"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Merlin de la Haye"
+          },
+          {
+            "name": "Pascal Lenzner"
+          },
+          {
+            "name": "Daniel Schmand"
+          },
+          {
+            "name": "Nicole Schröder"
+          }
+        ],
+        "identifier": "arXiv:2502.06561",
+        "location": "CIAC 2025, Theorems 3 and 17, Lemma 10, and Section 5",
+        "relationship": "background",
+        "title": "Network Creation Games with 2-Neighborhood Maximization",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Davide Bilò"
+          },
+          {
+            "name": "Luciano Gualà"
+          },
+          {
+            "name": "Guido Proietti"
+          }
+        ],
+        "identifier": "doi:10.1145/2745800",
+        "location": "ACM Transactions on Economics and Computation, 3(3), 2015",
+        "relationship": "background",
+        "title": "Bounded-Distance Network Creation Games",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "github": "sorukumar",
+        "name": "Saurabh Kumar",
+        "orcid": "0009-0004-7944-3492",
+        "orcid_record_checked_at": "2026-12-03T04:42:56Z"
+      }
+    ],
+    "result_origin": "original"
+  },
+  "registered_at": "2026-12-03T15:07:57Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "4edd8c6c26840049501177ee876baa45d4cb998b",
+    "report": {
+      "sha256": "625b9e8e49a3f4f33a8ec1d6c64044a3910e396062a22636ef31ad36355f0662"
+    },
+    "reviewed_at": "2026-12-03T08:00:06Z",
+    "reviewer_models": [
+      "codex:gpt-6-sol"
+    ],
+    "warnings": [
+      "PAPER.md says the work resolves two open problems and labels its threshold section a resolution. The selected threshold results give an upper bound for every n ≥ 3 but a lower bound only when n = 3r + 3; the metadata also says lower bounds for other n are not formalized. These results do not establish the largest threshold as a function of every n. Describe the threshold contribution as bounds or specify the narrower sense in which the question is resolved."
+    ]
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "863763fc390433a2f4fc822bc9c799b0c535761b",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "repository": "sorukumar/two-nmg-poa-lean",
+    "repository_url": "https://github.com/sorukumar/two-nmg-poa-lean",
+    "tree_url": "https://github.com/sorukumar/two-nmg-poa-lean/tree/863763fc390433a2f4fc822bc9c799b0c535761b"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "sgp199e1rmbz"
+  },
+  "title": "Sharp Price of Anarchy and Tree-Conjecture Thresholds for the 2-Neighborhood Maximization Game",
+  "trust": {
+    "challenge_bytes": 12258,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+      "Mathlib.Analysis.Real.Sqrt",
+      "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+      "Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected",
+      "Mathlib.Data.Fintype.Card"
+    ],
+    "challenge_lines": 230,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "1ff7009cb1961c8fbbde418f485f91078e18e1acc3ceeb7636840f24ef00cd3c",
+    "evidence_path": "evidence/PALOMAR-2026-12-03-000075-v1/2348e44f8185a84693dc5da2d9670e6a2b347339cc5e4920a17dad143b1b6d20/",
+    "evidence_tree_sha256": "2348e44f8185a84693dc5da2d9670e6a2b347339cc5e4920a17dad143b1b6d20",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      },
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      }
+    ],
+    "mechanical_report_sha256": "0d7f208485b55fa5d072102bbc4d4925d3dcf2eaa2c32a86b12922d44140917b",
+    "protected_config_sha256": "4feae1e970bd92730096cf368e55470a058351d477d5842041261e345d5e1f11",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 47037198084,
+    "solution_sha256": "02077c1918a783544a1d19f90a754bb4cea57a08d3142b56b2428503663d75e0",
+    "tool_digests": {
+      "bwrap": "0953d1d07f80c8510ac979e94786f4ffa520507f60641f6cf1b9e51ae9bb9781",
+      "con-ron": "4e5616d94374cae37324dad2594f6230c2bb2297240249fc78ff508f3bc5acef",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-03T04:45:47Z",
+    "workflow_commit": "351a8fde2398f75215fc3e4ada37061d0ef4f151",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/47037198084"
+  },
+  "version": 1
+}

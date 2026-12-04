@@ -1,0 +1,421 @@
+{
+  "abstract": "Machine-checked Lean 4 (v4.36.0 + Mathlib) formalization of 25 constructive, structural, and exact small-n theorems around Erdős Problem #103, which asks whether the number h(n) (valued in ENat, with top meaning infinitely many) of pairwise incongruent (modulo planar isometries including reflections) unit-separated n-point sets in R^2 minimizing Euclidean diameter tends to infinity as n -> infinity. Both Erdős Problem #103 (h(n) -> infinity) and its weaker variant 2 <= h(n) for all large n remain open. Building strictly on v1.0.0 (PALOMAR-2026-11-30-000030, whose four theorem statements are preserved verbatim), v1.2.0 combines independent proofs and adaptations of prior published results (14 compared theorems) with original contributions of this project (11 compared theorems) in a single-file Mathlib-only Challenge.lean organized into four pillars: (1) Unconditional exact small-n diameters (n <= 8), uniqueness (n <= 7), and sharp onset at n = 8 (9 theorems, independently proving classical n = 4 in SmallN.lean; Bateman-Erdős 1951 for n = 5, 6, 7 in BatemanErdos.lean via the integral-free 2m-arc Reinhardt inequality, trapezoid inner-hull shrinking, Stewart opposite-edge bounds, 5-step band exclusion for n = 6, and the Chebyshev-3 polynomial obstruction — the private lemma cheb3_lt_ca in BatemanErdos.lean — for n = 7; and Bezdek-Fodor 1999 for n = 8 in BezdekFodor8.lean via extreme-point case eliminations for |E| <= 4, 5, 6, and 7 or 8 using trapezoid inner-hull shrinking, Stewart opposite-edge/two-point-on-edge bounds, and the 2m-arc Reinhardt inequality, together with free-point release and synthesis corollaries), establishing minDiam(4..8), h(n) = 1 for every n <= 7, infinitely many pairwise incongruent diameter minimisers at n = 8 (h(8) = top) unconditionally, and both IsLeast {n | 2 <= h n} 8 and IsLeast {n | h n = top} 8; (2) the four original v1.0.0 flagships: exact algebraic n = 48 non-congruent equal-diameter twins (44.97 < D^2 < 44.99 satisfying a degree-6 integer polynomial), unconditional strict covolume > sqrt(3)/2 exclusion, the polygon-free Route Omega A_2-minimiser bridge theorem, and the general unit-separated planar lattice dichotomy; (3) five original lattice-obstruction and caging theorems: uniform covolume-gap >= sqrt(3)/2 + eta exclusion across unit-separated planar lattices (threshold N(eta) independent of basis), unconditional Omega(n) off-lattice defect lower bounds for covolume > sqrt(3)/2, quantitative > n^(1/m) (all m >= 9) off-lattice defect lower bounds for every unit-separated planar lattice whenever h(n) < top, and interior minimum-degree >= 3 caging (with contrapositive degree-<= 2 release); (4) constructive multiplicity families and 6k-gon refutation (7 theorems): original conditional h(55) = top (infinitely many pairwise incongruent diameter minimisers at D(55) = 2*sqrt(13) via closed half-plane boundary escape); five theorems adapting Lubachevsky-Graham (1997) from equal-disk circle packings to Euclidean diameter minimization at n = 61 (unconditional non-congruent triplet at D = 1/sin(pi/24), including a sqSum-equal non-congruent pair separated by squared-distance pair counts, giving 3 <= h(61) conditionally) and for all k >= 1 (max(1, (k-1)!/2) pairwise incongruent configurations at n = 1 + 3k(k+1) and D = 1/sin(pi/(6k)), together with the explicit k = 5, n = 91 conditional specialization 12 <= h(91)); paired with an original unconditional refutation minDiam(1 + 3k(k+1)) < 1/sin(pi/(6k)) for every k >= 8 (n >= 217), proved via explicit rational-centre A_2 disk cuts for k = 8, 9 (n = 217, 271) and the lattice-averaging upper bound Erdos103.pi_div_four_mul_minDiam_sq_le (in Bridge.lean) with elementary trigonometric inequalities for k >= 10 (n >= 331).",
+  "authors": [
+    {
+      "name": "Mingyu Jeong (rathmango)"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-11-30-000030-v2/5e7b1e6178c2b0c2e36e53c139785147b8038241fbcc83daded60dde6e0af4d7/",
+    "artifact_tree_sha256": "5e7b1e6178c2b0c2e36e53c139785147b8038241fbcc83daded60dde6e0af4d7",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-03T07:11:00Z",
+    "renderer_commit": "351a8fde2398f75215fc3e4ada37061d0ef4f151",
+    "verso_commit": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "classification": {
+    "arxiv": [
+      "math.MG",
+      "math.CO",
+      "math.NT"
+    ],
+    "msc2020": [
+      "52C15",
+      "52C10",
+      "52A40",
+      "11H31"
+    ]
+  },
+  "first_registered_on": "2026-11-30",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "Erdos103.minDiam_four",
+      "Erdos103.minDiam_five",
+      "Erdos103.minDiam_six",
+      "Erdos103.minDiam_seven",
+      "Erdos103.minDiam_eight",
+      "Erdos103.h_eq_one_of_le_seven",
+      "Erdos103.h_eight",
+      "Erdos103.least_n_two_le_h",
+      "Erdos103.least_n_h_eq_top",
+      "Erdos103.exists_noncongruent_48_equal_diam_and_two_le_h",
+      "Erdos103.eventually_not_isMinimiser_of_covolume_gt",
+      "Erdos103.eventually_h_eq_top_of_triangularLattice_minimiser",
+      "Erdos103.eventually_h_eq_top_of_lattice_minimiser",
+      "Erdos103.eventually_uniform_not_isMinimiser_of_covolume_ge",
+      "Erdos103.eventually_lattice_defect_linear_of_covolume_gt",
+      "Erdos103.eventually_lattice_defect_gt_pow",
+      "Erdos103.three_le_unitNeighbor_card_of_interior",
+      "Erdos103.h_eq_top_of_interior_deg_le_two",
+      "Erdos103.h_55_eq_top_of_minDiam_eq",
+      "Erdos103.exists_three_noncongruent_61_equal_diam",
+      "Erdos103.three_le_h_61_of_minDiam_eq",
+      "Erdos103.exists_curvedHex_family",
+      "Erdos103.curvedHex_h_lower_bound",
+      "Erdos103.twelve_le_h_91_of_minDiam_eq",
+      "Erdos103.minDiam_curvedHex_lt_of_eight_le"
+    ]
+  },
+  "id": "PALOMAR-2026-11-30-000030",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-03T08:52:27Z",
+    "receipt_sha256": "71e55d18001b6b7e4916f63a95fe3e778c1764f3d9b83a92426e6a224a475a09",
+    "repositories": [
+      {
+        "commit": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-30-000030-v2/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-30-000030-v2/b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-30-000030-v2/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-30-000030-v2/4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-30-000030-v2/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-30-000030-v2/054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-30-000030-v2/2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-30-000030-v2/ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "50810f72af7618bee62fe9800dc26e806c188703",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-30-000030-v2/50810f72af7618bee62fe9800dc26e806c188703",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "8b0e4191de94cb4ad8b6b7cb6fc815b373f0f878",
+        "fork_repository": "PalomarArchive/rathmango--erdos-103--469c05531e28",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-30-000030-v2/8b0e4191de94cb4ad8b6b7cb6fc815b373f0f878",
+        "source_repository": "rathmango/erdos-103"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "name": "Mingyu Jeong"
+          }
+        ],
+        "location": "paper/erdos103_paper.tex",
+        "relationship": "other",
+        "title": "Sharp onset (n <= 7 vs n = 8), planar lattice obstructions, and constructive families for Erdős Problem #103",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Paul Bateman"
+          },
+          {
+            "name": "Paul Erdős"
+          }
+        ],
+        "location": "American Mathematical Monthly 58(5), 306-314 (1951)",
+        "relationship": "independently-proves",
+        "title": "Geometrical extrema suggested by a lemma of Besicovitch",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "András Bezdek"
+          },
+          {
+            "name": "Ferenc Fodor"
+          }
+        ],
+        "identifier": "doi:10.1006/jcta.1998.2889",
+        "location": "Journal of Combinatorial Theory, Series A 85(1), 105-111 (1999)",
+        "relationship": "independently-proves",
+        "title": "Minimal diameter of certain sets in the plane",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Paul Erdős"
+          }
+        ],
+        "location": "Mathematica Pannonica 5(2), 261-269 (1994)",
+        "relationship": "background",
+        "title": "Some problems in number theory, combinatorics and combinatorial geometry",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Boris D. Lubachevsky"
+          },
+          {
+            "name": "Ronald L. Graham"
+          }
+        ],
+        "identifier": "doi:10.1007/PL00009314",
+        "location": "Discrete & Computational Geometry 18, 179-194 (1997)",
+        "relationship": "adapts",
+        "title": "Curved hexagonal packings of equal disks in a circle",
+        "type": "paper"
+      },
+      {
+        "authors": [],
+        "contributors": [
+          {
+            "name": "Thomas Bloom",
+            "role": "problem-curator"
+          },
+          {
+            "name": "Paul Erdős",
+            "role": "problem-proposer"
+          }
+        ],
+        "location": "https://www.erdosproblems.com/103",
+        "relationship": "background",
+        "title": "Erdős Problem #103",
+        "type": "web discussion"
+      },
+      {
+        "authors": [
+          {
+            "name": "Erich Friedman"
+          }
+        ],
+        "contributors": [
+          {
+            "name": "Matt Van Horn",
+            "role": "record-contributor"
+          }
+        ],
+        "location": "https://erich-friedman.github.io/packing/maxmin/",
+        "relationship": "background",
+        "title": "Minimizing the Ratio of Maximum to Minimum Distance",
+        "type": "web discussion"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "PALOMAR-2026-11-30-000030",
+        "note": "v1.2.0 strictly extends v1.0.0 (PALOMAR-2026-11-30-000030 v1), preserving all v1.0.0 definitions and all four v1.0.0 theorem statements verbatim while adding 21 newly verified flagship theorems (including unconditional exact small-n diameters for n <= 8, uniqueness h(n) = 1 for n <= 7, h(8) = top, uniform covolume-gap exclusion, quantitative lattice defects, interior degree-3 caging, and the CurvedHex 6k-gon family + k >= 8 refutation).",
+        "relationship": "supersedes"
+      },
+      {
+        "identifier": "google-deepmind/formal-conjectures",
+        "note": "Upstream FormalConjectures/ErdosProblems/103.lean defines separatedSets, IsMinimiser, Congruent, and h (using FormalConjecturesForMathlib's Metric.IsSeparated') with the same construction as our Plane, IsSeparated', separatedSets, IsMinimiser, Congruent, and h up to the Plane/R^2 abbreviation and Erdos103.IsSeparated' namespace, whereas diamImage, minDiam, the planar-lattice definitions, unitNeighbors, and sqSum are project-defined auxiliaries, all restated self-contained over canonical Mathlib in Challenge.lean so the Challenge import closure uses Mathlib alone.",
+        "relationship": "adapts"
+      },
+      {
+        "identifier": "PALOMAR-2026-10-16-000010",
+        "note": "Naveen18888/Erdos-99-Partial (commit d2bab08b0fbd5537310ec2e859107bbc042dd64d) proves partial results on Erdős Problem #99 under h(n) < infinity and independently proves the triangular-lattice averaging diameter upper bound D(n)^2 <= (2 sqrt(3) / pi) n, which overlaps with our internal intermediate lemma Erdos103.pi_div_four_mul_minDiam_sq_le in Erdos103/Bridge.lean. Our 25 compared theorems on Erdős Problem #103 are distinct.",
+        "relationship": "independent"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Mingyu Jeong (rathmango)"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-03T08:52:03Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "4edd8c6c26840049501177ee876baa45d4cb998b",
+    "report": {
+      "sha256": "f0df72895873961790316fc322481ef680e72c6ffa6c958001059e43774caa56"
+    },
+    "reviewed_at": "2026-12-03T07:18:16Z",
+    "reviewer_models": [
+      "codex:gpt-6-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "8b0e4191de94cb4ad8b6b7cb6fc815b373f0f878",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "repository": "rathmango/erdos-103",
+    "repository_url": "https://github.com/rathmango/erdos-103",
+    "tree_url": "https://github.com/rathmango/erdos-103/tree/8b0e4191de94cb4ad8b6b7cb6fc815b373f0f878"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "ydw3syi991hx"
+  },
+  "title": "Sharp onset (n <= 7 vs n = 8), planar lattice obstructions, and constructive families for Erdős Problem #103",
+  "trust": {
+    "challenge_bytes": 20940,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Analysis.Convex.Hull",
+      "Mathlib.Analysis.InnerProductSpace.PiL2",
+      "Mathlib.Analysis.Real.Sqrt",
+      "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
+      "Mathlib.Data.ENat.Lattice",
+      "Mathlib.Data.Nat.Factorial.Basic",
+      "Mathlib.Order.Bounds.Defs",
+      "Mathlib.Order.ConditionallyCompleteLattice.Basic",
+      "Mathlib.Order.Filter.AtTopBot.Defs",
+      "Mathlib.Topology.MetricSpace.Bounded",
+      "Mathlib.Topology.MetricSpace.Isometry",
+      "Mathlib.Topology.MetricSpace.MetricSeparated"
+    ],
+    "challenge_lines": 381,
+    "level": "high",
+    "reasons": [
+      "Challenge exceeds the preferred audit surface"
+    ]
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "1ec090a5bb21e3cff6e1149d047fe3c7199b3953a5ee519afe01feb7ef055038",
+    "evidence_path": "evidence/PALOMAR-2026-11-30-000030-v2/34c87c737f0d5dd3e31758307fe94960ec2a35838a0a2e2a718dea8c55ecab89/",
+    "evidence_tree_sha256": "34c87c737f0d5dd3e31758307fe94960ec2a35838a0a2e2a718dea8c55ecab89",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      }
+    ],
+    "mechanical_report_sha256": "b51ec353488679dcb3ad61eb9b1aeb178a3622b9a074e5bcaa165e2d10c88de5",
+    "protected_config_sha256": "8557b03b2e876cbf2bc9eeb9fc9674c1ffb14eceb5ee096cdec408912546aa55",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 47020044696,
+    "solution_sha256": "1dcd2fae21a4abd5b7b4bd8db9d397259ebd48c701571df69ba86f3dd0ab87b8",
+    "tool_digests": {
+      "bwrap": "928015ef421c0ef4e4693023085606d0fcd0f301b2f3bbd146ada601d75c7636",
+      "con-ron": "4e5616d94374cae37324dad2594f6230c2bb2297240249fc78ff508f3bc5acef",
+      "lake": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2",
+      "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "verified_at": "2026-12-03T02:38:59Z",
+    "workflow_commit": "351a8fde2398f75215fc3e4ada37061d0ef4f151",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/47020044696"
+  },
+  "version": 2
+}
