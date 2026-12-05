@@ -1,0 +1,405 @@
+{
+  "abstract": "Machine-checked Lean 4 results on packing congruent equilateral spherical triangles and congruent regular spherical polygons on the unit sphere S^2. For triangles, the development proves the sharp edge-cosine bounds and attainment for N=2 (degenerate hemispheres at angle cosine -1), N=3 (edge cosine at least -1/3, with two incongruent optimal classes, and packing-level theorems about two saddle configurations), N=4 (the same bound, attained by the regular tetrahedron and unique up to an orthogonal map), and N=8 (edge cosine at least 0, attained by the octants, with every optimal packing a twisted octahedron and the corner-to-corner ones the regular octahedron). For N=5 it proves existence of the C_{3h}/K_{2,3} packing at edge cosine -1/8 and a local Positivstellensatz uniqueness certificate on a coordinate cube. For N=19 it proves an exact packing better than the icosahedron minus a face (n19opt_beats_ico) and, in an explicit collar around that packing, an isolated strict local maximum up to the gauge w 0 = 0. Global optimality is conjectural. For squares it proves the N=2 hemisphere theorem, the N=3 bound cos^2 R at least 1/7 together with attainment, equality of centers, and the forced spin axis, the N=5 bound cos^2 R at least 1/3 with attainment by the cube minus a face, and the N=6 cube theorem (bound, attainment, and uniqueness up to an orthogonal map and relabeling). For three congruent regular spherical n-gons (any n at least 3) it proves the sharp bound R at most R*(n), with tan R*(n) equal to sqrt(1 - 2 cos(2 pi floor(n/2)/n)) / cos(pi/n), for circumradius 0 < R < pi/2, together with attainment, uniqueness up to rotation for even n, and exactly two congruence classes for odd n; for n = 5, R* = arctan 2. For two, four, five, and six regular n-gons it proves the N=2 hemisphere theorem, the inscribed-circle bounds tan R cos(pi/n) at most sqrt 2 (N=4) and at most 1 (N=5, 6), attainment by the tetrahedron faces when 3 divides n and by the cube faces (or five of them) when 4 divides n, and uniqueness up to rotation for four n-gons (3 divides n) and six n-gons (4 divides n). It also proves sharp bounds for equilateral triangles on the projective plane RP^2 for N=1, 2, 3, 4, 10, and that maximizing the common circumradius of congruent regular n-gons is the same problem as maximizing the smallest circumradius of regular n-gons of different sizes. All of these use only the standard axioms. The Palomar entry is comparator_all.json (ChallengeAll / SolutionAll), which compares 70 theorems: the triangle, square, and RP^2 theorems, the three N=19 theorems n19_exists, ico19_not_locally_optimal, and n19opt_beats_ico, and the regular n-gon and mixed-size theorems. The older configurations comparator.json, comparator_ngon.json, and comparator_n19_beats.json compare subsets of these and are kept as offline checks. The full collar theorems are Lean-checked offline through comparator_n19.json; that configuration is not a Palomar entry, because a Palomar-like 16 CPU / 32 GiB build of SolutionN19 exhausts memory and the kernel replay exceeds Palomar's 5.5 hour budget. The area upper bound 60 degrees + 240 degrees / 19, about 72.63 degrees, is a paper argument, not a named Lean theorem, and the exact value of theta*(19) is conjectural. Separately, the global N=5 theorem (no packing below edge cosine -1/8, and every packing at -1/8 congruent to the K_{2,3} packing, N5Native.FullR1.n5_optimal) is proved using native_decide 8,108 times, so it also trusts the Lean compiler; it is outside the Palomar comparison, and its sources are stored as .lean1 files (scripts/restore_n5.sh renames them back). Global optimality for six and seven triangles, exact optimality for four squares, and N=7 triangles are not claimed. Uniqueness for five squares, twenty triangles, and ten triangles on RP^2 is proved on paper in the announcement but is not formalized.",
+  "authors": [
+    {
+      "name": "R. Schlafly"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-04-000061-v1/7446e5dace19456fcba51139ef123fe52e1b2cb984f53eecc250da32904cff15/",
+    "artifact_tree_sha256": "7446e5dace19456fcba51139ef123fe52e1b2cb984f53eecc250da32904cff15",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-11-30T17:07:26Z",
+    "renderer_commit": "351a8fde2398f75215fc3e4ada37061d0ef4f151",
+    "verso_commit": "9f8096e40b31715b1d8d5997f15a0bd832f7e37d"
+  },
+  "classification": {
+    "arxiv": [
+      "math.MG",
+      "math.CO"
+    ],
+    "msc2020": [
+      "52C17",
+      "52A55"
+    ]
+  },
+  "first_registered_on": "2026-12-04",
+  "formalization": {
+    "challenge_path": "lean/ChallengeAll.lean",
+    "comparator_config_path": "lean/comparator_all.json",
+    "definition_names": [],
+    "formalization_metadata_path": "lean/formalization.yaml",
+    "lakefile_path": "lean/lakefile.lean",
+    "lean_toolchain": "leanprover/lean4:v4.35.0-rc2",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "065356127b1dc0016f66b7283ce0ce2c4055aa55"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "e50948299c4dc4a4c21b1c34b6a6a4fddc19f912"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "95e037bfdc31d3916ac615446847fb01960e2719"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "10930f8138f0462dbd744a91fc03a16fae0e046f"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "4c70ac059693669e5756e32a7a94b57ee1e99dc5"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "75d936c7af167cc93fac0d31237682fc2204591d"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "ed9b316aabe389fec1ef43c3326ab48c7e59be42"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "2842b9871b04862f944c032e34052cb9448ccb71"
+      }
+    ],
+    "solution_path": "lean/SolutionAll.lean",
+    "theorem_names": [
+      "SphereTriangles.equilateral_edge_cos_ge_neg_half",
+      "SphereTriangles.n2_nondegenerate_edge_cos_gt",
+      "SphereTriangles.n2_hemispheres_disjoint_iff",
+      "SphereTriangles.n2_hemisphere_pair",
+      "SphereTriangles.n3_packing_cos_edge_ge",
+      "SphereTriangles.n4_packing_cos_edge_ge",
+      "SphereTriangles.n3_n4_sharp_bound",
+      "SphereTriangles.n3_classification_vertices",
+      "SphereTriangles.n4_uniqueness_vertices",
+      "SphereTriangles.n5_existence_at_optimal_angle",
+      "SphereTriangles.N8.n8_sharp_bound",
+      "SphereTriangles.N8.n8_classification",
+      "SphereTriangles.N8.n8_corner_to_corner_octahedron",
+      "SphereTriangles.local_uniqueness_from_positivstellensatz",
+      "SphereTriangles.classI_vertices_not_classII",
+      "SphereTriangles.SquaresN3.n3_squares_bound",
+      "SphereTriangles.SquaresN3.n3_squares_prism_exists",
+      "SphereTriangles.SquaresN3.n3_squares_equality_centres",
+      "SphereTriangles.SquaresN3.n3_squares_forced_axis",
+      "SphereTriangles.SquaresN2.n2_hemisphere_interior",
+      "SphereTriangles.SquaresN2.n2_cos_sq_zero_iff",
+      "SphereTriangles.SquaresN2.n2_squares_antipodal",
+      "SphereTriangles.SquaresN2.n2_squares_hemisphere_packing",
+      "SphereTriangles.SquaresN6.n6_squares_bound",
+      "SphereTriangles.SquaresN6.n6_squares_cube_exists",
+      "SphereTriangles.SquaresN6.n6_squares_cube",
+      "SphereTriangles.SquaresN6.n6_squares_unique",
+      "SphereTriangles.n2_angle_cos_iff_edge",
+      "SphereTriangles.n2_circum_sq_at_angle_pi",
+      "SphereTriangles.SquaresN5.n5_squares_sharp",
+      "SphereTriangles.RP2.rp2_n1",
+      "SphereTriangles.RP2.rp2_n1_degenerate",
+      "SphereTriangles.RP2.rp2_n2_sharp_bound",
+      "SphereTriangles.RP2.rp2_cos_nonneg_of_two_le",
+      "SphereTriangles.RP2.rp2_n2_classification",
+      "SphereTriangles.RP2.rp2_n3_sharp_bound",
+      "SphereTriangles.RP2.rp2_n3_classification",
+      "SphereTriangles.RP2.rp2_n3_types_exclusive",
+      "SphereTriangles.RP2.rp2_n3_types_exist",
+      "SphereTriangles.RP2.rp2_n4_sharp_bound",
+      "SphereTriangles.RP2.rp2_n4_octahedron",
+      "SphereTriangles.RP2.rp2_n10_sharp_bound",
+      "SphereTriangles.N19.n19_exists",
+      "SphereTriangles.N19Local.ico19_not_locally_optimal",
+      "SphereTriangles.N19Opt.n19opt_beats_ico",
+      "NGonN3.ngon_bound",
+      "NGonN3.ngon_attained",
+      "NGonN3.ngon_even_unique",
+      "NGonN3.ngon_odd_two_classes",
+      "NGonN3.ngon_Rstar_five",
+      "NGonN3.two_ngon_hemisphere",
+      "NGonN3.two_ngon_antipodal",
+      "NGonN3.two_ngon_attained",
+      "NGonN3.four_ngon_bound",
+      "NGonN3.four_ngon_attained",
+      "NGonN3.four_ngon_optimal_centers",
+      "NGonN3.four_ngon_unique",
+      "NGonN3.five_ngon_bound",
+      "NGonN3.five_ngon_attained",
+      "NGonN3.six_ngon_bound",
+      "NGonN3.six_ngon_attained",
+      "NGonN3.six_ngon_optimal_centers",
+      "NGonN3.six_ngon_unique",
+      "NGonN3.congruent_radii_eq_mixed_min_radii",
+      "NGonN3.mixed_bound_iff",
+      "NGonN3.mixed_four_ngon_bound",
+      "NGonN3.mixed_five_ngon_bound",
+      "NGonN3.mixed_six_ngon_bound",
+      "NGonN3.mixed_four_ngon_centers",
+      "NGonN3.mixed_six_ngon_centers"
+    ]
+  },
+  "id": "PALOMAR-2026-12-04-000061",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-04T16:36:53Z",
+    "receipt_sha256": "d44e1dc6189e14317b5d747a8ffa0b556551af1ec3972e212f2995581752948d",
+    "repositories": [
+      {
+        "commit": "75d936c7af167cc93fac0d31237682fc2204591d",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-04-000061-v1/75d936c7af167cc93fac0d31237682fc2204591d",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "ed9b316aabe389fec1ef43c3326ab48c7e59be42",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-04-000061-v1/ed9b316aabe389fec1ef43c3326ab48c7e59be42",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "10930f8138f0462dbd744a91fc03a16fae0e046f",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-04-000061-v1/10930f8138f0462dbd744a91fc03a16fae0e046f",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "95e037bfdc31d3916ac615446847fb01960e2719",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-04-000061-v1/95e037bfdc31d3916ac615446847fb01960e2719",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "065356127b1dc0016f66b7283ce0ce2c4055aa55",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-04-000061-v1/065356127b1dc0016f66b7283ce0ce2c4055aa55",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "e50948299c4dc4a4c21b1c34b6a6a4fddc19f912",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-04-000061-v1/e50948299c4dc4a4c21b1c34b6a6a4fddc19f912",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "4c70ac059693669e5756e32a7a94b57ee1e99dc5",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-04-000061-v1/4c70ac059693669e5756e32a7a94b57ee1e99dc5",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-04-000061-v1/786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "2842b9871b04862f944c032e34052cb9448ccb71",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-04-000061-v1/2842b9871b04862f944c032e34052cb9448ccb71",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "c7ad38eede54ba2e780fe5bf68b24a4e013e1f6a",
+        "fork_repository": "PalomarArchive/schlafly1--sphere-packing--81d9207c176a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-04-000061-v1/c7ad38eede54ba2e780fe5bf68b24a4e013e1f6a",
+        "source_repository": "schlafly1/sphere-packing"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "R. Schlafly"
+          }
+        ],
+        "location": "manuscripts/n234-triangles.md in this repository",
+        "relationship": "formalizes",
+        "title": "Problem formulation and elementary cases for equilateral spherical triangles (N = 2, 3, 4)",
+        "type": "other"
+      },
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "R. Schlafly"
+          }
+        ],
+        "location": "manuscripts/n5-triangles.md in this repository",
+        "relationship": "adapts",
+        "title": "A sharp bound for packing five congruent equilateral spherical triangles",
+        "type": "other"
+      },
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "R. Schlafly"
+          }
+        ],
+        "location": "manuscripts/squares.md in this repository",
+        "relationship": "adapts",
+        "title": "Congruent regular spherical squares",
+        "type": "other"
+      },
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "J. Hass"
+          },
+          {
+            "name": "R. Schlafly"
+          }
+        ],
+        "location": "manuscripts/announcement/announcement.tex in this repository",
+        "relationship": "formalizes",
+        "title": "Maximal Polygonal Packings on the Sphere",
+        "type": "other"
+      },
+      {
+        "authors": [
+          {
+            "name": "P. M. L. Tammes"
+          }
+        ],
+        "identifier": "Recueil des travaux botaniques néerlandais 27 (1930), 1–84",
+        "relationship": "background",
+        "title": "On the origin of number and arrangement of the places of exit on the surface of pollen-grains",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "R. Schlafly"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-04T16:36:28Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "4edd8c6c26840049501177ee876baa45d4cb998b",
+    "report": {
+      "sha256": "ce39aabfcc12e370138bcc17ff012868fdb72556eb0e7861f3110a5e59637853"
+    },
+    "reviewed_at": "2026-12-02T21:48:51Z",
+    "reviewer_models": [
+      "codex:gpt-6-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "c7ad38eede54ba2e780fe5bf68b24a4e013e1f6a",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "project_path": "lean",
+    "repository": "schlafly1/sphere-packing",
+    "repository_url": "https://github.com/schlafly1/sphere-packing",
+    "tree_url": "https://github.com/schlafly1/sphere-packing/tree/c7ad38eede54ba2e780fe5bf68b24a4e013e1f6a/lean"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "e90n4bfvby0x"
+  },
+  "title": "Packing congruent equilateral spherical triangles, regular spherical squares, and regular spherical polygons",
+  "trust": {
+    "challenge_bytes": 61379,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Analysis.InnerProductSpace.PiL2",
+      "Mathlib.Analysis.Real.Sqrt",
+      "Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan",
+      "Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse",
+      "Mathlib.LinearAlgebra.Matrix.Notation",
+      "Mathlib.Logic.Equiv.Basic",
+      "Mathlib.NumberTheory.Real.GoldenRatio"
+    ],
+    "challenge_lines": 949,
+    "level": "high",
+    "reasons": [
+      "Challenge exceeds the preferred audit surface"
+    ]
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "81c59acb9793ff178a694c22d46eb8c71fbfac5e3b09a610741ad1d89afd8db7",
+    "evidence_path": "evidence/PALOMAR-2026-12-04-000061-v1/373013a035c6641affe36aed2395139e47686c548f2f7abcf496aea5c18bb3ac/",
+    "evidence_tree_sha256": "373013a035c6641affe36aed2395139e47686c548f2f7abcf496aea5c18bb3ac",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0-rc2/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      },
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      }
+    ],
+    "mechanical_report_sha256": "65e3439842fdf94abe4fd57534664bb01b8584ceaa1eff3611599812e59f3d0e",
+    "protected_config_sha256": "ea84a0ee1775cf8e9726ea778af4a31cc8c08b94b17ad207e2cf123c0ee086d9",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 46466193068,
+    "solution_sha256": "649986af2e093c0d4d19c979a186c0cf59453d05532d8a61c77f1983eb91cf3f",
+    "tool_digests": {
+      "bwrap": "d17d04f3a4ce76c51612f61277f35df6957f0510e2d9f0ff9c9c4b1667ab963c",
+      "con-ron": "4e5616d94374cae37324dad2594f6230c2bb2297240249fc78ff508f3bc5acef",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "9e36e955a251b1313c8eb5b7fa101282d51df109d34d8bb7c1cfdf51985aba29",
+      "leanexport": "c5bc1a10a21e22cbb3671d65987cdef2076833b14182d823ccb2153adf2fa954",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "11acb17ec6b07a8f9e9173e6845197929540936b",
+    "verified_at": "2026-11-30T16:59:25Z",
+    "workflow_commit": "351a8fde2398f75215fc3e4ada37061d0ef4f151",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/46466193068"
+  },
+  "version": 1
+}

@@ -1,0 +1,751 @@
+{
+  "abstract": "Curated Lean 4 (v4.36.0 + Mathlib) flagship formalization consolidating Cycles 13-27 of Project 103 (39 sorry-free post-Paper-1 modules under Erdos103/, 62,277 lines, zero overlap with Paper 1's 25 theorems at PALOMAR-2026-11-30-000030 v2 / v1.2.0) into 16 culminating theorems exported in ChallengeFlagship.lean and discharged in SolutionFlagship.lean. Under Palomar v0.4 source-based provenance, 6 targets are carried from archived milestone paper2-v2.0.1 (doi:10.5281/zenodo.24768938; I.1, I.3 [repackaged existentially via Flagship.HullPoly], I.4, I.5, I.6, III.1), 6 targets are carried from archived milestone paper3-v3.0.0 (doi:10.5281/zenodo.24767406; II.1, II.2, II.3, II.4, II.5, III.2), and 4 targets are newly formalized in Cycles 26-27 (I.2, III.3, III.4, III.5). Erdős Problem #103 asks whether the number h(n) of pairwise incongruent (modulo planar isometries including reflections) unit-separated n-point sets in R^2 minimizing Euclidean diameter tends to infinity as n -> infinity. Both Erdős Problem #103 (h(n) -> infinity), its weaker variant h(n) >= 2 for all large n, and the exact values of D(n) for all n >= 9 (including curved-hexagonal optimality at k in {2, 3, 4, 5}) remain open; note that the raw rational Lean witnesses at n = 11, 127, 169 satisfy min squared integer distance s > Q^2 and are therefore strictly shrinkable (hence neither local nor global minimisers, while their unit-normalized rescalings P_int / sqrt(s) supply strictly tighter upper bounds). The 16 exported theorems are organized across three structural arcs using the exact scope partition: 12 unconditional theorems with zero h(n) < infinity assumption (I.1-I.6, II.1-II.4, III.1, III.3; each carrying only its stated ordinary geometric hypotheses), 3 finite-multiplicity obstructions under h(n) < infinity (II.5, III.2, III.4), and 1 transparently demarcated conditional pocket-switching reduction (III.5): Arc I (Macroscopic Asymptotics, Second-Order Defect & Harmonic Circularity, 6 unconditional theorems): (I.1) explicit positive second-order diameter defect floor liminf c_n >= 1/250 via a 6-sector 5-band uphill-shifted armchair construction; (I.2, for noncollinear unit-separated sets) unified Barbier-deficit and full Hurwitz-Blaschke H^1 support-Fourier Sobolev upper bound yielding the asymptotic ceiling limsup c_n <= sqrt(3)/2 (improving both the general-dimensional c_n <= 2 bound of Bondarenko-Hardin-Saff 2014 and Bezdek-Fodor's 1999 stronger planar bound c_n <= 1, without claiming that sqrt(3)/2 is the sharp value of limsup c_n); (I.3) simultaneous outer and inner O(D^{1/2}) Hausdorff annular circularity around the intrinsic Steiner centroid; (I.4) unconditional extreme-point scaling n <= 36 |ext(A)|^4 (Omega(n^{1/4}) extreme points); (I.5) unconditional uniform (3/500) sqrt(n) off-lattice defect lower bound across all isometric copies of every unit-separated planar lattice (quantifying Schürmann 2002); and (I.6) complete point-set diameter refutation minDiam(1 + 3k(k + 1)) < 1 / sin(pi / (6k)) for all k >= 6. Arc II (Bulk Hexagonal Crystallinity, Covering & Connectivity, 4 unconditional + 1 finite-h theorem): (II.1) mandatory (3/500) sqrt(n) off-K_3-domain defect ruling out single-K_3-domain crystallization at large n; (II.2) unconditional two-sided Theta(sqrt(n)) non-hexagonal defect sandwiches |A \\ nearDegSix A eta| = Theta(D) for eta in {1/10, 1/7} via quantitative Fejes Toth truncated-Voronoi area excess; (II.3) unconditional two-sided 3n - Theta(sqrt(n)) micro-gap-immune near-unit edge sandwich at eta = 1/10; (II.4) explicit defect-sensitive O(D^{1/2}) boundary-inclusive covering upper bound on diamHull(A) under the explicit fit inequality E_w + E_out + rho <= D / 2 (labeled \"sharp\" in the Lean identifier solely relative to the coarser unselected < 8 sqrt(D) + 1 fallback theorem Erdos103.exists_mem_dist_lt_of_mem_diamHull_of_isMinimiser in Erdos103/WeylEquidistributionAndCavities.lean, not claiming optimal constants); and (II.5, h(n) < infinity) universal connectivity of the exact unit-distance contact graph. Arc III (Plateaus, Tensegrity Rigidity, Symmetry & Conditional Pocket Reductions, 2 unconditional + 2 finite-h + 1 conditional theorem): (III.1) unconditional sharp elimination of finite-multiplicity diameter plateaus (minDiam n = minDiam (n + 1) implies h n = top for all n >= 3; among positive sizes n >= 1, n = 2 is the unique finite-multiplicity plateau, while n = 0 separately has D(0) = D(1) = 0, h(0) = 1); (III.2, h(n) < infinity) +3-upgraded two-sided Maxwell-Harborth unit-strut sandwich; (III.3) unconditional sub-tensegrity Connelly prestress blocking duality over multi-round rattler-peeled active cores; (III.4, h(n) < infinity) universal constant ambient stabilizer bound hullIsoCard A <= 22; and (III.5, conditional on IsPocketSwitchFamily and the strict relative shell-defect inequality) polycrystalline quotient prod |F_i| <= 12 g h(n), where reducing Erdős #103 requires exhibiting such witnesses on true global minimisers for all sufficiently large n with (prod_{i=0}^{k-1} |F_i|) / (12 g) -> infinity (12 g is uniform in n only under uniformly bounded grain count g; when each of the k counted pockets has |F_i| >= 2, the binary growth condition 2^k / (12 g) -> infinity is sufficient to imply this divergence).",
+  "authors": [
+    {
+      "name": "Mingyu Jeong (rathmango)"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-04-000005-v1/312cb210e94ffd94ba4a8ba4eaaea61e3b7c5c5248582599b5bc52db8b745cc2/",
+    "artifact_tree_sha256": "312cb210e94ffd94ba4a8ba4eaaea61e3b7c5c5248582599b5bc52db8b745cc2",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-03T14:34:55Z",
+    "renderer_commit": "351a8fde2398f75215fc3e4ada37061d0ef4f151",
+    "verso_commit": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "classification": {
+    "arxiv": [
+      "math.MG",
+      "math.CO",
+      "math.OC"
+    ],
+    "msc2020": [
+      "52C15",
+      "52C10",
+      "52A40",
+      "52C25"
+    ]
+  },
+  "first_registered_on": "2026-12-04",
+  "formalization": {
+    "challenge_path": "ChallengeFlagship.lean",
+    "comparator_config_path": "comparator_flagship.json",
+    "definition_names": [],
+    "formalization_metadata_path": "flagship/formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+      }
+    ],
+    "solution_path": "SolutionFlagship.lean",
+    "theorem_names": [
+      "Erdos103.Flagship.eventually_secondOrderDefect_ge_inv_250",
+      "Erdos103.Flagship.defect_le_sub_barbier_and_tsum_supportFourier",
+      "Erdos103.Flagship.steiner_annular_circularity_of_isMinimiser",
+      "Erdos103.card_extremePts_fourth_power_ge",
+      "Erdos103.eventually_uniform_offLattice_ge_three_div_500_sqrt",
+      "Erdos103.minDiam_curvedHex_lt_of_six_le",
+      "Erdos103.eventually_card_sdiff_k3Domain_ge_three_div_500_sqrt",
+      "Erdos103.Flagship.card_sdiff_nearDegSix_sandwich_of_isMinimiser",
+      "Erdos103.Flagship.card_nearUnitEdges_one_tenth_sandwich_of_isMinimiser",
+      "Erdos103.Flagship.exists_mem_dist_lt_sharp_of_mem_diamHull_of_isMinimiser",
+      "Erdos103.isConnected_unitGraph_of_h_lt_top",
+      "Erdos103.h_eq_top_of_minDiam_eq_succ",
+      "Erdos103.Flagship.card_unitEdges_sharp_sandwich_of_h_lt_top",
+      "Erdos103.exists_sub_blocking_prestress_of_isMinimiser",
+      "Erdos103.hullIsoCard_minimiser_le_twenty_two_of_h_lt_top",
+      "Erdos103.prod_pocket_card_le_twelve_mul_grains_of_shell_defect"
+    ]
+  },
+  "id": "PALOMAR-2026-12-04-000005",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-04T05:46:12Z",
+    "receipt_sha256": "158f6ffe6989b44800f417a80c4636bc93a01c4827ec577621be5d6d89b75056",
+    "repositories": [
+      {
+        "commit": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-04-000005-v1/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-04-000005-v1/b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-04-000005-v1/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-04-000005-v1/4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-04-000005-v1/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-04-000005-v1/054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-04-000005-v1/2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-04-000005-v1/ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "50810f72af7618bee62fe9800dc26e806c188703",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-04-000005-v1/50810f72af7618bee62fe9800dc26e806c188703",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "53fec838cf9a66c0a38879dd22974870832305a0",
+        "fork_repository": "PalomarArchive/rathmango--erdos-103--469c05531e28",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-04-000005-v1/53fec838cf9a66c0a38879dd22974870832305a0",
+        "source_repository": "rathmango/erdos-103"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "name": "Mingyu Jeong"
+          }
+        ],
+        "identifier": "doi:10.5281/zenodo.24768938",
+        "location": "Zenodo archive (tag paper2-v2.0.1, commit eefae75d; updating paper2-v2.0.0, doi:10.5281/zenodo.24742542)",
+        "relationship": "adapts",
+        "title": "Second-order packing bounds, macroscopic Steiner circularity, curved-hexagonal classification, and microscopic tensegrity rigidity for Erdős Problem #103 (Paper 2, v2.0.1)",
+        "type": "preprint"
+      },
+      {
+        "authors": [
+          {
+            "name": "Mingyu Jeong"
+          }
+        ],
+        "identifier": "doi:10.5281/zenodo.24767406",
+        "location": "Zenodo archive (tag paper3-v3.0.0, commit 67b30e84)",
+        "relationship": "adapts",
+        "title": "Two-sided bulk hexagonal crystallinity, micro-gap-immune contact planarity, symmetry and topological rigidity obstructions, and exponential pocket-switch multiplicity for Erdős Problem #103 (Paper 3, v3.0.0)",
+        "type": "preprint"
+      },
+      {
+        "authors": [
+          {
+            "name": "Mingyu Jeong"
+          }
+        ],
+        "location": "flagship/erdos103_flagship_dcg.tex",
+        "relationship": "other",
+        "title": "Second-order packing bounds, bulk hexagonal crystallinity, harmonic circularity, and tensegrity-symmetry obstructions for Erdős Problem #103",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Axel Thue"
+          }
+        ],
+        "location": "Forh. Skand. Naturforsk. 14, 352-353 (1892); Skr. Vidensk.-Selsk. Christiania No. 1, 1-9 (1910)",
+        "relationship": "background",
+        "title": "Om nogle geometrisk-taltheoretiske Theoremer (1892); Über die dichteste Zusammenstellung von kongruenten Kreisen in der Ebene (1910)",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "László Fejes Tóth"
+          }
+        ],
+        "location": "Grundlehren Math. Wiss. 65, Springer, Berlin (1953; local density proof 1940)",
+        "relationship": "background",
+        "title": "Lagerungen in der Ebene, auf der Kugel und im Raum",
+        "type": "book"
+      },
+      {
+        "authors": [
+          {
+            "name": "Paul T. Bateman"
+          },
+          {
+            "name": "Paul Erdős"
+          }
+        ],
+        "location": "American Mathematical Monthly 58(5), 306-314 (1951)",
+        "relationship": "background",
+        "title": "Geometrical extrema suggested by a lemma of Besicovitch",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Norman Oler"
+          }
+        ],
+        "identifier": "doi:10.1007/BF02559533",
+        "location": "Acta Mathematica 105, 19-48 (1961)",
+        "relationship": "background",
+        "title": "An inequality in the geometry of numbers",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Jon H. Folkman"
+          },
+          {
+            "name": "Ronald L. Graham"
+          }
+        ],
+        "identifier": "doi:10.4153/CMB-1969-096-7",
+        "location": "Canadian Mathematical Bulletin 12(6), 745-752 (1969)",
+        "relationship": "background",
+        "title": "A packing inequality for compact convex subsets of the plane",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Heiko Harborth"
+          }
+        ],
+        "location": "Elemente der Mathematik 29, 14-15 (1974)",
+        "relationship": "background",
+        "title": "Lösung zu Problem 664A",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Raymond C. Heitmann"
+          },
+          {
+            "name": "Charles Radin"
+          }
+        ],
+        "identifier": "doi:10.1007/BF01014644",
+        "location": "Journal of Statistical Physics 22(3), 281-287 (1980)",
+        "relationship": "background",
+        "title": "The ground state for sticky disks",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Robert Connelly"
+          }
+        ],
+        "identifier": "doi:10.1007/BF01404753",
+        "location": "Inventiones Mathematicae 66, 11-33 (1982)",
+        "relationship": "background",
+        "title": "Rigidity and energy",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Paul Erdős"
+          }
+        ],
+        "location": "Mathematica Pannonica 5(2), 261-269 (1994)",
+        "relationship": "background",
+        "title": "Some problems in number theory, combinatorics and combinatorial geometry",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Robert Connelly"
+          },
+          {
+            "name": "Walter Whiteley"
+          }
+        ],
+        "identifier": "doi:10.1137/S0895480192229236",
+        "location": "SIAM Journal on Discrete Mathematics 9(3), 453-491 (1996)",
+        "relationship": "background",
+        "title": "Second-order rigidity and prestress stability for tensegrity frameworks",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Helmut Groemer"
+          }
+        ],
+        "location": "Encyclopedia of Mathematics and its Applications 61, Cambridge University Press (1996)",
+        "relationship": "background",
+        "title": "Geometric Applications of Fourier Series and Spherical Harmonics",
+        "type": "book"
+      },
+      {
+        "authors": [
+          {
+            "name": "Boris D. Lubachevsky"
+          },
+          {
+            "name": "Ronald L. Graham"
+          }
+        ],
+        "identifier": "doi:10.1007/PL00009314",
+        "location": "Discrete & Computational Geometry 18, 179-194 (1997)",
+        "relationship": "background",
+        "title": "Curved hexagonal packings of equal disks in a circle",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "András Bezdek"
+          },
+          {
+            "name": "Ferenc Fodor"
+          }
+        ],
+        "identifier": "doi:10.1006/jcta.1998.2889",
+        "location": "Journal of Combinatorial Theory, Series A 85(1), 105-111 (1999)",
+        "relationship": "background",
+        "title": "Minimal diameter of certain sets in the plane",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Achill Schürmann"
+          }
+        ],
+        "identifier": "doi:10.1007/s00454-002-0747-6",
+        "location": "Discrete & Computational Geometry 28(3), 389-403 (2002)",
+        "relationship": "background",
+        "title": "On extremal finite packings",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Károly Böröczky Jr."
+          }
+        ],
+        "location": "Cambridge Tracts in Mathematics 154, Cambridge University Press (2004)",
+        "relationship": "background",
+        "title": "Finite Packing and Covering",
+        "type": "book"
+      },
+      {
+        "authors": [
+          {
+            "name": "Aleksandar Donev"
+          },
+          {
+            "name": "Salvatore Torquato"
+          },
+          {
+            "name": "Frank H. Stillinger"
+          },
+          {
+            "name": "Robert Connelly"
+          }
+        ],
+        "identifier": "doi:10.1063/1.1633647",
+        "location": "Journal of Applied Physics 95(3), 989-999 (2004)",
+        "relationship": "background",
+        "title": "Jamming in hard sphere and disk packings",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Aleksandar Donev"
+          },
+          {
+            "name": "Salvatore Torquato"
+          },
+          {
+            "name": "Frank H. Stillinger"
+          },
+          {
+            "name": "Robert Connelly"
+          }
+        ],
+        "identifier": "doi:10.1016/j.jcp.2003.11.022",
+        "location": "Journal of Computational Physics 197(1), 139-166 (2004)",
+        "relationship": "background",
+        "title": "A linear programming algorithm to test for jamming in hard-sphere packings",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Peter Brass"
+          },
+          {
+            "name": "William O. J. Moser"
+          },
+          {
+            "name": "János Pach"
+          }
+        ],
+        "location": "Springer, New York (2005)",
+        "relationship": "background",
+        "title": "Research Problems in Discrete Geometry",
+        "type": "book"
+      },
+      {
+        "authors": [
+          {
+            "name": "Florian Theil"
+          }
+        ],
+        "identifier": "doi:10.1007/s00220-005-1458-7",
+        "location": "Communications in Mathematical Physics 262(1), 209-236 (2006)",
+        "relationship": "background",
+        "title": "A proof of crystallization in two dimensions",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Charles Audet"
+          },
+          {
+            "name": "Xavier Fournier"
+          },
+          {
+            "name": "Pierre Hansen"
+          },
+          {
+            "name": "Frédéric Messine"
+          }
+        ],
+        "identifier": "doi:10.1007/s11590-010-0185-y",
+        "location": "Optimization Letters 4(4), 585-595 (2010)",
+        "relationship": "background",
+        "title": "A note on diameters of point sets",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Andriy V. Bondarenko"
+          },
+          {
+            "name": "Douglas P. Hardin"
+          },
+          {
+            "name": "Edward B. Saff"
+          }
+        ],
+        "identifier": "doi:10.1090/S0002-9939-2013-11657-6",
+        "location": "Proceedings of the American Mathematical Society 142(3), 981-988 (2014); arXiv:1204.4403",
+        "relationship": "background",
+        "title": "Minimal N-point diameters and f-best-packing constants in R^d",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Francesco Maggi"
+          },
+          {
+            "name": "Marcello Ponsiglione"
+          },
+          {
+            "name": "Aldo Pratelli"
+          }
+        ],
+        "identifier": "doi:10.1090/S0002-9947-2013-06126-0",
+        "location": "Transactions of the American Mathematical Society 366(3), 1141-1160 (2014); arXiv:1104.4074",
+        "relationship": "background",
+        "title": "Quantitative stability in the isodiametric inequality via the isoperimetric inequality",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Lucia De Luca"
+          },
+          {
+            "name": "Gero Friesecke"
+          }
+        ],
+        "identifier": "doi:10.1007/s00332-017-9401-6",
+        "location": "Journal of Nonlinear Science 28(1), 69-90 (2018); arXiv:1605.00034",
+        "relationship": "background",
+        "title": "Crystallization in two dimensions and a discrete Gauss-Bonnet theorem",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Manuel Friedrich"
+          },
+          {
+            "name": "Leonard Kreutz"
+          }
+        ],
+        "identifier": "arXiv:1808.10675",
+        "location": "Math. Models Methods Appl. Sci. 29(10), 1853-1900 (2019); doi:10.1142/S0218202519500362",
+        "relationship": "background",
+        "title": "Crystallization in the hexagonal lattice for ionic dimers",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Manuel Friedrich"
+          },
+          {
+            "name": "Leonard Kreutz"
+          }
+        ],
+        "identifier": "arXiv:1903.00331",
+        "location": "Nonlinearity 33(3), 1240-1296 (2020); doi:10.1088/1361-6544/ab591f",
+        "relationship": "background",
+        "title": "Finite crystallization and Wulff shape emergence for ionic compounds in the square lattice",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Yi Yu"
+          }
+        ],
+        "identifier": "doi:10.5281/zenodo.24701225",
+        "location": "Zenodo preprint (deposited 2026-12-01; written proof, AI-reviewed, not formalized in Lean)",
+        "relationship": "background",
+        "title": "Linear multiplicity bounds and continuum families on plateaus in Erdos Problem 103",
+        "type": "preprint"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://palomar-registry.org/entry?id=PALOMAR-2026-11-30-000030&version=2",
+        "note": "Publicly live Paper 1 version 2 entry of Project 103 in the Palomar Registry (PALOMAR-2026-11-30-000030, version 2, commit 8b0e4191de94cb4ad8b6b7cb6fc815b373f0f878, 25 theorems across the 17 frozen Stratum 1 modules in Erdos103/, registered 2026-12-03T08:52:03Z; paired with Zenodo v1.2.0 archive doi:10.5281/zenodo.24679838 at tag v1.2.0 / commit 86b1e4d3). This flagship package imports those frozen Stratum 1 modules as internal library foundations and exports 16 strictly disjoint post-Paper-1 theorems (0 / 25 overlap).",
+        "relationship": "adapts"
+      },
+      {
+        "identifier": "https://palomar-registry.org/entry?id=PALOMAR-2026-11-30-000030&version=1",
+        "note": "Immutable earlier Paper 1 version 1 snapshot in the Palomar Registry (PALOMAR-2026-11-30-000030, version 1, commit 151464d8, exporting 4 theorems), superseded within Paper 1 by version 2 above.",
+        "relationship": "adapts"
+      },
+      {
+        "identifier": "doi:10.5281/zenodo.24679838",
+        "note": "Version-specific Zenodo archive of Paper 1 v1.2.0 (tag v1.2.0, commit 86b1e4d3, 25 theorems across Stratum 1 modules; Palomar Registry version 2 was registered at commit 8b0e4191de94cb4ad8b6b7cb6fc815b373f0f878).",
+        "relationship": "adapts"
+      },
+      {
+        "identifier": "doi:10.5281/zenodo.24768938",
+        "note": "Version-specific Zenodo archive of milestone paper2-v2.0.1 (Cycles 13-20, commit eefae75d, 54 theorems; updating paper2-v2.0.0 at doi:10.5281/zenodo.24742542). Six of its compared theorems (I.1, I.3, I.4, I.5, I.6, III.1) are carried into this consolidated flagship package (with I.3 repackaged existentially via Flagship.HullPoly).",
+        "relationship": "supersedes"
+      },
+      {
+        "identifier": "doi:10.5281/zenodo.24742542",
+        "note": "Version-specific Zenodo archive of earlier milestone paper2-v2.0.0 (Cycles 13-20, 54 theorems), updated first by paper2-v2.0.1 (doi:10.5281/zenodo.24768938) and consolidated here.",
+        "relationship": "supersedes"
+      },
+      {
+        "identifier": "doi:10.5281/zenodo.24767406",
+        "note": "Version-specific Zenodo archive of milestone paper3-v3.0.0 (Cycles 21-25, commit 67b30e84, 110 theorems). Six of its compared theorems (II.1, II.2, II.3, II.4, II.5, III.2) are carried into this consolidated flagship package alongside the 4 new Cycles 26-27 targets.",
+        "relationship": "supersedes"
+      },
+      {
+        "identifier": "google-deepmind/formal-conjectures",
+        "note": "Core problem definitions (Plane, IsSeparated', separatedSets, IsMinimiser, Congruent, h) match FormalConjectures/ErdosProblems/103.lean and FormalConjecturesForMathlib's Metric.IsSeparated' up to the Plane/R^2 abbreviation and Erdos103.IsSeparated' namespace, restated self-contained over canonical Mathlib in ChallengeFlagship.lean.",
+        "relationship": "adapts"
+      },
+      {
+        "identifier": "PALOMAR-2026-10-16-000010",
+        "note": "Naveen18888/Erdos-99-Partial (commit d2bab08b0fbd5537310ec2e859107bbc042dd64d) proves partial results on Erdős Problem #99 under h(n) < infinity; all 16 compared theorems here concern Erdős Problem #103 and are distinct.",
+        "relationship": "independent"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Mingyu Jeong (rathmango)"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-04T05:45:53Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "4edd8c6c26840049501177ee876baa45d4cb998b",
+    "report": {
+      "sha256": "b5f5f43d4986f3bf58d01926d8893b944b16a06cfe8589b2c14af7290841e3c5"
+    },
+    "reviewed_at": "2026-12-03T15:19:00Z",
+    "reviewer_models": [
+      "codex:gpt-6-sol"
+    ],
+    "warnings": [
+      "The stated basis for the agent review cannot be inspected at the submitted commit. Add the cited records to a new commit, or revise the metadata to describe the checks actually documented in the pinned repository."
+    ]
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "53fec838cf9a66c0a38879dd22974870832305a0",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "repository": "rathmango/erdos-103",
+    "repository_url": "https://github.com/rathmango/erdos-103",
+    "tree_url": "https://github.com/rathmango/erdos-103/tree/53fec838cf9a66c0a38879dd22974870832305a0"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "5a8ka2797q8p"
+  },
+  "title": "Second-order packing bounds, bulk hexagonal crystallinity, harmonic circularity, and tensegrity-symmetry obstructions for Erdős Problem #103",
+  "trust": {
+    "challenge_bytes": 20342,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Analysis.Convex.Hull",
+      "Mathlib.Analysis.Fourier.AddCircle",
+      "Mathlib.Analysis.InnerProductSpace.PiL2",
+      "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
+      "Mathlib.Data.ENat.Lattice",
+      "Mathlib.Data.Finset.Powerset",
+      "Mathlib.Data.Sym.Sym2",
+      "Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional",
+      "Mathlib.Logic.Relation",
+      "Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic",
+      "Mathlib.Order.Filter.AtTopBot.Defs",
+      "Mathlib.Order.Filter.Extr",
+      "Mathlib.Topology.MetricSpace.Bounded",
+      "Mathlib.Topology.MetricSpace.Isometry",
+      "Mathlib.Topology.MetricSpace.MetricSeparated"
+    ],
+    "challenge_lines": 299,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "630a49a397ebb8477e675833d50602ac7a4a03c72d9e3d12f6ac0c4e1bcc651a",
+    "evidence_path": "evidence/PALOMAR-2026-12-04-000005-v1/74f9acf66659215ebe970ba39f408734099ed736835eaa154c7a9286b8effb9f/",
+    "evidence_tree_sha256": "74f9acf66659215ebe970ba39f408734099ed736835eaa154c7a9286b8effb9f",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      }
+    ],
+    "mechanical_report_sha256": "f74a02e3cb7fb4b81f7b901d67ebe036a8a391d22c948674c4f837ecbc516d68",
+    "protected_config_sha256": "9a69f82d7538abed3406a46d95d4ad3bffc83da760c4c6a22e22fe5f01eda3f6",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 47124122107,
+    "solution_sha256": "992a6b64c392be6f76e75a71101983e0037766a11781b9232ce718404f31e842",
+    "tool_digests": {
+      "bwrap": "c993acc6ec24ae29703d51d0152d1465897f91a7b1f9fcc8d2ddca72ee10e413",
+      "con-ron": "4e5616d94374cae37324dad2594f6230c2bb2297240249fc78ff508f3bc5acef",
+      "lake": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2",
+      "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "verified_at": "2026-12-03T14:23:37Z",
+    "workflow_commit": "351a8fde2398f75215fc3e4ada37061d0ef4f151",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/47124122107"
+  },
+  "version": 1
+}
