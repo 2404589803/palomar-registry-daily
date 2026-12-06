@@ -1,0 +1,435 @@
+{
+  "abstract": "This is a partial Lean 4.35.0 formalization of the paper \"The Burns–Matveev (2021) Lorentzian 3-sphere problem has a negative answer\" (Dave Goel, Focused v1.05). The standalone Mathlib-only Palomar challenge (lean/RegistryChallenge.lean) compares 13 genuinely unconditional sharpness counterexample declarations proved from Lean's three standard axioms (propext, Classical.choice, Quot.sound) alone, with zero custom Lean axioms, zero sorry anywhere in lean/BurnsMatveev/ or lean/RegistrySolution.lean, and zero global sphere-assumption records: (1) Proposition 1.3 (6 declarations): the explicit C^inf one-sided flat bump, strictly increasing profile tau, direct 3D coordinate Sinjukov PDE verification on all pieces (avoiding Bolsinov-Matveev 2011 Thm. 4 gluing), smooth collar transition diffeomorphisms and metric / Benenti pullbacks, Hausdorff noncompact simply connected glued manifold SwitchingManifold (with open chart embeddings), chartwise C^inf non-proportional projectively equivalent Lorentzian metrics, exact three-chamber spectral decomposition {3} -> {2, 3} -> {2} with no global constant root, and vanishing of every compatible triple of smooth global common Killing fields (Myers-Steenrod Lie-group discreteness stays in the paper); (2) Proposition 1.4 (6 declarations): explicit SL(2, Z) matrices P and A = P^2 and determinant -1 reflection matrices B_0 and B_1 in GL(2, Z), free SolPi1 action, universal quotient covering map R x R^2 -> SolSemiBundle, compact Hausdorff quotient, infinite deck group, Hom(SolPi1, R) = 0, absence of a normal infinite cyclic subgroup in SolIndexTwoPi1, full orientation- and time-orientation-preserving metric invariance of C^inf Lorentzian solG and solGbar, non-affine projective equivalence, upstairs all-initial-data geodesic completeness for both metrics, and vanishing of every smooth SolIndexTwoPi1-invariant common Killing field (rational homology 3-sphere via Hurewicz/universal coefficients/Poincare duality, abstract quotient metric descent and asphericity, Myers-Steenrod Lie-group discreteness, and Scott 1983 non-Seifert deduction stay in the paper); and (3) Remark 7.1 (1 declaration): the compact Hausdorff index-two flat Sol torus bundle SolIndexTwoBundle with covering deck group SolIndexTwoPi1, absence of a normal Z subgroup, invariant non-proportional flat affine Lorentzian pair, and upstairs geodesic completeness (Scott 1983 non-Seifert interpretation stays in the paper). The repository also contains a companion 44-declaration library (BurnsMatveev.Paper.Statements and comparator/) that additionally includes Remark 7.2 coordinate calculations, 17 standalone Sections 2-6 algebraic/ODE/analytic/ergodic engines, a constant-pair consistency witness, and 11 conditional global logical deductions for Theorem 1.1, Corollary 1.2, and Sections 3-6; those remaining 31 declarations are intentionally excluded from RegistryChallenge.lean because the 11 global rigidity deductions assume both published inputs (PublishedInputsS3) and substantial intermediate geometric conclusions from the paper (S3SmoothLorentzianFoundation), while the standalone Sections 2-6 engines and Remark 7.2 coordinate checks omit their global geometric instantiations and quotient/completeness consequences.",
+  "authors": [
+    {
+      "name": "Dave Goel"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-06-000033-v1/e4ff776ef3dc780a192a729f513ed57656f29dfc1db25445e7d7cabf74ed9987/",
+    "artifact_tree_sha256": "e4ff776ef3dc780a192a729f513ed57656f29dfc1db25445e7d7cabf74ed9987",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-06T06:56:44Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.DG",
+      "math.GT"
+    ],
+    "msc2020": [
+      "53C50",
+      "53A20",
+      "53C22",
+      "53B30",
+      "57K30"
+    ]
+  },
+  "first_registered_on": "2026-12-06",
+  "formalization": {
+    "challenge_path": "lean/RegistryChallenge.lean",
+    "comparator_config_path": "lean/comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "lean/formalization.yaml",
+    "lakefile_path": "lean/lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "lean/RegistrySolution.lean",
+    "theorem_names": [
+      "BurnsMatveevRegistry.prop_1_3_flatBump_smooth",
+      "BurnsMatveevRegistry.prop_1_3_tau_properties",
+      "BurnsMatveevRegistry.prop_1_3_sinjukov_verified",
+      "BurnsMatveevRegistry.prop_1_3_collar_pullbacks",
+      "BurnsMatveevRegistry.prop_1_3_manifold_topology",
+      "BurnsMatveevRegistry.prop_1_3_noncompact_sharpness",
+      "BurnsMatveevRegistry.prop_1_4_sol_matrices",
+      "BurnsMatveevRegistry.prop_1_4_sol_topology_and_cohomology",
+      "BurnsMatveevRegistry.prop_1_4_sol_projective_nonaffine",
+      "BurnsMatveevRegistry.prop_1_4_sol_geodesic_complete",
+      "BurnsMatveevRegistry.prop_1_4_sol_discrete_symmetry",
+      "BurnsMatveevRegistry.prop_1_4_sol_sharp",
+      "BurnsMatveevRegistry.rem_7_1_flat_sol"
+    ]
+  },
+  "id": "PALOMAR-2026-12-06-000033",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-06T10:09:32Z",
+    "receipt_sha256": "2dc6508c1a75d0e5918024e6a3595721a0a7bbc0cb7a87eefd70eb9d9ae262f6",
+    "repositories": [
+      {
+        "commit": "9380734e9d044ed6839b02b41b4c47454692cf3a",
+        "fork_repository": "PalomarArchive/david44hello--paper_burns-matveev-2021-lorentzian-3-sphere--d98cd7e49fb5",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000033-v1/9380734e9d044ed6839b02b41b4c47454692cf3a",
+        "source_repository": "david44hello/paper_burns-matveev-2021-lorentzian-3-sphere"
+      },
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000033-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000033-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000033-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000033-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000033-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000033-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000033-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000033-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000033-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "name": "Dave Goel"
+          }
+        ],
+        "identifier": "10.5281/zenodo.24816938",
+        "location": "https://hexagonmath.org/2612.00415",
+        "relationship": "formalizes",
+        "title": "The Burns–Matveev (2021) Lorentzian 3-sphere problem has a negative answer",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Dave Goel"
+          }
+        ],
+        "identifier": "10.5281/zenodo.24816886",
+        "location": "https://hexagonmath.org/2612.00416",
+        "relationship": "background",
+        "title": "Expanded Version of \"The Burns–Matveev (2021) Lorentzian 3-sphere problem has a negative answer\"",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Keith Burns"
+          },
+          {
+            "name": "Vladimir S. Matveev"
+          }
+        ],
+        "identifier": "10.1017/etds.2019.73",
+        "location": "https://doi.org/10.1017/etds.2019.73",
+        "relationship": "other",
+        "title": "Open problems and questions about geodesics",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Alexey V. Bolsinov"
+          },
+          {
+            "name": "Vladimir S. Matveev"
+          }
+        ],
+        "identifier": "10.1090/S0002-9947-2011-05342-X",
+        "location": "https://doi.org/10.1090/S0002-9947-2011-05342-X",
+        "relationship": "other",
+        "title": "Splitting and gluing lemmas for geodesically equivalent pseudo-Riemannian metrics",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Alexey V. Bolsinov"
+          },
+          {
+            "name": "Vladimir S. Matveev"
+          }
+        ],
+        "identifier": "10.1090/S0002-9947-2014-06416-7",
+        "location": "https://doi.org/10.1090/S0002-9947-2014-06416-7",
+        "relationship": "other",
+        "title": "Local normal forms for geodesically equivalent pseudo-Riemannian metrics",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Vladimir S. Matveev"
+          },
+          {
+            "name": "Pierre Mounoud"
+          }
+        ],
+        "identifier": "10.1007/s10455-010-9211-7",
+        "location": "https://doi.org/10.1007/s10455-010-9211-7",
+        "relationship": "other",
+        "title": "Gallot–Tanno theorem for closed incomplete pseudo-Riemannian manifolds and applications",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Charles Frances"
+          }
+        ],
+        "identifier": "10.5802/ahl.37",
+        "location": "https://doi.org/10.5802/ahl.37",
+        "relationship": "other",
+        "title": "Lorentz dynamics on closed 3-manifolds",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Frank Raymond"
+          }
+        ],
+        "identifier": "10.1090/S0002-9947-1968-0219086-9",
+        "location": "https://doi.org/10.1090/S0002-9947-1968-0219086-9",
+        "relationship": "other",
+        "title": "Classification of the actions of the circle on 3-manifolds",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "John Morgan"
+          },
+          {
+            "name": "Gang Tian"
+          }
+        ],
+        "identifier": "978-0-8218-4328-4",
+        "location": "https://www.claymath.org/resource/ricci-flow-and-the-poincare-conjecture/",
+        "relationship": "other",
+        "title": "Ricci Flow and the Poincaré Conjecture",
+        "type": "book"
+      },
+      {
+        "authors": [
+          {
+            "name": "Peter Scott"
+          }
+        ],
+        "identifier": "10.1112/blms/15.5.401",
+        "location": "https://doi.org/10.1112/blms/15.5.401",
+        "relationship": "other",
+        "title": "The geometries of 3-manifolds",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Dave Goel"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-06T10:09:07Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "b7307cb279997bb4d79a10d753cac0410994465a",
+    "report": {
+      "sha256": "62f3ebdc0d0f92814585b353adbcd10c1f47dc6003c03385509a82418a9efa7c"
+    },
+    "reviewed_at": "2026-12-06T07:11:06Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "9380734e9d044ed6839b02b41b4c47454692cf3a",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "project_path": "lean",
+    "repository": "david44hello/paper_burns-matveev-2021-lorentzian-3-sphere",
+    "repository_url": "https://github.com/david44hello/paper_burns-matveev-2021-lorentzian-3-sphere",
+    "tree_url": "https://github.com/david44hello/paper_burns-matveev-2021-lorentzian-3-sphere/tree/9380734e9d044ed6839b02b41b4c47454692cf3a/lean"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "5r9n97au15dx"
+  },
+  "title": "Switching and Sol Sharpness Examples for the Burns–Matveev (2021) Lorentzian 3-Sphere Problem",
+  "trust": {
+    "challenge_bytes": 34531,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Algebra.Group.Subgroup.Defs",
+      "Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected",
+      "Mathlib.Analysis.Calculus.ContDiff.Defs",
+      "Mathlib.Analysis.Calculus.Deriv.Basic",
+      "Mathlib.Analysis.Calculus.FDeriv.Basic",
+      "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+      "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+      "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+      "Mathlib.Analysis.SpecialFunctions.SmoothTransition",
+      "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
+      "Mathlib.Data.Matrix.Basic",
+      "Mathlib.GroupTheory.GroupAction.Basic",
+      "Mathlib.LinearAlgebra.Matrix.Determinant.Basic",
+      "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+      "Mathlib.LinearAlgebra.Matrix.Symmetric",
+      "Mathlib.LinearAlgebra.Matrix.Trace",
+      "Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic",
+      "Mathlib.Topology.Covering.Quotient"
+    ],
+    "challenge_lines": 671,
+    "level": "high",
+    "reasons": [
+      "Challenge exceeds the preferred audit surface"
+    ]
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "b9986cd9f86eab23a125e04f06b8f0d6e689c3b7effe2216410c994eb9931cba",
+    "evidence_path": "evidence/PALOMAR-2026-12-06-000033-v1/ea290a20053c32b579e62532e42f7a0868e7e49164e9c116b45cdc77915d5b14/",
+    "evidence_tree_sha256": "ea290a20053c32b579e62532e42f7a0868e7e49164e9c116b45cdc77915d5b14",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "7392654901c4a7019ba6d56f5d0402d74160af19d8ec0eefe870dbfce6399d65",
+    "protected_config_sha256": "97f6cb79f873614dd11fc3fb2c7d67806fdf3c6bbc811ccb1aeb1829840fa672",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 47615752838,
+    "solution_sha256": "a30d23a5a098b09d010bff702a499fd04b817d436f6aeb5fbe7c523e8feb94ca",
+    "tool_digests": {
+      "bwrap": "541960973b9ed30afc887741b8d939d39007c9ca7510969b1ef5ae08b2f2640d",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-06T06:05:58Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/47615752838"
+  },
+  "version": 1
+}

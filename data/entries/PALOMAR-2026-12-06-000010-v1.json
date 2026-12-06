@@ -1,0 +1,369 @@
+{
+  "abstract": "Standalone Lean 4.35.0 formalization over Mathlib answering Open Problem 3.5 of Alexander E. Black (Mathematical Programming, 2026; doi:10.1007/s10107-026-02325-5; arXiv:2403.04886v2) in the negative for every geometric realization of every combinatorial d-cube. Black asked whether for each dimension d there exists a d-dimensional combinatorial cube C_d for which every shadow path between a fixed pair of vertices has length exponential in d. Directly over Mathlib's convexHull, affineSpan, IsExposed, extremePoints, segment, and SimpleGraph.dist, we prove five Palomar Comparator-checked headline theorems in Challenge.lean: (1) Fixed-objective shortest shadow path (shortestShadowPaths): for every dimension d, every geometric realization P of a combinatorial d-cube, every starting vertex u, and every target linear objective c (including degenerate targets whose maximizing face F has positive dimension), there exists an auxiliary linear objective w uniquely maximized on P.body at P.point u whose shadow pencil w + t * c (t >= 0) traces a non-degenerate edge path to the unique vertex v in F nearest to u in the exposed-edge graph P.graph, making exactly P.graph.dist u v <= d pivots; (2) Simultaneous endpoint catalogs (endpointCatalog): for every prescribed coordinate ordering order : Fin d ≃ Fin d, there exist two vertex-indexed catalogs w, c : Vertex d -> Objective d such that each w u uniquely exposes u, each c v uniquely exposes v, and for every ordered pair (u, v) simultaneously, the pencil w u + t * c v traces the exact geodesic flipping the differing coordinates of u and v in the prescribed order; and (3)-(5) three geometric bridge theorems proving that the nonempty Mathlib exposed faces of P.body are precisely the convex hulls of the combinatorial coordinate faces box s u (exposed_iff_box_hull), the Mathlib extreme points of P.body are precisely Set.range P.point (extremePoints_body), and every edge of P.graph is exposed as the full geometric line segment segment ℝ (P.point u) (P.point v) (exposed_edge_segment). Whereas Blanchard, De Loera, and Louveaux (2021) established monotone diameter d on combinatorial cubes for ordinary monotone paths and Black (2026) and Black and Xue (2026) constructed general simple polytopes with exponentially long shortest shadow or coherent monotone paths, these theorems show that single-pencil shadow geodesics of length at most d exist on every realization of every combinatorial cube without lattice or parallelism assumptions. Every proof is checked by the Lean 4.35.0 kernel with zero sorry outside Challenge.lean, zero native_decide, and only the three standard Lean axioms (propext, Classical.choice, Quot.sound).",
+  "authors": [
+    {
+      "name": "Toru Tanaka"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-06-000010-v1/d1b9ae9e6e0b91f753c045c2afd1665e22eb337c264763de6229525688e41b08/",
+    "artifact_tree_sha256": "d1b9ae9e6e0b91f753c045c2afd1665e22eb337c264763de6229525688e41b08",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-06T02:29:35Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO",
+      "math.OC"
+    ],
+    "msc2020": [
+      "52B05",
+      "52B12",
+      "90C05",
+      "90C49"
+    ]
+  },
+  "first_registered_on": "2026-12-06",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "ShortestShadowPathsOnCubes.shortestShadowPaths",
+      "ShortestShadowPathsOnCubes.endpointCatalog",
+      "ShortestShadowPathsOnCubes.exposed_iff_box_hull",
+      "ShortestShadowPathsOnCubes.extremePoints_body",
+      "ShortestShadowPathsOnCubes.exposed_edge_segment"
+    ]
+  },
+  "id": "PALOMAR-2026-12-06-000010",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-06T03:07:54Z",
+    "receipt_sha256": "c91d2b6dccfd2922d013bbd626e4a4bbe272ebe77cdcdd3acf3f4aa625fdc4da",
+    "repositories": [
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000010-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000010-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000010-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000010-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000010-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000010-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000010-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000010-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000010-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "1199175582155bf4e9c738dc3480a2a7393ef4bb",
+        "fork_repository": "PalomarArchive/truth-mines--shortest-shadow-paths-on-cubes--5903f03c5d70",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000010-v1/1199175582155bf4e9c738dc3480a2a7393ef4bb",
+        "source_repository": "truth-mines/shortest-shadow-paths-on-cubes"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "name": "Toru Tanaka"
+          }
+        ],
+        "relationship": "other",
+        "title": "Shortest Shadow Paths and Simultaneous Endpoint Catalogs on All Combinatorial Cubes",
+        "type": "original-proof"
+      },
+      {
+        "authors": [
+          {
+            "name": "Alexander E. Black"
+          }
+        ],
+        "identifier": "doi:10.1007/s10107-026-02325-5",
+        "relationship": "other",
+        "title": "Exponential Lower Bounds for Many Pivot Rules for the Simplex Method",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Saul Gass"
+          },
+          {
+            "name": "Thomas Saaty"
+          }
+        ],
+        "identifier": "doi:10.1002/nav.3800020106",
+        "relationship": "other",
+        "title": "The computational algorithm for the parametric objective function",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Moïse Blanchard"
+          },
+          {
+            "name": "Jesús A. De Loera"
+          },
+          {
+            "name": "Quentin Louveaux"
+          }
+        ],
+        "identifier": "doi:10.1137/20m1315646",
+        "relationship": "other",
+        "title": "On the Length of Monotone Paths in Polyhedra",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Alexander E. Black"
+          }
+        ],
+        "identifier": "doi:10.48550/arXiv.2204.09129",
+        "relationship": "other",
+        "title": "Small Shadows of Lattice Polytopes",
+        "type": "preprint"
+      },
+      {
+        "authors": [
+          {
+            "name": "Alexander E. Black"
+          },
+          {
+            "name": "Raphael Steiner"
+          }
+        ],
+        "identifier": "doi:10.48550/arXiv.2603.05482",
+        "relationship": "other",
+        "title": "Finding Short Paths on Simple Polytopes",
+        "type": "preprint"
+      },
+      {
+        "authors": [
+          {
+            "name": "Alexander E. Black"
+          },
+          {
+            "name": "Lei Xue"
+          }
+        ],
+        "identifier": "doi:10.48550/arXiv.2607.11628",
+        "relationship": "other",
+        "title": "Any Proof of Polynomial Hirsch Must be Completely Incoherent",
+        "type": "preprint"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Toru Tanaka"
+      }
+    ],
+    "result_origin": "original"
+  },
+  "registered_at": "2026-12-06T03:07:30Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "b7307cb279997bb4d79a10d753cac0410994465a",
+    "report": {
+      "sha256": "a8d12f7d8bf15848ea61e790d8618e8b5bed2a919b8f2fa96868f6e9ddd05421"
+    },
+    "reviewed_at": "2026-12-06T02:56:32Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "1199175582155bf4e9c738dc3480a2a7393ef4bb",
+    "license": {
+      "declared_identifier": "MIT",
+      "detected_identifier": "MIT",
+      "path": "LICENSE",
+      "sha256": "fb33acb3d563cbe4ceaff79b78f7ee45f184a3ca64fcd52c2f9ec61e6c310169"
+    },
+    "repository": "truth-mines/shortest-shadow-paths-on-cubes",
+    "repository_url": "https://github.com/truth-mines/shortest-shadow-paths-on-cubes",
+    "tree_url": "https://github.com/truth-mines/shortest-shadow-paths-on-cubes/tree/1199175582155bf4e9c738dc3480a2a7393ef4bb"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "08kj9i7qz759"
+  },
+  "title": "Shortest Shadow Paths and Simultaneous Endpoint Catalogs on Combinatorial Cubes",
+  "trust": {
+    "challenge_bytes": 9387,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Analysis.Convex.Exposed",
+      "Mathlib.Analysis.Convex.Hull",
+      "Mathlib.Basic.Real.Basic",
+      "Mathlib.Combinatorics.SimpleGraph.Metric",
+      "Mathlib.Data.Finset.Card",
+      "Mathlib.Data.Fintype.Pi",
+      "Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic",
+      "Mathlib.Topology.Algebra.Module.FiniteDimension"
+    ],
+    "challenge_lines": 176,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "76fbc3263eef496d8f21fde137a039eb1b527d117a61b0060250af1945be6541",
+    "evidence_path": "evidence/PALOMAR-2026-12-06-000010-v1/d1cd0c0c2d63007846426387ebb65c9d69309517147cee4ec4b99b6653e58eba/",
+    "evidence_tree_sha256": "d1cd0c0c2d63007846426387ebb65c9d69309517147cee4ec4b99b6653e58eba",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "269393a2437feef293ab0ceacaa4e643da764aed9034c9f41bbfc31584e69946",
+    "protected_config_sha256": "cec3de3722cdf86d6b4ec27121f68a417f2085fab281fad9e477564696ed4e63",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 47597283636,
+    "solution_sha256": "df059dcbb71678354effd3c9e9ea21e4d0260de28aa7621a66d4412e63e0379b",
+    "tool_digests": {
+      "bwrap": "5664db7e80a58e1872236f63d06f7df115b18723bf2769ea2e0afdd09473b0b6",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-06T02:18:45Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/47597283636"
+  },
+  "version": 1
+}
