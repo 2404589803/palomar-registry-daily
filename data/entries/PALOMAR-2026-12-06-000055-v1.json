@@ -1,0 +1,452 @@
+{
+  "abstract": "A formalization of S. Mirarab, R. Reaz, Md. S. Bayzid, T. Zimmermann, M. S. Swenson and T. Warnow, \"ASTRAL: genome-scale coalescent-based species tree estimation\", Bioinformatics 30(17) (2014) i541-i548, with its Supplementary Material. ASTRAL estimates a species tree from gene trees by finding the binary tree, with bipartitions from a given set X, that shares the most quartet trees with the gene trees (Maximum Quartet Support Species Tree, MQSST), with a dynamic program over clusters.\n\nProved: the dynamic program solves MQSST (Theorem 1), with explicit bounds on the number of operations of its three steps, O(n^2 x^2 k) and O(n^4 k^3) in default mode; ASTRAL is statistically consistent under the multispecies coalescent, run exactly and in default mode (Theorem 2); and the supplement's Lemma 1 (each quartet tree of a tree maps to exactly two of its nodes), the count of the quartet trees at a node, what the recursion computes, the final score, the formula for the weights of tripartitions from the gene trees, and the remarks on the median tree. MQSST is read over binary trees, as the paper's algorithm does: over all trees Theorem 1 fails, and a counterexample is proved. The cited results that the proofs use are proved, from the formalization of Allman, Degnan and Rhodes 2011. The NP-hardness of MQSST, which the paper cites, is proved for its decision version with all bipartitions, with polynomial time on multi-tape Turing machines: by the polynomial-time reduction of Lafond and Scornavacca 2019 from Cyclic Ordering, which Galil and Megiddo 1977 proved NP-complete (formalized in the package lean4-complexity, on the CSLib frontier library).",
+  "authors": [
+    {
+      "name": "The-Anh Vu-Le"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-06-000055-v1/0aab152d1d755e646f6b68bb3195278f55ce4c9b10eb5135600f7d1ae97ed66d/",
+    "artifact_tree_sha256": "0aab152d1d755e646f6b68bb3195278f55ce4c9b10eb5135600f7d1ae97ed66d",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-06T15:26:56Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "c0fce8ca212d6a33d010c3be09bec07dfa3b9ed4"
+  },
+  "classification": {
+    "arxiv": [
+      "q-bio.PE",
+      "cs.DS",
+      "math.PR"
+    ],
+    "msc2020": [
+      "92D15",
+      "68W40",
+      "05C05",
+      "60J90",
+      "62F12"
+    ]
+  },
+  "first_registered_on": "2026-12-06",
+  "formalization": {
+    "challenge_path": "palomar/Astral/Challenge.lean",
+    "comparator_config_path": "palomar/Astral/comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "palomar/Astral/formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.37.0-rc1",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8"
+      },
+      {
+        "name": "Complexity",
+        "repository": "vltanh/lean4-complexity",
+        "revision": "4df0fac3d9cc910dd1a3b5ac6b7b48bcd0e9e375"
+      },
+      {
+        "name": "Allman2011",
+        "repository": "formal-phylogenetics/lean4-allman2011",
+        "revision": "d4ada2c6cbbb5b8629eb9740dc5d5a9984a06a78"
+      },
+      {
+        "name": "PhyloSpeciesTree",
+        "repository": "formal-phylogenetics/lean4-phylo-species-tree",
+        "revision": "c32a1e4224166fe645dc0f034291169ad5df224b"
+      },
+      {
+        "name": "Phylogenetics",
+        "repository": "formal-phylogenetics/lean4-phylogenetics",
+        "revision": "3fcabfd7d191990dda268b0b3968d945b65eb59a"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "0d8633efc105d6b15b59a8103614ae0291ee8827"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "146200e1ecbf7397e361475b5c0905adc5fe0670"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "cf947504529b8e2ee114e852133d13e4ac923e9b"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "197b8bdfd8bbfea6dff6ac04170a710b231c3aaa"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "637fdbb8689a3387a82568b07355231f892144d7"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ad0c9f87cfe7b41b93446472004724a1646a22f4"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "87486d547af639cb39c01f0d2f8025aa47d7dde1"
+      },
+      {
+        "name": "cslib-frontier",
+        "repository": "cslib-community/cslib-frontier",
+        "revision": "2a214a6b5c78e50ffe3a27f1f8cf0b8bada34a16"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c830de39b67d5d447d854a4e390fff9bb0a9c897"
+      },
+      {
+        "name": "cslib",
+        "repository": "leanprover/cslib",
+        "revision": "5d861be63267a0680e6123f6a0e90a56b4c9fc22"
+      }
+    ],
+    "solution_path": "palomar/Astral/Solution.lean",
+    "theorem_names": [
+      "AstralChallenge.theorem1",
+      "AstralChallenge.theorem1_time",
+      "AstralChallenge.theorem1_default",
+      "AstralChallenge.theorem2_exact",
+      "AstralChallenge.theorem2_default",
+      "AstralChallenge.exists_isMSCSample",
+      "AstralChallenge.rootedDist_three",
+      "AstralChallenge.returns_of_forall_eq"
+    ]
+  },
+  "id": "PALOMAR-2026-12-06-000055",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-06T15:55:59Z",
+    "receipt_sha256": "5f0d6f0791ab52fe362107ba69ef53f9e007e7905ea964087fcf101380b3ebee",
+    "repositories": [
+      {
+        "commit": "2a214a6b5c78e50ffe3a27f1f8cf0b8bada34a16",
+        "fork_repository": "PalomarArchive/cslib-community--cslib-frontier--c6e012158247",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000055-v1/2a214a6b5c78e50ffe3a27f1f8cf0b8bada34a16",
+        "source_repository": "cslib-community/cslib-frontier"
+      },
+      {
+        "commit": "d4ada2c6cbbb5b8629eb9740dc5d5a9984a06a78",
+        "fork_repository": "PalomarArchive/formal-phylogenetics--lean4-allman2011--0e1766fe6ee2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000055-v1/d4ada2c6cbbb5b8629eb9740dc5d5a9984a06a78",
+        "source_repository": "formal-phylogenetics/lean4-allman2011"
+      },
+      {
+        "commit": "c11115348625d6d5ef6ddac4ccaf24526cc93424",
+        "fork_repository": "PalomarArchive/formal-phylogenetics--lean4-astral--795812d6ceb5",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000055-v1/c11115348625d6d5ef6ddac4ccaf24526cc93424",
+        "source_repository": "formal-phylogenetics/lean4-astral"
+      },
+      {
+        "commit": "c32a1e4224166fe645dc0f034291169ad5df224b",
+        "fork_repository": "PalomarArchive/formal-phylogenetics--lean4-phylo-species-tree--b247ade457fd",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000055-v1/c32a1e4224166fe645dc0f034291169ad5df224b",
+        "source_repository": "formal-phylogenetics/lean4-phylo-species-tree"
+      },
+      {
+        "commit": "3fcabfd7d191990dda268b0b3968d945b65eb59a",
+        "fork_repository": "PalomarArchive/formal-phylogenetics--lean4-phylogenetics--d1d3997a448f",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000055-v1/3fcabfd7d191990dda268b0b3968d945b65eb59a",
+        "source_repository": "formal-phylogenetics/lean4-phylogenetics"
+      },
+      {
+        "commit": "637fdbb8689a3387a82568b07355231f892144d7",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000055-v1/637fdbb8689a3387a82568b07355231f892144d7",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "87486d547af639cb39c01f0d2f8025aa47d7dde1",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000055-v1/87486d547af639cb39c01f0d2f8025aa47d7dde1",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "cf947504529b8e2ee114e852133d13e4ac923e9b",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000055-v1/cf947504529b8e2ee114e852133d13e4ac923e9b",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "146200e1ecbf7397e361475b5c0905adc5fe0670",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000055-v1/146200e1ecbf7397e361475b5c0905adc5fe0670",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000055-v1/31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "0d8633efc105d6b15b59a8103614ae0291ee8827",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000055-v1/0d8633efc105d6b15b59a8103614ae0291ee8827",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "197b8bdfd8bbfea6dff6ac04170a710b231c3aaa",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000055-v1/197b8bdfd8bbfea6dff6ac04170a710b231c3aaa",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "ad0c9f87cfe7b41b93446472004724a1646a22f4",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000055-v1/ad0c9f87cfe7b41b93446472004724a1646a22f4",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "5d861be63267a0680e6123f6a0e90a56b4c9fc22",
+        "fork_repository": "PalomarArchive/leanprover--cslib--ce4da95284c3",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000055-v1/5d861be63267a0680e6123f6a0e90a56b4c9fc22",
+        "source_repository": "leanprover/cslib"
+      },
+      {
+        "commit": "c830de39b67d5d447d854a4e390fff9bb0a9c897",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000055-v1/c830de39b67d5d447d854a4e390fff9bb0a9c897",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "4df0fac3d9cc910dd1a3b5ac6b7b48bcd0e9e375",
+        "fork_repository": "PalomarArchive/vltanh--lean4-complexity--cd07cadfb665",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000055-v1/4df0fac3d9cc910dd1a3b5ac6b7b48bcd0e9e375",
+        "source_repository": "vltanh/lean4-complexity"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "S. Mirarab"
+          },
+          {
+            "name": "R. Reaz"
+          },
+          {
+            "name": "Md. S. Bayzid"
+          },
+          {
+            "name": "T. Zimmermann"
+          },
+          {
+            "name": "M. S. Swenson"
+          },
+          {
+            "name": "T. Warnow"
+          }
+        ],
+        "identifier": "doi:10.1093/bioinformatics/btu462",
+        "location": "Bioinformatics 30(17) (2014) i541-i548, https://doi.org/10.1093/bioinformatics/btu462",
+        "relationship": "formalizes",
+        "title": "ASTRAL: genome-scale coalescent-based species tree estimation",
+        "type": "article"
+      },
+      {
+        "authors": [
+          {
+            "name": "James H. Degnan"
+          }
+        ],
+        "location": "Systematic Biology 62 (2013) 574-590, https://doi.org/10.1093/sysbio/syt023",
+        "relationship": "background",
+        "title": "Anomalous unrooted gene trees",
+        "type": "article"
+      },
+      {
+        "authors": [
+          {
+            "name": "Elizabeth S. Allman"
+          },
+          {
+            "name": "James H. Degnan"
+          },
+          {
+            "name": "John A. Rhodes"
+          }
+        ],
+        "location": "J. Math. Biol. 62 (2011) 833-862, https://doi.org/10.1007/s00285-010-0355-7",
+        "relationship": "background",
+        "title": "Identifying the rooted species tree from the distribution of unrooted gene trees under the coalescent",
+        "type": "article"
+      },
+      {
+        "authors": [
+          {
+            "name": "Manuel Lafond"
+          },
+          {
+            "name": "Celine Scornavacca"
+          }
+        ],
+        "location": "Theoretical Computer Science 769 (2019) 1-17, https://doi.org/10.1016/j.tcs.2018.10.005",
+        "relationship": "background",
+        "title": "On the Weighted Quartet Consensus problem",
+        "type": "article"
+      },
+      {
+        "authors": [
+          {
+            "name": "Zvi Galil"
+          },
+          {
+            "name": "Nimrod Megiddo"
+          }
+        ],
+        "location": "Theoretical Computer Science 5 (1977) 179-182, https://doi.org/10.1016/0304-3975(77)90005-6",
+        "relationship": "background",
+        "title": "Cyclic ordering is NP-complete",
+        "type": "article"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/formal-phylogenetics/lean4-phylogenetics",
+        "note": "Its module Phylogenetics.Tree.AstralDP defines the recursion and backtracking of ASTRAL and proves the optimality part of Theorem 1 by an argument on rooted trees; this formalization uses its definitions and proves Theorem 1 by the paper's argument.",
+        "relationship": "other"
+      },
+      {
+        "identifier": "https://github.com/formal-phylogenetics/lean4-allman2011",
+        "note": "The formalization of Allman, Degnan and Rhodes 2011, which proves the cited results used here.",
+        "relationship": "other"
+      },
+      {
+        "identifier": "https://github.com/vltanh/lean4-complexity",
+        "note": "The NP-completeness of Cyclic Ordering (Galil and Megiddo 1977), from which the NP-hardness of MQSST follows by Lafond and Scornavacca's reduction.",
+        "relationship": "other"
+      },
+      {
+        "identifier": "https://github.com/cslib-community/cslib-frontier",
+        "note": "Through lean4-complexity: polynomial-time computation on multi-tape Turing machines, NP, polynomial-time reductions and the NP-completeness of 3-SAT; the polynomial-time combinators certify Lafond and Scornavacca's construction.",
+        "relationship": "other"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "The-Anh Vu-Le"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-06T15:55:32Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "b7307cb279997bb4d79a10d753cac0410994465a",
+    "report": {
+      "sha256": "b43dfc36a63bd800f38c2edfec2fa8027370b4b4e626e3013680c632a6915300"
+    },
+    "reviewed_at": "2026-12-06T15:48:19Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": [
+      "The structured source record labels Lafond and Scornavacca’s paper as background, although the project’s NP-hardness theorem uses a formal adaptation of their reduction from Cyclic Ordering. Set this source’s relationship to `adapts` and retain the note explaining the changes to the construction and converse proof.",
+      "The README and metadata describe the selected three-taxon theorem as giving the known rooted gene-tree probabilities. The declaration gives the probability of the matching rooted gene tree for the specified resolved species topology. The two discordant probabilities are outside its conclusion. Revise both descriptions to identify the matching-topology probability."
+    ]
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "c11115348625d6d5ef6ddac4ccaf24526cc93424",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+    },
+    "repository": "formal-phylogenetics/lean4-astral",
+    "repository_url": "https://github.com/formal-phylogenetics/lean4-astral",
+    "tree_url": "https://github.com/formal-phylogenetics/lean4-astral/tree/c11115348625d6d5ef6ddac4ccaf24526cc93424"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "5r3zl2z3rems"
+  },
+  "title": "ASTRAL: genome-scale coalescent-based species tree estimation",
+  "trust": {
+    "challenge_bytes": 23571,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib"
+    ],
+    "challenge_lines": 437,
+    "level": "high",
+    "reasons": [
+      "Challenge exceeds the preferred audit surface"
+    ]
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "f5e294a922e282e4d7e6dd06732c7846e4c95854ab22d50aea62eb2007aa4f60",
+    "evidence_path": "evidence/PALOMAR-2026-12-06-000055-v1/4e15442a09d07554f696f0c86e1c74504dea6292b5704dbf03a0d95de68b3dc3/",
+    "evidence_tree_sha256": "4e15442a09d07554f696f0c86e1c74504dea6292b5704dbf03a0d95de68b3dc3",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.37.0-rc1/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "cd32ef051b77c2ece4a2b829e63d51b5a1613138163e48c86c5def1fc34203d8",
+    "protected_config_sha256": "15f798ce3d6749d303fe4f81719133d73cf929d9df797ac67171c5a0da39e40d",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 47663132679,
+    "solution_sha256": "a66e350df63084395b7d003cea1a9115dd264ae28367355a4924219c7d0b63ef",
+    "tool_digests": {
+      "bwrap": "17e2320d886b951bef5ad0c31f5fa3bbf2d4691e852eb049233ab5a4946fa4e2",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "2242a9c340f63af2aab8b8475030e2fcffaa3f24a46ce6851747a797e9e6b429",
+      "lean": "d42bdbe506509e88ecadfef183c0df6f55ddb4dd0c7a9933cb224000c0688490",
+      "leanchecker": "437c52be453b0bd769f2c9f852f4a8f1668888a8e7c50b063722e534c5993dd0",
+      "leanexport": "4f5226680a15811444273975284fcb78cf7f8e6af7afa6312ab41a5b945b8542",
+      "nanoda_bin": "5c34d6124b19dfd23c7d0377b520893cf8adec5c23fa0c809dde9e38eb201ffe"
+    },
+    "toolchain_commit": "0b77e12952ad39077d80d8bd6b66d601f225c321",
+    "verified_at": "2026-12-06T14:55:50Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/47663132679"
+  },
+  "version": 1
+}

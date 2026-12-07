@@ -1,0 +1,542 @@
+{
+  "abstract": "Lean 4.35.0 formalization of \"Solution of Rukolaine's (1986) Cyclic Induction Problem\" (Kourovka Notebook Problem 10.50, Focused v1.05). The standalone Mathlib-only Palomar challenge (lean/RegistryChallenge.lean) compares 25 completely unconditional, CFSG-free declarations proved from Lean's three standard axioms (propext, Classical.choice, Quot.sound) alone with zero custom Lean axioms, zero external literature hypotheses, and zero sorry anywhere in lean/Rukolaine/ or lean/RegistrySolution.lean: Theorem 1.1 (local-to-global recognition of Rukolaine's property R via the local centralizer condition F, the double-coset Gram matrix rank criterion rk_{F_p}(M_p(G)) = k_p(G), and the Sylow-fusion lattice criterion K_p(G) mod p <= F_p*1_P + I_p(P)), Theorem 1.2 (complete classification of all finite solvable Rukolaine groups, where property R is equivalent to the conjunction of global Condition F and Table 2 Sylow-normalizer membership at every prime dividing |G|, and equivalently to the five-base recursive semidirect product construction from {1, S_4, GL_2(3), 2^-.S_4, AGL_2(3)} admitting only actions that pass the specified Table 2, fixed-subgroup, and stabilizer tests), Theorem 3.6 (GL_2(p)-conjugacy classification of solvable subgroups H <= GL_2(p) of order prime to p whose odd Heisenberg semidirect product Heis_3(p) \\rtimes H has property R), Propositions 3.1 and 3.3-3.5, Lemmas 2.1-2.7, 3.2, 4.1(2) (thinness from Condition F), and 5.1(3), and Section 1 foundational claims. The same repository also contains the full 43-declaration library (Rukolaine.Paper.Statements and comparator/), which additionally proves 4 further unconditional declarations (Proposition 4.4 for PSL_2(q) <= G <= PGammaL_2(q), Remark 1.4 S_n/A_n thresholds and six classical isomorphisms, and PGL_2(27) vs PSL_2(27)) and 14 conditional nonsolvable classification declarations (including Theorem 1.3 and Theorem 5.8) given six explicit named Prop inputs in Rukolaine/Defs/ExternalHypotheses.lean (grounded in Feit-Thompson, Aschbacher, Hering, Dickson, Bloom, and ATLAS/cohomology/character-table results, with four incorporating documented paper-derived module, scalar-twist, or extension reductions); those remaining 18 declarations are excluded from RegistryChallenge.lean so the Palomar challenge remains a 100%-unconditional Mathlib-only file within the 1,000-line limit.",
+  "authors": [
+    {
+      "name": "Dave Goel"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-06-000046-v1/df0f886874454472d8a62bcdc5323bad4a980accecd20f501e0f13c5bc80368f/",
+    "artifact_tree_sha256": "df0f886874454472d8a62bcdc5323bad4a980accecd20f501e0f13c5bc80368f",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-06T12:39:44Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.GR",
+      "math.RT"
+    ],
+    "msc2020": [
+      "20C15",
+      "20D10",
+      "20D05",
+      "20D20"
+    ]
+  },
+  "first_registered_on": "2026-12-06",
+  "formalization": {
+    "challenge_path": "lean/RegistryChallenge.lean",
+    "comparator_config_path": "lean/comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "lean/formalization.yaml",
+    "lakefile_path": "lean/lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "lean/RegistrySolution.lean",
+    "theorem_names": [
+      "RukolaineRegistry.cyclicIndSubgroup_ideal",
+      "RukolaineRegistry.example_S3_hasPropertyR",
+      "RukolaineRegistry.example_C2sq_hasPropertyR",
+      "RukolaineRegistry.hasConditionF_tfae",
+      "RukolaineRegistry.thm_1_1_step1",
+      "RukolaineRegistry.thm_1_1_local",
+      "RukolaineRegistry.thm_1_2_solvable",
+      "RukolaineRegistry.lem_2_1_basics",
+      "RukolaineRegistry.lem_2_2_brauer",
+      "RukolaineRegistry.lem_2_3_centralizer",
+      "RukolaineRegistry.lem_2_4_inertia",
+      "RukolaineRegistry.lem_2_4_normal_pgroup_cor",
+      "RukolaineRegistry.lem_2_5_poly_nonvanishing",
+      "RukolaineRegistry.lem_2_5_small_support",
+      "RukolaineRegistry.lem_2_6_abelian",
+      "RukolaineRegistry.lem_2_7_nilp_heis",
+      "RukolaineRegistry.prop_3_1_normal_sylow",
+      "RukolaineRegistry.lem_3_2_prime_field",
+      "RukolaineRegistry.lem_3_2_coprime_reduction",
+      "RukolaineRegistry.prop_3_3_p_ge_5",
+      "RukolaineRegistry.prop_3_4_p_eq_3",
+      "RukolaineRegistry.prop_3_5_p_eq_2",
+      "RukolaineRegistry.thm_3_6_heisenberg",
+      "RukolaineRegistry.lem_4_1_thin_part2",
+      "RukolaineRegistry.lem_5_1_rad_basics_3"
+    ]
+  },
+  "id": "PALOMAR-2026-12-06-000046",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-06T13:39:54Z",
+    "receipt_sha256": "f51a1f462c15ec01289f3aa8df2d118f6ae452b26330b2fe870070d0d42802f2",
+    "repositories": [
+      {
+        "commit": "07e164d27c6bc7fe505c33fd2eee525111857f5e",
+        "fork_repository": "PalomarArchive/david44hello--paper_rukolaine-1986-cyclic-induction--e56dac2f3b41",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000046-v1/07e164d27c6bc7fe505c33fd2eee525111857f5e",
+        "source_repository": "david44hello/paper_rukolaine-1986-cyclic-induction"
+      },
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000046-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000046-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000046-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000046-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000046-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000046-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000046-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000046-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000046-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "name": "Dave Goel"
+          }
+        ],
+        "identifier": "10.5281/zenodo.24781797",
+        "location": "https://hexagonmath.org/2612.00322",
+        "relationship": "formalizes",
+        "title": "Solution of Rukolaine's (1986) Cyclic Induction Problem",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Dave Goel"
+          }
+        ],
+        "identifier": "10.5281/zenodo.24781790",
+        "location": "https://hexagonmath.org/2612.00323",
+        "relationship": "background",
+        "title": "Expanded Version of \"Solution of Rukolaine's (1986) Cyclic Induction Problem\"",
+        "type": "paper"
+      },
+      {
+        "authors": [],
+        "contributors": [
+          {
+            "name": "Evgeny I. Khukhro",
+            "role": "editor"
+          },
+          {
+            "name": "Viktor D. Mazurov",
+            "role": "editor"
+          },
+          {
+            "name": "A. V. Rukolaine",
+            "role": "problem-proposer"
+          }
+        ],
+        "identifier": "arXiv:1401.0300",
+        "location": "https://arxiv.org/abs/1401.0300",
+        "relationship": "other",
+        "title": "Unsolved Problems in Group Theory. The Kourovka Notebook, No. 21",
+        "type": "book"
+      },
+      {
+        "authors": [
+          {
+            "name": "Walter Feit"
+          },
+          {
+            "name": "John G. Thompson"
+          }
+        ],
+        "identifier": "10.2140/pjm.1963.13.775",
+        "location": "https://doi.org/10.2140/pjm.1963.13.775",
+        "relationship": "other",
+        "title": "Solvability of groups of odd order",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Michael Aschbacher"
+          }
+        ],
+        "identifier": "10.1016/0021-8693(78)90022-4",
+        "location": "https://doi.org/10.1016/0021-8693(78)90022-4",
+        "relationship": "other",
+        "title": "Thin finite simple groups",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Zvonimir Janko"
+          }
+        ],
+        "location": "https://www.numdam.org/item/SB_1976-1977__19__183_0/",
+        "relationship": "other",
+        "title": "On the finite simple groups (according to Aschbacher and Gorenstein)",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Christoph Hering"
+          }
+        ],
+        "identifier": "10.1007/BF00147395",
+        "location": "https://doi.org/10.1007/BF00147395",
+        "relationship": "other",
+        "title": "Transitive linear groups and linear groups which contain irreducible subgroups of prime order",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Christoph Hering"
+          }
+        ],
+        "identifier": "10.1016/0021-8693(85)90179-6",
+        "location": "https://doi.org/10.1016/0021-8693(85)90179-6",
+        "relationship": "other",
+        "title": "Transitive linear groups and linear groups which contain irreducible subgroups of prime order, II",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Gábor Péter Nagy"
+          }
+        ],
+        "identifier": "10.1007/s10623-013-9860-1",
+        "location": "https://doi.org/10.1007/s10623-013-9860-1",
+        "relationship": "other",
+        "title": "Linear groups as right multiplication groups of quasifields",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Leonard Eugene Dickson"
+          }
+        ],
+        "relationship": "other",
+        "title": "Linear Groups: With an Exposition of the Galois Field Theory",
+        "type": "book"
+      },
+      {
+        "authors": [
+          {
+            "name": "Bertram Huppert"
+          }
+        ],
+        "relationship": "other",
+        "title": "Endliche Gruppen I",
+        "type": "book"
+      },
+      {
+        "authors": [
+          {
+            "name": "David M. Bloom"
+          }
+        ],
+        "relationship": "other",
+        "title": "The subgroups of PSL(3, q) for odd q",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Nick Gill"
+          }
+        ],
+        "identifier": "arXiv:math/0603293",
+        "location": "https://arxiv.org/abs/math/0603293",
+        "relationship": "other",
+        "title": "PSL(3, q) and line-transitive linear spaces",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "John H. Conway"
+          },
+          {
+            "name": "Robert T. Curtis"
+          },
+          {
+            "name": "Simon P. Norton"
+          },
+          {
+            "name": "Richard A. Parker"
+          },
+          {
+            "name": "Robert A. Wilson"
+          }
+        ],
+        "relationship": "other",
+        "title": "ATLAS of Finite Groups: Maximal Subgroups and Ordinary Characters for Simple Groups",
+        "type": "book"
+      },
+      {
+        "authors": [
+          {
+            "name": "Ulrich Dempwolff"
+          }
+        ],
+        "identifier": "10.1017/S1446788700014221",
+        "location": "https://doi.org/10.1017/S1446788700014221",
+        "relationship": "other",
+        "title": "On the second cohomology of GL(n, 2)",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Gregory W. Bell"
+          }
+        ],
+        "identifier": "10.1016/0021-8693(78)90027-3",
+        "location": "https://doi.org/10.1016/0021-8693(78)90027-3",
+        "relationship": "other",
+        "title": "On the cohomology of the finite special linear groups, I",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Mehmet Koca"
+          },
+          {
+            "name": "Ramazan Koç"
+          },
+          {
+            "name": "Nazife Özdeş Koca"
+          }
+        ],
+        "identifier": "arXiv:1612.06107",
+        "location": "https://arxiv.org/abs/1612.06107",
+        "relationship": "other",
+        "title": "Two groups 2^3.PSL_2(7) and 2^3:PSL_2(7) of order 1344",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Dave Goel"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-06T13:39:31Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "b7307cb279997bb4d79a10d753cac0410994465a",
+    "report": {
+      "sha256": "e5f1fc8368ab5e6880c04defc64a2ebb55089de96235ea46bff6a555d38d615f"
+    },
+    "reviewed_at": "2026-12-06T13:16:31Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "07e164d27c6bc7fe505c33fd2eee525111857f5e",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "project_path": "lean",
+    "repository": "david44hello/paper_rukolaine-1986-cyclic-induction",
+    "repository_url": "https://github.com/david44hello/paper_rukolaine-1986-cyclic-induction",
+    "tree_url": "https://github.com/david44hello/paper_rukolaine-1986-cyclic-induction/tree/07e164d27c6bc7fe505c33fd2eee525111857f5e/lean"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "6qdai2c3ctim"
+  },
+  "title": "Local Recognition and Solvable Classification for Rukolaine's (1986) Cyclic Induction Problem",
+  "trust": {
+    "challenge_bytes": 47913,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Algebra.DirectSum.Internal",
+      "Mathlib.Algebra.MvPolynomial.Basic",
+      "Mathlib.Basic.Complex.Basic",
+      "Mathlib.Data.ZMod.Basic",
+      "Mathlib.FieldTheory.Finite.GaloisField",
+      "Mathlib.GroupTheory.DoubleCoset",
+      "Mathlib.GroupTheory.Exponent",
+      "Mathlib.GroupTheory.Frattini",
+      "Mathlib.GroupTheory.Nilpotent",
+      "Mathlib.GroupTheory.PGroup",
+      "Mathlib.GroupTheory.Perm.Fin",
+      "Mathlib.GroupTheory.SemidirectProduct",
+      "Mathlib.GroupTheory.Solvable",
+      "Mathlib.GroupTheory.SpecificGroups.Cyclic",
+      "Mathlib.GroupTheory.SpecificGroups.Dihedral",
+      "Mathlib.GroupTheory.SpecificGroups.Quaternion",
+      "Mathlib.GroupTheory.Sylow",
+      "Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Basic",
+      "Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Projective",
+      "Mathlib.LinearAlgebra.Matrix.Rank",
+      "Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup",
+      "Mathlib.LinearAlgebra.Matrix.ToLin",
+      "Mathlib.RepresentationTheory.Character"
+    ],
+    "challenge_lines": 916,
+    "level": "high",
+    "reasons": [
+      "Challenge exceeds the preferred audit surface"
+    ]
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "e4b880c2503bdf485d8f1713df7383eda58b396016cbc95db58b770eef3eba4b",
+    "evidence_path": "evidence/PALOMAR-2026-12-06-000046-v1/cbef43b6e05a12caed8fae7c031335bee88e4ed36cac0bb628a539780e082b79/",
+    "evidence_tree_sha256": "cbef43b6e05a12caed8fae7c031335bee88e4ed36cac0bb628a539780e082b79",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "64f1b3a7bc07590e6c03be31cab1a96f78dd952f57fd2a0e56ff2482d9c69fc7",
+    "protected_config_sha256": "1f9563afa2825a4f1144f91f075e7629141047b7320d8e87de513f47559c78ec",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 47647623172,
+    "solution_sha256": "c92983b00dc945e8da9c98be3799866b3f7f295a964b3e09eb980c866772c00f",
+    "tool_digests": {
+      "bwrap": "dac62dcb90876677df565a477e2488c77fa6cebe50e33ccae396337e66268b6f",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-06T12:18:14Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/47647623172"
+  },
+  "version": 1
+}

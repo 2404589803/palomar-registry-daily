@@ -1,0 +1,358 @@
+{
+  "abstract": "Lean 4 proofs about twelve explicit (n,4) difference triangle sets. An (n,4) difference triangle set is a list of n rulers, each with five integer marks 0 = x_0 < x_1 < ... < x_4, such that the 10n differences x_j - x_i (i < j, same ruler), taken over all rulers, are pairwise distinct; its scope is its largest mark. The project proves that every (n,4) difference triangle set has scope at least 10n, and at least 10n + 1 when n is odd (a parity argument). For n = 16, 17, 18, 19, 20, 21, 22 and 24 it proves that an explicit set is an (n,4) difference triangle set of scope 160, 171, 180, 191, 200, 211, 220 and 240, so that the least scope is 10n for even n and 10n + 1 for odd n at these values; the sets for even n are perfect (their differences are exactly 1, ..., 10n), and for n = 17, 19 and 21 the differences are exactly 1, ..., scope without 166, 176 and 190. It also proves four further perfect sets, for n = 16, 18, 18 and 20, with sums of lengths (the sum of the largest marks of the rulers) 2333, 2948, 2950 and 3637, and states the sum of lengths of every set. Every computed property of each set (rulers, differences, scope, sum of lengths) is checked inside Lean's kernel (decide +kernel), with no native_decide; optimality follows from the two general bounds. The proofs use only the axioms propext, Quot.sound and Classical.choice. (Background, not formalized: the least scope was previously known for n up to 15, from the Handbook of Combinatorial Designs; Shehadeh, Kschischang, Sukmadji and Kingsford; and Shehadeh, Kingsford and Kschischang.) The twelve sets were found by a randomized computer search and published in the author's Zenodo record (doi:10.5281/zenodo.24764695, versions 1 to 5), which this project formalizes; the search and the literature account are not part of the formalization. The case n = 23 and the cases n >= 25 are not treated.",
+  "authors": [
+    {
+      "name": "Tyler Satchel Orden"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-07-000027-v1/5314f119e17497df91434822021cfecad005f7557f5e444337f30d5240b05ba7/",
+    "artifact_tree_sha256": "5314f119e17497df91434822021cfecad005f7557f5e444337f30d5240b05ba7",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-07T07:19:02Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO"
+    ],
+    "msc2020": [
+      "05B10",
+      "05B30"
+    ]
+  },
+  "first_registered_on": "2026-12-07",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "DTS.scope_ge",
+      "DTS.scope_ge_odd",
+      "DTS.S16_main",
+      "DTS.S17_main",
+      "DTS.S18_main",
+      "DTS.S19_main",
+      "DTS.S20_main",
+      "DTS.S21_main",
+      "DTS.S22_main",
+      "DTS.S24_main",
+      "DTS.S16_2333_main",
+      "DTS.S18_2948_main",
+      "DTS.S18_2950_main",
+      "DTS.S20_3637_main",
+      "DTS.S16_optimal",
+      "DTS.S17_optimal",
+      "DTS.S18_optimal",
+      "DTS.S19_optimal",
+      "DTS.S20_optimal",
+      "DTS.S21_optimal",
+      "DTS.S22_optimal",
+      "DTS.S24_optimal",
+      "DTS.S16_2333_optimal",
+      "DTS.S18_2948_optimal",
+      "DTS.S18_2950_optimal",
+      "DTS.S20_3637_optimal"
+    ]
+  },
+  "id": "PALOMAR-2026-12-07-000027",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-07T08:34:54Z",
+    "receipt_sha256": "37a585a6111d2b33c9a46c172cb484fa87686c434d5f874e052cc182e72dfc9c",
+    "repositories": [
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000027-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000027-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000027-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000027-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000027-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000027-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000027-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000027-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000027-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "f32e6372c816db078fa116baddff43918f08270f",
+        "fork_repository": "PalomarArchive/Tyorden--dts-k4-lean--ed3bcf41344a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000027-v1/f32e6372c816db078fa116baddff43918f08270f",
+        "source_repository": "Tyorden/dts-k4-lean"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Tyler Satchel Orden"
+          }
+        ],
+        "identifier": "https://doi.org/10.5281/zenodo.24764695",
+        "location": "files dts_16_4_scope160_perfect.txt, dts_17_4_scope171.txt, dts_18_4_scope180_perfect.txt, dts_19_4_scope191.txt, dts_20_4_scope200_perfect.txt, dts_21_4_scope211.txt, dts_22_4_scope220_perfect.txt, dts_24_4_scope240_perfect.txt, dts_16_4_scope160_perfect_sumlen2333.txt, dts_18_4_scope180_perfect_sumlen2948.txt, dts_18_4_scope180_perfect_sumlen2950.txt, dts_20_4_scope200_perfect_sumlen3637.txt (version 7, 2 December 2026)",
+        "relationship": "formalizes",
+        "title": "Optimal difference triangle sets for k = 4, n = 16 to 22 and n = 24, low sum-of-lengths perfect sets for n = 16, 18 and 20, and the search code",
+        "type": "other"
+      },
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Tyler Satchel Orden"
+          }
+        ],
+        "identifier": "https://aixiv.online/abs/2612.01072",
+        "location": "Definition 2.1, Lemma 2.2 (scope bound), Theorem 5.1 (Results), Theorem 7.3 (perfect sets with small sums of lengths)",
+        "relationship": "formalizes",
+        "title": "A structured search for (n,4) difference triangle sets, and optimal sets for 16 <= n <= 22 and n = 24",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Mohannad Shehadeh"
+          },
+          {
+            "name": "Frank R. Kschischang"
+          },
+          {
+            "name": "Alvin Y. Sukmadji"
+          },
+          {
+            "name": "William Kingsford"
+          }
+        ],
+        "identifier": "https://doi.org/10.1109/TIT.2025.3544168",
+        "location": "IEEE Trans. Inform. Theory 71(4) (2025) 2517-2538; arXiv:2312.13415",
+        "relationship": "background",
+        "title": "Higher-order staircase codes",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Mohannad Shehadeh"
+          },
+          {
+            "name": "William Kingsford"
+          },
+          {
+            "name": "Frank R. Kschischang"
+          }
+        ],
+        "identifier": "https://doi.org/10.1002/jcd.22009",
+        "location": "J. Combin. Des. 34(1) (2026) 37-50; arXiv:2502.19517",
+        "relationship": "background",
+        "title": "New difference triangle sets by a field-programmable gate array-based search technique",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Tyler Satchel Orden"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-07T08:34:27Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "c01ec5db34b5b9be4a2ae9e610f3d2797665c1ec",
+    "report": {
+      "sha256": "4221ee26447919ee13f4b427cce00f0a950f6c9a0bba04dadabd47b970090ceb"
+    },
+    "reviewed_at": "2026-12-07T07:38:28Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": [
+      "The metadata declares MIT for the repository snapshot, while the README assigns MIT to the Lean code and CC BY 4.0 to the sets. Because the Lean files contain the ruler data, readers cannot tell whether the MIT grant covers those embedded copies or whether CC BY 4.0 terms also apply to their reuse. State explicitly which terms apply to the embedded copies and make the snapshot's licence declaration and README agree."
+    ]
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "f32e6372c816db078fa116baddff43918f08270f",
+    "license": {
+      "declared_identifier": "MIT",
+      "detected_identifier": "MIT",
+      "path": "LICENSE",
+      "sha256": "7a7285615c2d5a3c81abd1e98b10c5fce3a7357626ddca99d552516ae95d16d8"
+    },
+    "repository": "Tyorden/dts-k4-lean",
+    "repository_url": "https://github.com/Tyorden/dts-k4-lean",
+    "tree_url": "https://github.com/Tyorden/dts-k4-lean/tree/f32e6372c816db078fa116baddff43918f08270f"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "bgms87f07jx1"
+  },
+  "title": "Optimal (n,4) difference triangle sets for n = 16 to 22 and n = 24, and four perfect sets with small sum of lengths",
+  "trust": {
+    "challenge_bytes": 18032,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib"
+    ],
+    "challenge_lines": 297,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "4b258275c9fb618dcbda16986ab5807bcb6d28c1e5b079f760aefb1bceeb9056",
+    "evidence_path": "evidence/PALOMAR-2026-12-07-000027-v1/c09037e4b2e5d6cf35fa62330c6fc934be6f17da14be69e139b6cfe458008266/",
+    "evidence_tree_sha256": "c09037e4b2e5d6cf35fa62330c6fc934be6f17da14be69e139b6cfe458008266",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "587b2a95e6f0f042cd7013865434b2e3b172dacb21e916211d8378bcd78f00eb",
+    "protected_config_sha256": "563d01c5dfa1f5121e8ab618e519afc2097f2283d62e86dee98049608314e28b",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 47767279767,
+    "solution_sha256": "99ba94f49ce12e10a172775fa9cc7298e07b6f78c688b61b93e19962ab3c9432",
+    "tool_digests": {
+      "bwrap": "0be0b0cd642e7f0489ace34939bdc993611c651f3d4688e03151fff6baec3d29",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-07T06:55:59Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/47767279767"
+  },
+  "version": 1
+}

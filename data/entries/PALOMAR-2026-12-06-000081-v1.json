@@ -1,0 +1,547 @@
+{
+  "abstract": "For every finite connected vertex-transitive simple graph G on n >= 3 vertices, this Lean 4 + Mathlib formalization proves the constant-free circumference law 3 c(G)^5 >= 5 n^3 and sharpened finite-n envelope c(G) >= B_new(n) (unique arithmetic equality at (k, n, t) = (5, 1125, 75), first strictly improving Babai's bound at n = 64 vs. DeVos's n = 445), via first-principles proofs of Menger's theorem, Watkins's 3-connectivity consequence, and refined two-cycle separators. For cubic graphs, it proves c(T(G)) = 3 c(G) and lp_V(T(G)) = 3 lp_V(G), with exact profiles for Petersen, Coxeter (including non-Hamiltonicity and c = 27), and their truncations. For d-clique replacement K(G) (d >= 3), it proves Hamiltonicity iff supereulerian, healing for all connected 2m-regular graphs (m >= 2) and connected vertex-transitive graphs of degree d >= 4 (via Mader, the 4-edge-connectivity k=2 Nash-Williams-Tutte corollary, and Jaeger's two-tree theorem), Aut(K(G)) ≅ Aut(G), vertex-transitivity iff arc-transitivity, non-Cayleyness of four named examples (Petersen, Coxeter, and truncations), the generalized Petersen collision, healing witnesses G17/G26, bridged witness B14, and 160 undirected Hamiltonian cycles on L(Petersen). Companion paper: https://mathdiscoveries.org/results/lovasz-vt-hamiltonian",
+  "authors": [
+    {
+      "name": "Tyler B. Hughes"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-06-000081-v1/6cc018528cbd1fb2e45309fa4b76077747c960b9712eb05ec04d78a4561df2d2/",
+    "artifact_tree_sha256": "6cc018528cbd1fb2e45309fa4b76077747c960b9712eb05ec04d78a4561df2d2",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-06T22:06:14Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO"
+    ],
+    "msc2020": [
+      "05C45",
+      "05C38",
+      "05C25",
+      "05C40",
+      "05E18"
+    ]
+  },
+  "first_registered_on": "2026-12-06",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "LovaszVT.menger_vertex_transversal",
+      "LovaszVT.transitive_hitting_card_mul_ge",
+      "LovaszVT.vt_three_connected",
+      "LovaszVT.two_longest_cycles_inter_ge_three",
+      "LovaszVT.exists_refined_separator_hit_ge_two",
+      "LovaszVT.theorem1A_universal_3c5_ge_5n3",
+      "LovaszVT.theorem1A_unique_equality_1125",
+      "LovaszVT.theorem1A_babai_crossover_64",
+      "LovaszVT.theorem1A_devos_crossover_445",
+      "LovaszVT.cubic_truncation_circumference_eq_three_mul",
+      "LovaszVT.cubic_truncation_isHamiltonian_iff",
+      "LovaszVT.cubic_truncation_longestPathOrder_eq_three_mul",
+      "LovaszVT.cubic_truncation_isTraceable_iff",
+      "LovaszVT.petersen_isCubic",
+      "LovaszVT.petersen_isVertexTransitive",
+      "LovaszVT.petersen_connected",
+      "LovaszVT.petersen_girth_five",
+      "LovaszVT.petersen_not_hamiltonian",
+      "LovaszVT.petersen_circumference_eq_nine",
+      "LovaszVT.petersen_longestPathOrder_eq_ten",
+      "LovaszVT.truncPetersen_invariants",
+      "LovaszVT.coxeter_isVertexTransitive",
+      "LovaszVT.coxeter_connected",
+      "LovaszVT.coxeter_and_truncCoxeter_exact",
+      "LovaszVT.cliqueReplacement_hamiltonian_iff_supereulerian",
+      "LovaszVT.cliqueReplacement_even_regular_hamiltonian",
+      "LovaszVT.mader_vt_edge_connectivity",
+      "LovaszVT.exists_two_edge_disjoint_spanning_trees",
+      "LovaszVT.jaeger_supereulerian_of_two_spanning_trees",
+      "LovaszVT.vt_deg_ge_four_cliqueReplacement_hamiltonian",
+      "LovaszVT.cliqueReplacement_aut_equiv",
+      "LovaszVT.cliqueReplacement_isVertexTransitive_iff_isArcTransitive",
+      "LovaszVT.b14_bridged_not_hamiltonian",
+      "LovaszVT.g17_nonhamiltonian_heals_under_cliqueReplacement",
+      "LovaszVT.g26_nontraceable_heals_under_cliqueReplacement",
+      "LovaszVT.s5_no_regular_subgroup_order_10",
+      "LovaszVT.s5_no_subgroup_order_30",
+      "LovaszVT.group336_no_subgroup_order_28_or_84",
+      "LovaszVT.coxeter_aut_card_eq_336",
+      "LovaszVT.coxeter_sylow7_normalizer_card_eq_42",
+      "LovaszVT.sporadics_not_cayley",
+      "LovaszVT.genPetersen_isCubic",
+      "LovaszVT.genPetersen_alspach_iso_exists",
+      "LovaszVT.gp_fgw_alspach_arithmetic_collision",
+      "LovaszVT.linePetersen_isKRegular_four",
+      "LovaszVT.linePetersen_isVertexTransitive",
+      "LovaszVT.linePetersen_connected",
+      "LovaszVT.linePetersen_hamilton_connected",
+      "LovaszVT.linePetersen_undirected_hamCycle_card_eq_160"
+    ]
+  },
+  "id": "PALOMAR-2026-12-06-000081",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-06T23:03:53Z",
+    "receipt_sha256": "0b31dbe4c50428eb423f035659daf3d61b8929cae504522f3f1ccd003bfac4d1",
+    "repositories": [
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000081-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000081-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000081-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000081-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000081-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000081-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000081-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000081-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000081-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "a7d3cb24079e29928842c27093c318d9a5475d35",
+        "fork_repository": "PalomarArchive/mathdiscoveries--lovasz-vt-hamiltonian--fbd1997e469f",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000081-v1/a7d3cb24079e29928842c27093c318d9a5475d35",
+        "source_repository": "mathdiscoveries/lovasz-vt-hamiltonian"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Tyler B. Hughes"
+          }
+        ],
+        "identifier": "https://doi.org/10.5281/zenodo.24793930",
+        "location": "https://doi.org/10.5281/zenodo.24793930",
+        "relationship": "formalizes",
+        "title": "Universal Finite-n Circumference Bounds, Exact Cubic Truncation Laws, and Clique-Replacement Healing for Vertex-Transitive Graphs",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Karl Menger"
+          }
+        ],
+        "identifier": "https://doi.org/10.4064/fm-10-1-96-115",
+        "location": "https://doi.org/10.4064/fm-10-1-96-115",
+        "relationship": "independently-proves",
+        "title": "Zur allgemeinen Kurventheorie",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "W. T. Tutte"
+          }
+        ],
+        "identifier": "https://doi.org/10.4153/CMB-1960-001-3",
+        "location": "https://doi.org/10.4153/CMB-1960-001-3",
+        "relationship": "independently-proves",
+        "title": "A non-Hamiltonian graph",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "C. St. J. A. Nash-Williams"
+          }
+        ],
+        "identifier": "https://doi.org/10.1112/jlms/s1-36.1.445",
+        "location": "https://doi.org/10.1112/jlms/s1-36.1.445",
+        "relationship": "other",
+        "title": "Edge-disjoint spanning trees of finite graphs",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "W. T. Tutte"
+          }
+        ],
+        "identifier": "https://doi.org/10.1112/jlms/s1-36.1.221",
+        "location": "https://doi.org/10.1112/jlms/s1-36.1.221",
+        "relationship": "other",
+        "title": "On the problem of decomposing a graph into n connected factors",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Frank Harary"
+          },
+          {
+            "name": "C. St. J. A. Nash-Williams"
+          }
+        ],
+        "identifier": "https://doi.org/10.4153/CMB-1965-051-3",
+        "location": "https://doi.org/10.4153/CMB-1965-051-3",
+        "relationship": "other",
+        "title": "On Eulerian and Hamiltonian graphs and line graphs",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Mark E. Watkins"
+          }
+        ],
+        "identifier": "https://doi.org/10.1016/S0021-9800(70)80005-9",
+        "location": "https://doi.org/10.1016/S0021-9800(70)80005-9",
+        "relationship": "independently-proves",
+        "title": "Connectivity of transitive graphs",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "R. Frucht"
+          },
+          {
+            "name": "J. E. Graver"
+          },
+          {
+            "name": "M. E. Watkins"
+          }
+        ],
+        "identifier": "https://doi.org/10.1017/S0305004100049811",
+        "location": "https://doi.org/10.1017/S0305004100049811",
+        "relationship": "background",
+        "title": "The groups of the generalized Petersen graphs",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "W. Mader"
+          }
+        ],
+        "identifier": "https://doi.org/10.1007/BF01222585",
+        "location": "https://doi.org/10.1007/BF01222585",
+        "relationship": "independently-proves",
+        "title": "Eine Eigenschaft der Atome endlicher Graphen",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Vasek Chvatal"
+          }
+        ],
+        "identifier": "https://doi.org/10.1016/0012-365X(73)90138-6",
+        "location": "https://doi.org/10.1016/0012-365X(73)90138-6",
+        "relationship": "background",
+        "title": "Tough graphs and Hamiltonian circuits",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Laszlo Babai"
+          }
+        ],
+        "identifier": "https://doi.org/10.1002/jgt.3190030314",
+        "location": "https://doi.org/10.1002/jgt.3190030314",
+        "relationship": "background",
+        "title": "Long cycles in vertex-transitive graphs",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Francois Jaeger"
+          }
+        ],
+        "identifier": "https://doi.org/10.1002/jgt.3190030110",
+        "location": "https://doi.org/10.1002/jgt.3190030110",
+        "relationship": "independently-proves",
+        "title": "A note on subeulerian graphs",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Brian Alspach"
+          }
+        ],
+        "identifier": "https://doi.org/10.1016/0095-8956(83)90042-4",
+        "location": "https://doi.org/10.1016/0095-8956(83)90042-4",
+        "relationship": "background",
+        "title": "The classification of Hamiltonian generalized Petersen graphs",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Brian Alspach"
+          },
+          {
+            "name": "Edward Dobson"
+          }
+        ],
+        "identifier": "https://doi.org/10.26493/1855-3974.665.4b6",
+        "location": "https://doi.org/10.26493/1855-3974.665.4b6",
+        "relationship": "independently-proves",
+        "title": "On automorphism groups of graph truncations",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Matt DeVos"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2302.04255",
+        "location": "https://arxiv.org/abs/2302.04255",
+        "relationship": "adapts",
+        "title": "Longer cycles in vertex transitive graphs",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Jie Ma"
+          },
+          {
+            "name": "Ziyuan Zhao"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2610.02053",
+        "location": "https://arxiv.org/abs/2610.02053",
+        "relationship": "background",
+        "title": "Linear circumference in vertex-transitive graphs",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Tyler B. Hughes"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-06T23:03:30Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "c01ec5db34b5b9be4a2ae9e610f3d2797665c1ec",
+    "report": {
+      "sha256": "9c65545dae486da51f2ad2a2ed9569e456d30df125d10a4cad936ab98d93e4d2"
+    },
+    "reviewed_at": "2026-12-06T22:35:37Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "a7d3cb24079e29928842c27093c318d9a5475d35",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "repository": "mathdiscoveries/lovasz-vt-hamiltonian",
+    "repository_url": "https://github.com/mathdiscoveries/lovasz-vt-hamiltonian",
+    "tree_url": "https://github.com/mathdiscoveries/lovasz-vt-hamiltonian/tree/a7d3cb24079e29928842c27093c318d9a5475d35"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "ic5en6ew9iod"
+  },
+  "title": "Universal Finite-n Circumference Bounds, Exact Cubic Truncation Laws, and Clique-Replacement Healing for Vertex-Transitive Graphs",
+  "trust": {
+    "challenge_bytes": 35410,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+      "Mathlib.Algebra.Group.Subgroup.Lattice",
+      "Mathlib.Combinatorics.SimpleGraph.Acyclic",
+      "Mathlib.Combinatorics.SimpleGraph.Basic",
+      "Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected",
+      "Mathlib.Combinatorics.SimpleGraph.Dart",
+      "Mathlib.Combinatorics.SimpleGraph.DegreeSum",
+      "Mathlib.Combinatorics.SimpleGraph.Finite",
+      "Mathlib.Combinatorics.SimpleGraph.Maps",
+      "Mathlib.Combinatorics.SimpleGraph.Paths",
+      "Mathlib.Combinatorics.SimpleGraph.Trails",
+      "Mathlib.Data.Finset.Card",
+      "Mathlib.Data.Finset.Lattice.Fold",
+      "Mathlib.Data.Fintype.Basic",
+      "Mathlib.Data.Fintype.Card",
+      "Mathlib.Data.List.Rotate",
+      "Mathlib.GroupTheory.Perm.Basic",
+      "Mathlib.GroupTheory.Perm.Cycle.Type",
+      "Mathlib.GroupTheory.SpecificGroups.Alternating",
+      "Mathlib.GroupTheory.SpecificGroups.Alternating.Simple",
+      "Mathlib.GroupTheory.Sylow",
+      "Mathlib.SetTheory.Cardinal.Finite",
+      "Mathlib.Tactic"
+    ],
+    "challenge_lines": 781,
+    "level": "high",
+    "reasons": [
+      "Challenge exceeds the preferred audit surface"
+    ]
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "6c2ec8b31e3976f1a433ebe0b17240f05ed46cb7ea2c5d994293dcbcaae6821e",
+    "evidence_path": "evidence/PALOMAR-2026-12-06-000081-v1/4a48b66d40495aa55277ab0fe71dd22703a4a0424bff29adfa3fc6e926f9f5a1/",
+    "evidence_tree_sha256": "4a48b66d40495aa55277ab0fe71dd22703a4a0424bff29adfa3fc6e926f9f5a1",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "ef2e06535517ac7275f3fb44d90d20c6b5a34793223ca8d33ca4288f7975e200",
+    "protected_config_sha256": "e6cca7b620020a28a1dc25e2310d97f256b83fe806147020c19e4699e643d129",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 47706046889,
+    "solution_sha256": "18ec2310b6382284986aead7f2efac76fd429427c9fe4662b91e4b7db2877dd3",
+    "tool_digests": {
+      "bwrap": "081935769d133ff2b05bf569be6874da8e0d9f4c4be836bcb3ca66e05d6079b6",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-06T21:54:15Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/47706046889"
+  },
+  "version": 1
+}

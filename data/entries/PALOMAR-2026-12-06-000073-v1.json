@@ -1,0 +1,342 @@
+{
+  "abstract": "This formalization proves unconditionally in Lean 4.35.0 from Lean's three standard axioms alone (propext, Classical.choice, Quot.sound), with zero custom Lean axioms, zero external mathematical hypotheses, and zero proof holes in lean/ProjectiveLO/ or lean/RegistrySolution.lean, the six-clause Section 5.1 theorem of Dave Goel's paper (section_5_1_divided_difference_and_rmax2_blowup) compared in lean/RegistryChallenge.lean against lean/RegistrySolution.lean: (1) Levi-Civita ODE integration: for every r, C, and nonvanishing F satisfying the ODE on (0, 1), there exists a != 0 with F(t) = a (1 - t)^{-C} t^{1 + r + C} on (0, 1); (2) constant equality a_i = a_j for all i, j in Fin r whenever |divDiffSum (fun i => lcProfile (a i) C r) rho| is uniformly bounded on the open simplex U_r = {0 < rho_1 < ... < rho_r < 1}; (3) for every r >= 2 and a != 0, as consequences of the theorem's two endpoint-vanishing hypotheses—that the common-profile divided difference uniformDivDiff (lcProfile a C r) tends to zero along every ordered scaling ray epsilon -> epsilon * c into 0 and every ordered scaling ray epsilon -> 1 - epsilon * c (Fin.rev .) into 1—the strict exponent bounds -2 < C < 1 - r forcing r = 2 and -2 < C < -1; (4) for every F : R -> R and rho_1 != rho_2 with F(rho_1) != 0 and F(rho_2) != 0, the algebraic identity equating the explicit real-valued curvature formulas diagMetricNegGaussCurv and rmax2CurvEig after explicit substitutions (whose geometric interpretation as Gaussian curvature uses the standard coordinate formula for a smooth nondegenerate orthogonal diagonal metric); (5) for every rho_1 < rho_2 and F that is C^3 at every t in [rho_1, rho_2], the two-step Rolle trapezoid-rule remainder rmax2CurvEig F rho_1 rho_2 = F'''(xi) / 24 for some xi in (rho_1, rho_2); and (6) for every a != 0 and -2 < C < -1, unboundedness of the explicit real-valued curvature formula |rmax2CurvEig (lcProfile a C 2) rho_1 rho_2| on 0 < rho_1 < rho_2 < 1. Outside the 1-target RegistryChallenge.lean, the companion 14-target library (lean/ProjectiveLO/Paper/Theorems.lean and comparator/) also proves unconditionally the sharpness and all-orders VSI constructions (Theorem 1.2, Proposition 1.5, Proposition 6.1) and the other analytic/algebraic cores (Lemma 2.1, Lemma 3.1, Theorems 4.2 and 4.3, Section 5.2, Proposition 1.4), and assembles global Theorem 1.1 and Corollary 1.3 under explicit named hypothesis structures isolating cited refereed theorems and the smooth pseudo-Riemannian manifold calculus bridge.",
+  "authors": [
+    {
+      "name": "Dave Goel"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-06-000073-v1/5686f4394a55e7e81a9e94d1b71e2fdcf7e14766a997551a8ddc22c67461e3bc/",
+    "artifact_tree_sha256": "5686f4394a55e7e81a9e94d1b71e2fdcf7e14766a997551a8ddc22c67461e3bc",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-06T20:37:19Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.DG"
+    ],
+    "msc2020": [
+      "53C50",
+      "53A20",
+      "53B30",
+      "53C22"
+    ]
+  },
+  "first_registered_on": "2026-12-06",
+  "formalization": {
+    "challenge_path": "lean/RegistryChallenge.lean",
+    "comparator_config_path": "lean/comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "lean/formalization.yaml",
+    "lakefile_path": "lean/lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "lean/RegistrySolution.lean",
+    "theorem_names": [
+      "ProjectiveLORegistry.section_5_1_divided_difference_and_rmax2_blowup"
+    ]
+  },
+  "id": "PALOMAR-2026-12-06-000073",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-06T21:01:20Z",
+    "receipt_sha256": "095e35603fca3b182a50ff0f40a6cd637d2492b7d8fb9337697c9fdef25b02da",
+    "repositories": [
+      {
+        "commit": "c0dad66f44775256de5a01880380b594139acc79",
+        "fork_repository": "PalomarArchive/david44hello--paper_projective-lichnerowicz-obata--81e3d633dd59",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000073-v1/c0dad66f44775256de5a01880380b594139acc79",
+        "source_repository": "david44hello/paper_projective-lichnerowicz-obata"
+      },
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000073-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000073-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000073-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000073-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000073-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000073-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000073-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000073-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000073-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "name": "Dave Goel"
+          }
+        ],
+        "identifier": "10.5281/zenodo.24884424",
+        "location": "https://hexagonmath.org/2612.00545",
+        "relationship": "formalizes",
+        "title": "The projective Lichnerowicz-Obata conjecture holds in every signature",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Vladimir S. Matveev"
+          }
+        ],
+        "identifier": "arXiv:math/0407337",
+        "location": "https://arxiv.org/abs/math/0407337",
+        "relationship": "background",
+        "title": "Proof of the projective Lichnerowicz-Obata conjecture",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Alexey V. Bolsinov"
+          },
+          {
+            "name": "Vladimir S. Matveev"
+          },
+          {
+            "name": "Stefan Rosemann"
+          }
+        ],
+        "identifier": "arXiv:1510.00275",
+        "location": "https://arxiv.org/abs/1510.00275",
+        "relationship": "background",
+        "title": "Local normal forms for c-projectively equivalent metrics and proof of the Yano-Obata conjecture in arbitrary signature. Proof of the projective Lichnerowicz conjecture for Lorentzian metrics",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Keith Burns"
+          },
+          {
+            "name": "Vladimir S. Matveev"
+          }
+        ],
+        "identifier": "arXiv:1308.5417",
+        "location": "https://arxiv.org/abs/1308.5417",
+        "relationship": "background",
+        "title": "Open problems and questions about geodesics",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Alexey V. Bolsinov"
+          },
+          {
+            "name": "Vladimir S. Matveev"
+          }
+        ],
+        "identifier": "arXiv:1301.2492",
+        "location": "https://arxiv.org/abs/1301.2492",
+        "relationship": "background",
+        "title": "Local normal forms for geodesically equivalent pseudo-Riemannian metrics",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Dave Goel"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-06T21:00:58Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "c01ec5db34b5b9be4a2ae9e610f3d2797665c1ec",
+    "report": {
+      "sha256": "120dad4d700ccf5932df424146b25198c37e33a4ef3e85a49c7f8700612c3d8a"
+    },
+    "reviewed_at": "2026-12-06T20:47:49Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "c0dad66f44775256de5a01880380b594139acc79",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "project_path": "lean",
+    "repository": "david44hello/paper_projective-lichnerowicz-obata",
+    "repository_url": "https://github.com/david44hello/paper_projective-lichnerowicz-obata",
+    "tree_url": "https://github.com/david44hello/paper_projective-lichnerowicz-obata/tree/c0dad66f44775256de5a01880380b594139acc79/lean"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "ljs0rew4xyzr"
+  },
+  "title": "Divided-Difference Rigidity and Curvature-Formula Blowup for Indefinite Projective Levi-Civita Metrics",
+  "trust": {
+    "challenge_bytes": 6775,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Analysis.Calculus.ContDiff.Defs",
+      "Mathlib.Analysis.Calculus.Deriv.Basic",
+      "Mathlib.Analysis.Calculus.IteratedDeriv.Defs",
+      "Mathlib.Analysis.SpecialFunctions.Pow.Real"
+    ],
+    "challenge_lines": 115,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "23a1a07a50988584e74f66278983f87933c78ba0253e8083801da1c0c4855005",
+    "evidence_path": "evidence/PALOMAR-2026-12-06-000073-v1/60f8c70b30d6bf47c01e584af54715784abd7a5e37067fcbdfa91467483e7923/",
+    "evidence_tree_sha256": "60f8c70b30d6bf47c01e584af54715784abd7a5e37067fcbdfa91467483e7923",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "dd4c17dbc8f49d8be50752988da299095141c8a54b0034aff8857de1c7a52376",
+    "protected_config_sha256": "09be2e5fa97bf22b2cb1c1847471c3524ace2ce9004890e83c0c693d9d7f7612",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 47695648534,
+    "solution_sha256": "e8d029bf123bd5bc40b2f46bb7feb2bb81afcba6a82b962e4aa963ad66d2229d",
+    "tool_digests": {
+      "bwrap": "52e6f2b2accbcd1d744a105e8060b37d5b9c886f4392d6b4aa443568ccabdb8c",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-06T20:11:36Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/47695648534"
+  },
+  "version": 1
+}

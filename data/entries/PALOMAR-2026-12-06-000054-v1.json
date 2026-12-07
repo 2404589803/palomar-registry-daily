@@ -1,0 +1,415 @@
+{
+  "abstract": "Standalone Lean 4.35.0 formalization classifying all finite simple graphs whose Cartesian square G boxProd G is well-covered and answering Question 1.2 of Haobo Ma, Thanh Vu, and Wenlin Zhang (\"Well-Covered Powers: Cartesian Products and Cayley Graphs\", arXiv:2611.03956) in the affirmative. Directly over Mathlib's SimpleGraph, SimpleGraph.boxProd, SimpleGraph.dist, SimpleGraph.Reachable, SimpleGraph.IsIndepSet, and Maximal, we prove: (1) G boxProd G is well-covered if and only if every connected component of G is complete (isWellCovered_square_iff, Theorem 1); (2) for connected G, G boxProd G is well-covered if and only if G = top (isWellCovered_square_iff_eq_top, Corollary 2); and (3) for connected G, every distance power of G boxProd G is well-covered if and only if G = top (eq_top_of_hasWellCoveredPowers_square and hasWellCoveredPowers_square_iff_eq_top, Question 1.2 and Corollary 3). For the sufficiency (\"if\") directions, prior results establish that K_m boxProd K_n is well-covered (Topp and Volkmann 1992, adapted block by block here to disjoint unions of complete graphs for Theorem 1 and specialized to K_n boxProd K_n for Corollary 2) and that every rook graph K_m boxProd K_n has the well-covered powers property (Ma, Vu, and Zhang 2026 Proposition 5.2, which includes the complete-graph square case of Corollary 3). For the necessity (\"only if\") direction, documented prior special cases in the published and arXiv literature include connected triangle-free graphs (Hartnell, Rall, and Wash 2018 Corollary 3.6), connected chordal graphs, and connected Cayley graphs of finite abelian groups (Ma, Vu, and Zhang 2026 Theorems 3.2 and 3.7); this list is not claimed to be exhaustive. The self-contained inductive proof formalized here establishes the unrestricted necessity direction for all finite simple graphs without chordality, triangle-free, or group-symmetry hypotheses, adapting maximal independent set removal (Ma, Vu, and Zhang 2026 Lemma 3.1) and combining it with local swap certificates (pendant, twin, and adjacent degree-2 configurations). A 12-venue prior-art search on 2026-12-06 (arXiv, OpenAlex, Zenodo, Hexagon, Palomar Registry, LeftToSolve, isitsolved, GitHub issues, GitHub repositories, GitHub code, google-deepmind/formal-conjectures, and watched open-problem indexes) found no prior Lean formalization and no arXiv or journal paper proving the unrestricted converse, while locating two independent November 2026 public records addressing the unrestricted converse: a Zenodo verification-code deposit by Moreno-Mejía and Jiménez-Hernández (2026-11-15, doi:10.5281/zenodo.24246248) referencing an accompanying note not found in arXiv, OpenAlex, or Zenodo, and an informal GitHub proof note with Python witness scripts (FlareZ123/sniper, 2026-11-30). Neither record was consulted in developing this formalization. Priority for the unrestricted converse is unknown, both because these independent November 2026 public records predate this repository and because venues outside the searched indexes were not exhaustively audited. All proofs in WellCoveredCartesianSquares/ and Solution.lean type-check in Lean 4.35.0 with zero sorry outside Challenge.lean, zero native_decide, and only the three standard Lean axioms (propext, Classical.choice, Quot.sound). Ma-Vu-Zhang Question 1.1 (for distinct factors G boxProd H) remains open.",
+  "authors": [
+    {
+      "name": "Toru Tanaka"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-06-000054-v1/acf333b0accf41bf54470f5bc1ff6a0e27abf1d9d17ae3f566e46191698f1d7d/",
+    "artifact_tree_sha256": "acf333b0accf41bf54470f5bc1ff6a0e27abf1d9d17ae3f566e46191698f1d7d",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-06T13:53:02Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO"
+    ],
+    "msc2020": [
+      "05C69",
+      "05C76",
+      "05C75",
+      "05C12"
+    ]
+  },
+  "first_registered_on": "2026-12-06",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "WellCoveredCartesianSquares.isWellCovered_square_iff",
+      "WellCoveredCartesianSquares.isWellCovered_square_iff_eq_top",
+      "WellCoveredCartesianSquares.eq_top_of_hasWellCoveredPowers_square",
+      "WellCoveredCartesianSquares.hasWellCoveredPowers_square_iff_eq_top"
+    ]
+  },
+  "id": "PALOMAR-2026-12-06-000054",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-06T15:50:35Z",
+    "receipt_sha256": "ded3ce6e9ee5e3ed6a8422dd216cba15bf0b83c2e1bd3e2b10989f82345882ef",
+    "repositories": [
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000054-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000054-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000054-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000054-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000054-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000054-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000054-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000054-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000054-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "d417344e0c00ffe4d347a78ee9d4da88989efe10",
+        "fork_repository": "PalomarArchive/truth-mines--well-covered-cartesian-squares--0d71305b4d2d",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000054-v1/d417344e0c00ffe4d347a78ee9d4da88989efe10",
+        "source_repository": "truth-mines/well-covered-cartesian-squares"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "name": "Haobo Ma"
+          },
+          {
+            "name": "Thanh Vu"
+          },
+          {
+            "name": "Wenlin Zhang"
+          }
+        ],
+        "identifier": "doi:10.48550/arXiv.2611.03956",
+        "location": "Question 1.2, Lemma 3.1, Theorems 3.2 and 3.7, and Proposition 5.2",
+        "relationship": "adapts",
+        "title": "Well-Covered Powers: Cartesian Products and Cayley Graphs",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Jerzy Topp"
+          },
+          {
+            "name": "Lutz Volkmann"
+          }
+        ],
+        "identifier": "Zbl 0776.05090",
+        "location": "Ars Combinatoria 33 (1992), 199-215",
+        "relationship": "adapts",
+        "title": "On the well-coveredness of products of graphs",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Michael D. Plummer"
+          }
+        ],
+        "identifier": "Zbl 0195.25801",
+        "location": "Journal of Combinatorial Theory 8 (1970), 91-98",
+        "relationship": "background",
+        "title": "Some covering concepts in graphs",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Alexandra O. Fradkin"
+          }
+        ],
+        "identifier": "doi:10.1016/j.disc.2007.12.083",
+        "location": "Discrete Mathematics 309 (2009), 238-246",
+        "relationship": "background",
+        "title": "On the well-coveredness of Cartesian products of graphs",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Bert L. Hartnell"
+          },
+          {
+            "name": "Douglas F. Rall"
+          }
+        ],
+        "identifier": "doi:10.37236/2299",
+        "location": "Electronic Journal of Combinatorics 20(2) (2013), #P21 (also arXiv:1204.6681)",
+        "relationship": "background",
+        "title": "On the Cartesian Product of Non Well-Covered Graphs",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Bert L. Hartnell"
+          },
+          {
+            "name": "Douglas F. Rall"
+          },
+          {
+            "name": "Kirsti Wash"
+          }
+        ],
+        "identifier": "doi:10.1007/s00373-018-1943-3",
+        "location": "Graphs and Combinatorics 34(6) (2018), 1259-1268 (Corollary 3.6; also arXiv:1703.08716)",
+        "relationship": "background",
+        "title": "On Well-Covered Cartesian Products",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Kirsti Kuenzel"
+          },
+          {
+            "name": "Douglas F. Rall"
+          }
+        ],
+        "identifier": "doi:10.1016/j.disc.2024.113904",
+        "location": "Discrete Mathematics 347 (2024), 113904 (also arXiv:2306.04105)",
+        "relationship": "background",
+        "title": "A characterization of well-dominated Cartesian products",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "My Hanh Pham"
+          },
+          {
+            "name": "Thanh Vu"
+          }
+        ],
+        "identifier": "doi:10.48550/arXiv.2610.09300",
+        "relationship": "background",
+        "title": "On graphs whose powers are well-covered",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Erik-Josué Moreno-Mejía"
+          },
+          {
+            "name": "Hugo Jiménez-Hernández"
+          }
+        ],
+        "identifier": "doi:10.5281/zenodo.24246248",
+        "location": "Zenodo v1, 2026-11-15 (concept DOI 10.5281/zenodo.24246247)",
+        "relationship": "background",
+        "title": "Verification code and data for \"A Cartesian square is well-covered only if the factor is complete\"",
+        "type": "other"
+      },
+      {
+        "authors": [],
+        "identifier": "https://github.com/FlareZ123/sniper/tree/87b9d341a12d525f4a5bb4e15e91bbc863cfa4f0/problems/well-covered-cartesian-squares",
+        "location": "Commit 87b9d341a12d525f4a5bb4e15e91bbc863cfa4f0 (2026-11-30)",
+        "relationship": "background",
+        "title": "Well-covered Cartesian squares (public GitHub repository notes and witness scripts)",
+        "type": "other"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Toru Tanaka"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-06T15:50:10Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "b7307cb279997bb4d79a10d753cac0410994465a",
+    "report": {
+      "sha256": "46f4ddaf742189a7b3a6c197a2d8c21a47a0f37aaae1c91d030dbd15a16e0051"
+    },
+    "reviewed_at": "2026-12-06T14:23:00Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "d417344e0c00ffe4d347a78ee9d4da88989efe10",
+    "license": {
+      "declared_identifier": "MIT",
+      "detected_identifier": "MIT",
+      "path": "LICENSE",
+      "sha256": "fb33acb3d563cbe4ceaff79b78f7ee45f184a3ca64fcd52c2f9ec61e6c310169"
+    },
+    "repository": "truth-mines/well-covered-cartesian-squares",
+    "repository_url": "https://github.com/truth-mines/well-covered-cartesian-squares",
+    "tree_url": "https://github.com/truth-mines/well-covered-cartesian-squares/tree/d417344e0c00ffe4d347a78ee9d4da88989efe10"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "xthswwnvgytt"
+  },
+  "title": "Classification of Well-Covered Cartesian Squares (Ma-Vu-Zhang Question 1.2)",
+  "trust": {
+    "challenge_bytes": 4519,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected",
+      "Mathlib.Combinatorics.SimpleGraph.Metric",
+      "Mathlib.Combinatorics.SimpleGraph.Prod",
+      "Mathlib.Order.Minimal"
+    ],
+    "challenge_lines": 93,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "9f18865955e98ee7d818381d29c4d3ffc4abde3901e5f59fa3d0829230ed7a97",
+    "evidence_path": "evidence/PALOMAR-2026-12-06-000054-v1/1890fff0fde48ab2c6024e4132c1e89d61c257a04499511b6a2ad38801870dfa/",
+    "evidence_tree_sha256": "1890fff0fde48ab2c6024e4132c1e89d61c257a04499511b6a2ad38801870dfa",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "82a47cde3bb8aa6f7fbf411ee009f1c4e318482a0df74d277803ba8f459615d0",
+    "protected_config_sha256": "fa856619a7f1e0035a298c96370aaaaf317360fd0d5e87492a947b664aba6d65",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 47652564457,
+    "solution_sha256": "c81be3989aa6b00be86413c442d907ed48d44c69def2cf567e2dae4c93fb3194",
+    "tool_digests": {
+      "bwrap": "8ab5ce28b4f5d45efa94a9fab6f8c3a4550442c58f65ecad6385fee89dc414aa",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-06T13:04:17Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/47652564457"
+  },
+  "version": 1
+}

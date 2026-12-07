@@ -1,0 +1,409 @@
+{
+  "abstract": "A complete Lean 4.35.0 formalization of the unconditional main theorems of \"Moretó's (2021) conjecture on character-table zeros: Part I proven, Part II disproven\" (Dave Goel). The standalone Mathlib-only Palomar challenge (lean/RegistryChallenge.lean, statement-side Comparator scaffolding containing 7 deliberate sorry placeholders) compares all seven flagship unconditional theorems proved in lean/MoretoZeros/ and lean/RegistrySolution.lean from Lean's three standard axioms (propext, Classical.choice, Quot.sound) alone, with zero custom Lean axioms and zero sorry anywhere in lean/MoretoZeros/ or lean/RegistrySolution.lean. To keep RegistryChallenge.lean concise and readable (~200 lines, free of inline group-construction tactic proofs), the four family theorems are stated existentially over finite solvable groups with the listed order, Fitting-subgroup index, Fitting derived-length and nilpotency-class, center-order and central-index, normal-abelian-index, character-degree, and character-zero properties. The additional explicit-family structural assertions—fixed-point-free complement actions and identification of F(G) with the semidirect-product kernel in the Suzuki and odd-prime skew families, and the explicit Fitting-subgroup membership criterion {x.right.2 = 1} in the Witt-vector family—are omitted from these existential Challenge statements and proved for the explicit group families in the companion library (MoretoZeros.Paper.Statements), whose groups are formalized in lean/MoretoZeros/Defs/Families.lean and supplied as the witnesses in lean/RegistrySolution.lean: (1) Theorem 1.2(a) (thm_1_2a_disproof_part2 and thm_1_2a_part2_false): witnessed by the finite solvable Suzuki 2-group Frobenius family G_n^{(d)} = (A(d, tau) x F_{2^d}^n) rtimes C_{2^d - 1} (odd d >= 3, n >= 0), with nonabelian Fitting subgroup of index 2^d - 1 and derived length 2, order (2^d - 1) 2^{(n + 2) d}, central index 2^d (2^d - 1), normal abelian subgroup A <= F(G) of constant index 2^d (2^d - 1), and constant maximum character-row zero count m(G) = 2^d - 2, refuting Moretó (2021, Conjecture 3.2 Part II) already at m(G) = 6; (2) Theorem 1.2(b) (thm_1_2b_disproof_central_index and thm_1_2b_central_index_unbounded): witnessed by the 2-adic truncated Witt-vector family H_n = (R / 2^n R) rtimes C_{62} (R = W(F_{32}), n >= 2), of order 62 * 2^{5n} with nonabelian Fitting subgroup of index 31 and derived length 2, constant center order |Z(F(G))| = 32, unbounded central index |G : Z(F(G))| = 62 * 2^{5n - 5}, normal abelian subgroup of index 62, and constant m(G) = 62; (3) Theorem 1.3(b) (thm_1_3bi_d5_benchmark and thm_1_3bii_derived_length): witnessed by the self-contained d = 5 skew-power-series benchmark F_4(F_{32}) rtimes C_{31} (solvable, order 31 * 2^{20}, Fitting subgroup F(G) of index 31, nilpotency class 4, derived length 3, and b(F(G)) = 64, with m(G) = 30 and every nonlinear irreducible character zero-free on F(G)) and the odd-prime tower F_{d-1}(F_{2^d}) rtimes C_{2^d - 1} (solvable, order (2^d - 1) 2^{d(d - 1)}, Fitting subgroup F(G) of index 2^d - 1, dl(F(G)) = ceil(log_2 d), |Z(F(G))| = 2^d, and |G : Z(F(G))| = (2^d - 1) 2^{d(d - 2)}); and (4) Lemma 3.2 (lem_3_2_coprime_nc, COPRIME-NC): for any finite p-group P acting faithfully on a finite abelian p'-group V that is a direct product of elementary abelian r-groups (r != p), there exists a linear character lambda : V -> C* whose normal-closure stabilizer C_P(lambda)^P has derived length <= 1 (p odd) or <= 3 (p = 2), and C_P(lambda) = 1 when P is abelian. The companion 25-declaration library (MoretoZeros.Paper.Statements and comparator/) additionally proves all explicit-family statements and remaining unconditional lemmas in Sections 2-6 (19 of 25 declarations unconditional) plus the 6 conditional results (Theorems 1.1, 1.3(a), 1.3(b)(ii) m(G) = 2^d - 2, Lemma 3.4(2), Proposition 3.7, and Remark 1.4 / Conjecture 6.1 equivalences) taking the cited published theorems (P1) Moretó (2021, Thm. A), (P2) Shalev (1993) / Jaikin-Zapirain (2000), (P3) Isaacs-Passman (1964) / Isaacs (1976, Thm. 12.26), and Hanaki-Okuyama (1997) as explicit named Prop hypotheses (excluded from RegistryChallenge.lean).",
+  "authors": [
+    {
+      "name": "Dave Goel"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-07-000021-v1/94e2fbb5ffa15529a2e061f23691250457966c98ab11e16ad3ac0ee0bc721e0b/",
+    "artifact_tree_sha256": "94e2fbb5ffa15529a2e061f23691250457966c98ab11e16ad3ac0ee0bc721e0b",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-07T05:54:33Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.GR",
+      "math.RT"
+    ],
+    "msc2020": [
+      "20C15",
+      "20D15",
+      "20D25",
+      "20D10"
+    ]
+  },
+  "first_registered_on": "2026-12-07",
+  "formalization": {
+    "challenge_path": "lean/RegistryChallenge.lean",
+    "comparator_config_path": "lean/comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "lean/formalization.yaml",
+    "lakefile_path": "lean/lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "lean/RegistrySolution.lean",
+    "theorem_names": [
+      "MoretoZerosRegistry.thm_1_2a_disproof_part2",
+      "MoretoZerosRegistry.thm_1_2a_part2_false",
+      "MoretoZerosRegistry.thm_1_2b_disproof_central_index",
+      "MoretoZerosRegistry.thm_1_2b_central_index_unbounded",
+      "MoretoZerosRegistry.thm_1_3bi_d5_benchmark",
+      "MoretoZerosRegistry.thm_1_3bii_derived_length",
+      "MoretoZerosRegistry.lem_3_2_coprime_nc"
+    ]
+  },
+  "id": "PALOMAR-2026-12-07-000021",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-07T06:25:11Z",
+    "receipt_sha256": "40799441fe6f784bee486396029525a93274e01c248f86bb47bc32c3bfd5bfcb",
+    "repositories": [
+      {
+        "commit": "d724ea8cf2e55a1a9c644c5db31145e058f47d46",
+        "fork_repository": "PalomarArchive/david44hello--paper_moreto-character-zeros--7d35c6244431",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000021-v1/d724ea8cf2e55a1a9c644c5db31145e058f47d46",
+        "source_repository": "david44hello/paper_moreto-character-zeros"
+      },
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000021-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000021-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000021-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000021-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000021-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000021-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000021-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000021-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000021-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "name": "Dave Goel"
+          }
+        ],
+        "identifier": "10.5281/zenodo.24889286",
+        "location": "https://doi.org/10.5281/zenodo.24889286",
+        "relationship": "formalizes",
+        "title": "Moretó's (2021) conjecture on character-table zeros: Part I proven, Part II disproven",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Alexander Moretó"
+          }
+        ],
+        "identifier": "10.1016/j.jalgebra.2021.02.029",
+        "location": "https://doi.org/10.1016/j.jalgebra.2021.02.029",
+        "relationship": "background",
+        "title": "Landau's theorem and the number of conjugacy classes of zeros of characters",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Alexander Moretó"
+          },
+          {
+            "name": "Josu Sangroniz"
+          }
+        ],
+        "identifier": "10.1007/BF02771531",
+        "location": "https://doi.org/10.1007/BF02771531",
+        "relationship": "background",
+        "title": "On the number of conjugacy classes of zeros of characters",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Graham Higman"
+          }
+        ],
+        "identifier": "10.1215/ijm/1255637483",
+        "location": "https://doi.org/10.1215/ijm/1255637483",
+        "relationship": "background",
+        "title": "Suzuki 2-groups",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Akihide Hanaki"
+          },
+          {
+            "name": "Tetsuro Okuyama"
+          }
+        ],
+        "identifier": "euclid.ojm/1200787424",
+        "location": "https://projecteuclid.org/journals/osaka-journal-of-mathematics/volume-34/issue-2/Groups-with-some-combinatorial-properties/ojm/1200787424.full",
+        "relationship": "background",
+        "title": "Groups with some combinatorial properties",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Daniela Bubboloni"
+          },
+          {
+            "name": "Silvio Dolfi"
+          },
+          {
+            "name": "Pablo Spiga"
+          }
+        ],
+        "identifier": "10.1016/j.jpaa.2008.07.001",
+        "location": "https://doi.org/10.1016/j.jpaa.2008.07.001",
+        "relationship": "background",
+        "title": "Finite groups whose irreducible characters vanish only on p-elements",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Aner Shalev"
+          }
+        ],
+        "identifier": "10.1006/jabr.1993.1100",
+        "location": "https://doi.org/10.1006/jabr.1993.1100",
+        "relationship": "background",
+        "title": "On Almost Fixed Point Free Automorphisms",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Andrei Jaikin-Zapirain"
+          }
+        ],
+        "identifier": "10.1006/aima.1999.1911",
+        "location": "https://doi.org/10.1006/aima.1999.1911",
+        "relationship": "background",
+        "title": "On Almost Regular Automorphisms of Finite p-Groups",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "I. M. Isaacs"
+          },
+          {
+            "name": "D. S. Passman"
+          }
+        ],
+        "identifier": "10.4153/CJM-1964-029-5",
+        "location": "https://doi.org/10.4153/CJM-1964-029-5",
+        "relationship": "background",
+        "title": "Groups with Representations of Bounded Degree",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Dave Goel"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-07T06:24:43Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "c01ec5db34b5b9be4a2ae9e610f3d2797665c1ec",
+    "report": {
+      "sha256": "710078bd23ea189c6c35612260d902e9be2a192f3cf8edadb537861b879d7f0c"
+    },
+    "reviewed_at": "2026-12-07T06:08:06Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": [
+      "The Challenge overview says the four existential statements carry all of the paper’s quantitative invariants, including its character-zero invariants. This suggests that the comparison covers the formula m(G) = 2^d − 2 for the general odd-prime skew-power-series family. The selected declarations give the skew-family zero count only for the d = 5 benchmark. Revise the overview to match the metadata’s explicit scope and identify the general zero-count formula as a separate companion result conditional on the Hanaki–Okuyama input."
+    ]
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "d724ea8cf2e55a1a9c644c5db31145e058f47d46",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "project_path": "lean",
+    "repository": "david44hello/paper_moreto-character-zeros",
+    "repository_url": "https://github.com/david44hello/paper_moreto-character-zeros",
+    "tree_url": "https://github.com/david44hello/paper_moreto-character-zeros/tree/d724ea8cf2e55a1a9c644c5db31145e058f47d46/lean"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "jnqkn19j7lmm"
+  },
+  "title": "Unconditional Disproofs of Moretó's (2021) Character-Table Zero Conjecture Part II, Central-Index Bound, Skew-Power-Series Frontier, and Coprime Normal-Closure Stabilizer Theorem",
+  "trust": {
+    "challenge_bytes": 10747,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Algebra.Group.Conj",
+      "Mathlib.Analysis.Complex.Basic",
+      "Mathlib.Data.Nat.Log",
+      "Mathlib.Data.Nat.Squarefree",
+      "Mathlib.GroupTheory.Index",
+      "Mathlib.GroupTheory.Nilpotent",
+      "Mathlib.GroupTheory.PGroup",
+      "Mathlib.GroupTheory.Solvable",
+      "Mathlib.RepresentationTheory.Character",
+      "Mathlib.RepresentationTheory.Irreducible",
+      "Mathlib.SetTheory.Cardinal.Finite"
+    ],
+    "challenge_lines": 206,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "7f84e07fe0fb10856f17d82c5f04ede3ea73af3d49fe5f5810372672ae0277d3",
+    "evidence_path": "evidence/PALOMAR-2026-12-07-000021-v1/87a13d4730b8a5ca533b2f605852263389b14cfa795a6e413e7a0c981bd7e803/",
+    "evidence_tree_sha256": "87a13d4730b8a5ca533b2f605852263389b14cfa795a6e413e7a0c981bd7e803",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "f8d14d01fd842e370330b793d2a17046d65b88ea523d70272602bf72eeec7009",
+    "protected_config_sha256": "01409fae78fc042b380afabaa2e26b6eca365901ac232800e32c2481d3c2734e",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 47752478932,
+    "solution_sha256": "5bc3890ac0f9929b7782cd25b8fd3c9bab7b2e6f983b916b35e322e9ea176f20",
+    "tool_digests": {
+      "bwrap": "e7e00dae73bb19b3fc7084e06634ce861eb5d1e358b16c0e18919b7734411380",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-07T05:00:18Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/47752478932"
+  },
+  "version": 1
+}

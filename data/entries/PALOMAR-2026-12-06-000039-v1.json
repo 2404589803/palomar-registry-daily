@@ -1,0 +1,350 @@
+{
+  "abstract": "Three congruence conjectures from Peter Bala's OEIS comments are stated and refuted, each by an explicit witness that Lean's kernel evaluates. (1) Bala (December 2019) conjectured that c(pn) ≡ c(n) (mod p²) for c(n) = A034171(n − 1) = 3^(n−1) Π_{k<n} (3k + 1)/n! and primes p ≡ 1 (mod 3), and for the coefficients a(n) of (1 − 27x)^(−1/9) (A298799) and primes p ≡ 1 (mod 9), for all n ≥ 1 outside an explicit set of n = mp + k with 0 ≤ m ≤ (p − 1)/d and 1 ≤ k ≤ (p − 1)/d (d = 3 or 9). Every exception lies below p². The package shows that both congruences fail at n = p² + 1: for A034171 at p = 7, n = 50, and for A298799 at p = 19, n = 362, where a(6878) has 9841 digits. So the exception sets are incomplete. (Outside the Lean, a search over n < 400 finds n = p² + 1 as the first failure for A034171 at p = 7, 13 and 19.) The package also proves that (1 − 27x)^(−1/9) is the unique power series over ℚ with constant term 1 and A^9(1 − 27x) = 1. (2) Bala's general clause on A333564 (April 2020) says that a(r,s;n) = 2^(rn) Σ_{j<sn} (−1)^(sn−1+j) C(n+j,j)^r satisfies a(np^k) ≡ a(np^(k−1)) (mod p^(3k)), with the prime range p ≥ 3 read from the entry's revision history. It fails at (r,s,p,n,k) = (2,1,3,1,1). The entry's own case r = s = 1 is not refuted; it was later proved in Lean in lefttosolve2/open-math-agents. The audience is number theorists who study Dwork- and Lucas-type congruences for hypergeometric terms and Bala's congruence conjectures, several of which have been proved in recent notes (for example Kallat, arXiv:2607.18313 and arXiv:2609.07238). Searches in November 2026 found no earlier refutation of (1) or (2). Later independent Lean disproofs of (1) at the same witnesses, merged on November 28, 2026, are listed under related_formalizations.",
+  "authors": [
+    {
+      "name": "Wentao Li"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-06-000039-v1/3d3949a782a992476ab0538f98bf4a525fb20eb4a50a8cf659c49cdf7cb93f4f/",
+    "artifact_tree_sha256": "3d3949a782a992476ab0538f98bf4a525fb20eb4a50a8cf659c49cdf7cb93f4f",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-06T08:18:51Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.NT",
+      "math.CO"
+    ],
+    "msc2020": [
+      "11A07",
+      "11B65",
+      "05A17"
+    ]
+  },
+  "first_registered_on": "2026-12-06",
+  "formalization": {
+    "challenge_path": "FCPalomar/OeisDisproofs/Challenge.lean",
+    "comparator_config_path": "FCPalomar/OeisDisproofs/comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "FCPalomar/OeisDisproofs/formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "ccbef15ebdb41c2addfac682131f83c75904c3c1"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "FCPalomar/OeisDisproofs/Solution.lean",
+    "theorem_names": [
+      "OeisDisproofs.not_conj333564",
+      "OeisDisproofs.not_conj034171",
+      "OeisDisproofs.existsUnique_isGF298799",
+      "OeisDisproofs.not_conj298799"
+    ]
+  },
+  "id": "PALOMAR-2026-12-06-000039",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-06T11:41:21Z",
+    "receipt_sha256": "120d310f47da7358913012fcc635c770ca979a9794251dcca6f95f1619590ef4",
+    "repositories": [
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000039-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000039-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000039-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000039-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "ccbef15ebdb41c2addfac682131f83c75904c3c1",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000039-v1/ccbef15ebdb41c2addfac682131f83c75904c3c1",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000039-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000039-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000039-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000039-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "28f678c14827cd6f1e5d27f5c39365ff19f3971f",
+        "fork_repository": "PalomarArchive/VictorLiwentao--fc-palomar-proofs--a9817d9f1552",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000039-v1/28f678c14827cd6f1e5d27f5c39365ff19f3971f",
+        "source_repository": "VictorLiwentao/fc-palomar-proofs"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Peter Bala"
+          }
+        ],
+        "identifier": "https://oeis.org/A333564",
+        "location": "entry of April 7, 2020, comments; revisions 2, 3 and 24",
+        "relationship": "formalizes",
+        "title": "OEIS A333564",
+        "type": "web discussion"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Peter Bala"
+          }
+        ],
+        "identifier": "https://oeis.org/A034171",
+        "location": "comment of December 23, 2019",
+        "relationship": "formalizes",
+        "title": "OEIS A034171",
+        "type": "web discussion"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Peter Bala"
+          }
+        ],
+        "identifier": "https://oeis.org/A298799",
+        "location": "comment of December 23, 2019",
+        "relationship": "formalizes",
+        "title": "OEIS A298799",
+        "type": "web discussion"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Ahaan Kallat"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2607.18313",
+        "location": "arXiv:2607.18313 (2026)",
+        "relationship": "background",
+        "title": "A Proof of Bala's Congruence Conjecture for A028342",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Ahaan Kallat"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2609.07238",
+        "location": "arXiv:2609.07238 (2026)",
+        "relationship": "background",
+        "title": "A Proof of Bala's Congruence Conjectures for A158690",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/lefttosolve2/open-math-agents/blob/d42473bb9fefd18f84fceeeb992107c3a10aae25/proofs/oeis-a034171.lean",
+        "note": "Later independent work, merged after this package became public on November 15, 2026. A Lean statement of Bala's A034171 conjecture (pull request #3169 by Nealanio) and its disproof at the same witness, p = 7 and n = 50 (pull request #32065 by Ezekia1), both merged on November 28, 2026. Pull request #42713 by titoreinaldo shortened the proof the same day. This package does not use them.",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "https://github.com/lefttosolve2/open-math-agents/blob/d42473bb9fefd18f84fceeeb992107c3a10aae25/proofs/oeis-a298799.lean",
+        "note": "Later independent work, merged after this package became public on November 15, 2026. A Lean statement of Bala's A298799 conjecture (pull request #3165 by Nealanio) and its disproof at the same witness, p = 19 and n = 362 (pull request #25739 by AttaQ), both merged on November 28, 2026. Pull requests #39016 by wonsukchoi (November 28) and #55520 by romechenko (November 29) shortened the proof; #61352 is open. This package does not use them.",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "https://github.com/lefttosolve2/open-math-agents/blob/d42473bb9fefd18f84fceeeb992107c3a10aae25/proofs/oeis-a333564.lean",
+        "note": "Later independent work on a different statement. A Lean statement of the entry's own conjecture, the case r = s = 1, for primes p ≥ 3 (pull request #25888 by azmiozgen), and a proof of it (pull request #39505 by MattGaiser), both merged on November 28, 2026. Pull request #147434 by hafidh561 changed the proof on December 4, 2026. This package refutes Bala's general clause at r = 2, s = 1 and does not treat the case r = s = 1. It does not use these files.",
+        "relationship": "independent"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Wentao Li"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-06T11:41:02Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "b7307cb279997bb4d79a10d753cac0410994465a",
+    "report": {
+      "sha256": "2918185a84d63fd39927e511fd4950542da25c3957a9cee7c10823f974260239"
+    },
+    "reviewed_at": "2026-12-06T08:43:05Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "28f678c14827cd6f1e5d27f5c39365ff19f3971f",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "repository": "VictorLiwentao/fc-palomar-proofs",
+    "repository_url": "https://github.com/VictorLiwentao/fc-palomar-proofs",
+    "tree_url": "https://github.com/VictorLiwentao/fc-palomar-proofs/tree/28f678c14827cd6f1e5d27f5c39365ff19f3971f"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "iw95iv7qjmlw"
+  },
+  "title": "Counterexamples to three OEIS congruence conjectures of Peter Bala (A333564, A034171, A298799)",
+  "trust": {
+    "challenge_bytes": 5841,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib"
+    ],
+    "challenge_lines": 138,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "d6899b96e7e7672b39cdcc8ff6a517a90680f086d29e890867e5226cb2bd4a81",
+    "evidence_path": "evidence/PALOMAR-2026-12-06-000039-v1/e11ebaf03a3791ed4e38f9864b7cabe2b16d3662004a81a49b24a6d50c2063dc/",
+    "evidence_tree_sha256": "e11ebaf03a3791ed4e38f9864b7cabe2b16d3662004a81a49b24a6d50c2063dc",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "a599db189a356c889a517647e427487aa681fa93126e027fe353aab15fea2b3e",
+    "protected_config_sha256": "22daf3203f3bb3e335c32468f71fee373cf130950a7246923d0c588367b3642e",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 47624025323,
+    "solution_sha256": "2128813e13d64513eb0731395cbcaa5ee36e055be1ed088ad5ab11a9e8bdba7b",
+    "tool_digests": {
+      "bwrap": "ca071055dc0011810a023f355fc79b612cf6154abad800298db1a474d37fa8b7",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-06T07:43:12Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/47624025323"
+  },
+  "version": 1
+}

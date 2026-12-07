@@ -1,0 +1,547 @@
+{
+  "abstract": "This Lean 4 + Mathlib package proves finite-state bounds, parity sharpenings, and exact threshold laws for synchronizing DFAs. First, sum-of-squares identities bound Shitov's cubic envelope at 8257/49923 (optimum x = 25/129) and the p-step Lemma 3 barrier, with a rational primal family approaching 8257/49923. Unconditional Szykula (2018) Lemma 2, DFA-to-profile bridge, and logarithm-free three-regime proof (684-integer bridge) establish rt(A) <= floor((8257/49923) n^3 + (1/5) n^2) for all synchronizing DFAs (n >= 1) conditional solely on atomic Frankl (1982), beating Pin-Frankl (n >= 159) and refuting +(1/6) n^2 for the un-capped dual at n = 1000. Second, Q-RREF pivots, power-of-two parity, and Krylov elimination prove pseudo-Eulerian reset (n >= 3) and strongly connected avoiding (n >= 4) bounds. Third, it proves exact C_n/W_n laws, class-wide maxima for arbitrary-alphabet sink DFAs (n(n-1)/2, n >= 2) and binary sink DFAs (1,3,6,9 for n = 2..5 only), exact profiles of eight named examples (B_3, T_{3,1}, T_{3,2}, CPR_4, T_{4,1}, T_{4,2}, R_5, K_6; completeness unestablished), and seven finite witnesses with certified exact thresholds (including one 6-state binary sink, rt = 13). https://mathdiscoveries.org/results/cerny-synchronizing-automata",
+  "authors": [
+    {
+      "name": "Tyler B. Hughes"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-06-000045-v1/84808e9a69945bd2e240078da4f8dd5391028d22c9feda2319cf2214d7917306/",
+    "artifact_tree_sha256": "84808e9a69945bd2e240078da4f8dd5391028d22c9feda2319cf2214d7917306",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-06T11:36:52Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "cs.FL",
+      "math.CO"
+    ],
+    "msc2020": [
+      "68Q45",
+      "68R10",
+      "05C20",
+      "68V20"
+    ]
+  },
+  "first_registered_on": "2026-12-06",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "CernyAutomata.shitov_gcd_unreduced",
+      "CernyAutomata.cubicEnvelope_sos_identity",
+      "CernyAutomata.cubicEnvelope_le_shitovConst",
+      "CernyAutomata.cubicEnvelope_eq_shitovConst_iff",
+      "CernyAutomata.lemma3_upper_sos_identity",
+      "CernyAutomata.lemma3_barrier_all_z",
+      "CernyAutomata.primalS_sum_le_rho",
+      "CernyAutomata.primalCubicRatio_closed_form",
+      "CernyAutomata.primalCubicRatio_k20",
+      "CernyAutomata.primalCubicRatio_approaches_shitovConst",
+      "CernyAutomata.floor_as24ClosedRat",
+      "CernyAutomata.as24_crossover_158_159",
+      "CernyAutomata.as24_small_ge_pinFrankl",
+      "CernyAutomata.as24_lt_pinFrankl_ge_159",
+      "CernyAutomata.three_regime_crossover_1101",
+      "CernyAutomata.szykula_crossover_724",
+      "CernyAutomata.as24_theorem_1_2_sinkfree_ge_159",
+      "CernyAutomata.rystsov_le_as24ClosedPoly",
+      "CernyAutomata.as24_theorem_1_2_all_n",
+      "CernyAutomata.as24_refute_one_sixth_at_1000",
+      "CernyAutomata.exists_pivot_coords",
+      "CernyAutomata.card_zeroOne_in_submodule_le",
+      "CernyAutomata.card_nonzero_zeroOne_in_submodule_le",
+      "CernyAutomata.cor2A_dim_norm0_ge",
+      "CernyAutomata.cor2B_dim_zeroAt_ge",
+      "CernyAutomata.pow2_distinct_sizes_sum",
+      "CernyAutomata.pow2_complement_sum_parity_sharpening",
+      "CernyAutomata.c5_forward_induction_collision",
+      "CernyAutomata.eulerianBound_eq_sum",
+      "CernyAutomata.avoidingBound_eq_sum",
+      "CernyAutomata.eulerianBound_lt_kari",
+      "CernyAutomata.avoidingBound_lt_szykula",
+      "CernyAutomata.eulerianBoundPow2_values",
+      "CernyAutomata.isPseudoEulerian_of_isEulerian",
+      "CernyAutomata.pseudo_eulerian_reset_threshold_le",
+      "CernyAutomata.eulerian_reset_threshold_le",
+      "CernyAutomata.strongly_connected_avoiding_threshold_le",
+      "CernyAutomata.cerny_upper_bound",
+      "CernyAutomata.wielandt_upper_bound",
+      "CernyAutomata.rystsov_sink_reset_threshold_le",
+      "CernyAutomata.rystsovSinkDFA_exact_rt",
+      "CernyAutomata.cmaxCerny_two",
+      "CernyAutomata.cmaxCerny_sub_cmaxWielandt",
+      "CernyAutomata.cerny_ext_exact",
+      "CernyAutomata.wielandt_ext_exact",
+      "CernyAutomata.wielandt_avoiding_exact",
+      "CernyAutomata.frobeniusNotInSemigroup",
+      "CernyAutomata.wielandt_exact_rt",
+      "CernyAutomata.cerny_cmax_exact",
+      "CernyAutomata.wielandt_cmax_exact",
+      "CernyAutomata.cerny_rank_wall_barrier",
+      "CernyAutomata.eul4Witness1_isEulerian",
+      "CernyAutomata.eul4Witness1_exact_rt",
+      "CernyAutomata.eul4Witness2_isEulerian",
+      "CernyAutomata.eul4Witness2_exact_rt",
+      "CernyAutomata.tern3AvoidWitness_exact_at_and_rt",
+      "CernyAutomata.eul6Witness_isEulerian",
+      "CernyAutomata.eul6Witness_exact_rt",
+      "CernyAutomata.martyugin7Witness_isEulerian",
+      "CernyAutomata.martyugin7Witness_exact_rt",
+      "CernyAutomata.sink5Witness_sink_and_exact_rt",
+      "CernyAutomata.sink6Witness_sink_and_exact_rt",
+      "CernyAutomata.kari6_corank4_threshold_eq_17",
+      "CernyAutomata.kari6_exact_rt",
+      "CernyAutomata.kari6_corank_profile",
+      "CernyAutomata.binary_sink2_max_reset_threshold_eq_1",
+      "CernyAutomata.binary_sink3_max_reset_threshold_eq_3",
+      "CernyAutomata.binary_sink4_max_reset_threshold_eq_6",
+      "CernyAutomata.binary_sink5_reset_threshold_le_9",
+      "CernyAutomata.binary_sink5_max_reset_threshold_eq_9",
+      "CernyAutomata.szykula_lemma2",
+      "CernyAutomata.pin_frankl_dfa_bound",
+      "CernyAutomata.as24_sinkfree_dfa_bound_ge_159",
+      "CernyAutomata.as24_dfa_bound_all_n",
+      "CernyAutomata.b3_full_profile",
+      "CernyAutomata.t31_full_profile",
+      "CernyAutomata.t32_full_profile",
+      "CernyAutomata.cpr4_full_profile",
+      "CernyAutomata.t41_full_profile",
+      "CernyAutomata.t42_full_profile",
+      "CernyAutomata.roman5_full_profile",
+      "CernyAutomata.kari6_comp_ext_avoid_profile"
+    ]
+  },
+  "id": "PALOMAR-2026-12-06-000045",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-06T13:24:44Z",
+    "receipt_sha256": "4df89665ed584efa1867bdc9076533d14ff275f14eb9a93e71efd9c98390f5fe",
+    "repositories": [
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000045-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000045-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000045-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000045-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000045-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000045-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000045-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000045-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000045-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "b377a26bf97529aeb226bd524437fac469644225",
+        "fork_repository": "PalomarArchive/mathdiscoveries--cerny-synchronizing-automata--3b3c1b6f5904",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000045-v1/b377a26bf97529aeb226bd524437fac469644225",
+        "source_repository": "mathdiscoveries/cerny-synchronizing-automata"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Tyler B. Hughes"
+          }
+        ],
+        "identifier": "https://doi.org/10.5281/zenodo.24774488",
+        "location": "https://doi.org/10.5281/zenodo.24774488",
+        "relationship": "formalizes",
+        "title": "Explicit Finite-State Bounds, Linear-Algebraic Parity Sharpenings, Exact Compression Laws, and Pure-Kernel Lean 4 Proofs for Synchronizing Automata",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Peter Frankl"
+          }
+        ],
+        "identifier": "https://doi.org/10.1016/S0195-6698(82)80025-5",
+        "location": "Eur. J. Comb. 3(2) (1982), 125-127",
+        "relationship": "background",
+        "title": "An extremal problem for two families of sets",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Jean-Eric Pin"
+          }
+        ],
+        "identifier": "https://doi.org/10.1016/S0304-0208(08)73432-7",
+        "location": "Ann. Discrete Math. 17 (1983), 535-548",
+        "relationship": "background",
+        "title": "On two combinatorial problems arising from automata theory",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Michiel de Bondt"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/1811.11660",
+        "location": "arXiv:1811.11660 (v1 2018; revised v3 2022)",
+        "relationship": "background",
+        "title": "A short and elegant proof of a theorem of J.-E. Pin",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "A. A. Klyachko"
+          },
+          {
+            "name": "I. K. Rystsov"
+          },
+          {
+            "name": "M. A. Spivak"
+          }
+        ],
+        "identifier": "https://doi.org/10.1007/BF01071771",
+        "location": "Cybernetics 23(2) (1987), 165-171",
+        "relationship": "background",
+        "title": "An extremal combinatorial problem associated with the bound on the length of a synchronizing word in an automaton",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Dmitry Ananichev"
+          },
+          {
+            "name": "Vladimir Gusev"
+          },
+          {
+            "name": "Mikhail Volkov"
+          }
+        ],
+        "identifier": "https://doi.org/10.1007/978-3-642-15155-2_7",
+        "location": "MFCS 2010, LNCS 6281 (2010), 55-65",
+        "relationship": "independently-proves",
+        "title": "Slowly Synchronizing Automata and Digraphs",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Igor K. Rystsov"
+          }
+        ],
+        "identifier": "https://doi.org/10.1016/S0304-3975(96)00136-3",
+        "location": "Theor. Comput. Sci. 172(1-2) (1997), 273-279",
+        "relationship": "independently-proves",
+        "title": "Reset words for commutative and solvable automata",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Marek Szykula"
+          }
+        ],
+        "identifier": "https://doi.org/10.4230/LIPIcs.STACS.2018.56",
+        "location": "STACS 2018, LIPIcs 96, 56:1-56:13 (arXiv:1702.05455v5)",
+        "relationship": "adapts",
+        "title": "Improving the upper bound on the length of the shortest reset word",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Yaroslav Shitov"
+          }
+        ],
+        "identifier": "https://doi.org/10.25596/jalc-2019-367",
+        "location": "Journal of Automata, Languages and Combinatorics 24(2-4) (2019), 367-373 (arXiv:1901.06542v1)",
+        "relationship": "background",
+        "title": "An improvement to a recent upper bound for synchronizing words of finite automata",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Marek Szykula"
+          }
+        ],
+        "identifier": "https://doi.org/10.4204/EPTCS.451.3",
+        "location": "Electronic Proceedings in Theoretical Computer Science (EPTCS) 451 (2026), 33-47 (arXiv:2608.24245v2)",
+        "relationship": "background",
+        "title": "Synchronizing Automata: Open Problems",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Andrzej Kisielewicz"
+          },
+          {
+            "name": "Marek Szykula"
+          }
+        ],
+        "identifier": "https://doi.org/10.1007/978-3-642-39274-0_30",
+        "location": "CIAA 2013, LNCS 7982 (2013), 340-348",
+        "relationship": "background",
+        "title": "Generating Small Automata and the Cerny Conjecture",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Andrzej Kisielewicz"
+          },
+          {
+            "name": "Jakub Kowalski"
+          },
+          {
+            "name": "Marek Szykula"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/1607.04025",
+        "location": "CIAA 2016, LNCS 9705 (2016), 176-188 (arXiv:1607.04025)",
+        "relationship": "background",
+        "title": "Experiments with Synchronizing Automata",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Mikhail V. Volkov"
+          }
+        ],
+        "identifier": "https://doi.org/10.4213/rm10005e",
+        "location": "Russian Math. Surveys 77(5) (2022), 819-891",
+        "relationship": "background",
+        "title": "Synchronization of finite automata",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Tyler B. Hughes"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-06T13:24:22Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "b7307cb279997bb4d79a10d753cac0410994465a",
+    "report": {
+      "sha256": "817577c82c5bcea77a57a8a9ed0d4a582b2b566167976bfcb2f39b8ceb3046e5"
+    },
+    "reviewed_at": "2026-12-06T12:04:18Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "b377a26bf97529aeb226bd524437fac469644225",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "repository": "mathdiscoveries/cerny-synchronizing-automata",
+    "repository_url": "https://github.com/mathdiscoveries/cerny-synchronizing-automata",
+    "tree_url": "https://github.com/mathdiscoveries/cerny-synchronizing-automata/tree/b377a26bf97529aeb226bd524437fac469644225"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "8lgkn0qay2d6"
+  },
+  "title": "Explicit Finite-State Bounds, Linear-Algebraic Parity Sharpenings, and Exact Compression Laws for Synchronizing Automata",
+  "trust": {
+    "challenge_bytes": 39373,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+      "Mathlib.Algebra.BigOperators.GroupWithZero.Action",
+      "Mathlib.Algebra.BigOperators.Intervals",
+      "Mathlib.Algebra.Order.Floor.Defs",
+      "Mathlib.Data.Fin.Basic",
+      "Mathlib.Data.Finset.Card",
+      "Mathlib.Data.Finset.Sort",
+      "Mathlib.Data.Fintype.Basic",
+      "Mathlib.Data.Fintype.Card",
+      "Mathlib.Data.List.Basic",
+      "Mathlib.Data.Nat.GCD.Basic",
+      "Mathlib.Data.Nat.Log",
+      "Mathlib.Data.Rat.Defs",
+      "Mathlib.Data.Rat.Floor",
+      "Mathlib.Data.Rat.Lemmas",
+      "Mathlib.LinearAlgebra.Dimension.Finrank",
+      "Mathlib.LinearAlgebra.Dimension.RankNullity",
+      "Mathlib.LinearAlgebra.Dual.Defs",
+      "Mathlib.LinearAlgebra.FiniteDimensional.Defs",
+      "Mathlib.LinearAlgebra.StdBasis"
+    ],
+    "challenge_lines": 948,
+    "level": "high",
+    "reasons": [
+      "Challenge exceeds the preferred audit surface"
+    ]
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "8ef52852a5226e8434b1deb5c314991e18a3e4c2bad09d2d5b88f90c19dd3367",
+    "evidence_path": "evidence/PALOMAR-2026-12-06-000045-v1/02028c108f0ef3574dd1ab33c3a1a5d123633c9ca78fed2ceca34ddc6082ed0c/",
+    "evidence_tree_sha256": "02028c108f0ef3574dd1ab33c3a1a5d123633c9ca78fed2ceca34ddc6082ed0c",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "7aa350ac48e50294cb183954ae50c8152390a5f1370c608e644bc30910e34cbe",
+    "protected_config_sha256": "12e1d9a1554dbddfa8b6a8e81522adfcf5478c0866add3ea2f0a9a5ecd9d4f2a",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 47642782351,
+    "solution_sha256": "746fe5448810b1f43388449cc301b71cd5381d165466e9d166e5628367d182ac",
+    "tool_digests": {
+      "bwrap": "2f45b6e8cb0b0b1a340695f6837e940d47372cbf3a8ba76e1c0e9764d98b4535",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-06T11:18:40Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/47642782351"
+  },
+  "version": 1
+}

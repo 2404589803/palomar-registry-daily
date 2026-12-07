@@ -1,0 +1,365 @@
+{
+  "abstract": "End-to-end Lean 4 / Mathlib formalization of three flagship theorems on the backward shift operator (B f)(z) = (f(z) − f(0))/z acting on the classical Hardy spaces H⁶(𝔻) and H⁴(𝔻), stated directly in raw Mathlib primitives with zero custom definitions in Challenge.lean: (1) Certified H⁶(𝔻) upper bound: every f ∈ H⁶(𝔻) satisfies ‖B f‖_{H⁶}⁶ ≤ (4088731 / 1000000) ‖f‖_{H⁶}⁶ (taking sixth roots gives ‖B‖_{H⁶(𝔻)} ≤ 1.264536656320), proved by integrating an explicit 10-square exact rational degree-6 harmonic sum-of-squares identity over concentric circles via Cauchy's mean-value theorem; (2) Certified H⁶(𝔻) lower bound and refutation of inner-minus-constant extremizers: an explicit degree-8 rational polynomial in the disk automorphism w_{9/10}(z) = (z + 9/10)/(1 + 9z/10) satisfies ‖B f‖_{H⁶}⁶ > (4087914116330 / 10¹²) ‖f‖_{H⁶}⁶ (pinning ‖B‖_{H⁶(𝔻)} to (1.264494546052, 1.264536656320], relative width < 0.00334%), whereas every inner function I on 𝔻 (characterized equivalently by holomorphicity, ‖I(z)‖ ≤ 1 on 𝔻, and radial H² norm ‖I‖_{H²}² = 1) and every constant c ∈ ℂ with ‖I − c‖_{H⁶}⁶ > 0 satisfy ‖B(I − c)‖_{H⁶}⁶ < (407 / 100) ‖I − c‖_{H⁶}⁶ (when I ≡ c, both sides vanish and the non-strict bound holds trivially), proved by algebraic phase alignment and a global 4-block facial-reduced degree-6 Putinar sum-of-squares certificate of 25 rational squares; because 407/100 < 4.087914116330, no inner-minus-constant function attains ‖B‖_{H⁶(𝔻)}; and (3) Independent single-square harmonic-SOS proof of the sharp golden-ratio norm ‖B‖_{H⁴(𝔻)}⁴ = φ = (1 + √5)/2 (originally due to Bampouras and Llinares, 2026), combining the universal H⁴(𝔻) upper bound with exact attainment by the explicit Möbius function w_{√(φ/2)}(z) − 1/√(2φ) (without formalizing their uniqueness classification of all H⁴ extremizers). This repository packages the Lean v4.36.0 module-system formalization of these three zero-custom-definition flagship theorems from the companion Zenodo preprint (doi:10.5281/zenodo.24857838; full 23-theorem v1.0.0 repository linked in related_formalizations).",
+  "authors": [
+    {
+      "github": "syz51",
+      "name": "Yizhe Sun",
+      "orcid": "0009-0005-6505-5461",
+      "orcid_record_checked_at": "2026-12-06T07:55:35Z"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-06-000042-v1/2a21d8f30def10485060c01036f971ae5167347bad12f9797d8a2c4c326c4c96/",
+    "artifact_tree_sha256": "2a21d8f30def10485060c01036f971ae5167347bad12f9797d8a2c4c326c4c96",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-06T08:20:08Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CV",
+      "math.FA"
+    ],
+    "msc2020": [
+      "30H10",
+      "30J05",
+      "47A30",
+      "47B38",
+      "90C22"
+    ]
+  },
+  "first_registered_on": "2026-12-06",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "HardyH6Shift.Headline.elementary_h6_upper_bound",
+      "HardyH6Shift.Headline.elementary_h6_lower_bound_and_inner_refutation",
+      "HardyH6Shift.Headline.elementary_h4_exact_golden_ratio"
+    ]
+  },
+  "id": "PALOMAR-2026-12-06-000042",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-06T12:45:21Z",
+    "receipt_sha256": "3d6ffae931357080be776bec4501fcd351b80b9367906c679efb7cb2d6eb307a",
+    "repositories": [
+      {
+        "commit": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000042-v1/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000042-v1/b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000042-v1/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000042-v1/4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000042-v1/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000042-v1/054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000042-v1/2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000042-v1/ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "50810f72af7618bee62fe9800dc26e806c188703",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000042-v1/50810f72af7618bee62fe9800dc26e806c188703",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "dc75552f089d929cd0437021c6c715b20b2bbc1f",
+        "fork_repository": "PalomarArchive/syz51--hardy-h6-backward-shift-norm-palomar--0e01ab5567ef",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000042-v1/dc75552f089d929cd0437021c6c715b20b2bbc1f",
+        "source_repository": "syz51/hardy-h6-backward-shift-norm-palomar"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Yizhe Sun",
+            "orcid": "0009-0005-6505-5461",
+            "orcid_record_checked_at": "2026-12-06T07:55:35Z"
+          }
+        ],
+        "identifier": "doi:10.5281/zenodo.24857838",
+        "license": "CC-BY-4.0",
+        "location": "https://doi.org/10.5281/zenodo.24857838 (Concept DOI: https://doi.org/10.5281/zenodo.24857837)",
+        "relationship": "formalizes",
+        "title": "Certified Tight Bounds on the Backward-Shift Operator Norm on H⁶(𝔻)",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Konstantinos Bampouras"
+          },
+          {
+            "name": "Adrián Llinares"
+          }
+        ],
+        "identifier": "arXiv:2605.10469v1",
+        "license": "unknown",
+        "location": "https://arxiv.org/abs/2605.10469v1",
+        "relationship": "independently-proves",
+        "title": "The norm of the backward shift on H⁴ is φ^(1/4)",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Ole Fredrik Brevig"
+          },
+          {
+            "name": "Kristian Seip"
+          }
+        ],
+        "identifier": "arXiv:2309.11360v2",
+        "license": "unknown",
+        "location": "Pure and Applied Functional Analysis 9 (2024), no. 4, 991–994; https://arxiv.org/abs/2309.11360v2",
+        "relationship": "background",
+        "title": "The norm of the backward shift on H¹ is 2/√3",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Timothy Ferguson"
+          }
+        ],
+        "identifier": "doi:10.1215/ijm/1520046210",
+        "license": "unknown",
+        "location": "Illinois Journal of Mathematics 61 (2017), no. 1–2, 81–96",
+        "relationship": "background",
+        "title": "Bounds on the norm of the backward shift and related operators in Hardy and Bergman spaces",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Brian Hollenbeck"
+          },
+          {
+            "name": "Igor E. Verbitsky"
+          }
+        ],
+        "identifier": "doi:10.1006/jfan.2000.3616",
+        "license": "unknown",
+        "location": "Journal of Functional Analysis 175 (2000), no. 2, 370–392",
+        "relationship": "background",
+        "title": "Best Constants for the Riesz Projection",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/syz51/hardy-h6-backward-shift-norm",
+        "note": "Canonical immutable v1.0.0 companion repository (commit e0da3d424d3252e4fe561dd132c69ae29413bbeb, archived at Zenodo DOI 10.5281/zenodo.24857838 / Concept DOI 10.5281/zenodo.24857837), containing the LaTeX manuscript, 60-digit FLINT/SymPy numerical verification suite, and all 23 comparator-checked theorems plus the 3 wrapper-free headline corollaries. This Palomar repository ports all 6 pure-Mathlib proof modules (HardyH6Shift/{Defs,HarmonicSOS,Core, Upper,Mobius,Inner}.lean) to Lean v4.36.0's module system with a clean root-level Apache-2.0 layout, exposing the 3 zero-custom-definition flagship theorems in Challenge.lean.",
+        "relationship": "adapts"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "github": "syz51",
+        "name": "Yizhe Sun",
+        "orcid": "0009-0005-6505-5461",
+        "orcid_record_checked_at": "2026-12-06T07:55:35Z"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-06T12:44:52Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "b7307cb279997bb4d79a10d753cac0410994465a",
+    "report": {
+      "sha256": "a9d42699bbf5206bda1190fcdfc9cd6459a03d7ec6e0d82bcc05f8b1a68228e6"
+    },
+    "reviewed_at": "2026-12-06T09:03:47Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "dc75552f089d929cd0437021c6c715b20b2bbc1f",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "repository": "syz51/hardy-h6-backward-shift-norm-palomar",
+    "repository_url": "https://github.com/syz51/hardy-h6-backward-shift-norm-palomar",
+    "tree_url": "https://github.com/syz51/hardy-h6-backward-shift-norm-palomar/tree/dc75552f089d929cd0437021c6c715b20b2bbc1f"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "e5w65hywaofk"
+  },
+  "title": "Certified Tight Bounds on the Backward-Shift Operator Norm on H⁶(𝔻)",
+  "trust": {
+    "challenge_bytes": 7542,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Analysis.Calculus.Deriv.Basic",
+      "Mathlib.Analysis.Real.Sqrt",
+      "Mathlib.MeasureTheory.Integral.CircleAverage"
+    ],
+    "challenge_lines": 119,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "df2dca945c42fda1d90081be272858955c04d5aab587fad718ad5d763f6e71a9",
+    "evidence_path": "evidence/PALOMAR-2026-12-06-000042-v1/7780166a75bad01aa38dbad8c9af19f83758ed04299936cc9c95db81145d02bf/",
+    "evidence_tree_sha256": "7780166a75bad01aa38dbad8c9af19f83758ed04299936cc9c95db81145d02bf",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "e5164596cc9fe87a1c8dca9d23dd9910f85a5f3dc2d76562d3868a07e65568e5",
+    "protected_config_sha256": "9376050c7d0314224f04ca7f26e03396f68e4e9274dfca29b4d5f52e14262e93",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 47625186386,
+    "solution_sha256": "cb01b1df159ce9e55ae64fd5b1d294d96758526fbdec333b6a1f9ef5f0a2cd4c",
+    "tool_digests": {
+      "bwrap": "2e1babd1bb9f851b39e8492e67c83e6c53e3adf9778820564ccc8194ad268716",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2",
+      "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "verified_at": "2026-12-06T07:59:06Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/47625186386"
+  },
+  "version": 1
+}

@@ -1,0 +1,350 @@
+{
+  "abstract": "A complete Lean 4.35.0 formalization of the unconditional analytical, geometric, Fourier, and ODE core theorems of \"López's (2002/2025) Sharp Threshold Problem for Constant Mean Curvature Graphs Has a Negative Answer\" (Dave Goel). The standalone Mathlib-only Palomar challenge (lean/RegistryChallenge.lean, statement-side Comparator scaffolding with 10 deliberate sorry placeholders) compares all ten flagship unconditional theorems against lean/RegistrySolution.lean from Lean's three standard axioms (propext, Classical.choice, Quot.sound) alone, with zero custom Lean axioms and zero sorry anywhere in lean/LopezCMC/ or lean/RegistrySolution.lean: (1) Non-vacuity check (hemisphere_is_cmc1_sol): the upper unit hemisphere v_0(x, y) = sqrt(1 - x^2 - y^2) is a classical C^2(B_1) cap C^0(closure B_1) solution of the normalized CMC-1 Dirichlet problem div(Dv / sqrt(1 + |Dv|^2)) = -2; (2) Theorem 1.1(1) core (thm_1_1_ellipse_core): near-circular ellipses E_eps satisfy |E_eps| = pi(1 - eps^2) < pi, L(E_eps) = 2pi(1 + eps^2/4) + O(eps^4), L(E_eps) - 2|E_eps| = (5/2)pi eps^2 + O(eps^4), delta_crit(cos 2 theta) = 15/8, and sqrt(11/8) - 3/2 < 0; (3) Theorem 1.1(2) core (thm_1_1_poisson_core): the real-analytic (C^omega) strictly convex Poisson-kernel family r_alpha(theta) = 1 - alpha^{7/2} P_{1-alpha}(theta) satisfies 0 < r_alpha <= 1 - (1/2) alpha^{9/2}, pairwise distance < 2 - alpha^{9/2} (diam <= 2 - alpha^{9/2} < 2), positive curvature kappa > 0 (the paper's 1 + O(alpha^{1/2}) curvature rate lies outside the compared theorem), |Omega_alpha| < pi, L(Omega_alpha) < 2pi, exact flux-energy cancellation at alpha^4, and boundary overhang (D_L r_alpha)(0) = -2 alpha^{7/2}((1 - alpha)/alpha^2 - log(1/alpha)), where both the overhang and the Dirichlet energy (1/2) int (D_L r_alpha)^2 are computed from the mean-zero projection of r_alpha (since dtnOp acts as the Fourier multiplier on modes m >= 1, removing the nonzero mean 1 - alpha^{7/2} as required by Green's identity); (4) Theorem 1.2(1) (thm_1_2_positive_kernel): for every 2pi-periodic f in C^2(R) with mean zero and a nonzero mode m >= 2, setting w = D_L f + mu_-(f) >= 0 gives the exact positive-kernel identity delta_crit(f) = (1/(4pi^2)) int int (pi - tau) sin(tau) w(theta) w(theta - tau) dtau dtheta > 0; (5) Lemma 3.1(1) (lem_3_1_jacobi_eigenfuncs): exact stereographic hemisphere Jacobi eigenfunctions u_m(t) solving the Jacobi ODE with u_m(1) = 1 and DtN eigenvalue (m^2 - 1)/m; (6) Theorem 1.3 (thm_1_3_golden_envelope and thm_1_3_golden_height_and_rmax): golden-ratio lower convex envelope phi** of phi(u) = sqrt(1 - u^2)/u, coarea ODE height bound M <= Psi(R), and 8-digit certified R_max in (0.85271153, 0.85271154), R_max^2 in (0.72711697, 0.72711698); (7) Theorem 1.4 & Appendix C (thm_1_4_circumradius_core and app_c_elem_circumradius_core): strict monotonicity and unique 8-digit roots R_crit in (0.87792173, 0.87792174) > sqrt(3)/2 and R_crit,elem in (0.87693602, 0.87693603) > sqrt(3)/2, exact supporting-line derivatives, and the uniform inward-slice cap height ceiling <= 1/2 - delta_2^2/2 (< 1/2); and (8) Lemma 5.1(1) (lem_5_1_half_cylinder_pde): explicit horizontal half-cylinder barrier PDE. The companion 22-declaration library (LopezCMC.Paper.Statements and comparator/) additionally proves all remaining unconditional lemmas (16 of 22 declarations unconditional) plus 6 bridge-conditional PDE existence/non-existence declarations (Theorems 1.1(1)--(2), 1.2(2), 1.3(2), 1.4, and Appendix C, all excluded from RegistryChallenge.lean) taking project-specific Prop hypotheses in LopezCMC/Defs/ExternalInputs.lean. In particular, the companion area bridge (GoldenExistenceBridgeProp) directly assumes classical CMC-1 solvability HasClassicalCMC1(Omega) from 0 < areaOmega < pi and the golden-ratio height inequality Psi(sqrt(areaOmega / pi)) < 1/2, and the companion circumradius bridges (CircumradiusExistenceBridgeProp and ElemCircumradiusBridgeProp) directly assume HasClassicalCMC1(Omega) from 0 < R < 0.89, the corresponding segment perimeter/area inequality (L_seg or A_seg), and the uniform inward-slice cap height ceiling; the classical literature results cited in the paper (Gilbarg-Trudinger elliptic regularity and continuity method, Sard-coarea, Barbosa-do Carmo surface isoperimetry, Krylov-Nirenberg-Schauder, Lyapunov-Schmidt) motivate those project-specific hypotheses in prose but are not themselves formalized in Lean.",
+  "authors": [
+    {
+      "name": "Dave Goel"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-07-000023-v1/42add20b65cefb85178d77b38ba7683596086a5bb4e62447d94df51816020c08/",
+    "artifact_tree_sha256": "42add20b65cefb85178d77b38ba7683596086a5bb4e62447d94df51816020c08",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-07T05:56:27Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.DG",
+      "math.AP"
+    ],
+    "msc2020": [
+      "53A10",
+      "35J93",
+      "53C42",
+      "52A10"
+    ]
+  },
+  "first_registered_on": "2026-12-07",
+  "formalization": {
+    "challenge_path": "lean/RegistryChallenge.lean",
+    "comparator_config_path": "lean/comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "lean/formalization.yaml",
+    "lakefile_path": "lean/lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "lean/RegistrySolution.lean",
+    "theorem_names": [
+      "LopezCMCRegistry.hemisphere_is_cmc1_sol",
+      "LopezCMCRegistry.thm_1_1_ellipse_core",
+      "LopezCMCRegistry.thm_1_1_poisson_core",
+      "LopezCMCRegistry.thm_1_2_positive_kernel",
+      "LopezCMCRegistry.lem_3_1_jacobi_eigenfuncs",
+      "LopezCMCRegistry.thm_1_3_golden_envelope",
+      "LopezCMCRegistry.thm_1_3_golden_height_and_rmax",
+      "LopezCMCRegistry.thm_1_4_circumradius_core",
+      "LopezCMCRegistry.app_c_elem_circumradius_core",
+      "LopezCMCRegistry.lem_5_1_half_cylinder_pde"
+    ]
+  },
+  "id": "PALOMAR-2026-12-07-000023",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-07T06:52:12Z",
+    "receipt_sha256": "e71085ef6805980f37b8b89fc11b85638577725126ed58c2b842e418d20de0be",
+    "repositories": [
+      {
+        "commit": "e2d7e0ee8e63f288fe98487ccdbaa7e2e119c5d3",
+        "fork_repository": "PalomarArchive/david44hello--paper_lopez-2002-2025-cmc-graph-thresholds--5fe9ddd84187",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000023-v1/e2d7e0ee8e63f288fe98487ccdbaa7e2e119c5d3",
+        "source_repository": "david44hello/paper_lopez-2002-2025-cmc-graph-thresholds"
+      },
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000023-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000023-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000023-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000023-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000023-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000023-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000023-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000023-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000023-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "name": "Dave Goel"
+          }
+        ],
+        "identifier": "10.5281/zenodo.24909342",
+        "location": "https://doi.org/10.5281/zenodo.24909342",
+        "relationship": "formalizes",
+        "title": "López's (2002/2025) Sharp Threshold Problem for Constant Mean Curvature Graphs Has a Negative Answer",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Rafael López"
+          }
+        ],
+        "identifier": "arXiv:2505.01143",
+        "location": "https://arxiv.org/abs/2505.01143",
+        "relationship": "background",
+        "title": "Open problems on compact constant mean curvature surfaces with boundary",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Rafael López"
+          }
+        ],
+        "identifier": "10.1017/S0017089502030100",
+        "location": "https://doi.org/10.1017/S0017089502030100",
+        "relationship": "background",
+        "title": "An existence theorem of constant mean curvature graphs in Euclidean space",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Jaime Ripoll"
+          }
+        ],
+        "identifier": "10.2140/pjm.2001.198.175",
+        "location": "https://doi.org/10.2140/pjm.2001.198.175",
+        "relationship": "background",
+        "title": "Some characterization, uniqueness and existence results for Euclidean graphs of constant mean curvature with planar boundary",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Rafael López"
+          },
+          {
+            "name": "Sebastián Montiel"
+          }
+        ],
+        "identifier": "10.1215/S0012-7094-96-08522-1",
+        "location": "https://doi.org/10.1215/S0012-7094-96-08522-1",
+        "relationship": "background",
+        "title": "Constant mean curvature surfaces with planar boundary",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Dave Goel"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-07T06:51:44Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "c01ec5db34b5b9be4a2ae9e610f3d2797665c1ec",
+    "report": {
+      "sha256": "27eafb68a0708bb4b9ffc2fee98ea5afe01da872e4da277f4d95d212f39c46a8"
+    },
+    "reviewed_at": "2026-12-07T06:38:28Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "e2d7e0ee8e63f288fe98487ccdbaa7e2e119c5d3",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "project_path": "lean",
+    "repository": "david44hello/paper_lopez-2002-2025-cmc-graph-thresholds",
+    "repository_url": "https://github.com/david44hello/paper_lopez-2002-2025-cmc-graph-thresholds",
+    "tree_url": "https://github.com/david44hello/paper_lopez-2002-2025-cmc-graph-thresholds/tree/e2d7e0ee8e63f288fe98487ccdbaa7e2e119c5d3/lean"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "8iuadbp1a4my"
+  },
+  "title": "Unconditional Core Theorems for López's (2002/2025) Sharp Threshold Problem for Constant Mean Curvature Graphs: Positive-Kernel Instability, Near-Circular Counterexample Geometry, Golden-Ratio Coarea Bound, and Slice-Adapted Circumradius Thresholds",
+  "trust": {
+    "challenge_bytes": 19691,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Analysis.Calculus.ContDiff.Defs",
+      "Mathlib.Analysis.Calculus.Deriv.Basic",
+      "Mathlib.Analysis.Convex.Function",
+      "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+      "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+      "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
+      "Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse",
+      "Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic",
+      "Mathlib.Topology.Algebra.InfiniteSum.Basic"
+    ],
+    "challenge_lines": 380,
+    "level": "high",
+    "reasons": [
+      "Challenge exceeds the preferred audit surface"
+    ]
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "fb1ef4a37201d56db0899d9d024059a1e8d1aa493d22941560e0b1e0c9a87cda",
+    "evidence_path": "evidence/PALOMAR-2026-12-07-000023-v1/cc8cbaa2290ebffb2cacc2e1f739ad2c307622c92e73a404f6a9a0e0cf2c739a/",
+    "evidence_tree_sha256": "cc8cbaa2290ebffb2cacc2e1f739ad2c307622c92e73a404f6a9a0e0cf2c739a",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "48e86c96ff4bbef2678bb10b9a4ce2d3d802d4168b6e9d1e618f9b5e159a5005",
+    "protected_config_sha256": "5a23c7a87442111f465a20c52b95d131a4eb3002d2e8949b88217a15b7541510",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 47758517969,
+    "solution_sha256": "dc43e77686c6c9780da2795b794f9602192a3e55eb167768a908f9f23c65c1e1",
+    "tool_digests": {
+      "bwrap": "4d15624453bdb85b664d85692a296f1030064db8acfc76b05670b928f3e171c0",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-07T05:50:30Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/47758517969"
+  },
+  "version": 1
+}

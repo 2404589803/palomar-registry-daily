@@ -1,0 +1,330 @@
+{
+  "abstract": "A complete Lean 4 / Mathlib formalization of E. Gaar and D. Krenn, \"A characterization of graphs with regular distance-2 graphs\" (Discrete Applied Mathematics 324 (2023), 181-218; arXiv:2005.14121v6, equivalent to the published version; corrected version arXiv:2005.14121v7). Two vertices are metamours if they are at distance 2; a graph is k-metamour-regular if every vertex has exactly k metamours. The formalization proves the characterizations of connected k-metamour-regular graphs for k = 0 (complete graphs), k = 1 (P4 and K_n minus a perfect matching), graphs with at most one metamour per vertex, and k = 2 (joins of complements of cycles, cycles C_n, and 17 exceptional graphs with at most 8 vertices), the structural Theorem 3.20 for graphs with maximum metamour-degree k in its corrected form (as in arXiv v7; case (c) and its clause (v) are false as published, and formal counterexamples to both are included), the generic construction (Proposition 3.19, Corollary 3.21), and the counting results for unlabeled graphs (Corollaries 3.3, 3.7, 3.8, 3.11, 3.18 and the tables obtained by the Euler transform). All proofs are kernel-checked; exhaustive case analyses use `decide` (no `native_decide`). See the repository README at https://github.com/dkrenn/characterization-distance2-2regular for a detailed overview.",
+  "authors": [
+    {
+      "name": "Daniel Krenn"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-06-000052-v2/37e9ff8503347423eb0fbc9cc88623c0e173c486069ebba7b642c52d4a79cddc/",
+    "artifact_tree_sha256": "37e9ff8503347423eb0fbc9cc88623c0e173c486069ebba7b642c52d4a79cddc",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-06T16:46:26Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO"
+    ],
+    "msc2020": [
+      "05C75",
+      "05C12",
+      "05C07",
+      "05C30",
+      "05C76",
+      "68V20"
+    ]
+  },
+  "first_registered_on": "2026-12-06",
+  "formalization": {
+    "challenge_path": "lean/Challenge.lean",
+    "comparator_config_path": "lean/comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "lean/formalization.yaml",
+    "lakefile_path": "lean/lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+      }
+    ],
+    "solution_path": "lean/Solution.lean",
+    "theorem_names": [
+      "MetamourGraphs.theorem_3_1",
+      "MetamourGraphs.theorem_3_5",
+      "MetamourGraphs.theorem_3_9",
+      "MetamourGraphs.theorem_3_13",
+      "MetamourGraphs.corollary_3_15",
+      "MetamourGraphs.proposition_3_19",
+      "MetamourGraphs.theorem_3_20",
+      "MetamourGraphs.theorem_3_20_b",
+      "MetamourGraphs.theorem_3_20_c_i",
+      "MetamourGraphs.theorem_3_20_c_ii",
+      "MetamourGraphs.theorem_3_20_c_iii",
+      "MetamourGraphs.theorem_3_20_c_iv",
+      "MetamourGraphs.theorem_3_20_c_v",
+      "MetamourGraphs.theorem_3_20_c_vi",
+      "MetamourGraphs.theorem_3_20_c_counterexample",
+      "MetamourGraphs.theorem_3_20_c_v_counterexample",
+      "MetamourGraphs.corollary_3_21",
+      "MetamourGraphs.corollary_3_3",
+      "MetamourGraphs.corollary_3_7",
+      "MetamourGraphs.corollary_3_11",
+      "MetamourGraphs.corollary_3_18",
+      "MetamourGraphs.corollary_3_18_table"
+    ]
+  },
+  "id": "PALOMAR-2026-12-06-000052",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-06T21:24:56Z",
+    "receipt_sha256": "e32e67533d3c5422f1b6e7d4198519bc81aa1bb69448e6381eeb4fe4f15c31f3",
+    "repositories": [
+      {
+        "commit": "e34d15c5468a0264e77229d91a309f92223bc090",
+        "fork_repository": "PalomarArchive/dkrenn--characterization-distance2-2regular--72f668006d1b",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000052-v2/e34d15c5468a0264e77229d91a309f92223bc090",
+        "source_repository": "dkrenn/characterization-distance2-2regular"
+      },
+      {
+        "commit": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000052-v2/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000052-v2/b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000052-v2/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000052-v2/4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000052-v2/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000052-v2/054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000052-v2/2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000052-v2/ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "50810f72af7618bee62fe9800dc26e806c188703",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-06-000052-v2/50810f72af7618bee62fe9800dc26e806c188703",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Elisabeth Gaar"
+          },
+          {
+            "name": "Daniel Krenn"
+          }
+        ],
+        "identifier": "doi:10.1016/j.dam.2022.09.020",
+        "license": "CC BY 4.0",
+        "location": "Discrete Applied Mathematics 324 (2023), 181-218; arXiv:2005.14121v6",
+        "relationship": "formalizes",
+        "title": "A characterization of graphs with regular distance-2 graphs",
+        "type": "article"
+      },
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Elisabeth Gaar"
+          },
+          {
+            "name": "Daniel Krenn"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2005.14121",
+        "license": "unknown",
+        "location": "arXiv:2005.14121, version 7 or later",
+        "relationship": "formalizes",
+        "title": "A characterization of graphs with regular distance-2 graphs (corrected version)",
+        "type": "preprint"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Daniel Krenn"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-06T21:24:33Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "b7307cb279997bb4d79a10d753cac0410994465a",
+    "report": {
+      "sha256": "466198cc7e08d6d5e8166700dd73b90b2f6cefb6dba2113d60b310a4f30c0a06"
+    },
+    "reviewed_at": "2026-12-06T17:24:06Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "e34d15c5468a0264e77229d91a309f92223bc090",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "project_path": "lean",
+    "repository": "dkrenn/characterization-distance2-2regular",
+    "repository_url": "https://github.com/dkrenn/characterization-distance2-2regular",
+    "tree_url": "https://github.com/dkrenn/characterization-distance2-2regular/tree/e34d15c5468a0264e77229d91a309f92223bc090/lean"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "qs6g1dr563di"
+  },
+  "title": "Lean formalization of “A characterization of graphs with regular distance-2 graphs”",
+  "trust": {
+    "challenge_bytes": 19573,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Combinatorics.Enumerative.Partition.Basic",
+      "Mathlib.Combinatorics.SimpleGraph.CycleGraph",
+      "Mathlib.Combinatorics.SimpleGraph.Hasse",
+      "Mathlib.Combinatorics.SimpleGraph.Matching",
+      "Mathlib.Combinatorics.SimpleGraph.Metric"
+    ],
+    "challenge_lines": 372,
+    "level": "high",
+    "reasons": [
+      "Challenge exceeds the preferred audit surface"
+    ]
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "070b9e3c1f60e64c5536451efb83f2ec23e7bb3d52dbecbfeaefb65c34858a65",
+    "evidence_path": "evidence/PALOMAR-2026-12-06-000052-v2/0cab0e25a9389ce388a8bef9de09510283ea09e8fd6d23600d1473504c86a833/",
+    "evidence_tree_sha256": "0cab0e25a9389ce388a8bef9de09510283ea09e8fd6d23600d1473504c86a833",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "5e84c7a96a9dc2eb078346da9d5d4c1c17a369ccf94495380fa8204e4370bc61",
+    "protected_config_sha256": "aac252e8504f321d7c161adc8ed8cb5e4e5a47de2221a82ea6aa97ee002c0ff9",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 47673651985,
+    "solution_sha256": "035a8be17096803afb1301caeb8c90826e23d0158e1f9a9aeac6f7b3f405e578",
+    "tool_digests": {
+      "bwrap": "2bd44a47c70c9f79ad0d1794280f1b27e750eff81a1a8033055d1895a06d7698",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2",
+      "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "verified_at": "2026-12-06T16:39:51Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/47673651985"
+  },
+  "version": 2
+}
