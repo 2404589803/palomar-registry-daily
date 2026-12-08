@@ -1,0 +1,338 @@
+{
+  "abstract": "Standalone Lean 4.35.0 formalization establishing a complete necessary-and-sufficient characterization of positive semidefiniteness (PSD) for the path-sum global alignment kernel of Cuturi, Vert, Birkenes, and Matsui (2007) and providing an explicit four-word rational counterexample refuting positive semidefiniteness of the squared-Euclidean Gaussian global alignment kernel for every positive bandwidth. For an arbitrary alphabet alpha and any symmetric nonnegative local kernel k : alpha -> alpha -> R, define the global alignment kernel K(u, v) as the exact sum over all grid alignment paths with steps (1, 0), (0, 1), and (1, 1) of the product of k(u_i, v_j) over visited cells, and let h(x, y) = k(x, y) / (1 + k(x, y)) be the geometric-divisibility transform of Cuturi (2011). We prove (globalAlignmentKernel_psd_equiv and isKernelPSD_globalAlignmentKernel_iff_geomTransform) that the following are equivalent: (1) K is PSD on all nonempty words over alpha; (2) K is PSD on all constant words x^{m+1} mixing arbitrary positive lengths in the same Gram matrix; and (3) h is PSD on alpha. Sufficiency (3 -> 1) formalizes Theorem 1 of Cuturi, Vert, Birkenes, and Matsui (2007); the converse (2 -> 3) is proved via an elementary binomial-truncation induction without complex analysis or Hilbert-space machinery, making geometric divisibility an exact criterion for every individual local kernel k. For the squared-Euclidean Gaussian local kernel k_gamma(x, y) = exp(-(x - y)^2 / (2 * gamma)) at every bandwidth gamma > 0, we construct four length-2 words w_i = (s * i, s * (i + 5)) with s = sqrt(2 * gamma * log(16 / 15)) (i = 0, 1, 2, 3) and weights v = (1, -3, 3, -1), proving exact rational bounds -21 / 1000 < v^T G v < -1 / 50 (gaussianWitness_quadraticForm_bounds), refuting PSD of the Gaussian global alignment kernel for all gamma > 0 (not_isKernelPSD_globalAlignmentKernel_gaussian, settling in the negative the conjecture in Appendix B.5 of Blondel, Mensch, and Vert, 2021), while verifying that all six two-word principal determinants of this four-word witness are strictly positive (gaussianWitness_two_word_det_pos). No priority claim is made for Gaussian indefiniteness itself (a public GitHub repository description created on 2026-07-31, whose Git tree was empty with no releases when checked on 2026-12-05 and 2026-12-07, announced a negative squared-Euclidean soft-DTW divergence, which would already imply Gaussian indefiniteness). All proofs in Solution.lean and GlobalAlignmentKernel/ are verified by Lean 4.35.0 with zero sorry outside Challenge.lean, zero native_decide, and only the three standard Lean axioms (propext, Classical.choice, Quot.sound).",
+  "authors": [
+    {
+      "name": "Toru Tanaka"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-07-000043-v1/a0d6575dd970a31d664f075e2d9901122e5d8fc9fa8dac10e939aaf56188805f/",
+    "artifact_tree_sha256": "a0d6575dd970a31d664f075e2d9901122e5d8fc9fa8dac10e939aaf56188805f",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-07T11:54:27Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.FA",
+      "cs.LG",
+      "math.CO"
+    ],
+    "msc2020": [
+      "46E22",
+      "42A82",
+      "15B48",
+      "05A10",
+      "68T05"
+    ]
+  },
+  "first_registered_on": "2026-12-07",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "GlobalAlignmentKernel.globalAlignmentKernel_psd_equiv",
+      "GlobalAlignmentKernel.isKernelPSD_globalAlignmentKernel_iff_geomTransform",
+      "GlobalAlignmentKernel.not_isKernelPSD_globalAlignmentKernel_gaussian",
+      "GlobalAlignmentKernel.gaussianWitness_quadraticForm_bounds",
+      "GlobalAlignmentKernel.gaussianWitness_two_word_det_pos"
+    ]
+  },
+  "id": "PALOMAR-2026-12-07-000043",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-07T14:26:37Z",
+    "receipt_sha256": "0dd542f57cd957f6f9948bddc2905be9fc4b1ed51423a1c7f40529ba63fd73c1",
+    "repositories": [
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000043-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000043-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000043-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000043-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000043-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000043-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000043-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000043-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000043-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "1fb0d5ee37d0400730dde7b982599abd57fc1157",
+        "fork_repository": "PalomarArchive/truth-mines--global-alignment-kernel-psd--14ae4531e8cd",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000043-v1/1fb0d5ee37d0400730dde7b982599abd57fc1157",
+        "source_repository": "truth-mines/global-alignment-kernel-psd"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "name": "Marco Cuturi"
+          },
+          {
+            "name": "Jean-Philippe Vert"
+          },
+          {
+            "name": "Oystein Birkenes"
+          },
+          {
+            "name": "Tomoko Matsui"
+          }
+        ],
+        "identifier": "doi:10.1109/ICASSP.2007.366260",
+        "location": "2007 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP '07), pp. II-413-II-416; Theorem 1 (also arXiv:cs/0610033)",
+        "relationship": "adapts",
+        "title": "A Kernel for Time Series Based on Global Alignments",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Marco Cuturi"
+          }
+        ],
+        "location": "Proceedings of the 28th International Conference on Machine Learning (ICML 2011), pp. 929-936; Section 3.2",
+        "relationship": "background",
+        "title": "Fast Global Alignment Kernels",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Mathieu Blondel"
+          },
+          {
+            "name": "Arthur Mensch"
+          },
+          {
+            "name": "Jean-Philippe Vert"
+          }
+        ],
+        "identifier": "doi:10.48550/arXiv.2010.08354",
+        "location": "Proceedings of the 24th International Conference on Artificial Intelligence and Statistics (AISTATS 2021), PMLR 130, 3853-3861; Section 3 and Appendix B.5 (supplementary material)",
+        "relationship": "background",
+        "title": "Differentiable Divergences Between Time Series",
+        "type": "paper"
+      },
+      {
+        "authors": [],
+        "location": "https://github.com/IJustWantAJob/soft-dtw-counterexample-proof (created 2026-07-31; public Git tree empty with no commits or releases when checked on 2026-12-05 and 2026-12-07)",
+        "relationship": "background",
+        "title": "Exact rational proof of a negative standard squared-Euclidean soft-DTW divergence (public repository description)",
+        "type": "other"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Toru Tanaka"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-07T14:25:58Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "c01ec5db34b5b9be4a2ae9e610f3d2797665c1ec",
+    "report": {
+      "sha256": "445c19b454e11fa054d928f68a6b89a3b176a72d810d97a5422ee27ea5d91d80"
+    },
+    "reviewed_at": "2026-12-07T12:49:30Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "1fb0d5ee37d0400730dde7b982599abd57fc1157",
+    "license": {
+      "declared_identifier": "MIT",
+      "detected_identifier": "MIT",
+      "path": "LICENSE",
+      "sha256": "fb33acb3d563cbe4ceaff79b78f7ee45f184a3ca64fcd52c2f9ec61e6c310169"
+    },
+    "repository": "truth-mines/global-alignment-kernel-psd",
+    "repository_url": "https://github.com/truth-mines/global-alignment-kernel-psd",
+    "tree_url": "https://github.com/truth-mines/global-alignment-kernel-psd/tree/1fb0d5ee37d0400730dde7b982599abd57fc1157"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "vrnk7jppp3g4"
+  },
+  "title": "PSD Characterization of the Global Alignment Kernel and All-Bandwidth Gaussian Counterexample",
+  "trust": {
+    "challenge_bytes": 13688,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+      "Mathlib.Analysis.Real.Sqrt",
+      "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+      "Mathlib.Data.Fintype.BigOperators",
+      "Mathlib.Data.Fintype.Fin",
+      "Mathlib.Data.Fintype.List",
+      "Mathlib.Data.Fintype.Option",
+      "Mathlib.Data.Fintype.Pi",
+      "Mathlib.Data.Fintype.Prod"
+    ],
+    "challenge_lines": 251,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "25816471951da22cba4f5ca53a902b12f35b9023bc417c63a003da7ea992288f",
+    "evidence_path": "evidence/PALOMAR-2026-12-07-000043-v1/ae69ceef71ee83ae8cdbd58fe61c3c51f2a39968406d7201d32d959c241a5f70/",
+    "evidence_tree_sha256": "ae69ceef71ee83ae8cdbd58fe61c3c51f2a39968406d7201d32d959c241a5f70",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "9a28da589fe4b16721ba0a18da35b50cdf0317a141d11a4e61945770c1b1c70d",
+    "protected_config_sha256": "e1aff45d681bd6103977529f367fbe75e42ce8b78cf161b63fdb6f34129e5969",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 47810677658,
+    "solution_sha256": "cb4a6a5e2a6c0b3f34086cc538d88dde9c01fbb1c1e349afef647d7dc7e6479c",
+    "tool_digests": {
+      "bwrap": "6a9435570d770f9ff3265b71b5d561b0937bfd957cecff78d22430bf1e3e4994",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-07T11:33:25Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/47810677658"
+  },
+  "version": 1
+}

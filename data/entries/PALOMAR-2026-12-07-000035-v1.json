@@ -1,0 +1,324 @@
+{
+  "abstract": "Standalone Lean 4.35.0 formalization establishing the sharp positive-parameter (a > 0) classification of reciprocal-gamma Turánians and the sharp parameter log-concavity half-line for reciprocal-gamma power series F_u(x) = sum_{k >= 0} h_k x^k / Gamma(k + u), directly over Mathlib's Real.Gamma, tsum, ConcaveOn, StrictConcaveOn, and deriv. Kalmykov and Karp (Integral Transforms and Special Functions 24(11) (2013), 859-872; arXiv:1206.4814) proved the integer-shift inequality (Theorem 2) and conjectured arbitrary positive shifts and parameter log-concavity on (0, infinity) in Conjecture 1; Zongmin Liu (2025, doi:10.5281/zenodo.22729164) refuted the unrestricted conjecture in the positive-parameter regime, proving eventual negativity for unit weights throughout d = a + alpha + beta < 1 via explicit asymptotics (and giving a nine-term counterexample at u = 1/10). Working over all admissible weight sequences h (nonzero, nonnegative, log-concave, interval positive support), we prove: (1) absolute convergence of F_u(x) for all u > 0 and x in R and the exact Cauchy-product Taylor expansion of the Turánian D_h(x) = F_{a+alpha}(x) F_{a+beta}(x) - F_a(x) F_{a+alpha+beta}(x) (summable_norm_reciprocalGammaTerm, hasSum_turanCoeff); (2) the three-way classification equivalence at the sharp boundary d >= 1 (turanian_three_way_equiv): d >= 1 iff every admissible h has [x^m] D_h >= 0 for all m iff every admissible h has D_h(x) >= 0 for all x >= 0; (3) for d >= 1 (including the mixed sign-changing regime 0 < a < 1 <= d), the exact strict-positivity support criterion [x^m] D_h > 0 iff h_k h_{m-k} > 0 for some k <= m (turanCoeff_pos_iff_of_one_le_d) and strict function positivity D_h(x) > 0 for all x > 0 (turanian_pos_of_one_le_d); (4) for d < 1 and unit weights h_k = 1, a single positive-to-negative coefficient sign change (at most one zero, at the pivot m_0 > 0) and a unique simple positive real zero x_0 > 0 with D'(x_0) < 0 (turanCoeff_unit_singleSignChange_of_d_lt_one, turanian_unit_unique_simple_pos_zero); and (5) the sharp log-concavity half-line u_0 >= 1 for u |-> log F_u(x) on [u_0, infinity) (logConcavity_halfline_iff), together with multiplicative log-concavity on all x >= 0 (reciprocalGammaSeries_mulLogConcave_of_one_le). Scope boundaries: this formalization treats strictly positive base parameters a > 0 (not the negative-base range mu in [-1, 0] of Kalmykov-Karp's printed coefficient clause) and proves the d < 1 sign consequences directly from a purely real triangle-integral representation without separately formalizing Liu's exact leading-constant asymptotics or nine-term u = 1/10 example. All proofs in Solution.lean and ReciprocalGammaLogConcavity/ are checked by the Lean 4.35.0 kernel with zero sorry outside Challenge.lean, zero native_decide, and only the three standard Lean axioms (propext, Classical.choice, Quot.sound).",
+  "authors": [
+    {
+      "name": "Toru Tanaka"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-07-000035-v1/b276fc91c62345fe1aedc800b351d5e0ba803c1032411a5d26b0d5280534ba44/",
+    "artifact_tree_sha256": "b276fc91c62345fe1aedc800b351d5e0ba803c1032411a5d26b0d5280534ba44",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-07T04:53:20Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CA"
+    ],
+    "msc2020": [
+      "33B15",
+      "26A51",
+      "26D07",
+      "33E12",
+      "30D15"
+    ]
+  },
+  "first_registered_on": "2026-12-07",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "ReciprocalGammaLogConcavity.summable_norm_reciprocalGammaTerm",
+      "ReciprocalGammaLogConcavity.hasSum_turanCoeff",
+      "ReciprocalGammaLogConcavity.turanian_three_way_equiv",
+      "ReciprocalGammaLogConcavity.turanCoeff_pos_iff_of_one_le_d",
+      "ReciprocalGammaLogConcavity.turanian_pos_of_one_le_d",
+      "ReciprocalGammaLogConcavity.turanCoeff_unit_singleSignChange_of_d_lt_one",
+      "ReciprocalGammaLogConcavity.turanian_unit_unique_simple_pos_zero",
+      "ReciprocalGammaLogConcavity.logConcavity_halfline_iff",
+      "ReciprocalGammaLogConcavity.reciprocalGammaSeries_mulLogConcave_of_one_le"
+    ]
+  },
+  "id": "PALOMAR-2026-12-07-000035",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-07T12:03:31Z",
+    "receipt_sha256": "d11411af5647d7d1a1640b047e21c7947a32a588bafee4ed409061ec0c29fd40",
+    "repositories": [
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000035-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000035-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000035-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000035-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000035-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000035-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000035-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000035-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000035-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "2cd9f2e7cfe9cb509f2634b1904f1cfd4fb5ccd7",
+        "fork_repository": "PalomarArchive/truth-mines--reciprocal-gamma-log-concavity--9d4511b5ba58",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000035-v1/2cd9f2e7cfe9cb509f2634b1904f1cfd4fb5ccd7",
+        "source_repository": "truth-mines/reciprocal-gamma-log-concavity"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "name": "S. I. Kalmykov"
+          },
+          {
+            "name": "D. B. Karp"
+          }
+        ],
+        "identifier": "doi:10.1080/10652469.2013.764874",
+        "location": "Integral Transforms and Special Functions 24(11) (2013), 859-872; Theorem 2 and Conjecture 1 (also arXiv:1206.4814)",
+        "relationship": "adapts",
+        "title": "Log-concavity for series in reciprocal gamma functions and applications",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Zongmin Liu"
+          }
+        ],
+        "identifier": "doi:10.5281/zenodo.22729164",
+        "location": "Zenodo (2025-03-23); refutation of Kalmykov-Karp Conjecture 1 for unit weights throughout d < 1 and nine-term counterexample at u = 1/10",
+        "relationship": "independently-proves",
+        "title": "FAILURE OF PARAMETER LOG-CONCAVITY FOR RECIPROCAL GAMMA SERIES",
+        "type": "other"
+      },
+      {
+        "authors": [
+          {
+            "name": "Zakaria Derbazi"
+          }
+        ],
+        "identifier": "doi:10.48550/arXiv.2607.02511",
+        "location": "arXiv:2607.02511 (2026), Section 3.5, Proposition 3.7",
+        "relationship": "background",
+        "title": "A Probabilistic Sign Rule for Quotients of Positive Series and Integral Transforms",
+        "type": "other"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/the-omega-institute/trureturing",
+        "note": "Independent Lean 4 development (Problems/kalmykov-karp-2013-reciprocal-gamma-turanian-coefficients.md; D5/S3/Analytic/ReciprocalGammaTuran/) refuting the printed \"Moreover\" coefficient clause of Kalmykov-Karp Conjecture 1 via a negative-base counterexample (mu < 0 in the printed range mu >= -1); does not address the positive-parameter (a > 0) sharp classification or the u_0 >= 1 log-concavity half-line.",
+        "relationship": "independent"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Toru Tanaka"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-07T12:03:03Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "c01ec5db34b5b9be4a2ae9e610f3d2797665c1ec",
+    "report": {
+      "sha256": "8f8534dad2c2a2e32456ba6c7b909a618de28a1609ac29fedf876ca394c2b5a0"
+    },
+    "reviewed_at": "2026-12-07T05:33:25Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "2cd9f2e7cfe9cb509f2634b1904f1cfd4fb5ccd7",
+    "license": {
+      "declared_identifier": "MIT",
+      "detected_identifier": "MIT",
+      "path": "LICENSE",
+      "sha256": "fb33acb3d563cbe4ceaff79b78f7ee45f184a3ca64fcd52c2f9ec61e6c310169"
+    },
+    "repository": "truth-mines/reciprocal-gamma-log-concavity",
+    "repository_url": "https://github.com/truth-mines/reciprocal-gamma-log-concavity",
+    "tree_url": "https://github.com/truth-mines/reciprocal-gamma-log-concavity/tree/2cd9f2e7cfe9cb509f2634b1904f1cfd4fb5ccd7"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "2qqx7h849bvl"
+  },
+  "title": "Sharp Positive-Parameter Classification for Reciprocal Gamma Turánians and Log-Concavity Half-Line",
+  "trust": {
+    "challenge_bytes": 10187,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Analysis.Calculus.Deriv.Basic",
+      "Mathlib.Analysis.Convex.Function",
+      "Mathlib.Analysis.SpecialFunctions.Gamma.Basic",
+      "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+      "Mathlib.Analysis.SpecialFunctions.Pow.Real"
+    ],
+    "challenge_lines": 170,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "63461294b787e47f0df56cc209f8cde8ed49e2163272de44ed9b563475ecc109",
+    "evidence_path": "evidence/PALOMAR-2026-12-07-000035-v1/0126ab04b746d84d6870c401604fa0940a62360f0861b2e446e49f3bdd919e3b/",
+    "evidence_tree_sha256": "0126ab04b746d84d6870c401604fa0940a62360f0861b2e446e49f3bdd919e3b",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "039e3152acddc410e2d764a3d9e77df165857f85545bc7621bf271e1dc3419cc",
+    "protected_config_sha256": "2f8981242a32dc44a6650c61e50b44d0ca85af641ba969115c80e11aac687fea",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 47745865954,
+    "solution_sha256": "cb35b726530150fe3d3ab378762ec61fe1052c98a5bf3aa671855cc675b4125f",
+    "tool_digests": {
+      "bwrap": "a557766072b70b2e9d6214d7eba9ff5e01ac46f5977b3214261839ef7050273f",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-07T04:01:16Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/47745865954"
+  },
+  "version": 1
+}

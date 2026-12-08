@@ -1,0 +1,441 @@
+{
+  "abstract": "Standalone Lean 4 / Mathlib formalizations of nine solved theorems across extremal combinatorics and combinatorial number theory from the Erdős problem collection, matching the statements in google-deepmind/formal-conjectures (commit `c6192bc255fb052e82491bcd884b5a4018d0002a`) verbatim: (1) Erdős #1026: exact determination c = 1 of the greatest admissible constant c such that, for every ε > 0 and all sufficiently large n, every sequence x_1, ..., x_n of n distinct positive real numbers contains a monotonic subsequence whose sum is at least ((c - ε) / √n) ∑ x_i (`erdos_1026`, combining Tidor–Wang–Yang 2016 for c ≥ 1 with Stijn Cambie's erdosproblems.com/1026 construction for c ≤ 1, `upper_bound`), together with Hanani's (1957) partition theorem (`hanani`, applying to arbitrary sequences of n distinct real numbers, not restricted to positive reals, partitioning them into at most (√2 + ε)√n disjoint monotonic subsequences for all sufficiently large n) and its c ≥ 1/√2 corollary (`lower_bound`); (2) Erdős #1023: letting F(n) denote the maximum cardinality of a subfamily-union-free family of subsets of {1, ..., n}, the Erdős–Kleitman order-of-magnitude bound F(n) ≍ 2^n / √n (`erdos_kleitman`) and the sharp ratio-one asymptotic F(n) ~ C(n, ⌊n/2⌋) (`hunter`, deduced by Zach Hunter on erdosproblems.com/1023 from Daniel J. Kleitman's 1976 theorem on pairwise union-free families together with the middle-layer lower bound); (3) Erdős #21: the Erdős–Lovász (1975) lower bound (8/3)n - 3 ≤ f(n) for intersecting n-uniform families of covering number n; (4) Erdős #1051: Erdős's (1988) irrationality criterion showing that for any strictly increasing integer sequence a : ℕ → ℤ satisfying a_{n+1} ≥ C a_n^2 for some C > 0, the reciprocal-product series ∑_{n=0}^∞ 1/(a_n a_{n+1}) is irrational (note that the Lean statement permits a_0 = 0, in which case Lean's real-division convention 1/0 = 0 counts the n = 0 summand as 0); and (5) Erdős #1213: Hegyvári's (1986) theorem bounding the threshold f(a, K) (the smallest upper bound on the last term a_s of a nonempty, strictly increasing finite prefix of positive integers 1 ≤ a = a_1 < ... < a_s with an integer gap bound K ≥ 1 and successive gaps a_{i+1} - a_i ≤ K above which two distinct nonempty index intervals must have equal sums), formalized by the existence of a universal constant C > 0 such that for all integers a ≥ 1, K ≥ 1, and s ≥ 1, any strictly increasing prefix A(0) = a < ... < A(s - 1) of natural numbers with gaps ≤ K and A(s - 1) > C a exp(C K) has equal interval sums.",
+  "authors": [
+    {
+      "name": "Skyler Niedzielski"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-07-000057-v1/6df7498c634bdfeb144bc4bcbc18397f98a6d940ca175a82d6a5335b4aefc553/",
+    "artifact_tree_sha256": "6df7498c634bdfeb144bc4bcbc18397f98a6d940ca175a82d6a5335b4aefc553",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-05T23:34:56Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO",
+      "math.NT"
+    ],
+    "msc2020": [
+      "05D05",
+      "11B75",
+      "11J72"
+    ]
+  },
+  "first_registered_on": "2026-12-07",
+  "formalization": {
+    "challenge_path": "Palomar/CombinatoricsAndNumberTheoryII/Challenge.lean",
+    "comparator_config_path": "Palomar/CombinatoricsAndNumberTheoryII/comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "Palomar/CombinatoricsAndNumberTheoryII/formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "Palomar/CombinatoricsAndNumberTheoryII/Solution.lean",
+    "theorem_names": [
+      "Erdos1026.erdos_1026",
+      "Erdos1026.erdos_1026.variants.upper_bound",
+      "Erdos1026.erdos_1026.variants.lower_bound",
+      "Erdos1026.erdos_1026.variants.hanani",
+      "Erdos1023.erdos_1023.variants.erdos_kleitman",
+      "Erdos1023.erdos_1023.variants.hunter",
+      "Erdos21.erdos_21.variants.lower",
+      "Erdos1051.erdos_1051.variants.rapid_growth",
+      "Erdos1213.erdos_1213.variants.hegyvari"
+    ]
+  },
+  "id": "PALOMAR-2026-12-07-000057",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-07T17:11:22Z",
+    "receipt_sha256": "ed58ac87da52b0acabb551a172e5a3334b44ecc9a1e08d76b662f674455de551",
+    "repositories": [
+      {
+        "commit": "c6d7376212896b23fda16412507898818a679d2d",
+        "fork_repository": "PalomarArchive/ChironTheCentaur--formal-conjectures-proofs--63f2d980366f",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000057-v1/c6d7376212896b23fda16412507898818a679d2d",
+        "source_repository": "ChironTheCentaur/formal-conjectures-proofs"
+      },
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000057-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000057-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000057-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000057-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000057-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000057-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000057-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000057-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000057-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Haim Hanani"
+          }
+        ],
+        "location": "Bull. Res. Council Israel Sect. F 7 (1957/58), 11-13",
+        "relationship": "formalizes",
+        "title": "On the number of monotonic subsequences",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Jonathan Tidor"
+          },
+          {
+            "name": "Victor Y. Wang"
+          },
+          {
+            "name": "Ben Yang"
+          }
+        ],
+        "identifier": "arXiv:1608.04153",
+        "location": "arXiv:1608.04153 (2016)",
+        "relationship": "formalizes",
+        "title": "1-color avoiding paths, special tournaments, and incidence geometry",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [],
+        "contributors": [
+          {
+            "name": "Stijn Cambie",
+            "role": "problem-commenter"
+          },
+          {
+            "name": "Wouter van Doorn",
+            "role": "problem-commenter"
+          },
+          {
+            "name": "Thomas Bloom",
+            "role": "site-editor"
+          }
+        ],
+        "identifier": "https://www.erdosproblems.com/1026",
+        "location": "https://www.erdosproblems.com/1026",
+        "relationship": "formalizes",
+        "title": "Erdős Problem #1026 (comments on optimal constant c = 1 and sharpness construction)",
+        "type": "web discussion"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Paul Erdős"
+          }
+        ],
+        "location": "Combinatorial Mathematics and its Applications (Oxford, 1969), Academic Press (1971), 97-109",
+        "relationship": "formalizes",
+        "title": "Some unsolved problems in graph theory and combinatorial analysis",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Daniel J. Kleitman"
+          }
+        ],
+        "location": "Journal of Combinatorial Theory, Series A 20 (1976), 390-392",
+        "relationship": "formalizes",
+        "title": "Extremal properties of collections of subsets containing no two sets and their union",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [],
+        "contributors": [
+          {
+            "name": "Zach Hunter",
+            "role": "problem-commenter"
+          },
+          {
+            "name": "Thomas Bloom",
+            "role": "site-editor"
+          }
+        ],
+        "identifier": "https://www.erdosproblems.com/1023",
+        "location": "https://www.erdosproblems.com/1023",
+        "relationship": "formalizes",
+        "title": "Erdős Problem #1023 (comment deducing F(n) ~ C(n, ⌊n/2⌋) from Kleitman's theorem)",
+        "type": "web discussion"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Paul Erdős"
+          },
+          {
+            "name": "László Lovász"
+          }
+        ],
+        "location": "Infinite and Finite Sets (Keszthely, 1973), Colloq. Math. Soc. János Bolyai 10 (1975), 609-627",
+        "relationship": "formalizes",
+        "title": "Problems and results on 3-chromatic hypergraphs and some related questions",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Paul Erdős"
+          }
+        ],
+        "location": "New Advances in Transcendence Theory (Durham, 1986), Cambridge Univ. Press (1988), 102-109",
+        "relationship": "formalizes",
+        "title": "On the irrationality of certain series: problems and results",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Norbert Hegyvári"
+          }
+        ],
+        "location": "Acta Math. Hungar. 48 (1986), 193-200",
+        "relationship": "formalizes",
+        "title": "On consecutive sums in sequences",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/ErdosProblems/1026.lean",
+        "note": "Reproduces `Erdos1026.monotonicSubsequenceSums`, `admissibleConstants`, `erdos_1026`, `upper_bound`, `lower_bound`, and `hanani` verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/ErdosProblems/1023.lean",
+        "note": "Reproduces `Erdos1023.F`, `erdos_1023.variants.erdos_kleitman`, and `erdos_1023.variants.hunter` verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/ErdosProblems/21.lean",
+        "note": "Reproduces `Erdos21.IsErdosLovaszFamily`, `f`, and `erdos_21.variants.lower` verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/ErdosProblems/1051.lean",
+        "note": "Reproduces `Erdos1051.ErdosSeries` and `erdos_1051.variants.rapid_growth` verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjectures/ErdosProblems/1213.lean",
+        "note": "Reproduces `Erdos1213.HasEqualIntervalSums` and `erdos_1213.variants.hegyvari` verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/c6192bc255fb052e82491bcd884b5a4018d0002a/FormalConjecturesForMathlib/Combinatorics/SetFamily/UnionFree.lean",
+        "note": "Reproduces the copied helper definition `Finset.SubfamilyUnionFree` verbatim.",
+        "relationship": "builds-on"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Skyler Niedzielski"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-07T17:11:01Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "b7307cb279997bb4d79a10d753cac0410994465a",
+    "report": {
+      "sha256": "f43948cc4b752d58c3276a5c7b4ba69b6eadc04485c922359b903b0e165a2c02"
+    },
+    "reviewed_at": "2026-12-06T00:08:05Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "c6d7376212896b23fda16412507898818a679d2d",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "repository": "ChironTheCentaur/formal-conjectures-proofs",
+    "repository_url": "https://github.com/ChironTheCentaur/formal-conjectures-proofs",
+    "tree_url": "https://github.com/ChironTheCentaur/formal-conjectures-proofs/tree/c6d7376212896b23fda16412507898818a679d2d"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "x4jliobwvzyf"
+  },
+  "title": "Extremal Set Families, Monotone Subsequences, and Integer Sequences (Erdős Problems #21, #1023, #1026, #1051, #1213)",
+  "trust": {
+    "challenge_bytes": 4947,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib"
+    ],
+    "challenge_lines": 131,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "70dcabbb6db9cd628f42d2dd99172478c84808564156f509e2e5e4eb9e05d87e",
+    "evidence_path": "evidence/PALOMAR-2026-12-07-000057-v1/9ab917fa99ad6ff9772a327bf00f4e9cd722fcb1e2e4f02e9cf5d00704fd1dea/",
+    "evidence_tree_sha256": "9ab917fa99ad6ff9772a327bf00f4e9cd722fcb1e2e4f02e9cf5d00704fd1dea",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "2e555472d4b9c1b1d5d9b1762a8c72cbcf202d46a2d80829f55e92b043d0f03e",
+    "protected_config_sha256": "038eac41283d169b15b14f2e3af355db51fa90ebdb38b95c814dcc023b3c203b",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 47581531487,
+    "solution_sha256": "3c7e08cec098bfd348eeab242298f377d67edf8a008da33b2fbcf4d40dba8835",
+    "tool_digests": {
+      "bwrap": "7198b3bdf229dd10188046bd9e011e78b72ed77b3125e536f9b2d51bad7b9433",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-05T23:19:43Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/47581531487"
+  },
+  "version": 1
+}

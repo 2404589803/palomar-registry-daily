@@ -1,0 +1,405 @@
+{
+  "abstract": "Standalone Lean 4.35.0 formalization of four kernel-verified result families on non-Rado homogeneous three-variable linear equations a_0 x_0 + a_1 x_1 + a_2 x_2 = 0 (a : Fin 3 -> Z) over the positive integers, using only standard axioms [propext, Classical.choice, Quot.sound]: (1) Uniform 12-colour upper bound: every non-Rado equation admits a 12-colouring without monochromatic positive solutions (avoidsColoring_twelve, minColours_le_twelve), halving the 24-colour bound of Fox and Kleitman (2006, Theorem 2). (2) Kernel-checked 4-regularity lower bound and [5, 6] bracket for x + 14y = 2z: not_rado_one_fourteen_neg_two, minColours_one_fourteen_neg_two_ge_five, and minColours_one_fourteen_neg_two_le_six prove inside Lean's kernel (by replaying a 21,241-clause LRAT refutation into ordinary kernel proof terms and transferring to positive solutions via a Golowich-style colour-focusing theorem, together with an explicit 6-colour dyadic colouring) that ![1, 14, -2] is non-Rado and satisfies 5 <= minColours ![1, 14, -2] <= 6. This settles affirmatively the question of Chang, De Loera, and Wesley (2022) whether any non-regular homogeneous three-variable equation is 4-regular, and narrows Ben Green's Open Problem 21 (Green21.green_21.variants.fox_kleitman_sharp) to [5, 12] entirely inside Lean's kernel. (3) Four colours for small coefficients: every non-Rado equation with nonzero coefficients |a_i| <= 8 admits a 4-colouring (avoidsColoring_four_of_coeff_le_eight, minColours_le_four_of_coeff_le_eight), extending Chang-De Loera-Wesley's non-4-regularity range from 5 to 8. (4) Arithmetic and structural obstructions to an 11-colour counterexample: eleven colours suffice for every non-Rado triple of height <= 10^126 (all signs and shared primes), whenever any pair gcd is <= 10^24 times the common gcd, whenever all three normalized pair gcds are fourth-power-free, or whenever a primitive triple has every singleton prime exponent <= 8; moreover, any non-Rado triple with minColours a > 11 yields a positive coprime abc sum x + y with radical(x y (x + y))^17 < (x + y)^5 (abc quality > 17/5), so the explicit uniform abc inequality (x + y)^5 <= radical(x y (x + y))^17 implies minColours a <= 11 universally.",
+  "authors": [
+    {
+      "name": "tomato414941"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-07-000044-v1/3755b49aabbed3f87571fe281dd7eff0dd773a7fc17004dc4075e0f8a5d66ec8/",
+    "artifact_tree_sha256": "3755b49aabbed3f87571fe281dd7eff0dd773a7fc17004dc4075e0f8a5d66ec8",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-07T13:21:15Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO",
+      "math.NT"
+    ],
+    "msc2020": [
+      "05D10",
+      "11B75"
+    ]
+  },
+  "first_registered_on": "2026-12-07",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "RadoBoundedness.avoidsColoring_twelve",
+      "RadoBoundedness.minColours_le_twelve",
+      "RadoBoundedness.not_rado_one_fourteen_neg_two",
+      "RadoBoundedness.minColours_one_fourteen_neg_two_ge_five",
+      "RadoBoundedness.minColours_one_fourteen_neg_two_le_six",
+      "RadoBoundedness.avoidsColoring_four_of_coeff_le_eight",
+      "RadoBoundedness.minColours_le_four_of_coeff_le_eight",
+      "RadoBoundedness.minColours_le_eleven_of_height_le_ten_pow_126",
+      "RadoBoundedness.exists_abc_quality_gt_seventeen_fifths",
+      "RadoBoundedness.minColours_le_eleven_of_abc_seventeen_fifths",
+      "RadoBoundedness.minColours_le_eleven_of_small_pair_gcd",
+      "RadoBoundedness.minColours_le_eleven_of_fourth_power_free_pair_gcds",
+      "RadoBoundedness.minColours_le_eleven_of_ninth_power_free_singletons"
+    ]
+  },
+  "id": "PALOMAR-2026-12-07-000044",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-07T14:32:30Z",
+    "receipt_sha256": "76622b2597aaae56c6f6bebd32fd119ddebcb6cc963e3108ba149598e402db55",
+    "repositories": [
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000044-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000044-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000044-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000044-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000044-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000044-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000044-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000044-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000044-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "b5de80c0075970f6cf16de6038846092a38b24c3",
+        "fork_repository": "PalomarArchive/truth-mines--rado-three-variable-bound--29e2351f52f2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000044-v1/b5de80c0075970f6cf16de6038846092a38b24c3",
+        "source_repository": "truth-mines/rado-three-variable-bound"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [],
+        "relationship": "other",
+        "title": "12-colour upper bound for three-variable Rado boundedness via 3-fold circular p-adic colourings and two-base product logarithmic colourings",
+        "type": "original-proof"
+      },
+      {
+        "authors": [],
+        "relationship": "other",
+        "title": "Kernel-verified 4-regularity and [5, 6] colour bracket for x + 14y = 2z",
+        "type": "original-proof"
+      },
+      {
+        "authors": [],
+        "relationship": "other",
+        "title": "4-colourability of all non-regular homogeneous three-variable linear equations with nonzero coefficients of absolute value at most 8",
+        "type": "original-proof"
+      },
+      {
+        "authors": [],
+        "relationship": "other",
+        "title": "Structural and arithmetic obstructions to an 11-colour counterexample for three-variable Rado boundedness (height > 10^126, abc quality > 17/5, pair gcd > 10^24 g, shared fourth powers, and singleton ninth powers)",
+        "type": "original-proof"
+      },
+      {
+        "authors": [
+          {
+            "name": "Richard Rado"
+          }
+        ],
+        "identifier": "https://doi.org/10.1007/BF01188632",
+        "location": "https://doi.org/10.1007/BF01188632",
+        "relationship": "background",
+        "title": "Studien zur Kombinatorik",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Jacob Fox"
+          },
+          {
+            "name": "Daniel J. Kleitman"
+          }
+        ],
+        "identifier": "https://doi.org/10.1016/j.jcta.2005.07.004",
+        "location": "https://doi.org/10.1016/j.jcta.2005.07.004",
+        "relationship": "background",
+        "title": "On Rado's boundedness conjecture",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Noah Golowich"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/1404.3384",
+        "location": "https://arxiv.org/abs/1404.3384",
+        "relationship": "background",
+        "title": "Resolving a Conjecture on Degree of Regularity of Linear Homogeneous Equations",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Yuan Chang"
+          },
+          {
+            "name": "Jesús A. De Loera"
+          },
+          {
+            "name": "William J. Wesley"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2210.03262",
+        "location": "https://arxiv.org/abs/2210.03262",
+        "relationship": "background",
+        "title": "Rado Numbers and SAT Computations",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Ben Green"
+          }
+        ],
+        "location": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/GreensOpenProblems/21.lean",
+        "relationship": "background",
+        "title": "Ben Green's Open Problem 21 (Formal Conjectures)",
+        "type": "other"
+      },
+      {
+        "authors": [
+          {
+            "name": "Sai Smaran S B"
+          }
+        ],
+        "location": "https://hexagonmath.org/abs/2612.00228",
+        "relationship": "background",
+        "title": "Halving the Fox-Kleitman Bound: Every Non-Regular Three-Variable Linear Equation Is Avoided by Twelve Colors",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/tomato414941/truth-mines/tree/f7e3e99d5a6c21b07b7503a9ab92c988dc60923a/TruthMines/RadoBoundedness",
+        "note": "Upstream Lean development in tomato414941/truth-mines (commit f7e3e99d5a6c21b07b7503a9ab92c988dc60923a), from which this standalone Lean 4.35.0 module-system package was extracted and adapted for Palomar Registry Comparator verification.",
+        "relationship": "adapts"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures",
+        "note": "Upstream open-problem statement file FormalConjectures/GreensOpenProblems/21.lean defining Green21.RadoCondition and Green21.minColours, matched by Challenge.lean.",
+        "relationship": "other"
+      },
+      {
+        "identifier": "https://github.com/lefttosolve2/open-math-agents",
+        "note": "Independent Lean formalization of Fox-Kleitman's 24-colour upper bound. Our package proves the strictly stronger 12-colour uniform bound together with the kernel-checked lower bound 5 and 11-colour obstruction theorems (with minColours_le_twentyFour retained in RadoBoundedness/MainBound.lean).",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "https://github.com/yooeonwoo/green-open-problem-21-lean",
+        "note": "Independent Lean formalization of Fox-Kleitman's 24-colour upper bound for Ben Green's Open Problem 21.",
+        "relationship": "independent"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "tomato414941"
+      }
+    ],
+    "result_origin": "original"
+  },
+  "registered_at": "2026-12-07T14:32:01Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "c01ec5db34b5b9be4a2ae9e610f3d2797665c1ec",
+    "report": {
+      "sha256": "b35f746f06a6c0ab101e9ac1c99d27cdedaea9a91cb6ad0542893f52d0701dcc"
+    },
+    "reviewed_at": "2026-12-07T13:54:52Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "b5de80c0075970f6cf16de6038846092a38b24c3",
+    "license": {
+      "declared_identifier": "MIT",
+      "detected_identifier": "MIT",
+      "path": "LICENSE",
+      "sha256": "b697868af8399fabe0f717215b001b83a4ebaba7c0e854e651df67a4f08766eb"
+    },
+    "repository": "truth-mines/rado-three-variable-bound",
+    "repository_url": "https://github.com/truth-mines/rado-three-variable-bound",
+    "tree_url": "https://github.com/truth-mines/rado-three-variable-bound/tree/b5de80c0075970f6cf16de6038846092a38b24c3"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "xgdgk12sbbq8"
+  },
+  "title": "Three-Variable Rado Boundedness (5 <= max minColours <= 12, 4-Colour Bound for |a_i| <= 8, and 11-Colour Obstructions)",
+  "trust": {
+    "challenge_bytes": 9863,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Algebra.BigOperators.Fin",
+      "Mathlib.Algebra.Order.Group.Unbundled.Abs",
+      "Mathlib.Data.Fin.VecNotation",
+      "Mathlib.Order.Lattice.Nat",
+      "Mathlib.RingTheory.Radical.NatInt"
+    ],
+    "challenge_lines": 169,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "5847b51a8763fe73672f019d25216be47183050d13d7cd60d4a5799a31590982",
+    "evidence_path": "evidence/PALOMAR-2026-12-07-000044-v1/f4a3c9bb4ec68af7be7814baa147c3e934308063fb673264f46a41aa9e23cb03/",
+    "evidence_tree_sha256": "f4a3c9bb4ec68af7be7814baa147c3e934308063fb673264f46a41aa9e23cb03",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "74e6921ecfabf5dfa08a14298e8a9e729fbb40fa2a26a7eed48b5d604e8d1b53",
+    "protected_config_sha256": "d3bc713171edb430fd9ad7a9fcb6627aca1a722c7e2319b667f37b4121cf01a2",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 47812208250,
+    "solution_sha256": "95909b62e5cf6f28f37e661ecefeec91dcb7425830a27d41040ffa93158a0aca",
+    "tool_digests": {
+      "bwrap": "8c5b97031ffcb584ca5a1eb4d27a46e81c36169eab6a534d2e79de6345d77c4c",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-07T13:01:50Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/47812208250"
+  },
+  "version": 1
+}

@@ -1,0 +1,329 @@
+{
+  "abstract": "Standalone Lean 4.35.0 formalization over Mathlib settling the dimensional classification of least numerical range rearrangements for weighted cyclic shifts posed by Mao-Ting Chien, Steve Kirkland, Chi-Kwong Li, and Hiroshi Nakazato (\"Numerical ranges of cyclic shift matrices\", Linear Algebra and its Applications 678 (2023), 268-294, Section 7; arXiv:2304.06050). Directly over Mathlib's EuclideanSpace C (Fin n) and the true numerical range W(A) = {x^* A x | ||x||_2 = 1} (with no proxy), we prove four headline theorems: (1) every nonnegative weight vector w : Fin n -> R admits a least numerical range rearrangement (some permutation sigma with W(S(w o sigma)) subseteq W(S(w o tau)) for all tau) if and only if n <= 5 (forall_nonneg_hasLeastRearrangement_iff); (2) for every n <= 5 and every real weight vector w : Fin n -> R, S(w) admits a least rearrangement (hasLeastRearrangement_of_le_five), independently recovering Theorems 4.4 and 5.3 of Chien-Kirkland-Li-Nakazato (2023) uniformly for all real weights via the degree-2 cyclic matching polynomial M_2(w); (3) for every n >= 6 and every r > 0, there is a nonempty open set B of strictly positive weight vectors within l_infinity-distance r of the constant vector 1 admitting no least rearrangement (exists_open_counterexample_set); and (4) for every n >= 6 and every r > 0, there is an injective positive rational weight vector q : Fin n -> Q within l_infinity-distance r of 1 admitting no least rearrangement (exists_distinct_positive_rational_counterexample). Existence for n = 4, 5 is attributed to Chien, Kirkland, Li, and Nakazato (2023, Theorems 4.4 and 5.3), and the numerical n = 6 failure observation is attributed to Simon Marionnet (Linear Algebra and its Applications 737 (2026), 55-79, Remark 4.1; arXiv:2512.17399). The contribution formalized here is the uniform all-order proof for every n >= 6 (via first- and second-order Fourier perturbations of the doubled Hermitian part, the exact dihedral stabilizer of the first-harmonic kernel, mode-2/mode-3 separation under an adjacent transposition, finite subspace avoidance, and Lipschitz stability) together with the unified dimensional classification. Gau's greatest numerical range theorem (Linear Algebra and its Applications 682 (2024), 295-308, Theorem 2.1) and higher-order numerical-radius minimizer classifications are separate problems and are not formalized here. All formal Lean proofs in Solution.lean and CyclicShiftRearrangement/ are checked by the Lean 4.35.0 kernel with zero sorry outside Challenge.lean, zero native_decide, and only the three standard Lean axioms (propext, Classical.choice, Quot.sound).",
+  "authors": [
+    {
+      "name": "Toru Tanaka"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-07-000034-v1/1398085e92e15e5bfec012f7274ae6305e4adb7dbad0844111683cb068931fd3/",
+    "artifact_tree_sha256": "1398085e92e15e5bfec012f7274ae6305e4adb7dbad0844111683cb068931fd3",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-07T04:53:53Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.FA",
+      "math.SP"
+    ],
+    "msc2020": [
+      "15A60",
+      "47A12",
+      "47B37",
+      "15A42",
+      "47A55"
+    ]
+  },
+  "first_registered_on": "2026-12-07",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "CyclicShiftRearrangement.forall_nonneg_hasLeastRearrangement_iff",
+      "CyclicShiftRearrangement.hasLeastRearrangement_of_le_five",
+      "CyclicShiftRearrangement.exists_open_counterexample_set",
+      "CyclicShiftRearrangement.exists_distinct_positive_rational_counterexample"
+    ]
+  },
+  "id": "PALOMAR-2026-12-07-000034",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-07T11:58:12Z",
+    "receipt_sha256": "97f5d18c1ea465817e273a67ef469657c3229d606862bd25730de41e42914fe4",
+    "repositories": [
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000034-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000034-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000034-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000034-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000034-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000034-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000034-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000034-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000034-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "02e4503e5f1214f41f417445e1194a3160afda2c",
+        "fork_repository": "PalomarArchive/truth-mines--cyclic-shift-rearrangement--4a7fc7f111ae",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-07-000034-v1/02e4503e5f1214f41f417445e1194a3160afda2c",
+        "source_repository": "truth-mines/cyclic-shift-rearrangement"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "name": "Mao-Ting Chien"
+          },
+          {
+            "name": "Steve Kirkland"
+          },
+          {
+            "name": "Chi-Kwong Li"
+          },
+          {
+            "name": "Hiroshi Nakazato"
+          }
+        ],
+        "identifier": "doi:10.1016/j.laa.2023.08.024",
+        "location": "Linear Algebra and its Applications 678 (2023), 268-294; Section 7, Theorems 4.4 and 5.3, Remark 7.2",
+        "relationship": "independently-proves",
+        "title": "Numerical ranges of cyclic shift matrices",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Simon Marionnet"
+          }
+        ],
+        "identifier": "doi:10.1016/j.laa.2026.02.007",
+        "location": "Linear Algebra and its Applications 737 (2026), 55-79; Theorems 3.1 and 3.2, Remark 4.1",
+        "relationship": "background",
+        "title": "Minimizing numerical radius of weighted cyclic matrices under permutation of the weights",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Hwa-Long Gau"
+          }
+        ],
+        "identifier": "doi:10.1016/j.laa.2023.11.017",
+        "location": "Linear Algebra and its Applications 682 (2024), 295-308; Theorem 2.1",
+        "relationship": "background",
+        "title": "Proof of a conjecture on numerical ranges of weighted cyclic matrices",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Simon Marionnet"
+          }
+        ],
+        "identifier": "doi:10.48550/arXiv.2611.21280",
+        "location": "arXiv:2611.21280",
+        "relationship": "background",
+        "title": "Numerical range of finite perturbations of a 2-periodic weighted shift",
+        "type": "other"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Toru Tanaka"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-07T11:57:48Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "c01ec5db34b5b9be4a2ae9e610f3d2797665c1ec",
+    "report": {
+      "sha256": "c9dd562058fbed1487904be3d2ddf24506cd9408f389e1c1c3b13d0f9c4c0836"
+    },
+    "reviewed_at": "2026-12-07T05:27:50Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "02e4503e5f1214f41f417445e1194a3160afda2c",
+    "license": {
+      "declared_identifier": "MIT",
+      "detected_identifier": "MIT",
+      "path": "LICENSE",
+      "sha256": "fb33acb3d563cbe4ceaff79b78f7ee45f184a3ca64fcd52c2f9ec61e6c310169"
+    },
+    "repository": "truth-mines/cyclic-shift-rearrangement",
+    "repository_url": "https://github.com/truth-mines/cyclic-shift-rearrangement",
+    "tree_url": "https://github.com/truth-mines/cyclic-shift-rearrangement/tree/02e4503e5f1214f41f417445e1194a3160afda2c"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "jx60u1r0k3wh"
+  },
+  "title": "Complete Dimensional Classification of Least Numerical Range Rearrangements for Weighted Cyclic Shifts",
+  "trust": {
+    "challenge_bytes": 6135,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Analysis.InnerProductSpace.PiL2",
+      "Mathlib.Data.Matrix.Mul"
+    ],
+    "challenge_lines": 113,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "5de8cb9528517da5ee270f7032166ecb5afe542821433be550391f1feee6b4ef",
+    "evidence_path": "evidence/PALOMAR-2026-12-07-000034-v1/adf609f5e8e8c565859d45579438e956da9a6c849f3f6b97d9875b899271d33d/",
+    "evidence_tree_sha256": "adf609f5e8e8c565859d45579438e956da9a6c849f3f6b97d9875b899271d33d",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "e119109a76008c6c02b23627b0471f593f6e8aa66085cb6178cb47352aa90ffd",
+    "protected_config_sha256": "390d62728c576ef9917cec3ffbad467a914c838f20d9ca7efd8f1bbb7070f7c6",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 47745265335,
+    "solution_sha256": "9f84f5508310f9221a112061291407fe9b988d227d2ed40bd7a7e0f3c464990e",
+    "tool_digests": {
+      "bwrap": "dcb8bbf2271f4c2b6c348bc5ef91a16442a0abb628e198e967927372b8bb6bdc",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-07T03:56:18Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/47745265335"
+  },
+  "version": 1
+}

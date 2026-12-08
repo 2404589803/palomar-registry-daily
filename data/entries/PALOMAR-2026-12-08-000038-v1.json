@@ -1,0 +1,362 @@
+{
+  "abstract": "A covering array CA(N; t, k, q) is an N x k array over q symbols in which, on any t columns, every one of the q^t assignments occurs in some row; so N >= q^t for 1 <= t <= k and q >= 2, with equality exactly for an orthogonal array of index one. For odd q >= 3, Bush (1952) showed that an index-one orthogonal array of strength three has at most q + 1 columns, so every CA(N; 3, q + 2, q) has N > q^3. This project formalizes in Lean 4 with Mathlib the results of one manuscript, in two parts. The results concern quantitative extremal bounds in covering-array theory and are intended for researchers in combinatorial design theory and coding theory. The main contribution is a lower bound of order q^(3/2) for all odd q >= 81, without assuming that q is a prime power. Main contribution (part A; new to our knowledge after a documented, non-exhaustive search): the excess N - q^3 is bounded below by a constant times q^(3/2): for odd q >= 81 every CA(N; 3, q + 2, q) satisfies q^3 < 9 (N - q^3)^2, that is N - q^3 > q^(3/2)/3 (Theorem A, finite part); a root-free inequality whose limit form gives the asymptotic constant ((2000/729)^(1/4) + (5/3)^(1/2))^(-1), about 0.3879 (Theorem A, limit part); and for t >= 3, odd q >= 81 and k >= q + t - 1, every CA(N; t, k, q) satisfies q^(2t-3) < 9 (N - q^t)^2 (Corollary B). The proof rests on a parity and coupling lemma for symbol cuts (Lemma 1), also formalized. Lemma 1 uses the symbol cut of Colbourn et al. (2010) and the outer-point parity count of Gardiner (2026) for projective planes; the new step is that the parity count survives in cuts with excess, which need not be projective planes, and that the cuts couple into the row inequality. Small orders (part D): Theorem D states that for odd q >= 3 every CA(N; 3, q + 2, q) has N >= q^3 + D(q) with D(q) = min(2q, ceil(q^2 (q - 1) L / (C(q + 1, 3) - L))) and L = ceil(q/4). What Theorem D adds is the statement, not the method: it gives Delta_q >= D(q) >= (3q - 1)/2 for all odd q >= 3 (Delta_q being the least N - q^3), compared with the constant bound 12 from Theorem 8.1 of Colbourn, Kéri, Rivas Soriano and Schlage-Puchta (2010) (CKRS), valid for odd q >= 11. Our documented, non-exhaustive literature search did not identify an earlier lower bound on the excess growing linearly in q and valid for all odd q >= 3. The linear bound 2q for orders without a projective plane (CKRS) is a separate, restricted result and is not claimed as new. For q = 9, 11, 13 the CKRS values listed in the manuscript (Table tab:bounds) are 11, 12, 12, and D(q) is 17, 17, 23. The proof is not new in its method: it is a short combination that inserts Gardiner's Lemma 2 (at least ceil(q/4) collinear triples among any q + 2 points of a projective plane of odd order q >= 3) into the counting argument of the proof of CKRS Theorem 8.1, with Füredi's theorem on projective planes as 2-covers, which enters through Gardiner's Lean formalization of Sane's argument (MIT license, copied with attribution). Formalized is Delta_q >= D(q), as N >= q^3 + D(q); the inequality D(q) >= (3q - 1)/2 is proved in the manuscript and not formalized. Three further statements are formalized in this repository, but not included in the registered claim set (Additional.lean; axioms checked by CI, not compared by Palomar's comparator, not claimed as new): triples_lemma, an alternative Lean proof of Gardiner's collinear_lower_bound (T(X) >= ceil(q/4)); triples_parity_bound, Gardiner's strengthened form q^2 - 1 <= (4q - 2) T(X), proved by Gardiner's own Lean proof parity_bound (MIT license, copied verbatim); and theoremD_no_plane, the supplement N >= q^3 + 2q when no projective plane of order q exists (q >= 2), a consequence of the CKRS/Füredi intersection argument. Repeated rows are allowed throughout. The proofs use only the axioms propext, Classical.choice and Quot.sound. Except for the explicitly attributed prior results and reused Lean proofs by Rob Gardiner, the mathematics, the Lean proofs and the text were produced by AI systems under the author's direction; no human expert has checked the proofs (see automation and review below). Three checks are separate: the Lean kernel check of the proofs, a line-by-line comparison of the formal statements with the manuscript by a separate reviewer session, and a documented, non-exhaustive priority search (see review below).",
+  "authors": [
+    {
+      "name": "Justus Jeserigk"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-08-000038-v1/31fe0f1585d440ddb0490914ba7da6839e5442f2a5b8640bb04809e8544a033b/",
+    "artifact_tree_sha256": "31fe0f1585d440ddb0490914ba7da6839e5442f2a5b8640bb04809e8544a033b",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-08T05:10:05Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO"
+    ],
+    "msc2020": [
+      "05B15",
+      "05B40",
+      "05B25",
+      "51E15"
+    ]
+  },
+  "first_registered_on": "2026-12-08",
+  "formalization": {
+    "challenge_path": "bush-excess/Challenge.lean",
+    "comparator_config_path": "bush-excess/comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "bush-excess/formalization.yaml",
+    "lakefile_path": "bush-excess/lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "bush-excess/Solution.lean",
+    "theorem_names": [
+      "BushExcess.parity_lemma",
+      "BushExcess.coupling_bound",
+      "BushExcess.theoremA_finite",
+      "BushExcess.theoremA_limit",
+      "BushExcess.corollaryB",
+      "BushExcess.theoremD"
+    ]
+  },
+  "id": "PALOMAR-2026-12-08-000038",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-08T07:31:18Z",
+    "receipt_sha256": "77f9f16ac4f77586378630dd6a278eed6d58709635726772b4067ea7d454aed7",
+    "repositories": [
+      {
+        "commit": "bedb9bfd1ed59adb9abe2379fba91c35ef8df021",
+        "fork_repository": "PalomarArchive/Justus42--combinatorics-lean--c52a7b9f7eac",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-08-000038-v1/bedb9bfd1ed59adb9abe2379fba91c35ef8df021",
+        "source_repository": "Justus42/combinatorics-lean"
+      },
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-08-000038-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-08-000038-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-08-000038-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-08-000038-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-08-000038-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-08-000038-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-08-000038-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-08-000038-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-08-000038-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Justus Jeserigk"
+          }
+        ],
+        "location": "Manuscript docs/manuskript/r1_manuskript.tex in the GitHub repository Justus42/covering-arrays-theory (commit 1394efa, SHA-256 c44e97f14ac862b684fbc8f22ca636f56faf8ffdda3c909ea64963e1bb78cefb): Lemma \"Parity and coupling\" (lem:parity), Theorem A, Corollary B; Section \"Small orders\": Theorem D (eq:D).",
+        "relationship": "formalizes",
+        "title": "A quantitative strengthening of Bush's bound for strength-three covering arrays",
+        "type": "other"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "K. A. Bush"
+          }
+        ],
+        "location": "Annals of Mathematical Statistics 23 (1952) 426-434",
+        "relationship": "background",
+        "title": "Orthogonal arrays of index unity",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "C. J. Colbourn"
+          },
+          {
+            "name": "G. Kéri"
+          },
+          {
+            "name": "P. P. Rivas Soriano"
+          },
+          {
+            "name": "J.-C. Schlage-Puchta"
+          }
+        ],
+        "identifier": "doi:10.1016/j.dam.2010.03.008",
+        "location": "Discrete Applied Mathematics 158 (2010) 1158-1180, Theorem 8.1 and its proof, and equation (7)",
+        "relationship": "adapts",
+        "title": "Covering and radius-covering arrays: constructions and classification",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Rob Gardiner"
+          }
+        ],
+        "identifier": "doi:10.5281/zenodo.23652462",
+        "license": "MIT",
+        "location": "https://github.com/renidrag/covering/tree/5f6e50d699824ff72233d38e6250fb71915a5be6 (commit 5f6e50d699824ff72233d38e6250fb71915a5be6). Lean: lean/CoveringDesigns/ProjectiveLinkBounds/Parity.lean (parity_bound, collinear_lower_bound); lean/CoveringDesigns/ProjectiveLinkBounds/Deletion.lean (furedi_sane_deletion); and the declarations they use",
+        "relationship": "other",
+        "title": "Lower bounds for C(q^2+q+2, q+2, 3), odd q >= 3",
+        "type": "other"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Z. Füredi"
+          }
+        ],
+        "location": "Discrete Mathematics 74 (1989) 321-324",
+        "relationship": "background",
+        "title": "A projective plane is an outstanding 2-cover",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "S. S. Sane"
+          }
+        ],
+        "location": "Journal of Combinatorial Mathematics and Combinatorial Computing 9 (1991) 209-219",
+        "relationship": "background",
+        "title": "On affine and projective failed designs",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/renidrag/covering/tree/5f6e50d699824ff72233d38e6250fb71915a5be6",
+        "note": "Gardiner's Lean proof of Füredi's theorem (Sane's argument) is copied under the MIT license and used in the proof of Theorem D. His parity_bound is also copied, for triples_parity_bound, which is formalized in this repository, but not included in the registered claim set.",
+        "relationship": "builds-on"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Justus Jeserigk"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-08T07:30:56Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "c01ec5db34b5b9be4a2ae9e610f3d2797665c1ec",
+    "report": {
+      "sha256": "c6ea66979fe0ece6ee943310b0be06b5988cfcd5fa26ce559e820f096219f27e"
+    },
+    "reviewed_at": "2026-12-08T05:27:12Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "bedb9bfd1ed59adb9abe2379fba91c35ef8df021",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "project_path": "bush-excess",
+    "repository": "Justus42/combinatorics-lean",
+    "repository_url": "https://github.com/Justus42/combinatorics-lean",
+    "tree_url": "https://github.com/Justus42/combinatorics-lean/tree/bedb9bfd1ed59adb9abe2379fba91c35ef8df021/bush-excess"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "v87e237ltzie"
+  },
+  "title": "A quantitative strengthening of Bush's bound for strength-three covering arrays",
+  "trust": {
+    "challenge_bytes": 12461,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib"
+    ],
+    "challenge_lines": 230,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "850d1d4167a17b54100c7b9ce8ec507cd2e82572601be6a05dda02e4e7786dab",
+    "evidence_path": "evidence/PALOMAR-2026-12-08-000038-v1/e254d9e7a8dc4dbc632df0fb0e0898e79cd889830b3d35cb4dfd9be70e7a5428/",
+    "evidence_tree_sha256": "e254d9e7a8dc4dbc632df0fb0e0898e79cd889830b3d35cb4dfd9be70e7a5428",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "48ecb430d9617c4e7e2bb9dfd26e742183e9af9476e2c83892cb6caac13e6416",
+    "protected_config_sha256": "2b197cb5d8d2f1846d13f833029c783360d75efd5a187c05a26d460dfa3df375",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 47989788435,
+    "solution_sha256": "e5cd3d8b9912eca4d9bfc586ef9d750489335082fa464e081f299891a1d12343",
+    "tool_digests": {
+      "bwrap": "5cd5e963ad69a3672df34a4630ea1a9a37d6691fd6f64766273800a8d40cca35",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-08T04:55:38Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/47989788435"
+  },
+  "version": 1
+}

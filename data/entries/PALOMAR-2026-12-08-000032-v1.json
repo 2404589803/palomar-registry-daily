@@ -1,0 +1,346 @@
+{
+  "abstract": "Standalone Lean 4.35.0 formalization over Mathlib's Matrix.permanent and doublyStochastic establishing four theorems on permanental stars in the Birkhoff polytope Omega_n (matrices B in Omega_n such that per((1 - t) B + t A) <= (1 - t) per(B) + t per(A) for all A in Omega_n and all t in [0, 1]): (1) Direct-sum disproof and minimality (directSum_disproof): every matrix in Omega_1 and Omega_2 is a permanental star; the identity I_m is a star in every order m (proved via an elementary finite-sum coupling); and for every n >= 3, S(19/20) in Omega_2 and I_{n-2} in Omega_{n-2} are stars whose direct sum fails against cycleEdge(1/25) (+) I_{n-3} at t = 1/2 with exact excess 1/200000. This disproves Karuppan Chetty and Maria Arulraj (Linear Algebra Appl. 277, 1998, Theorem 2.1 and Conjecture 4.1) and the sufficiency direction of Cheon and Wanless (Linear Algebra Appl. 403, 2005, Conjecture 29'), and resolves the direct-sum closure question noted as open for n >= 4 by Divya and Somasundaram (J. Anal. Appl. 20, 2022). (2) Central block star theorem (centralBlock_isPermanentalStar): self-contained proof that J_2 (+) [1] = transpositionEdge(1/2) is a non-permutation permanental star in Omega_3, independently recovering the disproof of Wang (1979) originally established by Karuppan Chetty and Maria Arulraj (1998). (3) Sharp transposition-edge classification in Omega_3 (transpositionEdge_classification): for x in [0, 1], S(x) (+) [1] is a permanental star if and only if x in {0, 1} union [1/16, 15/16]. Sufficiency on [1/16, 15/16] is certified by a denominator-cleared integer Bernstein subdivision checker verifying 172 leaves / 10,320 nonnegative coefficients directly in the Lean kernel via decide (no native_decide). In particular, starSet 3 is not convex. (4) Topological isolation in every order n >= 3 (topological_isolation): every permutation matrix is an isolated point of starSet n, so starSet n is neither preconnected nor connected and is not star-shaped about any of its points. Scope disclosure: necessity of the block form in Karuppan Chetty and Maria Arulraj (1998, Conjecture 4.2) / Cheon and Wanless (2005, necessity direction of Conjecture 29') is not tested here. All proofs in Solution.lean and PermanentalStars/ are verified by Lean 4.35.0 with zero sorry outside Challenge.lean, zero native_decide, and only the three standard axioms (propext, Classical.choice, Quot.sound).",
+  "authors": [
+    {
+      "name": "Toru Tanaka"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-08-000032-v1/14a4b8c6367939175ada29eccb0746a740b2f08e03d0c34658b7eccd5ac80070/",
+    "artifact_tree_sha256": "14a4b8c6367939175ada29eccb0746a740b2f08e03d0c34658b7eccd5ac80070",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-07T18:36:25Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO",
+      "math.CA",
+      "math.MG"
+    ],
+    "msc2020": [
+      "15A15",
+      "15B51",
+      "52B12",
+      "26B25",
+      "05B20"
+    ]
+  },
+  "first_registered_on": "2026-12-08",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "PermanentalStars.directSum_disproof",
+      "PermanentalStars.centralBlock_isPermanentalStar",
+      "PermanentalStars.transpositionEdge_classification",
+      "PermanentalStars.topological_isolation"
+    ]
+  },
+  "id": "PALOMAR-2026-12-08-000032",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-08T05:43:08Z",
+    "receipt_sha256": "aa97bdc547bc9b2e659737b4a634e93a9a4331b79b9883c8238d65b6e5f5ba08",
+    "repositories": [
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-08-000032-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-08-000032-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-08-000032-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-08-000032-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-08-000032-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-08-000032-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-08-000032-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-08-000032-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-08-000032-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "8cf53cd92156390c03340ae1214b9a56c0f755a4",
+        "fork_repository": "PalomarArchive/truth-mines--permanental-stars--5f1dad7c8d1b",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-08-000032-v1/8cf53cd92156390c03340ae1214b9a56c0f755a4",
+        "source_repository": "truth-mines/permanental-stars"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "name": "C. S. Karuppan Chetty"
+          },
+          {
+            "name": "S. Maria Arulraj"
+          }
+        ],
+        "identifier": "https://linkinghub.elsevier.com/retrieve/pii/S0024379597100362",
+        "location": "Linear Algebra and its Applications 277 (1998), 49-56 (Elsevier PII S0024-3795(97)10036-2); Equation (1.1), Theorem 2.1 (pp. 51-52), Equation (2.1), Conjecture 4.1 (p. 56), Conjecture 4.2 (p. 56)",
+        "relationship": "independently-proves",
+        "title": "Falsity of Wang's conjecture on stars",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Gi-Sang Cheon"
+          },
+          {
+            "name": "Ian M. Wanless"
+          }
+        ],
+        "identifier": "doi:10.1016/j.laa.2005.02.030",
+        "location": "Linear Algebra and its Applications 403 (2005), 314-342; p. 330, Equation (31), Conjecture 29 and Conjecture 29'",
+        "relationship": "background",
+        "title": "An update on Minc's survey of open problems involving permanents",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Edward T. H. Wang"
+          }
+        ],
+        "identifier": "doi:10.1080/00029890.1979.11994748",
+        "location": "American Mathematical Monthly 86 (1979), 119-121",
+        "relationship": "background",
+        "title": "When is the Permanent Function Convex on the Set of Doubly Stochastic Matrices?",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "S. Maria Arulraj"
+          },
+          {
+            "name": "K. Somasundaram"
+          }
+        ],
+        "location": "Applied Mathematics E-Notes 7 (2007), 42-49; Section 3, Theorems 3 and 4",
+        "relationship": "background",
+        "title": "Star Matrices: Properties and Conjectures",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "K. U. Divya"
+          },
+          {
+            "name": "K. Somasundaram"
+          }
+        ],
+        "location": "Journal of Analysis and Applications 20 (2022), 69-80; p. 72",
+        "relationship": "background",
+        "title": "Direct sum of star matrices",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Toru Tanaka"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-08T05:42:41Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "c01ec5db34b5b9be4a2ae9e610f3d2797665c1ec",
+    "report": {
+      "sha256": "b0136f05096bf56c3ac34e6db1dd2f19936089b97682c4d52f5edcb6675723e7"
+    },
+    "reviewed_at": "2026-12-07T18:50:24Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "8cf53cd92156390c03340ae1214b9a56c0f755a4",
+    "license": {
+      "declared_identifier": "MIT",
+      "detected_identifier": "MIT",
+      "path": "LICENSE",
+      "sha256": "fb33acb3d563cbe4ceaff79b78f7ee45f184a3ca64fcd52c2f9ec61e6c310169"
+    },
+    "repository": "truth-mines/permanental-stars",
+    "repository_url": "https://github.com/truth-mines/permanental-stars",
+    "tree_url": "https://github.com/truth-mines/permanental-stars/tree/8cf53cd92156390c03340ae1214b9a56c0f755a4"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "fyvnw9tz8936"
+  },
+  "title": "Permanental Stars: Direct-Sum Disproof, Transposition-Edge Classification, and Permutation Isolation",
+  "trust": {
+    "challenge_bytes": 7154,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Analysis.Convex.DoublyStochasticMatrix",
+      "Mathlib.Analysis.Convex.Star",
+      "Mathlib.Data.Matrix.Block",
+      "Mathlib.LinearAlgebra.Matrix.Permanent",
+      "Mathlib.Topology.Connected.Basic"
+    ],
+    "challenge_lines": 133,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "331e76804dd64322beb617b3b577b12879680f0f7afa6c70b8ddfacaa3b484a8",
+    "evidence_path": "evidence/PALOMAR-2026-12-08-000032-v1/cfe87baac21306c99b02960a09f1bf77c9abcc3420684f5910351ba9eee4f967/",
+    "evidence_tree_sha256": "cfe87baac21306c99b02960a09f1bf77c9abcc3420684f5910351ba9eee4f967",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "a1c9977110a8457dd07808868087e41f3ab71f5207f45ca50cade7b44c5afc06",
+    "protected_config_sha256": "d11e231cfa03987e2c626ba471fd369605b170a433f8ca30291aec25baf5115b",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 47883663506,
+    "solution_sha256": "0620533bf6d011b3234580a5350fa087528fc68d83a39946ea192ea2656b9efb",
+    "tool_digests": {
+      "bwrap": "ab9a1e41f3a9f5dc6612c38ac147d970a1fffc5151e1ca5c9c4267818817e7bd",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-07T17:54:00Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/47883663506"
+  },
+  "version": 1
+}
