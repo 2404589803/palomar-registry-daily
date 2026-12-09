@@ -1,0 +1,420 @@
+{
+  "abstract": "Standalone Lean 4.35.0 formalization establishing the universal explicit lower bound N(d, k, t) >= k(t + d + 1) - (d - 2) for tolerant Tverberg numbers across all dimensions d >= 2, part counts k >= 3, and tolerances t >= 1, built from the planar base N(2, k, t) >= k(t + 3) and inductive hyperplane-and-apex lifting (+(k - 1) per dimension). In particular, the formalization certifies concrete flagship lower bounds N(2, 3, 1) >= 12 (narrowing N(2, 3, 1) against Soberón and Strausz's upper bound 13 to {12, 13}), N(3, 3, 1) >= 14, N(2, 4, 1) >= 16, and N(2, 3, 2) >= 15. Every proof is purely conceptual with zero brute-force enumeration over colorings: planar cases (k, t) != (3, 1) distribute k(t + 3) - 1 points across 2t + 3 integer parabola vertices and apply odd-cycle adjacency pigeonhole with quadratic-chord Farkas certificates; the exceptional corner (2, 3, 1) uses a doubled regular pentagon plus origin in which every 3-coloring admits a single-point deletion handled either by an empty surviving class, by a supporting vertex or supporting edge face (including within aligned-chord branches), or by a chord-triple configuration where Z_5 cyclic symmetry lets all branches requiring a chord-triple certificate reuse one canonical exact Farkas certificate; a perturbation stability lemma lifts any Farkas-blocked multiset to a genuine Finset of distinct points; and hyperplane-and-apex lifting proves the induction step for all d >= 2. Literature positioning: for fixed (d, k) as t -> infinity, the non-explicit asymptotic lower bound N(d, k, t) >= kt + c_{d,k} t^{1/2 - 1/(2d)} of Lopez and Soberón (arXiv:2609.24775v1, September 2026, Theorem 10) has an unbounded sublinear-in-t excess over the common leading term kt and therefore eventually exceeds our bound kt + (k(d + 1) - (d - 2)) (whose excess over kt is constant for fixed d, k); our explicit formula strictly improves the three named explicit lower bounds across their proved ranges, namely Bereg and Haghpanah (2020; arXiv:2002.09660) for every k >= 3, t >= 1 in d = 2, Soberón (2015; arXiv:1204.1202) for every d >= 2, k >= 3, t >= 1, and lifted Mulzer and Stein (2014; arXiv:1306.3452) by a uniform +2 for every d >= 2, k >= 3, t >= 1. Our dated prior-art searches found no earlier publication establishing this formula or N(2, 3, 1) >= 12 / N(3, 3, 1) >= 14, without ruling out unsearched literature or stronger bounds in narrower parameter regimes. Scope boundaries: tolerantTverbergThreshold is an ENat infimum whose finiteness upper bound (Soberón and Strausz 2012) is not formalized in Lean, so Challenge.lean and comparator.json export explicit finite distinct-point counterexample theorems (exists_no_tolerant_tverberg_partition, exists_no_planar_tolerant_tverberg_partition) and the direct Nat threshold implication (tolerant_tverberg_threshold_lower_bound) alongside the ENat threshold bounds to guarantee non-vacuity. Lean formalizes finite sets of distinct points Finset (Fin dim -> R) matching the standard definition of N(d, k, t); strict affine general position is not formalized in Lean here. Separately, the companion exact-integer script at https://github.com/tomato414941/truth-mines/blob/57e102a2de144985e319f70228de7b0620ed47d6/experiments/tolerant-tverberg/verify_tolerant_tverberg.py exhaustively checks an 11-point strict-general-position planar witness for (2, 3, 1) (all 165 triples non-collinear and all 28,501 unordered 3-partitions ruled out) and checks strict 3D general position of a 13-point integer witness for (3, 3, 1) (all 715 quadruples non-coplanar) together with 20 sample lifted 3D Farkas certificates (not an exhaustive 3D partition check). All proofs in Solution.lean and TolerantTverberg/ are verified by Lean 4.35.0 with zero sorry outside Challenge.lean, zero native_decide, and only the three standard Lean axioms (propext, Classical.choice, Quot.sound).",
+  "authors": [
+    {
+      "name": "Toru Tanaka"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-08-000053-v1/d02795cfe8e6bdedd37da31b0032f45bc1275cb38923f750c0b9ef2d86f9a842/",
+    "artifact_tree_sha256": "d02795cfe8e6bdedd37da31b0032f45bc1275cb38923f750c0b9ef2d86f9a842",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-08T06:18:08Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO",
+      "math.MG",
+      "cs.CG"
+    ],
+    "msc2020": [
+      "52A35",
+      "52C10",
+      "52C35",
+      "52A20"
+    ]
+  },
+  "first_registered_on": "2026-12-08",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "TolerantTverberg.exists_no_planar_tolerant_tverberg_partition",
+      "TolerantTverberg.exists_no_tolerant_tverberg_partition",
+      "TolerantTverberg.tolerant_tverberg_threshold_lower_bound",
+      "TolerantTverberg.tolerantTverbergThreshold_ge",
+      "TolerantTverberg.planar_tolerantTverbergThreshold_ge",
+      "TolerantTverberg.planar_triple_unit_tolerance_lower_bound",
+      "TolerantTverberg.spatial_triple_unit_tolerance_lower_bound",
+      "TolerantTverberg.planar_quadruple_unit_tolerance_lower_bound",
+      "TolerantTverberg.planar_triple_double_tolerance_lower_bound"
+    ]
+  },
+  "id": "PALOMAR-2026-12-08-000053",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-08T14:07:20Z",
+    "receipt_sha256": "118382bd0798384d4518113324ae892a1f9570303047b8f6e53d2a7285c52745",
+    "repositories": [
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-08-000053-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-08-000053-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-08-000053-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-08-000053-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-08-000053-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-08-000053-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-08-000053-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-08-000053-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-08-000053-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "abf006d53451232c987c35cc30a435f843797e4d",
+        "fork_repository": "PalomarArchive/truth-mines--tolerant-tverberg-lower-bound--de77973d0eac",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-08-000053-v1/abf006d53451232c987c35cc30a435f843797e4d",
+        "source_repository": "truth-mines/tolerant-tverberg-lower-bound"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [],
+        "relationship": "other",
+        "title": "Universal Explicit Lower Bound N(d, k, t) >= k(t + d + 1) - (d - 2) for Tolerant Tverberg Numbers via Farkas Face-Killing and Hyperplane Lifting",
+        "type": "original-proof"
+      },
+      {
+        "authors": [
+          {
+            "name": "Sergey Bereg"
+          },
+          {
+            "name": "Mohammadreza Haghpanah"
+          }
+        ],
+        "identifier": "doi:10.1016/j.dam.2020.02.007",
+        "location": "Discrete Applied Mathematics 283 (2020), 596-603; arXiv:2002.09660",
+        "relationship": "background",
+        "title": "New lower bounds for Tverberg partitions with tolerance in the plane",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Pablo Soberón"
+          }
+        ],
+        "identifier": "doi:10.1007/s00493-014-2969-7",
+        "location": "Combinatorica 35(2) (2015), 235-252; arXiv:1204.1202",
+        "relationship": "background",
+        "title": "Equal coefficients and tolerance in coloured Tverberg partitions",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Pablo Soberón"
+          },
+          {
+            "name": "Ricardo Strausz"
+          }
+        ],
+        "identifier": "doi:10.1007/s00454-011-9379-z",
+        "location": "Discrete & Computational Geometry 47(3) (2012), 455-460",
+        "relationship": "background",
+        "title": "A Generalisation of Tverberg's Theorem",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Wolfgang Mulzer"
+          },
+          {
+            "name": "Yannik Stein"
+          }
+        ],
+        "identifier": "doi:10.1142/S0218195914600073",
+        "location": "International Journal of Computational Geometry & Applications 24(4) (2014), 261-273; arXiv:1306.3452",
+        "relationship": "background",
+        "title": "Algorithms for Tolerant Tverberg Partitions",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Natalia García-Colín"
+          },
+          {
+            "name": "Miguel Raggi"
+          },
+          {
+            "name": "Edgardo Roldán-Pensado"
+          }
+        ],
+        "identifier": "doi:10.1007/s00454-017-9875-x",
+        "location": "Discrete & Computational Geometry 58(3) (2017), 746-754; arXiv:1606.01559",
+        "relationship": "background",
+        "title": "A Note on the Tolerant Tverberg Theorem",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Pablo Soberón"
+          }
+        ],
+        "identifier": "doi:10.1017/S0963548317000591",
+        "location": "Combinatorics, Probability and Computing 27(3) (2018), 427-440, Theorem 1.4",
+        "relationship": "background",
+        "title": "Robust Tverberg and Colourful Carathéodory Results via Random Choice",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Megumi Asada"
+          },
+          {
+            "name": "Ryan Chen"
+          },
+          {
+            "name": "Florian Frick"
+          },
+          {
+            "name": "Frederick Huang"
+          },
+          {
+            "name": "Maxwell Polevy"
+          },
+          {
+            "name": "David Stoner"
+          },
+          {
+            "name": "Ling Hei Tsang"
+          },
+          {
+            "name": "Zoe Wellner"
+          }
+        ],
+        "identifier": "doi:10.37236/6516",
+        "location": "Electronic Journal of Combinatorics 25(3) (2018), #P3.16, Theorem 2",
+        "relationship": "background",
+        "title": "On Reay's Relaxed Tverberg Conjecture and Generalizations of Conway's Thrackle Conjecture",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Aleksey Lopez"
+          },
+          {
+            "name": "Pablo Soberón"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2609.24775",
+        "location": "arXiv:2609.24775v1 (September 2026), Theorem 10",
+        "relationship": "background",
+        "title": "Discrepancy theory, Tverberg's theorem, and regression depth",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Toru Tanaka"
+      }
+    ],
+    "result_origin": "original"
+  },
+  "registered_at": "2026-12-08T14:06:51Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "c01ec5db34b5b9be4a2ae9e610f3d2797665c1ec",
+    "report": {
+      "sha256": "0a7c8c96cf6943d97eaea91ba91cbd726d6b7b39800dad1bd174bdb59aea5c7e"
+    },
+    "reviewed_at": "2026-12-08T06:36:09Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "abf006d53451232c987c35cc30a435f843797e4d",
+    "license": {
+      "declared_identifier": "MIT",
+      "detected_identifier": "MIT",
+      "path": "LICENSE",
+      "sha256": "fb33acb3d563cbe4ceaff79b78f7ee45f184a3ca64fcd52c2f9ec61e6c310169"
+    },
+    "repository": "truth-mines/tolerant-tverberg-lower-bound",
+    "repository_url": "https://github.com/truth-mines/tolerant-tverberg-lower-bound",
+    "tree_url": "https://github.com/truth-mines/tolerant-tverberg-lower-bound/tree/abf006d53451232c987c35cc30a435f843797e4d"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "rz11umcc5tpi"
+  },
+  "title": "Universal Lower Bound for Tolerant Tverberg Numbers",
+  "trust": {
+    "challenge_bytes": 9395,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Analysis.Convex.Hull",
+      "Mathlib.Basic.Real.Basic",
+      "Mathlib.Data.ENat.Lattice",
+      "Mathlib.Data.Finset.Card"
+    ],
+    "challenge_lines": 164,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "9f3bf12416437aef0bbc9b7b130e024c749f417665f9bac765130af98c152478",
+    "evidence_path": "evidence/PALOMAR-2026-12-08-000053-v1/eae89aa0baa27287cda0999594896b50dda9c6dd3048e0b7dc36e334e76a2df8/",
+    "evidence_tree_sha256": "eae89aa0baa27287cda0999594896b50dda9c6dd3048e0b7dc36e334e76a2df8",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "06410decb24386cd6d2b516b28e7a4741f6d69aa580b28e34953629ac760d42e",
+    "protected_config_sha256": "2c5db687b96a8bc8707858c1797a64707c8de63a30288ebf24e84b0af32be699",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 47997265610,
+    "solution_sha256": "302e5b16cdd745a1cb4ae317d34d46ecc9c1c2188787eedcc19b5247ea1df67a",
+    "tool_digests": {
+      "bwrap": "cf258e9b1f5fbea82c3eb49d6bc3e317ecbdb6ffa8c2ee04fb99645853ead580",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-08T05:52:50Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/47997265610"
+  },
+  "version": 1
+}

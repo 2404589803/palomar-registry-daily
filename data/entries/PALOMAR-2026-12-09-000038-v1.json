@@ -1,0 +1,574 @@
+{
+  "abstract": "A complete, 100% unconditional Lean 4.35.0 formalization of \"Andruskiewitsch's (2023) trivial-cocycle Nichols algebra problem has a negative answer\" (Dave Goel, v1.12, 18 pp.), with zero custom Lean axioms, zero external literature hypotheses, zero structural envelopes, zero native_decide, and zero proof holes. The standalone Mathlib-only Palomar challenge (lean/RegistryChallenge.lean, 203 lines, pure term-mode, zero external hypotheses) compares the three headline research theorems proved in lean/Nichols072/ and lean/RegistrySolution.lean from Lean's three standard axioms (propext, Classical.choice, Quot.sound) alone: (1) thm_1_1_dichotomy (Theorem 1.1): over any field k of characteristic 0 and every finite nonempty rack (X, |>), GKdim B(X, 1) < infinity iff B(X, 1) ~= k[x : x in X] (as k-algebras, with degreewise linear equivalences B^n(X, 1) ~= k[x]_n, dim B^n = C(n + |X| - 1, |X| - 1), and GKdim = |X|) iff X is a trivial rack (x |> y = y for all x, y in X); (2) cor_1_2_question_25 (Corollary 1.2): negative resolution of Andruskiewitsch's Question 25 — for every finite indecomposable rack X with 1 < |X| < infinity over a field k of characteristic 0, GKdim B(X, 1) = infinity, with explicit lower bounds dim_k B^n(X, 1) >= q(n) (distinct-part partitions) for non-quandles and uniform log dim_k B^n(X, 1) >= (1/(2 log 2) - o(1)) (log n)^2 as n -> infinity for quandles; and (3) thm_4_2_quandle_recursion (Theorem 4.2): over any field k of characteristic 0, for any finite quandle Y containing a non-2-Engel triple (a, b, c := a |> b) with c != b and c |> (a |> c) != a |> c, the reduced-alphabet word-subspace dimensions g(n) = dim_k V_n satisfy g(0) = 1, g(1) >= 1, g(n) >= sum_{m <= floor((n-2)/2)} g(m) for all n >= 2, the explicit inductive bound g(n) >= max(n - 4(2^D - 1), 0)^D / (D! * 2^{D(D+1)/2}) for all D, n >= 0, the uniform asymptotic log dim_k B^n(Y, 1) >= (1/(2 log 2) - o(1)) (log n)^2, and GKdim B(Y, 1) = infinity. All supporting theorems of the paper — including a complete from-scratch Mathlib proof of Baer's Theorem (Isaacs Theorem 2.12 via Wielandt's Join Theorem and Zipper Lemma), Lemma 2.2 (base change and injective braided functoriality), Lemma 2.3 (exact right skew derivations and K!-quandle-exponentiation), Theorem 3.1 (2D diagonal bound), Corollary 3.2 (non-quandle racks), Lemma 4.1 (non-2-Engel triple), Corollary 6.2 (infinite-rack extension), and Proposition 6.3 (explicit linearly independent degree-4 relations in B(D_3, 1)) — are proved unconditionally in the companion library lean/Nichols072/ (10/10 numbered paper results, zero external bridges).",
+  "authors": [
+    {
+      "name": "Dave Goel"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-09-000038-v1/fd89b07aa7e60666d2e849da015a21df64209ae43a2091fcb7a5c49f75e4f24c/",
+    "artifact_tree_sha256": "fd89b07aa7e60666d2e849da015a21df64209ae43a2091fcb7a5c49f75e4f24c",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-09T06:55:39Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.QA",
+      "math.RA",
+      "math.GR"
+    ],
+    "msc2020": [
+      "16T05",
+      "16T20",
+      "20N02"
+    ]
+  },
+  "first_registered_on": "2026-12-09",
+  "formalization": {
+    "challenge_path": "lean/RegistryChallenge.lean",
+    "comparator_config_path": "lean/comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "lean/formalization.yaml",
+    "lakefile_path": "lean/lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "lean/RegistrySolution.lean",
+    "theorem_names": [
+      "Nichols072Registry.thm_1_1_dichotomy",
+      "Nichols072Registry.cor_1_2_question_25",
+      "Nichols072Registry.thm_4_2_quandle_recursion"
+    ]
+  },
+  "id": "PALOMAR-2026-12-09-000038",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-09T13:19:45Z",
+    "receipt_sha256": "d774c035fcd61a616b1df26549f1c2398156543178b3699526f981b400f3cbca",
+    "repositories": [
+      {
+        "commit": "6dd12289996197201c04ad73d96ce9d3038f7521",
+        "fork_repository": "PalomarArchive/david44hello--paper_andruskiewitsch-2023-trivial-cocycle-nichols-algebra--89563d98d85c",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-09-000038-v1/6dd12289996197201c04ad73d96ce9d3038f7521",
+        "source_repository": "david44hello/paper_andruskiewitsch-2023-trivial-cocycle-nichols-algebra"
+      },
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-09-000038-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-09-000038-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-09-000038-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-09-000038-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-09-000038-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-09-000038-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-09-000038-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-09-000038-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-09-000038-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "name": "Dave Goel"
+          }
+        ],
+        "identifier": "10.5281/zenodo.24912620",
+        "location": "https://doi.org/10.5281/zenodo.24912620",
+        "relationship": "formalizes",
+        "title": "Andruskiewitsch's (2023) trivial-cocycle Nichols algebra problem has a negative answer",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Nicolas Andruskiewitsch"
+          }
+        ],
+        "identifier": "arXiv:2308.13120",
+        "location": "https://arxiv.org/abs/2308.13120",
+        "relationship": "background",
+        "title": "On infinite-dimensional Hopf algebras",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Nicolas Andruskiewitsch"
+          }
+        ],
+        "identifier": "10.4171/ecr/21/1",
+        "location": "https://doi.org/10.4171/ecr/21/1",
+        "relationship": "background",
+        "title": "On infinite-dimensional Hopf algebras",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Nicolas Andruskiewitsch"
+          },
+          {
+            "name": "Ivan Angiono"
+          },
+          {
+            "name": "Istvan Heckenberger"
+          }
+        ],
+        "identifier": "10.1090/conm/728/14653",
+        "location": "https://doi.org/10.1090/conm/728/14653",
+        "relationship": "background",
+        "title": "On finite GK-dimensional Nichols algebras of diagonal type",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Nicolas Andruskiewitsch"
+          },
+          {
+            "name": "Ivan Angiono"
+          },
+          {
+            "name": "Istvan Heckenberger"
+          }
+        ],
+        "identifier": "10.1090/memo/1329",
+        "location": "https://doi.org/10.1090/memo/1329",
+        "relationship": "background",
+        "title": "On finite GK-dimensional Nichols algebras over abelian groups",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Nicolas Andruskiewitsch"
+          },
+          {
+            "name": "Ivan Angiono"
+          },
+          {
+            "name": "Istvan Heckenberger"
+          },
+          {
+            "name": "Simon Lentner"
+          },
+          {
+            "name": "Christian Reiher"
+          },
+          {
+            "name": "Leandro Vendramin"
+          }
+        ],
+        "identifier": "arXiv:2610.10144",
+        "location": "https://arxiv.org/abs/2610.10144",
+        "relationship": "background",
+        "title": "Higher Fomin-Kirillov algebras are infinite-dimensional",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Nicolas Andruskiewitsch"
+          },
+          {
+            "name": "Matias Grana"
+          }
+        ],
+        "identifier": "10.1016/s0001-8708(02)00071-3",
+        "location": "https://doi.org/10.1016/s0001-8708(02)00071-3",
+        "relationship": "background",
+        "title": "From racks to pointed Hopf algebras",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Nicolas Andruskiewitsch"
+          },
+          {
+            "name": "Hans-Jurgen Schneider"
+          }
+        ],
+        "identifier": "10.1017/9781009701396.002",
+        "location": "https://doi.org/10.1017/9781009701396.002",
+        "relationship": "background",
+        "title": "Pointed Hopf algebras",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Ivan Angiono"
+          },
+          {
+            "name": "Agustin Garcia Iglesias"
+          }
+        ],
+        "identifier": "10.1512/iumj.2025.74.60332",
+        "location": "https://doi.org/10.1512/iumj.2025.74.60332",
+        "relationship": "background",
+        "title": "Finite GK-dimensional Nichols algebras of diagonal type and finite root systems",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "George E. Andrews"
+          }
+        ],
+        "identifier": "10.1017/cbo9780511608650",
+        "location": "https://doi.org/10.1017/cbo9780511608650",
+        "relationship": "background",
+        "title": "The Theory of Partitions",
+        "type": "book"
+      },
+      {
+        "authors": [
+          {
+            "name": "Reinhold Baer"
+          }
+        ],
+        "identifier": "10.1007/bf02547953",
+        "location": "https://doi.org/10.1007/bf02547953",
+        "relationship": "background",
+        "title": "Engelsche Elemente Noetherscher Gruppen",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Sergey Fomin"
+          },
+          {
+            "name": "Anatol N. Kirillov"
+          }
+        ],
+        "identifier": "10.1007/978-1-4612-1770-1_8",
+        "location": "https://doi.org/10.1007/978-1-4612-1770-1_8",
+        "relationship": "background",
+        "title": "Quadratic Algebras, Dunkl Elements, and Schubert Calculus",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "G. H. Hardy"
+          },
+          {
+            "name": "S. Ramanujan"
+          }
+        ],
+        "identifier": "10.1112/plms/s2-17.1.75",
+        "location": "https://doi.org/10.1112/plms/s2-17.1.75",
+        "relationship": "background",
+        "title": "Asymptotic Formulae in Combinatory Analysis",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Istvan Heckenberger"
+          }
+        ],
+        "identifier": "10.1016/j.aim.2008.08.005",
+        "location": "https://doi.org/10.1016/j.aim.2008.08.005",
+        "relationship": "background",
+        "title": "Classification of arithmetic root systems",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Istvan Heckenberger"
+          },
+          {
+            "name": "Hans-Jurgen Schneider"
+          }
+        ],
+        "identifier": "10.1090/surv/247",
+        "location": "https://doi.org/10.1090/surv/247",
+        "relationship": "background",
+        "title": "Hopf Algebras and Root Systems",
+        "type": "book"
+      },
+      {
+        "authors": [
+          {
+            "name": "I. Martin Isaacs"
+          }
+        ],
+        "identifier": "10.1090/gsm/092",
+        "location": "https://doi.org/10.1090/gsm/092",
+        "relationship": "background",
+        "title": "Finite Group Theory",
+        "type": "book"
+      },
+      {
+        "authors": [
+          {
+            "name": "V. K. Kharchenko"
+          }
+        ],
+        "identifier": "10.1007/bf02671731",
+        "location": "https://doi.org/10.1007/bf02671731",
+        "relationship": "background",
+        "title": "A quantum analog of the Poincare-Birkhoff-Witt theorem",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Gunter R. Krause"
+          },
+          {
+            "name": "Thomas H. Lenagan"
+          }
+        ],
+        "identifier": "10.1090/gsm/022",
+        "location": "https://doi.org/10.1090/gsm/022",
+        "relationship": "background",
+        "title": "Growth of Algebras and Gelfand-Kirillov Dimension",
+        "type": "book"
+      },
+      {
+        "authors": [
+          {
+            "name": "Alexander Milinski"
+          },
+          {
+            "name": "Hans-Jurgen Schneider"
+          }
+        ],
+        "identifier": "10.1090/conm/267/04272",
+        "location": "https://doi.org/10.1090/conm/267/04272",
+        "relationship": "background",
+        "title": "Pointed indecomposable Hopf algebras over Coxeter groups",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Michio Suzuki"
+          }
+        ],
+        "identifier": "10.2307/1970569",
+        "location": "https://doi.org/10.2307/1970569",
+        "relationship": "background",
+        "title": "Finite groups in which the centralizer of any element of order 2 is 2-closed",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Dave Goel"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-09T13:19:23Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "c01ec5db34b5b9be4a2ae9e610f3d2797665c1ec",
+    "report": {
+      "sha256": "b8f4e47d9e65873f03b46e37d016e2637593c725d521a122a1960e2cc06bf7e9"
+    },
+    "reviewed_at": "2026-12-09T07:26:31Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": [
+      "The README describes six independent kernels, but the replay script counts leanchecker and leanchecker-paranoid separately and expects both to report acceptance by Lean’s default kernel. This overstates the diversity of the local verification. Describe the six checker invocations and identify the shared kernel where applicable."
+    ]
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "6dd12289996197201c04ad73d96ce9d3038f7521",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "project_path": "lean",
+    "repository": "david44hello/paper_andruskiewitsch-2023-trivial-cocycle-nichols-algebra",
+    "repository_url": "https://github.com/david44hello/paper_andruskiewitsch-2023-trivial-cocycle-nichols-algebra",
+    "tree_url": "https://github.com/david44hello/paper_andruskiewitsch-2023-trivial-cocycle-nichols-algebra/tree/6dd12289996197201c04ad73d96ce9d3038f7521/lean"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "32bdszxroess"
+  },
+  "title": "Complete Finite-Rack Dichotomy and Negative Resolution of Andruskiewitsch's (2023) Trivial-Cocycle Nichols Algebra Problem",
+  "trust": {
+    "challenge_bytes": 10873,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Algebra.Group.Subgroup.Basic",
+      "Mathlib.Algebra.RingQuot",
+      "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+      "Mathlib.Combinatorics.Enumerative.Partition.Basic",
+      "Mathlib.Data.EReal.Basic",
+      "Mathlib.LinearAlgebra.Dimension.Finrank",
+      "Mathlib.LinearAlgebra.Finsupp.LinearCombination",
+      "Mathlib.LinearAlgebra.TensorAlgebra.Basic",
+      "Mathlib.LinearAlgebra.TensorProduct.Associator",
+      "Mathlib.LinearAlgebra.TensorProduct.Basic",
+      "Mathlib.Order.LiminfLimsup",
+      "Mathlib.RingTheory.MvPolynomial.Homogeneous"
+    ],
+    "challenge_lines": 203,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "94da36777b7bbacdccd8eb14e1c749978244ac19f5479d13be2e412ab8a24e66",
+    "evidence_path": "evidence/PALOMAR-2026-12-09-000038-v1/a04dad274e9202fd90025d3bd726ffef80c8fd6cae3aaed12170b14e08af1b56/",
+    "evidence_tree_sha256": "a04dad274e9202fd90025d3bd726ffef80c8fd6cae3aaed12170b14e08af1b56",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "b4c7c39d427334ee2d083d06f186f8558034c4aabe19f1803137447ca34ac156",
+    "protected_config_sha256": "28f547d5b55eb2acae93f32980497bed02c2939c44241ea0f6f6cc59aabd0a7d",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 48206325802,
+    "solution_sha256": "2e93c146ff1e321d34cbce9d2e1aa61f312da3b252bb43d79036beea2ee440d8",
+    "tool_digests": {
+      "bwrap": "db9b9602a9bc7c71eb62a26a9481a8160cb8975b231256496af10c97cef97a70",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-09T01:43:27Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/48206325802"
+  },
+  "version": 1
+}

@@ -1,0 +1,325 @@
+{
+  "abstract": "Start at 10^n and iterate x -> pi(x), the prime-counting function, until the orbit reaches 0. Separately iterate x -> floor(li x), with 1 -> 0, until it reaches 0. A comment on OEIS A091984 (the number of steps of the li recurrence) asks whether the li orbit always takes exactly one step more than the pi orbit; this holds for n <= 13. Left to Solve states the conjecture as OMA.S_oeis_a091984.main. This formalization proves that the conjecture fails at n = 88 if the Riemann hypothesis holds (Mathlib's RiemannHypothesis). The compared theorems state that under RH the pi orbit of 10^88 reaches 0 within 53 steps, that the li orbit of 10^88 is nonzero after 54 steps (with no hypothesis), that under RH no k makes the pi orbit first reach 0 at step k and the li orbit at step k + 1, and that under RH the universal conjecture is false. The exact step counts, 53 and 55, come from a computation outside Lean. The hypothesis is used only through Schoenfeld's 1976 bound |psi(x) - x| < sqrt(x) (log x)^2 / (8 pi) for x >= 73.2, and a second compared theorem assumes that bound instead of RH. RH gives the bound by A. V. Sutherland's Lean proof (schoenfeld-rh-lean), which is included. The bound enters through pi(x) <= li(x) + 63 + sqrt(x) log x / (8 pi) + sqrt(x) / (4 pi), obtained by Abel summation. That inequality carries an upper envelope of the pi orbit down to 51640 in 44 steps, and nine exact prime counts finish it. Lower bounds for li from partial sums of its series keep the li orbit at 1 or more for 54 steps. Each envelope step is a rational inequality checked by the Lean kernel.",
+  "authors": [
+    {
+      "name": "Dominik Opwis"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-08-000064-v1/040ed86abcd96ebbc34f8e84817a2a4dd4d6595bf64fe1b5f1cd944a0da2a434/",
+    "artifact_tree_sha256": "040ed86abcd96ebbc34f8e84817a2a4dd4d6595bf64fe1b5f1cd944a0da2a434",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-08T05:00:54Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.NT"
+    ],
+    "msc2020": [
+      "11N05",
+      "11A41",
+      "11Y35"
+    ]
+  },
+  "first_registered_on": "2026-12-08",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.lean",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "A091984.not_main_of_schoenfeldPsi",
+      "A091984.not_main_of_riemannHypothesis",
+      "A091984.liStep_iterate_54_ne_zero",
+      "A091984.primeCounting_iterate_53_of_riemannHypothesis",
+      "A091984.not_gap_88_of_riemannHypothesis"
+    ]
+  },
+  "id": "PALOMAR-2026-12-08-000064",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-08T18:33:08Z",
+    "receipt_sha256": "f22fdce03c09b6282e67bcad028c6a53f14733f9d95933ac3d16a6599e5745ee",
+    "repositories": [
+      {
+        "commit": "d03e47e8e16fc2462ad4a370b1d682be09921ffa",
+        "fork_repository": "PalomarArchive/Dominik-O22--oeis-a091984--277ecaf2b97c",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-08-000064-v1/d03e47e8e16fc2462ad4a370b1d682be09921ffa",
+        "source_repository": "Dominik-O22/oeis-a091984"
+      },
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-08-000064-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-08-000064-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-08-000064-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-08-000064-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-08-000064-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-08-000064-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-08-000064-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-08-000064-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-08-000064-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [],
+        "identifier": "https://oeis.org/A091984",
+        "relationship": "background",
+        "title": "A091984: Number of steps required for initial p = 10^n to reach 1 in the recurrence p = floor(Li(p))",
+        "type": "other"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Lowell Schoenfeld"
+          }
+        ],
+        "identifier": "https://doi.org/10.1090/S0025-5718-1976-0457374-X",
+        "location": "Mathematics of Computation 30 (1976), 337-360",
+        "relationship": "background",
+        "title": "Sharper bounds for the Chebyshev functions theta(x) and psi(x). II",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "ATLAS33137"
+          }
+        ],
+        "identifier": "https://github.com/lefttosolve2/open-math-agents/pull/38890",
+        "relationship": "formalizes",
+        "title": "Formalize oeis-a091984 stopping-time conjecture (lefttosolve2/open-math-agents pull request 38890)",
+        "type": "other"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/AndrewVSutherland/schoenfeld-rh-lean/tree/0e52d7b1a83fb548f6395546828a923a2e3d9627",
+        "note": "A. V. Sutherland's Lean proof that Schoenfeld's strict bound for psi is equivalent to Mathlib's RiemannHypothesis (Apache-2.0). Its library is included in SchoenfeldRH/ and PrimeNumberTheoremAnd/, with a module header, public imports and an exposed public section added to the SchoenfeldRH files and no other change. SchoenfeldRH.schoenfeldBoundStrict_of_riemannHypothesis turns RH into the bound.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207",
+        "note": "Reported Lean proof of the Riemann hypothesis (L. Alpoge, with Claude), compact edition, on the same Lean and Mathlib versions. Its theorem riemannHypothesis : RiemannHypothesis is in src/Main.lean. A. V. Sutherland's verification page (https://math.mit.edu/~drew/shortgrh/) reports that it depends only on propext, Classical.choice and Quot.sound and that lake comparator with the bundled external kernels accepts it. This submission has not checked it and does not use it; it is not written as Lean modules.",
+        "relationship": "other"
+      },
+      {
+        "identifier": "https://prove2.me/theorems/336b159c-9ef0-413f-85d2-71398c16d297",
+        "note": "BroughanRH.schoenfeldPsi on Prove2Me (Lean 4.33.1), proved there from RH. Same statement as the Schoenfeld hypothesis here. Not used.",
+        "relationship": "other"
+      },
+      {
+        "identifier": "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd",
+        "note": "The series lemma hasSum_exp_sub_one_div in A091984/LiSeries.lean is adapted from IEANTN/LiSeries.lean there (Apache-2.0). The files in PrimeNumberTheoremAnd/ come from it through schoenfeld-rh-lean, unchanged.",
+        "relationship": "builds-on"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Dominik Opwis"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-08T18:32:45Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "c01ec5db34b5b9be4a2ae9e610f3d2797665c1ec",
+    "report": {
+      "sha256": "37d946d361a5fab38dadc99ea410c6b2aa4881441ee2ad6d1ab0bb456c0db50c"
+    },
+    "reviewed_at": "2026-12-08T05:13:58Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "d03e47e8e16fc2462ad4a370b1d682be09921ffa",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "repository": "Dominik-O22/oeis-a091984",
+    "repository_url": "https://github.com/Dominik-O22/oeis-a091984",
+    "tree_url": "https://github.com/Dominik-O22/oeis-a091984/tree/d03e47e8e16fc2462ad4a370b1d682be09921ffa"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "jxsc0nauxtpq"
+  },
+  "title": "OEIS A091984: under the Riemann hypothesis, the one-step gap between the li and pi orbits fails at n = 88",
+  "trust": {
+    "challenge_bytes": 3596,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.NumberTheory.Chebyshev",
+      "Mathlib.NumberTheory.Harmonic.EulerMascheroni",
+      "Mathlib.NumberTheory.LSeries.RiemannZeta",
+      "Mathlib.NumberTheory.PrimeCounting"
+    ],
+    "challenge_lines": 76,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "63222314821eca0e8d49d062cceab0237ed911614e0c24542eb913ecbc84da51",
+    "evidence_path": "evidence/PALOMAR-2026-12-08-000064-v1/d4c53a309ea14cffb7f6e4997469a284c1047bd7ab9cd5fac33231e1e53fa976/",
+    "evidence_tree_sha256": "d4c53a309ea14cffb7f6e4997469a284c1047bd7ab9cd5fac33231e1e53fa976",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "f3b6bcf224dcdc05950147eaf42cd3d5fd546b801800bab6a160387cc39d31c5",
+    "protected_config_sha256": "a1453eefbca7eff1fa5ede40bbff5323ded42f0b485a4f73fc29932e8e6b6e32",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 47985089817,
+    "solution_sha256": "e2a2ea95ac7d1236c5e6c659361f09736d9184fef470e3a6c8c7fad693b45061",
+    "tool_digests": {
+      "bwrap": "f86ce16795f49ee0c810566cddfbfea499c10d37eba707ea4ce6f08b05256d52",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-08T04:51:13Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/47985089817"
+  },
+  "version": 1
+}

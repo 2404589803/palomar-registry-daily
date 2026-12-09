@@ -1,0 +1,344 @@
+{
+  "abstract": "Standalone Lean 4.35.0 formalization establishing the exact asymptotic minimum Gaussian soft-packing energy of M = n + k unit vectors in R^n throughout the orthoplex-bound range 2 <= k <= n, together with two standalone lower-bound theorems in discrete geometry and linear algebra. For a spherical codebook C = (c_1, ..., c_M) in (S^{n-1})^M and real scale t, define softPackingEnergy t C = sum_{i != j} exp(t * <c_i, c_j>) over all M(M - 1) ordered off-diagonal pairs, and minSoftPackingEnergy M n t = sInf (Set.range (softPackingEnergy t)). Our main theorem (tendsto_minSoftPackingEnergy_orthoplex) proves that for every 2 <= k <= n, lim_{t -> +infty} minSoftPackingEnergy (n + k) n t = 4 * k * (k - 1). In Nikola Zlatanov (arXiv:2608.25805v1, August 2026), Theorem 2 identifies the optimal high-SNR AWGN error-probability leading coefficient K*_{n+k, n} with this soft-packing energy limit under t = n * gamma / 4 and Rankin's orthoplex packing correlation rho*_{n+k, n} = 0; Zlatanov established both endpoints (k = 2 giving 8, k = n giving 4n(n - 1)) and a multiscale upper bound <= 4k(k - 1) (Proposition 5), leaving the matching lower bound for n >= 4, 3 <= k <= n - 1 as Conjecture 1 (Eq. 92). Xiaojian Zeng (ArtificialZeng/AI-Has-Taste, BW2-B40-P04, September 2026) gave an unformalized LaTeX proof of the single smallest intermediate case (n, k) = (4, 3) (K*_{7, 4} = 24) via affine kernel projections and weighted AM-GM; our general asymptotic converse covers all 2 <= k <= n, including the rank-deficient regime 3 <= k <= n - 2 starting at (n, k) = (5, 3). Explicit scope disclosure: Lean proves the exact soft-packing energy limit lim_{t -> +infty} minSoftPackingEnergy (n + k) n t = 4k(k - 1) and the two general standalone theorems below, whereas Zlatanov's AWGN error-probability reduction (Theorem 2) and Rankin's orthoplex bound rho*_{n+k, n} = 0 are external context from the literature and are not re-proved in Lean. The two standalone theorems are: (1) convex_kernel_gram_energy_lower_bound, proving sum_{a != b} f(<x_a, x_b>) >= f(0) * (s - r) * (s - r - 1) for any r + 1 <= s, x : Fin s -> (Fin r -> R), and convex monotone nonnegative f : R -> R; and (2) subspace_crosscut_log_energy_lower_bound, proving dim(U) * (dim(U) - 1) <= sum_{a != b} exp(H a b) unconditionally for every subspace U <= (Fin s -> R) and every symmetric matrix H satisfying the sign-changing cross-cut inequality 0 <= sum_{a, b} max 0 (alpha a) * max 0 (-alpha b) * H a b. All proofs in Solution.lean and SphericalSoftPacking/ are verified by Lean 4.35.0 with zero sorry outside Challenge.lean, zero native_decide, zero decide, and only the three standard Lean axioms (propext, Classical.choice, Quot.sound).",
+  "authors": [
+    {
+      "name": "Toru Tanaka"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-08-000077-v1/23341d845ac1cf68985cf2e2a5f5eb25e92bdafc703be6682190f8fc8dba0461/",
+    "artifact_tree_sha256": "23341d845ac1cf68985cf2e2a5f5eb25e92bdafc703be6682190f8fc8dba0461",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-08T16:06:03Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.MG",
+      "math.OC",
+      "math.CO",
+      "cs.IT"
+    ],
+    "msc2020": [
+      "52C17",
+      "94B65",
+      "52A40",
+      "15B48",
+      "41A60"
+    ]
+  },
+  "first_registered_on": "2026-12-08",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "SphericalSoftPacking.tendsto_minSoftPackingEnergy_orthoplex",
+      "SphericalSoftPacking.convex_kernel_gram_energy_lower_bound",
+      "SphericalSoftPacking.subspace_crosscut_log_energy_lower_bound"
+    ]
+  },
+  "id": "PALOMAR-2026-12-08-000077",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-08T23:23:43Z",
+    "receipt_sha256": "2bf6090b5b242b36b9fc684cfb795a410d71c8c3d25b96ae9580e45bb3486af1",
+    "repositories": [
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-08-000077-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-08-000077-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-08-000077-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-08-000077-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-08-000077-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-08-000077-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-08-000077-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-08-000077-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-08-000077-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "12dfb738bbd6aa3a95fab06c041dd0161ee4e87e",
+        "fork_repository": "PalomarArchive/truth-mines--spherical-soft-packing--fdf861dff7c5",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-08-000077-v1/12dfb738bbd6aa3a95fab06c041dd0161ee4e87e",
+        "source_repository": "truth-mines/spherical-soft-packing"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "name": "Nikola Zlatanov"
+          }
+        ],
+        "identifier": "doi:10.48550/arXiv.2608.25805",
+        "location": "arXiv:2608.25805v1 (August 2026); Section III (Theorem 2), Section VII (Proposition 5, Conjecture 1 / Eq. 92)",
+        "relationship": "adapts",
+        "title": "Beyond Minimum Distance: The Optimal Leading Coefficient in the High-SNR Error-Probability Expansion for AWGN Spherical Codes",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "R. A. Rankin"
+          }
+        ],
+        "identifier": "doi:10.1017/S2040618500033219",
+        "location": "Proceedings of the Glasgow Mathematical Association 2(3), pp. 139-144 (1955)",
+        "relationship": "background",
+        "title": "The Closest Packing of Spherical Caps in n Dimensions",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Xiaojian Zeng"
+          }
+        ],
+        "location": "https://github.com/ArtificialZeng/AI-Has-Taste/blob/572809f57aca1ff5c9cfc781db1a0d71a574abfc/reproducible_source_code/BigWIN2/BW2-B40-P04/source/manuscript/main.tex (September 2026)",
+        "relationship": "background",
+        "title": "BW2-B40-P04: Proof of K*_{7, 4} = 24 for Zlatanov's Conjecture 1 at (n, k) = (4, 3)",
+        "type": "other"
+      },
+      {
+        "authors": [
+          {
+            "name": "James Alcala"
+          },
+          {
+            "name": "Rayna Andreeva"
+          },
+          {
+            "name": "Vladimir A. Kobzar"
+          },
+          {
+            "name": "Dustin G. Mixon"
+          },
+          {
+            "name": "Sanghoon Na"
+          },
+          {
+            "name": "Shashank Sule"
+          },
+          {
+            "name": "Yangxinyu Xie"
+          }
+        ],
+        "identifier": "doi:10.48550/arXiv.2603.20587",
+        "location": "arXiv:2603.20587v1 (March 2026); Proposition 10",
+        "relationship": "background",
+        "title": "Neural collapse in the orthoplex regime",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Toru Tanaka"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-08T23:23:20Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "c01ec5db34b5b9be4a2ae9e610f3d2797665c1ec",
+    "report": {
+      "sha256": "d0525958c8d86173fe9b2105a08de28c0e17e38434ef03a8556b9a5a9650af47"
+    },
+    "reviewed_at": "2026-12-08T16:33:19Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "12dfb738bbd6aa3a95fab06c041dd0161ee4e87e",
+    "license": {
+      "declared_identifier": "MIT",
+      "detected_identifier": "MIT",
+      "path": "LICENSE",
+      "sha256": "fb33acb3d563cbe4ceaff79b78f7ee45f184a3ca64fcd52c2f9ec61e6c310169"
+    },
+    "repository": "truth-mines/spherical-soft-packing",
+    "repository_url": "https://github.com/truth-mines/spherical-soft-packing",
+    "tree_url": "https://github.com/truth-mines/spherical-soft-packing/tree/12dfb738bbd6aa3a95fab06c041dd0161ee4e87e"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "m2tmqn62ednf"
+  },
+  "title": "Exact Asymptotic Spherical Soft-Packing Energy in the Orthoplex-Bound Range",
+  "trust": {
+    "challenge_bytes": 6444,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+      "Mathlib.Analysis.Convex.Basic",
+      "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+      "Mathlib.Basic.Real.Basic",
+      "Mathlib.LinearAlgebra.Dimension.Finrank",
+      "Mathlib.Order.ConditionallyCompleteLattice.Basic",
+      "Mathlib.Order.Filter.AtTopBot.Defs",
+      "Mathlib.Topology.Basic"
+    ],
+    "challenge_lines": 112,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "df1e56d702fe0b21a975d2f161c27a31417b97591d56c7449e7ba8826cac6922",
+    "evidence_path": "evidence/PALOMAR-2026-12-08-000077-v1/6c9cdfa76b942e04676037dec37179c7d51c27ff51683373b51f14c7d3f41f01/",
+    "evidence_tree_sha256": "6c9cdfa76b942e04676037dec37179c7d51c27ff51683373b51f14c7d3f41f01",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "9d51e0223055e97ffe7e2e5d586333fcb5cdd1922d31d5a7289a2cdbe7f2fec8",
+    "protected_config_sha256": "e85a83ffbb206a4b4a5af909442540bbff9d5ed0b4f4f67012a23b0f1510b7b3",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 48078655650,
+    "solution_sha256": "187312b70f3a9c19a7157327a8fedc872a77e97909fc58a1d582552cdb93d1e8",
+    "tool_digests": {
+      "bwrap": "a28ef3666b8f870d1ed1903a8ad1c893dc27b9a00e3cbc0f0a6b863dd9898148",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-08T14:34:10Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/48078655650"
+  },
+  "version": 1
+}

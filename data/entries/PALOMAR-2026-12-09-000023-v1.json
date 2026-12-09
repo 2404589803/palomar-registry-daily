@@ -1,0 +1,261 @@
+{
+  "abstract": "Pure core Lean 4 formalization (zero external dependencies, zero sorry) of three structural theorems for sliding-window median networks and binary Boolean DAGs. Establishes: (1) the Wire-Conservation Law of Half-CEs showing that for any non-degenerate comparator network (c.lo != c.hi for all c in net) and output liveness mask liveOut, backward dead-output pruning yields O_cnt <= N_used, H = N_used - O_cnt, L = F + H, ops = 2 * F + H, and ops = 2 * L - (N_used - O_cnt), together with semantic soundness of pruned evaluation on all live output wires and the conditional 3x3 corollary (N_used = 9, O_cnt = 1, L >= 10 => ops >= 12); (2) a general fan-out-1 impossibility theorem over Nat-valued inputs showing that whenever a witness input satisfying precondition Pre has a unique-multiplicity value xStar that is simultaneously the median of two odd-length windows W0 and W1, no non-degenerate comparator network can output both medians on distinct wires o0 != o1, instantiated unconditionally for two overlapping column-presorted 3x3 windows on 12 wires (Joint2_3x3_Pre); and (3) soundness of the read-once MergeMed(S+1, S) Boolean formula and explicit 2S-comparator network readOnceMergeMedNet S for S >= 1, its exact backward-pruned cost (F = 0, H = L = totalOps = 2 * S for all S : Nat), and matching lower bounds showing that any valid arbitrary-fanout binary Boolean DAG with N semantically essential inputs has at least N - 1 gates and any such DAG computing Boolean MergeMed(S+1, S) for S >= 1 has at least 2 * S gates. SAT-based comparator count lower bounds for 3x3 networks and SIMD throughput benchmarks in the companion paper are outside the Lean formalization.",
+  "authors": [
+    {
+      "github": "totomanov",
+      "name": "Anton Totomanov",
+      "orcid": "0009-0006-9055-602X",
+      "orcid_record_checked_at": "2026-12-08T15:36:42Z"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-09-000023-v1/f226e560efe064762675289948de7a320abf677d5b26c265f21fa9b966154edd/",
+    "artifact_tree_sha256": "f226e560efe064762675289948de7a320abf677d5b26c265f21fa9b966154edd",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-08T16:08:43Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "cs.DS",
+      "cs.CC",
+      "math.CO"
+    ],
+    "msc2020": [
+      "68P10",
+      "68Q06",
+      "68Q17",
+      "68R05"
+    ]
+  },
+  "first_registered_on": "2026-12-09",
+  "formalization": {
+    "challenge_path": "palomar/WindowOptimality/Challenge.lean",
+    "comparator_config_path": "palomar/WindowOptimality/comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "palomar/WindowOptimality/formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [],
+    "solution_path": "proofs/WindowOptimality.lean",
+    "theorem_names": [
+      "WindowOptimality.wire_conservation_law",
+      "WindowOptimality.pruned_eval_eq_full_eval",
+      "WindowOptimality.ops_2D_3x3_of_L_ge_10",
+      "WindowOptimality.joint_overlapping_median_impossible",
+      "WindowOptimality.joint2_3x3_impossible",
+      "WindowOptimality.readOnceMed_correct",
+      "WindowOptimality.readOnceMergeMedNet_correct",
+      "WindowOptimality.readOnceMergeMedNet_pruned_exact",
+      "WindowOptimality.binary_dag_lower_bound",
+      "WindowOptimality.mergeMed_dag_lower_bound"
+    ]
+  },
+  "id": "PALOMAR-2026-12-09-000023",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-09T07:12:15Z",
+    "receipt_sha256": "59420b9224cc733fbbe42145c6a9ab3f4a19f212f145046b82739959ff0279e4",
+    "repositories": [
+      {
+        "commit": "c3752c11ec46404cbcae57b42fce72885845301b",
+        "fork_repository": "PalomarArchive/totomanov--sortforge--1d58febf341e",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-09-000023-v1/c3752c11ec46404cbcae57b42fce72885845301b",
+        "source_repository": "totomanov/sortforge"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "github": "totomanov",
+            "name": "Anton Totomanov",
+            "orcid": "0009-0006-9055-602X",
+            "orcid_record_checked_at": "2026-12-08T15:36:42Z"
+          }
+        ],
+        "identifier": "https://doi.org/10.5281/zenodo.24969641",
+        "license": "MIT",
+        "location": "https://github.com/totomanov/sortforge/blob/main/papers/05_sliding_window_forked_dag_medians/main.pdf",
+        "relationship": "other",
+        "title": "Exact Optimality and Shared-Core DAGs for Sliding-Window Median Filters",
+        "type": "original-proof"
+      },
+      {
+        "authors": [
+          {
+            "name": "Kenneth E. Batcher"
+          }
+        ],
+        "identifier": "https://doi.org/10.1145/1468075.1468121",
+        "relationship": "background",
+        "title": "Sorting Networks and Their Applications",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "T. S. Huang"
+          },
+          {
+            "name": "G. J. Yang"
+          },
+          {
+            "name": "G. Y. Tang"
+          }
+        ],
+        "relationship": "background",
+        "title": "A Fast Two-Dimensional Median Filtering Algorithm",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "S. Perreault"
+          },
+          {
+            "name": "P. Hebert"
+          }
+        ],
+        "relationship": "background",
+        "title": "Median Filtering in Constant Time",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "M. Codish"
+          },
+          {
+            "name": "L. Cruz-Filipe"
+          },
+          {
+            "name": "M. Frank"
+          },
+          {
+            "name": "P. Schneider-Kamp"
+          }
+        ],
+        "relationship": "background",
+        "title": "Sorting Nine Inputs Requires Twenty-Five Comparisons",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Donald E. Knuth"
+          }
+        ],
+        "relationship": "background",
+        "title": "The Art of Computer Programming, Volume 3: Sorting and Searching",
+        "type": "book"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "github": "totomanov",
+        "name": "Anton Totomanov",
+        "orcid": "0009-0006-9055-602X",
+        "orcid_record_checked_at": "2026-12-08T15:36:42Z"
+      }
+    ],
+    "result_origin": "original"
+  },
+  "registered_at": "2026-12-09T07:12:06Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "c01ec5db34b5b9be4a2ae9e610f3d2797665c1ec",
+    "report": {
+      "sha256": "f626f973e3d3619a387ceb110acb0aa57a58f42b585d204b0d07e50934738f21"
+    },
+    "reviewed_at": "2026-12-08T18:20:04Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "c3752c11ec46404cbcae57b42fce72885845301b",
+    "license": {
+      "declared_identifier": "MIT",
+      "detected_identifier": "MIT",
+      "path": "LICENSE",
+      "sha256": "23c04928113f8ef04d46b507bd7685eacde0cab6b03f05eeae85143a1017aade"
+    },
+    "repository": "totomanov/sortforge",
+    "repository_url": "https://github.com/totomanov/sortforge",
+    "tree_url": "https://github.com/totomanov/sortforge/tree/c3752c11ec46404cbcae57b42fce72885845301b"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "8lpy7tkdww8a"
+  },
+  "title": "Wire-Conservation Laws, Joint Overlapping Median Impossibility, and Exact Read-Once Merge-Median Bounds",
+  "trust": {
+    "challenge_bytes": 16144,
+    "challenge_dependencies": [],
+    "challenge_imports": [],
+    "challenge_lines": 286,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "eb402152a58c6c35248f8f68b267ca9e1d74674d812e1b2cd0422c864fb23b41",
+    "evidence_path": "evidence/PALOMAR-2026-12-09-000023-v1/8b2987171a7e922bc8b4abd2926b89d2be8e76b8ecdb8eb9a79aabd0a01c0b39/",
+    "evidence_tree_sha256": "8b2987171a7e922bc8b4abd2926b89d2be8e76b8ecdb8eb9a79aabd0a01c0b39",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "13e4a5b17e17496ced4bf1ad83b573186712ff12d541dc377f899917b7a01dcf",
+    "protected_config_sha256": "53d8e24e29c0173dcddcf15a6117e956e14896653c9291a70b779896ee4fbd9d",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 48095575943,
+    "solution_sha256": "5f2d46627a7aec9a19db28205a2e7e9280330935183b8962cb476e464f32c874",
+    "tool_digests": {
+      "bwrap": "7e1c53f3517fcb76c96dc945d2dd353b11136a64f8c00c98ca9010d364497407",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-08T15:37:55Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/48095575943"
+  },
+  "version": 1
+}

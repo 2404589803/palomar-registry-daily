@@ -1,0 +1,227 @@
+{
+  "abstract": "Pure core Lean 4 formalization (zero external dependencies, zero sorry) of antipodal mod-k 2-way merging on Boolean arrays for every k >= 2. Establishes: (1) exact quotient enclosure (z1 + z2) / k <= antipodalColZeros k z1 z2 r <= (z1 + z2) / k + 1 and spread-1 collapse across all column residues r < k (antipodal_col_zeros_bounds, antipodal_spread_le_one), contrasted with spread 2 for non-antipodal normal decimation of both halves (normal_decimation_spread_two); (2) the exact row-alignment identity antipodalRow k n1 x = x / k for all k >= 2 (antipodal_row_eq_div); (3) zero conservation across columns under z1 <= n1 and z2 <= n2 (countZeros_postRecursionVec) and single-layer row-cleanup completeness proving that one rowCleanupLayer k (n1 + n2) sorts postRecursionVec k n1 z1 z2 with exact zero count z1 + z2 (antipodal_step_sorts); (4) end-to-end recursive correctness of antipodalMerge k n1 n2 on any pair of sorted Boolean slices of lengths n1, n2 with z1 <= n1, z2 <= n2 zeros (antipodalMerge_correct); (5) the Galois characterization ceilLog k n <= d <-> n <= k^d (ceilLog_le_iff) and exact closed form antipodalMergeDepth k (n1 + n2) = ceilLog k (n1 + n2) for the worst-case merge recursion-depth recurrence (antipodalMergeDepth_le_iff, antipodalMergeDepth_eq_ceilLog); and (6) the exact power-of-two merge-sort depth recurrence antipodalSortDepthPow2 k m = sumCeilLogPow2 k m (antipodalSortDepthPow2_eq_sum). Circuit-level k-sorter depth lower bounds, Parker-Parberry asymptotic comparisons, 3-sorter threshold results in DpxOptimality.lean, and Byzantine trimming in the companion manuscript are outside the scope of this Lean bundle.",
+  "authors": [
+    {
+      "github": "totomanov",
+      "name": "Anton Totomanov",
+      "orcid": "0009-0006-9055-602X",
+      "orcid_record_checked_at": "2026-12-08T14:45:13Z"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-08-000079-v1/379a1fcc5e8b33a9158f06b426a121014f46f17f167a41ccbfbe291aebaf3124/",
+    "artifact_tree_sha256": "379a1fcc5e8b33a9158f06b426a121014f46f17f167a41ccbfbe291aebaf3124",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-08T16:07:29Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "cs.DS",
+      "math.CO"
+    ],
+    "msc2020": [
+      "68P10",
+      "68Q06",
+      "68R05"
+    ]
+  },
+  "first_registered_on": "2026-12-08",
+  "formalization": {
+    "challenge_path": "palomar/AntipodalModK/Challenge.lean",
+    "comparator_config_path": "palomar/AntipodalModK/comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "palomar/AntipodalModK/formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [],
+    "solution_path": "proofs/AntipodalModK.lean",
+    "theorem_names": [
+      "AntipodalModK.antipodal_col_zeros_bounds",
+      "AntipodalModK.antipodal_spread_le_one",
+      "AntipodalModK.normal_decimation_spread_two",
+      "AntipodalModK.antipodal_row_eq_div",
+      "AntipodalModK.countZeros_postRecursionVec",
+      "AntipodalModK.antipodal_step_sorts",
+      "AntipodalModK.antipodalMerge_correct",
+      "AntipodalModK.ceilLog_le_iff",
+      "AntipodalModK.antipodalMergeDepth_le_iff",
+      "AntipodalModK.antipodalMergeDepth_eq_ceilLog",
+      "AntipodalModK.antipodalSortDepthPow2_eq_sum"
+    ]
+  },
+  "id": "PALOMAR-2026-12-08-000079",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-08T23:55:48Z",
+    "receipt_sha256": "44eb0a1689d0dfc0f9a93e0b4dfc5df0461fc1e0dde763a990a6c5d16029c201",
+    "repositories": [
+      {
+        "commit": "c3752c11ec46404cbcae57b42fce72885845301b",
+        "fork_repository": "PalomarArchive/totomanov--sortforge--1d58febf341e",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-08-000079-v1/c3752c11ec46404cbcae57b42fce72885845301b",
+        "source_repository": "totomanov/sortforge"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "github": "totomanov",
+            "name": "Anton Totomanov",
+            "orcid": "0009-0006-9055-602X",
+            "orcid_record_checked_at": "2026-12-08T14:45:13Z"
+          }
+        ],
+        "identifier": "https://doi.org/10.5281/zenodo.24969641",
+        "license": "MIT",
+        "location": "https://github.com/totomanov/sortforge/blob/main/papers/04_antipodal_modk_dpx_byztrim/main.pdf",
+        "relationship": "other",
+        "title": "Depth-Optimal k-ary Merging and Constant-Depth Byzantine Trimming",
+        "type": "original-proof"
+      },
+      {
+        "authors": [
+          {
+            "name": "Kenneth E. Batcher"
+          }
+        ],
+        "identifier": "https://doi.org/10.1145/1468075.1468121",
+        "relationship": "background",
+        "title": "Sorting Networks and Their Applications",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Bruce Parker"
+          },
+          {
+            "name": "Ian Parberry"
+          }
+        ],
+        "relationship": "background",
+        "title": "Constructing Sorting Networks from k-Sorters",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Donald E. Knuth"
+          }
+        ],
+        "relationship": "background",
+        "title": "The Art of Computer Programming, Volume 3: Sorting and Searching",
+        "type": "book"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "github": "totomanov",
+        "name": "Anton Totomanov",
+        "orcid": "0009-0006-9055-602X",
+        "orcid_record_checked_at": "2026-12-08T14:45:13Z"
+      }
+    ],
+    "result_origin": "original"
+  },
+  "registered_at": "2026-12-08T23:55:39Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "c01ec5db34b5b9be4a2ae9e610f3d2797665c1ec",
+    "report": {
+      "sha256": "5957aca77bd8a435c5dfcba081fbf9633e0495bc88c34ba43003432ea53280be"
+    },
+    "reviewed_at": "2026-12-08T17:30:57Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": [
+      "The self-review notes say the author checked well-founded termination proofs for `antipodalMerge` and `antipodalMergeDepth`. In the Challenge, both definitions call helpers that recurse structurally on a natural-number fuel argument. The notes therefore misidentify what was checked. Describe the fuel-based definitions and the checks actually performed on them."
+    ]
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "c3752c11ec46404cbcae57b42fce72885845301b",
+    "license": {
+      "declared_identifier": "MIT",
+      "detected_identifier": "MIT",
+      "path": "LICENSE",
+      "sha256": "23c04928113f8ef04d46b507bd7685eacde0cab6b03f05eeae85143a1017aade"
+    },
+    "repository": "totomanov/sortforge",
+    "repository_url": "https://github.com/totomanov/sortforge",
+    "tree_url": "https://github.com/totomanov/sortforge/tree/c3752c11ec46404cbcae57b42fce72885845301b"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "ss6d02jjbnve"
+  },
+  "title": "Antipodal Mod-k 2-Way Merging: Spread-1 Collapse, Recursive Correctness, and Depth Recurrences",
+  "trust": {
+    "challenge_bytes": 9136,
+    "challenge_dependencies": [],
+    "challenge_imports": [],
+    "challenge_lines": 196,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "c7610a77d5fd87adb8f5ceba67beae832345dfe1f7c24c2b5b61818a90e07b6c",
+    "evidence_path": "evidence/PALOMAR-2026-12-08-000079-v1/8d50c92c41130e0684e71e470dd9d9d2abb71d19abb30c9af7f28d1447f4aac5/",
+    "evidence_tree_sha256": "8d50c92c41130e0684e71e470dd9d9d2abb71d19abb30c9af7f28d1447f4aac5",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "77b905f2616285be127f44f1f41cc36e005278ee8c453d2ce0eac2130c49f6ef",
+    "protected_config_sha256": "f949ef6548ac08a30d29991d0b16ffc6a0e9ad735b400a7616529fd204c9aae9",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 48085057496,
+    "solution_sha256": "9c9ea673b9dc3d7311c390f7c5efc25ad5fa927df84121b716b29a07ea88414e",
+    "tool_digests": {
+      "bwrap": "f08beb78e7f904a0735874ccfb665a16fc333d9a5a5e58c9a958f8c4d154cfce",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-08T14:46:24Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/48085057496"
+  },
+  "version": 1
+}

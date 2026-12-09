@@ -1,0 +1,491 @@
+{
+  "abstract": "Proves unconditionally in Lean 4.35 + Mathlib that every counterexample x to Carmichael's totient conjecture satisfies x > 10^10,119 (above Masai-Valette's 10^10,000, below Ford's 1998 bound 10^(10^10); x, phi(x) > 10^10,240 when 27 does not divide x, and phi(x) > 10^10,118 unconditionally) via two certified Lucas ladders (161 entries), with liminf V1(X)/V(X) < 10^-5,059, and that every totient m whose positive preimages are all divisible by 10 satisfies m >= 10^60 via an 8,243-root descent forest (1,327 compressed trees, 3,154 Lucas primes). Formalizes Ford's Lemma 7.2, Lemmas 7.4-7.5, k = 6 reduction, Klee (1947), Pomerance (1974), Erdos (1958) algebraic steps and conditional sieve implication, and soundness, reciprocal-sum, and bit-transfer theorems whose selected bound x, phi(x) > 10^100,000,160,994 is conditional on external 1.965-billion-prime Lucas certificate hypotheses. Covers 8 of 10 proved preprint claims in pure-kernel Lean 4 (130 compared theorems; 413 declarations in VerifyDraft5.lean audited for standard axioms only, zero sorry, zero native_decide). Carmichael's conjecture stays open. https://mathdiscoveries.org/results/carmichael-totient",
+  "authors": [
+    {
+      "name": "Tyler B. Hughes"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-11-23-000023-v3/9208e4accd4274bc93584015074715005540437becfaa87f784dfa557e177e1c/",
+    "artifact_tree_sha256": "9208e4accd4274bc93584015074715005540437becfaa87f784dfa557e177e1c",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-08T16:08:22Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.NT"
+    ],
+    "msc2020": [
+      "11A25",
+      "11N64",
+      "11Y11"
+    ]
+  },
+  "first_registered_on": "2026-11-23",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "CarmichaelChallenge.totient_even_of_ge_three",
+      "CarmichaelChallenge.totient_two_mul_odd",
+      "CarmichaelChallenge.four_dvd_counterexample",
+      "CarmichaelChallenge.rad_pos",
+      "CarmichaelChallenge.dvd_rad_of_mem_primeFactors",
+      "CarmichaelChallenge.rad_dvd_self",
+      "CarmichaelChallenge.totient_mul_of_primes_dvd",
+      "CarmichaelChallenge.totient_div_of_dvd_div_rad",
+      "CarmichaelChallenge.prime_dvd_of_ford_7_2",
+      "CarmichaelChallenge.prime_sq_dvd_of_pred_primes_dvd",
+      "CarmichaelChallenge.prime_sq_dvd_of_ford_7_2",
+      "CarmichaelChallenge.ford_lemma_7_2",
+      "CarmichaelChallenge.rad_one",
+      "CarmichaelChallenge.rad_six",
+      "CarmichaelChallenge.nine_dvd_counterexample",
+      "CarmichaelChallenge.fortynine_dvd_counterexample",
+      "CarmichaelChallenge.fortythree_sq_dvd_counterexample",
+      "CarmichaelChallenge.d_one_chain_closed",
+      "CarmichaelChallenge.step_6k_plus_1",
+      "CarmichaelChallenge.step_case1_12k_plus_1",
+      "CarmichaelChallenge.step_case2_18k_plus_1",
+      "CarmichaelChallenge.thirteen_sq_dvd_case1",
+      "CarmichaelChallenge.carmichael_case_split",
+      "CarmichaelChallenge.forcedCase1_sound",
+      "CarmichaelChallenge.forcedCase2_sound",
+      "CarmichaelChallenge.base_mul_prod_sq_dvd_case1",
+      "CarmichaelChallenge.base_mul_prod_sq_dvd_case2",
+      "CarmichaelChallenge.base_mul_prod_sq_dvd",
+      "CarmichaelChallenge.digit_bound_of_bit_sum",
+      "CarmichaelChallenge.digit_bound_strict_of_bit_sum",
+      "CarmichaelChallenge.prime_of_lucas_witnesses",
+      "CarmichaelChallenge.case1_bound_from_certificate",
+      "CarmichaelChallenge.case2_bound_from_certificate",
+      "CarmichaelChallenge.carmichael_bound_from_certificate",
+      "CarmichaelChallenge.carmichael_bound_strict_from_certificate",
+      "CarmichaelChallenge.carmichael_case1_exact_dvd",
+      "CarmichaelChallenge.carmichael_case1_ge_10_pow_37",
+      "CarmichaelChallenge.carmichael_case2_exact_dvd",
+      "CarmichaelChallenge.carmichael_case2_ge_10_pow_41",
+      "CarmichaelChallenge.carmichael_counterexample_ge_10_pow_37",
+      "CarmichaelChallenge.carmichael_counterexample_gt_10_pow_37",
+      "CarmichaelChallenge.totient_factorization_eq",
+      "CarmichaelChallenge.prime_dvd_totient_iff",
+      "CarmichaelChallenge.pomerance_sufficient_condition",
+      "CarmichaelChallenge.pomerance_conjecture_excludes_pomerance_numbers",
+      "CarmichaelChallenge.isReduced_of_isMinimal",
+      "CarmichaelChallenge.exists_minimal_counterexample",
+      "CarmichaelChallenge.exists_reduced_counterexample_dvd",
+      "CarmichaelChallenge.not_eight_dvd_of_reduced",
+      "CarmichaelChallenge.exact_four_dvd_of_reduced",
+      "CarmichaelChallenge.not_fermat_prime_dvd_of_reduced",
+      "CarmichaelChallenge.fermat_primes_not_dvd_of_reduced",
+      "CarmichaelChallenge.minimal_counterexample_structure",
+      "CarmichaelChallenge.erdos_mul_prime_counterexample_iff",
+      "CarmichaelChallenge.erdos_1958_totient_fiber_eq",
+      "CarmichaelChallenge.totient_eq_ten_iff",
+      "CarmichaelChallenge.erdos_1958_counterexample_step",
+      "CarmichaelChallenge.erdos_1958_infinitude_from_sieve",
+      "CarmichaelChallenge.exactPowDvd_or_succ_pow_dvd",
+      "CarmichaelChallenge.exactPowDvd_factorization",
+      "CarmichaelChallenge.coprime_div_of_exactPowDvd",
+      "CarmichaelChallenge.unitary_of_exactPowDvd_finset",
+      "CarmichaelChallenge.totient_prod_primes",
+      "CarmichaelChallenge.ford_product_split_counterexample",
+      "CarmichaelChallenge.nineteen_sq_dvd_case2",
+      "CarmichaelChallenge.step_case2b_54k_plus_1",
+      "CarmichaelChallenge.klee_three_way_case_split",
+      "CarmichaelChallenge.no_k6_witness_implies_carmichael",
+      "CarmichaelChallenge.not_totient_odd_gt_one",
+      "CarmichaelChallenge.k11_witness_110",
+      "CarmichaelChallenge.k9_witness_54",
+      "CarmichaelChallenge.k3_witness_54",
+      "CarmichaelChallenge.k10_witness_iff",
+      "CarmichaelChallenge.k10_lemma_A",
+      "CarmichaelChallenge.k10_lemma_C_five",
+      "CarmichaelChallenge.k10_lemma_C_two",
+      "CarmichaelChallenge.k10_lemma_B",
+      "CarmichaelChallenge.k10_lemma_B2",
+      "CarmichaelChallenge.k10_round1_five_force",
+      "CarmichaelChallenge.k10_round1_two_force",
+      "CarmichaelChallenge.k10_witness_ge_32000",
+      "CarmichaelChallenge.k10_nonroot_closed",
+      "CarmichaelChallenge.k10DescentTree_sound",
+      "CarmichaelChallenge.k10_bound_from_rung_certificate",
+      "CarmichaelChallenge.k10RungCertificate_4",
+      "CarmichaelChallenge.carmichael_case1_gt_10_pow_10240",
+      "CarmichaelChallenge.carmichael_case2_gt_10_pow_10117",
+      "CarmichaelChallenge.carmichael_counterexample_gt_10_pow_10117",
+      "CarmichaelChallenge.carmichael_counterexample_gt_10_pow_10000",
+      "CarmichaelChallenge.carmichael_counterexample_gt_10_pow_1000",
+      "CarmichaelChallenge.carmichael_counterexample_gt_10_pow_400",
+      "CarmichaelChallenge.one_sub_sum_le_prod_one_sub",
+      "CarmichaelChallenge.totient_forcedDivisor_eq_real",
+      "CarmichaelChallenge.totient_value_gt_of_forced_primes",
+      "CarmichaelChallenge.totient_mul_of_prime_dvd",
+      "CarmichaelChallenge.totient_pow_mul_eq",
+      "CarmichaelChallenge.exists_max_pow_dvd",
+      "CarmichaelChallenge.ford_lemma_7_4_7_5",
+      "CarmichaelChallenge.V_mono",
+      "CarmichaelChallenge.primeCounting_le_V",
+      "CarmichaelChallenge.V_pos",
+      "CarmichaelChallenge.V1_le_two_mul_V_div",
+      "CarmichaelChallenge.frequently_V1_div_V_lt",
+      "CarmichaelChallenge.liminf_V1_div_V_le_two_div_min",
+      "CarmichaelChallenge.corollary_value_and_density_transfer",
+      "CarmichaelChallenge.carmichael_liminf_density_lt_10_pow_neg_5057",
+      "CarmichaelChallenge.inv_le_ceilDiv_div",
+      "CarmichaelChallenge.sum_inv_le_ceilDiv_sum",
+      "CarmichaelChallenge.finset_ceilSum_eq_listCeilSum",
+      "CarmichaelChallenge.sum_inv_toFinset_lt_of_listCeilSum",
+      "CarmichaelChallenge.sum_inv_le_card_div_min",
+      "CarmichaelChallenge.sum_powersetCard_prod_le_pow",
+      "CarmichaelChallenge.sum_Icc_pow_le_div_one_sub",
+      "CarmichaelChallenge.sum_inv_additional_primes_le",
+      "CarmichaelChallenge.reciprocal_sum_le_of_seed_decomposition",
+      "CarmichaelChallenge.reciprocal_sum_lt_half_of_seed_batch",
+      "CarmichaelChallenge.atanhPoly_le_log_ratio",
+      "CarmichaelChallenge.log_ratio_le_atanhPoly_add",
+      "CarmichaelChallenge.six_mul_ten_pow_lt_two_pow_of_margin",
+      "CarmichaelChallenge.twelve_mul_ten_pow_lt_two_pow_of_margin",
+      "CarmichaelChallenge.hundred_billion_value_and_density_from_seed_batches",
+      "CarmichaelChallenge.carmichael_case1_totient_gt_10_pow_10240",
+      "CarmichaelChallenge.carmichael_case2_totient_gt_10_pow_10118",
+      "CarmichaelChallenge.carmichael_in_kernel_value_and_density_10118",
+      "CarmichaelChallenge.carmichael_totient_gt_10_pow_10118",
+      "CarmichaelChallenge.carmichael_totient_gt_10_pow_10117",
+      "CarmichaelChallenge.carmichael_liminf_density_lt_10_pow_neg_5059",
+      "CarmichaelChallenge.carmichael_counterexample_gt_10_pow_10119",
+      "CarmichaelChallenge.k10RungCertificate_60",
+      "CarmichaelChallenge.k10_divisible_totient_ge_10_pow_60"
+    ]
+  },
+  "id": "PALOMAR-2026-11-23-000023",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-09T00:40:03Z",
+    "receipt_sha256": "0ef5260f514d55abd5e5faf451e91d3525db229782bb8ac4d432ef92a50859a1",
+    "repositories": [
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-23-000023-v3/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-23-000023-v3/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-23-000023-v3/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-23-000023-v3/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-23-000023-v3/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-23-000023-v3/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-23-000023-v3/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-23-000023-v3/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-23-000023-v3/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "c2cbc2f94a37b35d8218bce49df24afabd421829",
+        "fork_repository": "PalomarArchive/mathdiscoveries--carmichael-totient--aedbf4b7117b",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-23-000023-v3/c2cbc2f94a37b35d8218bce49df24afabd421829",
+        "source_repository": "mathdiscoveries/carmichael-totient"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Tyler B. Hughes"
+          }
+        ],
+        "identifier": "https://doi.org/10.5281/zenodo.24673258",
+        "location": "https://doi.org/10.5281/zenodo.24673258",
+        "relationship": "formalizes",
+        "title": "Hundred-Billion-Digit Lower Bounds and Lean 4 Proofs for Carmichael's Totient Conjecture",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Robert D. Carmichael"
+          }
+        ],
+        "identifier": "https://doi.org/10.1090/S0002-9904-1922-03504-5",
+        "location": "Bull. Amer. Math. Soc. 28 (1922), 109-110",
+        "relationship": "background",
+        "title": "Note on Euler's phi-function",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Victor L. Klee Jr."
+          }
+        ],
+        "identifier": "https://doi.org/10.1090/S0002-9904-1947-08940-0",
+        "location": "Bull. Amer. Math. Soc. 53 (1947), 1183-1186",
+        "relationship": "formalizes",
+        "title": "On a conjecture of Carmichael",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Paul Erdos"
+          }
+        ],
+        "identifier": "https://doi.org/10.4064/aa-4-1-10-19",
+        "location": "Acta Arith. 4 (1958), 10-19",
+        "relationship": "formalizes",
+        "title": "Some remarks on Euler's phi function",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Carl Pomerance"
+          }
+        ],
+        "identifier": "https://doi.org/10.1090/S0002-9939-1974-0340161-0",
+        "location": "Proc. Amer. Math. Soc. 43 (1974), 297-298",
+        "relationship": "formalizes",
+        "title": "On Carmichael's conjecture",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Pierre Masai"
+          },
+          {
+            "name": "Alain Valette"
+          }
+        ],
+        "identifier": "https://zbmath.org/0484.10004",
+        "location": "Boll. Unione Mat. Ital., VI. Ser., A 1 (1982), 313-316 (Zbl 0484.10004)",
+        "relationship": "formalizes",
+        "title": "A lower bound for a counterexample to Carmichael's conjecture",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Kevin Ford"
+          }
+        ],
+        "identifier": "https://doi.org/10.1023/A:1009761909132",
+        "location": "Ramanujan J. 2 (1998), 67-151",
+        "relationship": "formalizes",
+        "title": "The distribution of totients",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Tyler B. Hughes"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-09T00:39:34Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "c01ec5db34b5b9be4a2ae9e610f3d2797665c1ec",
+    "report": {
+      "sha256": "5b4ebf8e1f050c4cbd0f804509394bc62af3e081f122fd8a08b60deb30b2d752"
+    },
+    "reviewed_at": "2026-12-08T18:04:36Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "c2cbc2f94a37b35d8218bce49df24afabd421829",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "repository": "mathdiscoveries/carmichael-totient",
+    "repository_url": "https://github.com/mathdiscoveries/carmichael-totient",
+    "tree_url": "https://github.com/mathdiscoveries/carmichael-totient/tree/c2cbc2f94a37b35d8218bce49df24afabd421829"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "1ryd8vzolgja"
+  },
+  "title": "Carmichael's Totient Conjecture: Kernel-Verified 10^10,119 Lower Bound, 10^-5,059 Density Bound, 10^60 k = 10 Descent, and Structural Theory",
+  "trust": {
+    "challenge_bytes": 33924,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+      "Mathlib.Data.Finset.Powerset",
+      "Mathlib.Data.Nat.Factorization.Basic",
+      "Mathlib.Data.Nat.Totient",
+      "Mathlib.Data.Set.Finite.Basic",
+      "Mathlib.NumberTheory.PrimeCounting",
+      "Mathlib.Order.Interval.Finset.Nat",
+      "Mathlib.Order.LiminfLimsup"
+    ],
+    "challenge_lines": 296,
+    "level": "high",
+    "reasons": [
+      "Challenge exceeds the preferred audit surface"
+    ]
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "845b7356efcd2b43aac0bcba04ed98cfbe075369edc550a78ac4f40bd025570c",
+    "evidence_path": "evidence/PALOMAR-2026-11-23-000023-v3/c11d89dccbe707a32af478acad8e9252fbe7167a41f45a06b0181a2e70d6efa0/",
+    "evidence_tree_sha256": "c11d89dccbe707a32af478acad8e9252fbe7167a41f45a06b0181a2e70d6efa0",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "b0c11e0956f869c429f29fedc010fef57ab5745a0258eb209b179090713f5ec7",
+    "protected_config_sha256": "93f689c0b903276e898faec75d8c49ed8d6d5ad6fac32e55414fdd78720960c3",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 48095331650,
+    "solution_sha256": "6427de8d3cd9d9c200bdb7c1dbd748dc835f65602847d001c1ea9494a0c2cdde",
+    "tool_digests": {
+      "bwrap": "90921452882fdb0854780d775e5b01bb3cc3aa397c864739059fbd36e463b8c1",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-08T15:44:27Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/48095331650"
+  },
+  "version": 3
+}

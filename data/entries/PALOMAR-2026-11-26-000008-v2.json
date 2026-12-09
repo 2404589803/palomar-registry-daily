@@ -1,0 +1,426 @@
+{
+  "abstract": "Lean 4 (v4.35.0) + Mathlib formalization of the base-b last-digit Collatz family f_b(n) = n/2 (even n), (n mod b)*n + 1 (odd n), centered on the base-10 Ouroboros map f_10 and the open OuroborosConjecture. Its 38 compared theorems (proved in the solution library with zero sorry, zero native_decide, standard axioms only) cover 15 of 16 main paper results across six families: (1) base-4 Collatz equivalence and convergence in bases 2 and 5; (2) base-10 exponential Terras descent and all-even-base stopping and drift dichotomies (p_infty(b) = 0 iff b in {2, 4, 6, 10}); (3) the mod-30 law, 2-adic Cantor closure (Hausdorff/box dimension beta = -log_2 a), congruence completions, and base-b suffix-closure dimensions; (4) sharp basin bounds (N_1(floor X) <= C X^0.6245 for real X >= 1 with 0.6245 < beta; N_5(X) > 0.02134 X^(13/20) and N_1(X)/N_5(X) -> 0 for integer X >= 3); (5) odd-base Markov absorption, 905/999 odd-base survey (b <= 1999), and canonical masses for b = 3, 5, 7, 13 with base-13 densities; and (6) base-10 cycle obstructions and m <= 3 classification. https://mathdiscoveries.org/results/the-ouroboros-conjecture",
+  "authors": [
+    {
+      "name": "Tyler B. Hughes"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-11-26-000008-v2/b25092caafcd319a8ece43a1f9b90625ff610142e45695381bdc7fa508728b5a/",
+    "artifact_tree_sha256": "b25092caafcd319a8ece43a1f9b90625ff610142e45695381bdc7fa508728b5a",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-09T06:59:49Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.NT",
+      "math.DS"
+    ],
+    "msc2020": [
+      "11B83",
+      "37P99",
+      "60J10"
+    ]
+  },
+  "first_registered_on": "2026-11-26",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "OuroborosChallenge.prop_base4_reaches_three_iff",
+      "OuroborosChallenge.prop_base4_iff_collatz",
+      "OuroborosChallenge.prop_base2_reaches_one",
+      "OuroborosChallenge.prop_base5_reaches_one",
+      "OuroborosChallenge.thm_terras_bound",
+      "OuroborosChallenge.thm_terras_density_one",
+      "OuroborosChallenge.thm_residue_law",
+      "OuroborosChallenge.thm_basin1_lower",
+      "OuroborosChallenge.thm_basin1_upper_explicit",
+      "OuroborosChallenge.thm_basin1_density_zero",
+      "OuroborosChallenge.thm_basin5_tight",
+      "OuroborosChallenge.cor_basin_separation_unconditional",
+      "OuroborosChallenge.cor_basin_separation_tendsto_zero_unconditional",
+      "OuroborosChallenge.thm_even_bases",
+      "OuroborosChallenge.prop_near_zero_band",
+      "OuroborosChallenge.cor_drift_growth",
+      "OuroborosChallenge.prop_odd_runaway",
+      "OuroborosChallenge.thm_odd_trapdoor_rootless",
+      "OuroborosChallenge.lem_base17_runaway",
+      "OuroborosChallenge.thm_odd_densities_rootless",
+      "OuroborosChallenge.cycle_n5_eq_n3_add_n7",
+      "OuroborosChallenge.lem_halving_budget",
+      "OuroborosChallenge.thm_cycle_tail_64000",
+      "OuroborosChallenge.cycle_m1_unique",
+      "OuroborosChallenge.cycle_m2_classification",
+      "OuroborosChallenge.cycle_m3_unique",
+      "OuroborosChallenge.f_cycle_one",
+      "OuroborosChallenge.f_cycle_five",
+      "OuroborosChallenge.lem_weighted_tree3",
+      "OuroborosChallenge.thm_basin5_sharp",
+      "OuroborosChallenge.thm_basin5_sharp_gt",
+      "OuroborosChallenge.thm_even_stopping",
+      "OuroborosChallenge.thm_cantor",
+      "OuroborosChallenge.thm_suffix_class",
+      "OuroborosChallenge.cor_suffix_dimension",
+      "OuroborosChallenge.thm_basin_sharp",
+      "OuroborosChallenge.thm_odd_survey",
+      "OuroborosChallenge.thm_odd_table_examples"
+    ]
+  },
+  "id": "PALOMAR-2026-11-26-000008",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-09T14:41:49Z",
+    "receipt_sha256": "23a91585f4ed01176fb4bc2d1721997984dd0267cc6cfd00dc69446674f51c0f",
+    "repositories": [
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-26-000008-v2/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-26-000008-v2/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-26-000008-v2/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-26-000008-v2/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-26-000008-v2/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-26-000008-v2/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-26-000008-v2/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-26-000008-v2/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-26-000008-v2/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "a0f81b8abf19f249b8132c2500c944a34a950eed",
+        "fork_repository": "PalomarArchive/mathdiscoveries--the-ouroboros-conjecture--2935174e404f",
+        "ref": "refs/tags/palomar/PALOMAR-2026-11-26-000008-v2/a0f81b8abf19f249b8132c2500c944a34a950eed",
+        "source_repository": "mathdiscoveries/the-ouroboros-conjecture"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Tyler B. Hughes"
+          }
+        ],
+        "identifier": "https://doi.org/10.5281/zenodo.24673248",
+        "location": "https://doi.org/10.5281/zenodo.24673248",
+        "relationship": "other",
+        "title": "The Ouroboros Conjecture: Competing Attractors in Base 10 Among Last-Digit Collatz Maps",
+        "type": "original-proof"
+      },
+      {
+        "authors": [
+          {
+            "name": "Riho Terras"
+          }
+        ],
+        "identifier": "https://doi.org/10.4064/aa-30-3-241-252",
+        "location": "Acta Arithmetica 30(3) (1976), 241-252",
+        "relationship": "background",
+        "title": "A stopping time problem on the positive integers",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "K. R. Matthews"
+          },
+          {
+            "name": "A. M. Watts"
+          }
+        ],
+        "identifier": "https://doi.org/10.4064/aa-43-2-167-175",
+        "location": "Acta Arithmetica 43(2) (1984), 167-175",
+        "relationship": "background",
+        "title": "A generalization of Hasse's generalization of the Syracuse algorithm",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "G. M. Leigh"
+          }
+        ],
+        "identifier": "https://doi.org/10.4064/aa-46-2-125-143",
+        "location": "Acta Arithmetica 46(2) (1986), 125-143",
+        "relationship": "background",
+        "title": "A Markov process underlying the generalized Syracuse algorithm",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Ilia Krasikov"
+          },
+          {
+            "name": "Jeffrey C. Lagarias"
+          }
+        ],
+        "identifier": "https://doi.org/10.4064/aa109-3-4",
+        "location": "Acta Arithmetica 109(3) (2003), 237-258",
+        "relationship": "background",
+        "title": "Bounds for the 3x+1 problem using difference inequalities",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "John L. Simons"
+          }
+        ],
+        "identifier": "https://doi.org/10.4064/aa131-3-2",
+        "location": "Acta Arithmetica 131(3) (2008), 217-254",
+        "relationship": "background",
+        "title": "On the (non-)existence of m-cycles for generalized Syracuse sequences",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Emre Yolcu"
+          },
+          {
+            "name": "Scott Aaronson"
+          },
+          {
+            "name": "Marijn J. H. Heule"
+          }
+        ],
+        "identifier": "https://doi.org/10.1007/s10817-022-09658-8",
+        "location": "Journal of Automated Reasoning 67 (2023), article 15",
+        "relationship": "background",
+        "title": "An automated approach to the Collatz conjecture",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Augusto Santi"
+          }
+        ],
+        "identifier": "https://math.stackexchange.com/q/5113307",
+        "location": "Mathematics Stack Exchange, 10 December 2025",
+        "relationship": "background",
+        "title": "A Collatz-type dynamical system with alternating multipliers (3 and 5): three attractors and huge excursions",
+        "type": "other"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Tyler B. Hughes"
+      }
+    ],
+    "result_origin": "original"
+  },
+  "registered_at": "2026-12-09T14:41:28Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "c01ec5db34b5b9be4a2ae9e610f3d2797665c1ec",
+    "report": {
+      "sha256": "e22d385eade40facf876f246f8da1fcc6cde7779a5ab27821cd3d44e0057655c"
+    },
+    "reviewed_at": "2026-12-09T09:24:24Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "a0f81b8abf19f249b8132c2500c944a34a950eed",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "repository": "mathdiscoveries/the-ouroboros-conjecture",
+    "repository_url": "https://github.com/mathdiscoveries/the-ouroboros-conjecture",
+    "tree_url": "https://github.com/mathdiscoveries/the-ouroboros-conjecture/tree/a0f81b8abf19f249b8132c2500c944a34a950eed"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "3wrlqfxm1d8l"
+  },
+  "title": "The Ouroboros Conjecture: Competing Attractors in Base 10 Among Last-Digit Collatz Maps",
+  "trust": {
+    "challenge_bytes": 41998,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Analysis.SpecialFunctions.Log.Base",
+      "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+      "Mathlib.Data.Finset.Card",
+      "Mathlib.Data.Nat.Factorization.Basic",
+      "Mathlib.Logic.Function.Iterate",
+      "Mathlib.MeasureTheory.Measure.Hausdorff",
+      "Mathlib.NumberTheory.Padics.PadicIntegers",
+      "Mathlib.NumberTheory.Padics.PadicVal.Basic",
+      "Mathlib.NumberTheory.Padics.RingHoms",
+      "Mathlib.Order.Interval.Finset.Nat",
+      "Mathlib.Topology.Algebra.InfiniteSum.Basic",
+      "Mathlib.Topology.Instances.Nat",
+      "Mathlib.Topology.MetricSpace.HausdorffDimension"
+    ],
+    "challenge_lines": 702,
+    "level": "high",
+    "reasons": [
+      "Challenge exceeds the preferred audit surface"
+    ]
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "7e9139961c52b6ab55f110709eecd41b4e2f4483edfc7156732eb0c21ad24e9e",
+    "evidence_path": "evidence/PALOMAR-2026-11-26-000008-v2/75f585117e810ee370f6bc7579773b9cbddf04d72b0c36470409f91149636acd/",
+    "evidence_tree_sha256": "75f585117e810ee370f6bc7579773b9cbddf04d72b0c36470409f91149636acd",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "146cce058b52ccddd7ac2a6f32b1dd3003f41d319f3bf02062df11851056cb12",
+    "protected_config_sha256": "2481680742c5c31fd51e99172d97e59659f4a73bd50a467e95b08de18d9def5b",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 48224884585,
+    "solution_sha256": "534cd90bba73c995f70a1f5f453959e9fca57b66435fc86aca59c4dea499a078",
+    "tool_digests": {
+      "bwrap": "9ef9fc59445aa535166b190da345f05ce4f2174270e2cba8f2a822762a3e435d",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-09T06:01:40Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/48224884585"
+  },
+  "version": 2
+}
