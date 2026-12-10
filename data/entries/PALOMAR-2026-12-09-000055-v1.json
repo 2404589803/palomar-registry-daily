@@ -1,0 +1,212 @@
+{
+  "abstract": "Pure core Lean 4 formalization (zero external dependencies, zero sorry) of pure-XOR half-mirror multi-way Top-K selection schedules on Boolean wire arrays (0-1 inputs). Establishes: (1) exact bitwise XOR pairing identities for half-mirror masks 2^s - 1 and power-of-2 masks 2^j under r < 2^s and r < 2^j; (2) the Core Half-Mirror Lemma, proving that under the half-mirror pairing condition hpair on two ascending-sorted K-wire Boolean slices, a single xorLayer (2^s - 1) produces exact Top-K Hamming weight min K (wt(A) + wt(B)) and a cyclic-interval bitonic slice in [baseB, baseB + K); (3) the Bitonic Cleanup Theorem, proving that bitonicCleanup b = [2^(b-1), ..., 1] sorts any aligned 2^b-wire bitonic Boolean block in ascending order while preserving its exact Hamming weight; (4) exact layer-count formulas for 1 <= a: |halfMirrorUnordered a b| = (a - 1) * b + a and |halfMirrorSorted a b| = a * (b + 1); (5) multi-way Top-2^b correctness theorems proving that for 1 <= a and 2^a ascending-sorted Boolean runs of length 2^b: for any 2^(a+b)-aligned offset base, halfMirrorUnordered a b places a bitonic slice of exact Hamming weight min (2^b) (weightSlice base (2^(a+b)) v) in the top 2^b-wire block of that aligned segment; and for the segment [0, 2^(a+b)) starting at offset zero, the compared sorted-output theorem shows halfMirrorSorted a b places an ascending-sorted slice of exact Hamming weight min (2^b) (weightSlice 0 (2^(a+b)) v) in the top 2^b-wire block; and (6) exact mask-list evaluations for small (a, b) instances. Hardware GPU warp-shuffle benchmarks and the 0-1 principle lifting to arbitrary ordered keys are outside the Lean module.",
+  "authors": [
+    {
+      "github": "totomanov",
+      "name": "Anton Totomanov",
+      "orcid": "0009-0006-9055-602X",
+      "orcid_record_checked_at": "2026-12-09T07:17:04Z"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-09-000055-v1/82ad61663145edda4adcb4d65cc23395b2bb8a453fa1daa0499d3fa33dc075bd/",
+    "artifact_tree_sha256": "82ad61663145edda4adcb4d65cc23395b2bb8a453fa1daa0499d3fa33dc075bd",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-09T13:01:13Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "cs.DS",
+      "cs.DM"
+    ],
+    "msc2020": [
+      "68P10",
+      "68Q06",
+      "68R05"
+    ]
+  },
+  "first_registered_on": "2026-12-09",
+  "formalization": {
+    "challenge_path": "palomar/HalfMirrorMerge/Challenge.lean",
+    "comparator_config_path": "palomar/HalfMirrorMerge/comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "palomar/HalfMirrorMerge/formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [],
+    "solution_path": "proofs/HalfMirrorMerge.lean",
+    "theorem_names": [
+      "HalfMirrorMerge.xor_pow2_sub_one",
+      "HalfMirrorMerge.xor_pow2_lo",
+      "HalfMirrorMerge.xor_pow2_hi",
+      "HalfMirrorMerge.halfMirror_block_topK_bitonic",
+      "HalfMirrorMerge.bitonicCleanup_sorts",
+      "HalfMirrorMerge.halfMirrorUnordered_length",
+      "HalfMirrorMerge.halfMirrorSorted_length",
+      "HalfMirrorMerge.halfMirrorUnordered_aligned_correct",
+      "HalfMirrorMerge.halfMirrorUnordered_correct",
+      "HalfMirrorMerge.halfMirrorSorted_correct",
+      "HalfMirrorMerge.stream_schedules_exact"
+    ]
+  },
+  "id": "PALOMAR-2026-12-09-000055",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-09T20:27:56Z",
+    "receipt_sha256": "07877f7854aca0ee9e66a99bd8a4df66acd73e0d762de18237db2c1a0c42c2da",
+    "repositories": [
+      {
+        "commit": "cd7532db2420bbc993cd2d0c1aea8144035de691",
+        "fork_repository": "PalomarArchive/totomanov--sortforge--1d58febf341e",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-09-000055-v1/cd7532db2420bbc993cd2d0c1aea8144035de691",
+        "source_repository": "totomanov/sortforge"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "github": "totomanov",
+            "name": "Anton Totomanov",
+            "orcid": "0009-0006-9055-602X",
+            "orcid_record_checked_at": "2026-12-09T07:17:04Z"
+          }
+        ],
+        "identifier": "https://doi.org/10.5281/zenodo.24969641",
+        "license": "MIT",
+        "location": "https://github.com/totomanov/sortforge/blob/main/papers/07_gpu_pure_xor_half_mirror_topk/main.pdf",
+        "relationship": "other",
+        "title": "Pure-XOR Half-Mirror Merging and Warp-Level Top-K Selection Networks",
+        "type": "original-proof"
+      },
+      {
+        "authors": [
+          {
+            "name": "Kenneth E. Batcher"
+          }
+        ],
+        "identifier": "https://doi.org/10.1145/1468075.1468121",
+        "relationship": "background",
+        "title": "Sorting Networks and Their Applications",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Donald E. Knuth"
+          }
+        ],
+        "relationship": "background",
+        "title": "The Art of Computer Programming, Volume 3: Sorting and Searching",
+        "type": "book"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "github": "totomanov",
+        "name": "Anton Totomanov",
+        "orcid": "0009-0006-9055-602X",
+        "orcid_record_checked_at": "2026-12-09T07:17:04Z"
+      }
+    ],
+    "result_origin": "original"
+  },
+  "registered_at": "2026-12-09T20:27:45Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "c01ec5db34b5b9be4a2ae9e610f3d2797665c1ec",
+    "report": {
+      "sha256": "ab76a353cb24d26c70076577dfac32e249d4cee37ffbba9e3d4d0c5458e379d4"
+    },
+    "reviewed_at": "2026-12-09T14:07:44Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "cd7532db2420bbc993cd2d0c1aea8144035de691",
+    "license": {
+      "declared_identifier": "MIT",
+      "detected_identifier": "MIT",
+      "path": "LICENSE",
+      "sha256": "23c04928113f8ef04d46b507bd7685eacde0cab6b03f05eeae85143a1017aade"
+    },
+    "repository": "totomanov/sortforge",
+    "repository_url": "https://github.com/totomanov/sortforge",
+    "tree_url": "https://github.com/totomanov/sortforge/tree/cd7532db2420bbc993cd2d0c1aea8144035de691"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "roan41yj2bdc"
+  },
+  "title": "Pure-XOR Half-Mirror Merging and Multi-Way Top-K Selection Networks",
+  "trust": {
+    "challenge_bytes": 8168,
+    "challenge_dependencies": [],
+    "challenge_imports": [],
+    "challenge_lines": 155,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "e0156a2e2a8ac11c5179647af84deace56363853a291ee97199b98511f8b1a3b",
+    "evidence_path": "evidence/PALOMAR-2026-12-09-000055-v1/0b8d452c103cb4f7115292ea67571a85c6c607c219392b721a8748f6361a0958/",
+    "evidence_tree_sha256": "0b8d452c103cb4f7115292ea67571a85c6c607c219392b721a8748f6361a0958",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "8c20dc10718dbecdfb4056064c60a3ddbbdc5723093614fbfc637a61653db28e",
+    "protected_config_sha256": "5ccccbfe00bc8ed65078c88217943107b9ba529fe72718c499751afaef107b65",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 48250590407,
+    "solution_sha256": "dbf5e1970aed5bf32dc086d631e71c019e4628829bf47a68950363846a3ea2ae",
+    "tool_digests": {
+      "bwrap": "9d109f104a55a4fc80aece992825e062b6190a02bfdbfa17050f1f7279a158a3",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-09T07:18:16Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/48250590407"
+  },
+  "version": 1
+}

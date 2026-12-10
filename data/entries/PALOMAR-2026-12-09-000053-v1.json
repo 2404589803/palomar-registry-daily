@@ -1,0 +1,321 @@
+{
+  "abstract": "Complete, unconditional, sorry-free Lean 4.35.0 / Mathlib formalization of the Chen–Zhao (2011) lower asymptotic density bound `0.06` for untouchable numbers, matching `UntouchableNumber.chen_zhao_untouchable_lower_density` from `google-deepmind/formal-conjectures` (`FormalConjectures/Wikipedia/UntouchableNumber.lean` @ `5df6107b116f`) verbatim with zero unproved hypotheses.\nDefinitions and theorem statement: For a natural number `m : ℕ`, `Nat.IsUntouchable m` holds when no natural number `n : ℕ` satisfies `∑ d ∈ n.properDivisors, d = m` (i.e. `m` is not in the range of the aliquot sum `s(n) = σ(n) - n`; both `n = 0` and `n = 1` have proper-divisor sum `0`, so `0` is automatically excluded from `IsUntouchable`). For `S : Set ℕ`, `Set.lowerDensity S` is the lower natural asymptotic density relative to `ℕ`, defined as `Filter.atTop.liminf (fun b : ℕ => ((S ∩ Set.univ) ∩ Set.Iio b).ncard / (Set.univ ∩ Set.Iio b).ncard)`. The compared theorem `UntouchableNumber.chen_zhao_untouchable_lower_density` proves unconditionally that `(6 / 100 : ℝ) ≤ Set.lowerDensity {m : ℕ | m.IsUntouchable}`.\nProof method (clean-room Mathlib-only route): First proves `SigmaDvdAlmostAll q` for every `q ≥ 1` (almost all integers `n < X` satisfy `q ∣ σ(n)`), derived from Mathlib's `LSeries_residueClass_lower_bound` showing `∑_{p ≡ a (mod q)} 1/p = ∞` for invertible `a`, the divisibility `p ∥ n ∧ p ≡ -1 (mod q) ⇒ q ∣ σ(n)`, and a Chinese remainder sieve over finite sets of primes. Next, targeting even integers `m < x` in residue classes `r (mod 4620)` (`4620 = 4·3·5·7·11`), every preimage `n` with `s(n) = m` is either rare (`o(x)` — odd squares, `4 ∤ σ(odd part)`, or `q ∤ σ(n)` for some `q ∈ {3, 5, 7, 11}`) or satisfies `4620 ∣ σ(n)` and hence `n ≡ -r (mod 4620)`. Grouping surviving preimages modulo `L' = 2^8 3^4 5^3 7^2 11^2 13^2 ∏_{17 ≤ p ≤ 199} p`, bounding `n < x · ρ / (1 - ρ)` with `ρ = D / σ(D)` (`D = gcd(n, L')`), factoring the moment averages `A_k(d)` by CRT into 46 local prime-power averages, and checking the finite rational inequality via pure kernel `decide +kernel` certifies at least `0.06025 x - o(x)` untouchable integers below `x`, yielding lower density `≥ 0.06`.",
+  "authors": [
+    {
+      "name": "Skyler Niedzielski"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-09-000053-v1/ad8b3e04d96a1305a034e32862ce2579de3b1e06f3ce965f9bd66a07a346e9b9/",
+    "artifact_tree_sha256": "ad8b3e04d96a1305a034e32862ce2579de3b1e06f3ce965f9bd66a07a346e9b9",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-09T13:02:18Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.NT"
+    ],
+    "msc2020": [
+      "11A25",
+      "11B05",
+      "11N37"
+    ]
+  },
+  "first_registered_on": "2026-12-09",
+  "formalization": {
+    "challenge_path": "Palomar/UntouchableNumberLowerDensity/Challenge.lean",
+    "comparator_config_path": "Palomar/UntouchableNumberLowerDensity/comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "Palomar/UntouchableNumberLowerDensity/formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "Palomar/UntouchableNumberLowerDensity/Solution.lean",
+    "theorem_names": [
+      "UntouchableNumber.chen_zhao_untouchable_lower_density"
+    ]
+  },
+  "id": "PALOMAR-2026-12-09-000053",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-09T19:46:09Z",
+    "receipt_sha256": "6f1857367fafc05d78e7aa1c7ff0c06f753a246191396a4602366ac565655441",
+    "repositories": [
+      {
+        "commit": "8ca84d3e9bb9937804844b82638d289fad84fb8c",
+        "fork_repository": "PalomarArchive/ChironTheCentaur--formal-conjectures-proofs--63f2d980366f",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-09-000053-v1/8ca84d3e9bb9937804844b82638d289fad84fb8c",
+        "source_repository": "ChironTheCentaur/formal-conjectures-proofs"
+      },
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-09-000053-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-09-000053-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-09-000053-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-09-000053-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-09-000053-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-09-000053-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-09-000053-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-09-000053-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-09-000053-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Yong-Gao Chen"
+          },
+          {
+            "name": "Qing-Qing Zhao"
+          }
+        ],
+        "location": "Publ. Math. Debrecen 78 (2011), 439–442",
+        "relationship": "formalizes",
+        "title": "Nonaliquot numbers",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Paul Erdős"
+          }
+        ],
+        "location": "Elem. Math. 28 (1973), 83–86",
+        "relationship": "other",
+        "title": "Über die Zahlen der Form σ(n) - n und n - φ(n)",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "William D. Banks"
+          },
+          {
+            "name": "Florian Luca"
+          }
+        ],
+        "location": "Colloq. Math. 103 (2005), 27–32",
+        "relationship": "other",
+        "title": "On untouchable numbers",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f/FormalConjectures/Wikipedia/UntouchableNumber.lean",
+        "note": "Reproduces `UntouchableNumber.chen_zhao_untouchable_lower_density` verbatim.",
+        "relationship": "builds-on"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Skyler Niedzielski"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-09T19:45:45Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "c01ec5db34b5b9be4a2ae9e610f3d2797665c1ec",
+    "report": {
+      "sha256": "bfae28ca5c0d8894a3bb766125781614dc0f6e12a1afe183d6fd5d3be4c5e5d0"
+    },
+    "reviewed_at": "2026-12-09T13:26:36Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "8ca84d3e9bb9937804844b82638d289fad84fb8c",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "repository": "ChironTheCentaur/formal-conjectures-proofs",
+    "repository_url": "https://github.com/ChironTheCentaur/formal-conjectures-proofs",
+    "tree_url": "https://github.com/ChironTheCentaur/formal-conjectures-proofs/tree/8ca84d3e9bb9937804844b82638d289fad84fb8c"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "htjhmw38fqy1"
+  },
+  "title": "Lower Asymptotic Density of Untouchable Numbers (≥ 0.06)",
+  "trust": {
+    "challenge_bytes": 2955,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Data.List.Sort",
+      "Mathlib.Data.Nat.Squarefree",
+      "Mathlib.Data.Nat.Totient",
+      "Mathlib.Data.Set.Card",
+      "Mathlib.NumberTheory.ArithmeticFunction.Misc",
+      "Mathlib.NumberTheory.Chebyshev",
+      "Mathlib.Order.Filter.IsBounded",
+      "Mathlib.Order.LiminfLimsup",
+      "Mathlib.Tactic.NormNum.Prime"
+    ],
+    "challenge_lines": 84,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "f3f0011e3c8b193513495b665da99dd399ffde33a7258a9641474344df137ffb",
+    "evidence_path": "evidence/PALOMAR-2026-12-09-000053-v1/e5724def493d181560cd71e6d69760dad20abb6ca2f0c3b4662fc84b07a4ec87/",
+    "evidence_tree_sha256": "e5724def493d181560cd71e6d69760dad20abb6ca2f0c3b4662fc84b07a4ec87",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "b671c50a829867bd036d4048ea91f247d159c83d5375e0bfb811c3e16f9ec601",
+    "protected_config_sha256": "e56e4115ba8decd0122107b3602ffd1f5dbb99c9d871bc170f0c060174e88759",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 48241074837,
+    "solution_sha256": "c2559f8e0f22b0e6e160f78951564a035bbfb530c7b2dad4d78d029b11cd8362",
+    "tool_digests": {
+      "bwrap": "d6f4c72cd12dff74e186886b9d9991497e2b4bde63baf05d84d47fdef95e2970",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-09T06:13:00Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/48241074837"
+  },
+  "version": 1
+}

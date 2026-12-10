@@ -1,0 +1,482 @@
+{
+  "abstract": "End-to-end Lean 4 / Mathlib formalization of four flagship analytic number theory theorems on the Riemann zeta-function ζ(s), its derivative ζ'(ρ) at nontrivial zeros, and the Möbius function μ(n), stated directly in canonical Mathlib primitives with zero custom definitions and zero model-realization predicates in Challenge.lean: (1) Golden-ratio weight-unitarity and sharp hard-gap Gonek–Hejhal negative moments (Paper Theorem 1.8): proves that for every λ > 0 the Carneiro–Chandee shifted prime-sum weight w_λ(u) (for u > 0) has exact right-hand difference-quotient limit lim_{u → 0⁺} (w_λ(u) − 1) / u = log(e⁻λ / (1 − e⁻λ)²) — equivalently, the right derivative at 0 of its continuous extension with endpoint value w_λ(0) = 1 — vanishing at λ_unit = 2 log φ (φ = (1 + √5)/2), identifies the critical gap density δ_crit = 1/√5 where the unconstrained minimizer log((1 + δ_gap)/(1 − δ_gap)) crosses 2 log φ, establishes the closed-form slope C₂(2 log φ; δ_gap) = (log φ)/δ_gap and global weight-unitarity e^{Au} w_{A + 2 log φ}(u) ≤ 1 for all A ≥ 0 and u ∈ (0, 1], and deduces under the Riemann Hypothesis (RH) and a uniform simple-zero δ_gap-hard-gap spacing lower bound on [T₀/2, 3 T₀] (for any fixed δ_gap ∈ (0, 1/2] and any fixed shift cutoff c > 0) the continuous shifted negative-moment upper bound (1/T₀) ∫_{T₀}^{2 T₀} |ζ(1/2 + α + it)|^{-2k} dt ≤ C_{k,c,δ_gap} min(log T₀, 1/α)^{k²} for all k > 0, T₀ ≥ exp(exp 2) + 1, and c/log T₀ ≤ α ≤ 1/2 (where C_{k,c,δ_gap} > 0 may depend on k, c, and δ_gap), as well as the same upper bound with a constant C_unif(c, δ_gap) > 0 that may depend on fixed c > 0 and δ_gap ∈ (0, 1/2] and is uniform in k ∈ [1, 2], together with the discrete negative-moment upper bound ∑_{T₀ < γ ≤ 2 T₀} |ζ'(ρ)|^{-2k} ≤ C_{k,δ_gap} T₀ (log T₀)^{(k − 1)²} at the conjectured Gonek–Hejhal exponent for all k > 0 and T₀ ≥ T_J > exp(exp 2) (where C_{k,δ_gap} > 0 may depend on k and δ_gap); (2) Geometry-free subharmonic-disk adversarial-boundary inequality and uniform sub-polynomial cap (Paper Theorem 1.9): under RH and δ_gap-hard-gap on [T₀/2, 3 T₀] (for fixed δ_gap ∈ (0, 1/2]), proves (1/T₀) ∑_{t ∈ B} |ζ(1/2 + α + it)|^{-2} ≤ C_disk max(1/α², 2/(α Δ_M)) for every Δ_M-separated finite set B in the quarter-gap safe set E_gap(δ_gap, T₀) ⊆ [T₀, 2 T₀] (T₀ ≥ T_disk, Δ_M > 0, 1/log T₀ ≤ α ≤ 1/2, with C_disk, T_disk depending on δ_gap), and proves that the integrated boundary energy ∫_{1/log T₀}^{1/2} ((1/T₀) ∑_{t ∈ B} |ζ(1/2 + α + it)|^{-2})^{1/2} dα is strictly below ε for all T₀ ≥ T_ε (depending on δ_gap, ε) and all (M/log T₀)-separated finite sets B ⊆ E_gap(δ_gap, T₀) uniformly down to M ≥ (log T₀) exp(4 √(log₂ T₀ log₃ T₀)); (3) RH-only logarithmic two-point Chowla cancellation and zero-exceptional-set Möbius shell energy floor (Paper Theorem 1.10): under RH alone, formalizes Tao's (2016, Corollary 1.5) logarithmic two-point Möbius correlation cancellation |(1/log ω) ∑_{X/ω < n ≤ X} μ(n) μ(n + r)/n| ≤ ε for every fixed shift r ≥ 1, and proves for each fixed c₀ ≥ 1 that there exists ω₀ = ω₀(c₀) ≥ 4 such that for all ω ≥ ω₀ there exists X₀ = X₀(c₀, ω) ≥ 16 such that for all X ≥ X₀, the Haar-averaged Fejér-smoothed dyadic Möbius shell energy over the sufficiently large logarithmic window [X/ω, X] is at least 1/9, yielding a scale T₀ ∈ [X/ω, X] with smooth shell energy ≥ 1/10 and unweighted shell energy (1/T₀) ∫_{T₀}^{2 T₀} |∑_{X₁ < n ≤ 2 X₁} μ(n) n^{-1/2 - it}|² dt ≥ 1/20 (where X₁ = c₀ T₀ / (2π)); and (4) RH-only explicit sub-horizon L¹([0, 1]) spike-subtracted dyadic pair-correlation discrepancy ceiling (Paper Theorem 1.5(1)): proves under RH alone that there exists a threshold T_RS2 > exp(exp 1) such that for all T₀ ≥ T_RS2, the spike-subtracted dyadic pair-correlation density F_{Y,dyad}(T₀, α) at X = T₀/π — defined as the dyadic pair-correlation density (2π / (T₀ log X)) ∑_{T₀ < γ₁, γ₂ ≤ 2 T₀} m₁ m₂ cos((γ₁ − γ₂) log(X^α)) · 4 / (4 + (γ₁ − γ₂)²) after subtracting the archimedean term X^{-2α} log X — satisfies ∫₀¹ |F_{Y,dyad}(T₀, α) − α| dα ≤ 16.5 / log T₀. This repository packages the Lean v4.36.0 module-system formalization of these four pure-Mathlib flagship theorems from the companion Zenodo preprint (Concept DOI: doi:10.5281/zenodo.24965521, Version DOI: doi:10.5281/zenodo.24965522; full 32-theorem v1.0.0 repository linked in related_formalizations).",
+  "authors": [
+    {
+      "github": "syz51",
+      "name": "Yizhe Sun",
+      "orcid": "0009-0005-6505-5461",
+      "orcid_record_checked_at": "2026-12-09T13:31:55Z"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-10-000026-v1/db41650e148496d10e3b37d6c3ff031edd259d768f3a8b7e0a55d028f1682ade/",
+    "artifact_tree_sha256": "db41650e148496d10e3b37d6c3ff031edd259d768f3a8b7e0a55d028f1682ade",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-09T19:03:50Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "classification": {
+    "arxiv": [
+      "math.NT"
+    ],
+    "msc2020": [
+      "11M06",
+      "11M26",
+      "11N37",
+      "11K38"
+    ]
+  },
+  "first_registered_on": "2026-12-10",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "HardGapBarrier1.Headline.thm_hardgap_gonek_hejhal_moments",
+      "HardGapBarrier1.Headline.thm_subharmonic_disk_adversarial_and_uniform_cap",
+      "HardGapBarrier1.Headline.thm_rh_log_chowla_and_mobius_shell_floor",
+      "HardGapBarrier1.Headline.thm_rh_subhorizon_pair_correlation_l1"
+    ]
+  },
+  "id": "PALOMAR-2026-12-10-000026",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-10T08:50:47Z",
+    "receipt_sha256": "db89361e0a3b494e1c42731503153b70be63be5259a65d517645bd77236394dc",
+    "repositories": [
+      {
+        "commit": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-10-000026-v1/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-10-000026-v1/b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-10-000026-v1/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-10-000026-v1/4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-10-000026-v1/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-10-000026-v1/054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-10-000026-v1/2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-10-000026-v1/ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "50810f72af7618bee62fe9800dc26e806c188703",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-10-000026-v1/50810f72af7618bee62fe9800dc26e806c188703",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "863f384d64a336b0668f895ab2a7ae932cc28348",
+        "fork_repository": "PalomarArchive/syz51--hardgap-gonek-hejhal-barrier1-palomar--592b39813b72",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-10-000026-v1/863f384d64a336b0668f895ab2a7ae932cc28348",
+        "source_repository": "syz51/hardgap-gonek-hejhal-barrier1-palomar"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Yizhe Sun",
+            "orcid": "0009-0005-6505-5461",
+            "orcid_record_checked_at": "2026-12-09T13:31:55Z"
+          }
+        ],
+        "identifier": "doi:10.5281/zenodo.24965521",
+        "license": "CC-BY-4.0",
+        "location": "https://doi.org/10.5281/zenodo.24965521 (v1.0.0 Version DOI: https://doi.org/10.5281/zenodo.24965522)",
+        "relationship": "formalizes",
+        "title": "Hard-Gap Gonek–Hejhal Negative Moments and RH-Only Closure of Uncorrelated Block-Phase Pair-Correlation Models",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Terence Tao"
+          }
+        ],
+        "identifier": "doi:10.1017/fmp.2016.6",
+        "license": "CC-BY-4.0",
+        "location": "Forum of Mathematics, Pi 4 (2016), e8; https://arxiv.org/abs/1509.05422v4",
+        "relationship": "adapts",
+        "title": "The logarithmically averaged Chowla and Elliott conjectures for two-point correlations",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Hung M. Bui"
+          },
+          {
+            "name": "Alexandra Florea"
+          },
+          {
+            "name": "André Heycock"
+          }
+        ],
+        "identifier": "arXiv:2610.27591v1",
+        "license": "unknown",
+        "location": "https://arxiv.org/abs/2610.27591v1",
+        "relationship": "background",
+        "title": "Small values of the Riemann zeta-function near the critical line",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Hung M. Bui"
+          },
+          {
+            "name": "Alexandra Florea"
+          },
+          {
+            "name": "Micah B. Milinovich"
+          }
+        ],
+        "identifier": "doi:10.1112/blms.13092",
+        "license": "unknown",
+        "location": "Bulletin of the London Mathematical Society 56 (2024), no. 8, 2680–2703; https://arxiv.org/abs/2310.03949v1",
+        "relationship": "background",
+        "title": "Negative discrete moments of the derivative of the Riemann zeta-function",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Siegfred Alan C. Baluyot"
+          },
+          {
+            "name": "Daniel Alan Goldston"
+          },
+          {
+            "name": "Ade Irma Suriajaya"
+          },
+          {
+            "name": "Caroline L. Turnage-Butterbaugh"
+          }
+        ],
+        "identifier": "doi:10.4064/aa230612-20-3",
+        "license": "unknown",
+        "location": "Acta Arithmetica 214 (2024), 357–376; https://arxiv.org/abs/2306.04799v1",
+        "relationship": "background",
+        "title": "An unconditional Montgomery theorem for pair correlation of zeros of the Riemann zeta-function",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Emanuel Carneiro"
+          },
+          {
+            "name": "Vorrapan Chandee"
+          }
+        ],
+        "identifier": "doi:10.1016/j.jnt.2010.08.002",
+        "license": "unknown",
+        "location": "Journal of Number Theory 131 (2011), no. 3, 363–384; https://arxiv.org/abs/1008.4970v1",
+        "relationship": "background",
+        "title": "Bounding ζ(s) in the critical strip",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Adam J. Harper"
+          }
+        ],
+        "identifier": "arXiv:1305.4618v1",
+        "license": "unknown",
+        "location": "https://arxiv.org/abs/1305.4618v1",
+        "relationship": "background",
+        "title": "Sharp conditional bounds for moments of the Riemann zeta function",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Steven M. Gonek"
+          }
+        ],
+        "identifier": "doi:10.1112/s0025579300013589",
+        "license": "unknown",
+        "location": "Mathematika 36 (1989), no. 1, 71–88",
+        "relationship": "background",
+        "title": "On Negative Moments of the Riemann Zeta-Function",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Dennis A. Hejhal"
+          }
+        ],
+        "identifier": "doi:10.1016/b978-0-12-067570-8.50027-5",
+        "license": "unknown",
+        "location": "Number Theory, Trace Formulas and Discrete Groups, Academic Press (1989), 343–370",
+        "relationship": "background",
+        "title": "On the Distribution of log|ζ'(1/2 + it)|",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Hugh L. Montgomery"
+          }
+        ],
+        "identifier": "doi:10.1090/pspum/024/9944",
+        "license": "unknown",
+        "location": "Analytic Number Theory, Proc. Sympos. Pure Math. 24, Amer. Math. Soc. (1973), 181–193",
+        "relationship": "background",
+        "title": "The pair correlation of zeros of the zeta function",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/syz51/hardgap-gonek-hejhal-barrier1",
+        "note": "Canonical immutable v1.0.0 companion repository (commit 83a30cd0d74efda43055c8547fd69be4395392f6, archived at Zenodo Version DOI 10.5281/zenodo.24965522 / Concept DOI 10.5281/zenodo.24965521), containing the LaTeX manuscript, 65-/218-digit FLINT/Arb and exact rational-LP verification suite, and all 32 sharded comparator-checked theorems plus 4 headline corollaries across 366 Lean files (including Theorem 1.7, Proposition 3.2, and the block-phase spectral bridge Theorem 1.11). This Palomar repository prunes the 93 modules unused by the four pure-Mathlib analytic theorems (dropping Foundations/LibOp, HardGapBarrier1/AdjointConservation, bridge-realization modules, and sharded Statement/Solution wrappers), ports the minimal 273-module proof closure to Lean v4.36.0's module system under a clean root-level Apache-2.0 layout (preserving all upstream Apache-2.0 attributions in NOTICE), and exposes the four zero-custom-definition flagship theorems directly in Challenge.lean.",
+        "relationship": "adapts"
+      },
+      {
+        "identifier": "https://github.com/anthropics/formal-math",
+        "note": "Commits 487d55985d80f85f6b749248c513ec43eae38336 and 6bb031d7ecd6f25331359cd20e5d4333f389da9b (Apache-2.0). Relocated minimal transitive subset under FormalMath/{Zeta23,MV,LinAlg,Taper,Prelude}/ supplying: (a) the Weil explicit formula (FormalMath.Zeta23.WeilEF.*), Riemann–von Mangoldt zero-counting and local-window estimates (FormalMath.Zeta23.RvM.*), Stirling/Gamma bounds (FormalMath.Zeta23.GammaFacts.*), and Chebyshev estimates (FormalMath.Zeta23.Chebyshev*) used in the Carneiro–Chandee shifted prime-sum kernel, Landau–Gonek discrete moments, and subharmonic-disk proofs (Declarations 1 and 2); and (b) the Montgomery–Vaughan inequality (FormalMath.MV.Final, diagonal constant 13) and Hermitian linear-algebra support (FormalMath.LinAlg.*) used in the sub-horizon dyadic pair-correlation proof (Declaration 4).",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd",
+        "note": "Commit 6a380f0c4658c04a420a9eb00b1ed62a1e3fde01 (tag v4.32.2, Apache-2.0), via the sorry-free subset ported in anthropics/formal-math under FormalMath/Zeta23/FromPNTPlus/ supplying rectangular contour-residue calculus (ResidueCalcPart1, Rectangle), Mertens' estimates (Mertens), zeta growth/convexity bounds (ZetaBounds/*), Euler–Maclaurin summation, and the sorry-free Blaschke/Borel–Carathéodory prefix (StrongPNTPrefix) used in the Landau–Gonek contour detour (Declaration 1) and the RH non-pretentiousness and entropy-decrement proofs (Declaration 3).",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/openai/math",
+        "note": "Commit 3344da59991ed94f9ba711217b29c1d760badfa6 (Apache-2.0). Relocated minimal transitive subset under OpenAI/PrimeGaps/ supplying the additive and multiplicative large-sieve inequalities (AdditiveSieve, MultiplicativeSieve), Mellin smoothing (MellinSmoothing), and Vaughan identity/bounds reused by Foundations.LibANTGL1.ShiftedLargeSieve and by the Matomäki–Radziwiłł large-values, minor-arcs, and Proposition 1 proofs backing Declaration 3.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/teorth/expdb",
+        "note": "Commit e5010ca118ad2402771327354fff9ffb4c1e4d74 (Apache-2.0). Relocated minimal transitive subset under FormalMath/Oscillatory/ (Basic/Definitions, Fourier/{Bump,L2Integral,L2IntegralBasic}) supplying smooth bump functions and the L² integral estimate (Expdb.l2_integral_estimate, Expdb.L2Bump) reused in Foundations.LibANTGL1.DirichletPolyMeanValue for the Dirichlet polynomial mean-value theorem and Gallagher smooth short-interval L² inequality backing Declarations 1–3.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-papers",
+        "note": "Commit 91adefe6461210c45db016e24d90cbff62062886 (Apache-2.0). Relocated minimal transitive subset under PaperLib/NumberTheory/SmoothNumbers/ (DivisorTotientCore, DivisorTotientBounds) supplying divisor-function and Euler-totient bounds reused in HardGapBarrier1.ShellLowerBound.{T3D_PrimeFourthMoment,T3D_TotientSecondMoment} backing Declaration 3.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/AxiomMath/RiemannJensen",
+        "note": "Commit 99f4e82d63ea2decb9a671d7e49595b7f79dcee6 (Apache-2.0). Relocated file FormalMath/RiemannJensen/Analysis/ZetaBounds.lean supplying quantitative vertical-strip bounds on ζ(s) reused in HardGapBarrier1.ShellLowerBound.T3D_RHNonPretentiousPart{1,4} backing Declaration 3.",
+        "relationship": "builds-on"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "github": "syz51",
+        "name": "Yizhe Sun",
+        "orcid": "0009-0005-6505-5461",
+        "orcid_record_checked_at": "2026-12-09T13:31:55Z"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-10T08:50:17Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "c01ec5db34b5b9be4a2ae9e610f3d2797665c1ec",
+    "report": {
+      "sha256": "9869549c8ecf58158dbe01a37aa103d58d58e58261966f21769babda161a1410"
+    },
+    "reviewed_at": "2026-12-09T21:26:39Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "863f384d64a336b0668f895ab2a7ae932cc28348",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "repository": "syz51/hardgap-gonek-hejhal-barrier1-palomar",
+    "repository_url": "https://github.com/syz51/hardgap-gonek-hejhal-barrier1-palomar",
+    "tree_url": "https://github.com/syz51/hardgap-gonek-hejhal-barrier1-palomar/tree/863f384d64a336b0668f895ab2a7ae932cc28348"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "ofm7336iye6g"
+  },
+  "title": "Hard-Gap Gonek–Hejhal Negative Moments, Subharmonic-Disk Bounds, Möbius Shell Floor, and Sub-Horizon Pair Correlation",
+  "trust": {
+    "challenge_bytes": 15827,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Analysis.Analytic.Order",
+      "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+      "Mathlib.Analysis.SpecialFunctions.Pow.Complex",
+      "Mathlib.NumberTheory.ArithmeticFunction.Moebius",
+      "Mathlib.NumberTheory.LSeries.RiemannZeta",
+      "Mathlib.NumberTheory.Real.GoldenRatio"
+    ],
+    "challenge_lines": 240,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "e8da88a67122cf98dcba25eeb29fa2ef4f6fba7b7f7de0ee8ab6c838fa60ac8a",
+    "evidence_path": "evidence/PALOMAR-2026-12-10-000026-v1/31951575f415108017309ba5d8aec222dbe242683e256a02fe1d14a08a04d84d/",
+    "evidence_tree_sha256": "31951575f415108017309ba5d8aec222dbe242683e256a02fe1d14a08a04d84d",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "27d4941b89e2a78f8da4429f9c0626b8b51e8227ce0c8a95bea44ea447fa30ae",
+    "protected_config_sha256": "7272dce46747fa884ec20ebc6919b20df34ce3c5beb83ef310afa4f4060a9f00",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 48313181354,
+    "solution_sha256": "c72304b28c7a42d50cce762233d8c2aee0c4390ae5e615eeab90f06e6a2c5969",
+    "tool_digests": {
+      "bwrap": "1996ac35d6e91dea18e0f0a0ce868c4cfa46120892e987b42614eea779e92835",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2",
+      "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "verified_at": "2026-12-09T13:44:30Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/48313181354"
+  },
+  "version": 1
+}

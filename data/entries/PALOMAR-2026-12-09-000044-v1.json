@@ -1,0 +1,432 @@
+{
+  "abstract": "End-to-end Lean 4 / Mathlib formalization of three flagship analytic number theory theorems on rational Dirichlet polynomials and the Riemann zeta-function ζ(s) under the Riemann Hypothesis (RH), stated directly in canonical Mathlib primitives with zero custom definitions in Challenge.lean: (1) Rational Montgomery–Vaughan and RH Rational Landau–Gonek mean value theorems (Paper Theorem 1.1(1) & 1.1(3)): for any integers X₁, X₂ ≥ 1 and any reduced rational Dirichlet polynomial H(t) = ∑ c_{m/n} (m/n)^{-it} supported on 1 ≤ m ≤ X₁, 1 ≤ n ≤ X₂, gcd(m, n) = 1 with diagonal energy C₂ = ∑ |c_{m/n}|², proves unconditionally for all T > 0 the explicit mean value bound |(1/T) ∫_T^{2T} |H(t)|² dt − C₂| ≤ 26 (X₁ X₂ / T) C₂, and proves under RH the existence of an absolute constant C > 0 such that for all X₁, X₂ ≥ 1 and T ≥ 10, the multiplicity-weighted discrete zero sum ∑_{T < γ ≤ 2T} m(ρ) |H(γ)|² equals N(T, 2T) C₂ − (T/π) Re(∑_{r₂ = q r₁} c_{r₁} conj(c_{r₂}) Λ(q) / √q) up to error at most C X₁ X₂^{3/2} (log(2 X₁ X₂ T))^{5/2} C₂; (2) RH-only critical k = 1/2 continuous and discrete horizontal negative moments across the entire shift range c / log T ≤ δ ≤ 1/2 (Paper Theorem 1.2): for every fixed c > 0, proves the existence of constants C₁ > 0 and T₁ ≥ 100 such that under RH alone (with no simplicity or zero-spacing hypotheses), uniformly for all T ≥ T₁ and all c / log T ≤ δ ≤ 1/2, the continuous negative moment satisfies (1/T) ∫_T^{2T} |ζ(1/2 + δ + it)|⁻¹ dt ≤ C₁ δ⁻¹/⁴ (matching the order of Gonek's 1989 RH lower bound), the multiplicity-weighted discrete horizontal sum satisfies ∑_{T < γ ≤ 2T} m(ρ) |ζ(1/2 + δ + iγ)|⁻¹ ≤ C₁ T (log T) δ⁻¹/⁴, and the weighted horizontal sum satisfies δ ∑_{T < γ ≤ 2T} m(ρ) |ζ(1/2 + δ + iγ)|⁻¹ ≤ C₁ T (log T) δ³/⁴ (horizontally shifted at 1/2 + δ + iγ, without implying a bound on Gonek's derivative moment ∑ |ζ'(ρ)|⁻¹); and (3) Closed endpoint κ = 1/2 Gaussian large deviations (Paper Corollary 1.3): for every fixed c > 0, proves the existence of a finite threshold T₂ ≥ 100 (strictly independent of κ₀) such that for every κ₀ ∈ (0, 1/2) there exists C₂ > 0 such that under RH, uniformly for all T ≥ T₂, all c / log T ≤ δ ≤ 1/2, and all κ₀ log(1/δ) ≤ V ≤ (1/2) log(1/δ), both the continuous Lebesgue frequency on [T, 2T] and the multiplicity-weighted discrete zero frequency on (T, 2T] of {−log|ζ(1/2 + δ + it)| > V} are bounded by C₂ (log(1/δ))⁻¹/² exp(−V² / log(1/δ)), closing the open critical endpoint κ = 1/2 of Bui–Florea–Heycock (2026, Theorem 1.7) across the full shift window down to δ ≥ c / log T. This repository packages the Lean v4.36.0 module-system formalization of these three pure-Mathlib flagship theorems from the companion Zenodo preprint (Concept DOI: doi:10.5281/zenodo.24990953, Version DOI: doi:10.5281/zenodo.24990954; full 25-theorem v1.0.0 repository linked in related_formalizations).",
+  "authors": [
+    {
+      "github": "syz51",
+      "name": "Yizhe Sun",
+      "orcid": "0009-0005-6505-5461",
+      "orcid_record_checked_at": "2026-12-09T04:19:51Z"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-09-000044-v1/b9e2a0ddc8039987844b9ed9c1e0541b378952c7d408410b198448621f85b635/",
+    "artifact_tree_sha256": "b9e2a0ddc8039987844b9ed9c1e0541b378952c7d408410b198448621f85b635",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-09T07:01:05Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "classification": {
+    "arxiv": [
+      "math.NT"
+    ],
+    "msc2020": [
+      "11M06",
+      "11M26",
+      "11N37"
+    ]
+  },
+  "first_registered_on": "2026-12-09",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "MicroWindow.Headline.thm_rational_mv_and_lg_mvt",
+      "MicroWindow.Headline.thm_rh_critical_khalf_micro_window",
+      "MicroWindow.Headline.thm_endpoint_kappa_half_large_deviations"
+    ]
+  },
+  "id": "PALOMAR-2026-12-09-000044",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-09T16:02:59Z",
+    "receipt_sha256": "ea15ff04c58a5b701dc956d76b150472d821a7154a386c1b22abfc36af6511aa",
+    "repositories": [
+      {
+        "commit": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-09-000044-v1/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-09-000044-v1/b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-09-000044-v1/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-09-000044-v1/4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-09-000044-v1/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-09-000044-v1/054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-09-000044-v1/2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-09-000044-v1/ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "50810f72af7618bee62fe9800dc26e806c188703",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-09-000044-v1/50810f72af7618bee62fe9800dc26e806c188703",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "dedafdea8dbec384081ef402f80643e28889226f",
+        "fork_repository": "PalomarArchive/syz51--rh-critical-khalf-micro-window-mvt-palomar--ba114f94030f",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-09-000044-v1/dedafdea8dbec384081ef402f80643e28889226f",
+        "source_repository": "syz51/rh-critical-khalf-micro-window-mvt-palomar"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Yizhe Sun",
+            "orcid": "0009-0005-6505-5461",
+            "orcid_record_checked_at": "2026-12-09T04:19:51Z"
+          }
+        ],
+        "identifier": "doi:10.5281/zenodo.24990953",
+        "license": "CC-BY-4.0",
+        "location": "https://doi.org/10.5281/zenodo.24990953 (v1.0.0 Version DOI: https://doi.org/10.5281/zenodo.24990954)",
+        "relationship": "formalizes",
+        "title": "Critical k = 1/2 Negative Moments and Endpoint Large Deviations of ζ(s) Down to the Zero-Spacing Scale Under the Riemann Hypothesis",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Hung M. Bui"
+          },
+          {
+            "name": "Alexandra Florea"
+          },
+          {
+            "name": "André Heycock"
+          }
+        ],
+        "identifier": "arXiv:2610.27591v1",
+        "license": "unknown",
+        "location": "https://arxiv.org/abs/2610.27591v1",
+        "relationship": "adapts",
+        "title": "Small values of the Riemann zeta-function near the critical line",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Hung M. Bui"
+          },
+          {
+            "name": "Alexandra Florea"
+          }
+        ],
+        "identifier": "doi:10.1515/crelle-2023-0091",
+        "license": "unknown",
+        "location": "Journal für die reine und angewandte Mathematik (Crelles Journal) (2024), no. 806, 247–288; https://arxiv.org/abs/2302.07226v1",
+        "relationship": "adapts",
+        "title": "Negative moments of the Riemann zeta-function",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Hung M. Bui"
+          },
+          {
+            "name": "Alexandra Florea"
+          },
+          {
+            "name": "Micah B. Milinovich"
+          }
+        ],
+        "identifier": "doi:10.1112/blms.13092",
+        "license": "unknown",
+        "location": "Bulletin of the London Mathematical Society 56 (2024), no. 8, 2680–2703; https://arxiv.org/abs/2310.03949v1",
+        "relationship": "background",
+        "title": "Negative discrete moments of the derivative of the Riemann zeta-function",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "H. L. Montgomery"
+          },
+          {
+            "name": "R. C. Vaughan"
+          }
+        ],
+        "identifier": "doi:10.1112/jlms/s2-8.1.73",
+        "license": "unknown",
+        "location": "Journal of the London Mathematical Society s2-8 (1974), no. 1, 73–82",
+        "relationship": "background",
+        "title": "Hilbert's Inequality",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "S. M. Gonek"
+          }
+        ],
+        "identifier": "doi:10.1112/s0025579300013589",
+        "license": "unknown",
+        "location": "Mathematika 36 (1989), no. 1, 71–88",
+        "relationship": "background",
+        "title": "On Negative Moments of the Riemann Zeta-Function",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "S. M. Gonek"
+          }
+        ],
+        "identifier": "doi:10.1090/conm/143/1210528",
+        "license": "unknown",
+        "location": "A Tribute to Emil Grosswald: Number Theory and Related Analysis, Contemporary Mathematics 143, Amer. Math. Soc. (1993), 395–413",
+        "relationship": "background",
+        "title": "An explicit formula of Landau and its applications to the theory of the zeta-function",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Emanuel Carneiro"
+          },
+          {
+            "name": "Vorrapan Chandee"
+          }
+        ],
+        "identifier": "doi:10.1016/j.jnt.2010.08.002",
+        "license": "unknown",
+        "location": "Journal of Number Theory 131 (2011), no. 3, 363–384; https://arxiv.org/abs/1008.4970v1",
+        "relationship": "background",
+        "title": "Bounding ζ(s) in the critical strip",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Adam J. Harper"
+          }
+        ],
+        "identifier": "arXiv:1305.4618v1",
+        "license": "unknown",
+        "location": "https://arxiv.org/abs/1305.4618v1",
+        "relationship": "background",
+        "title": "Sharp conditional bounds for moments of the Riemann zeta function",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/syz51/rh-critical-khalf-micro-window-mvt",
+        "note": "Canonical immutable v1.0.0 companion repository (commit c4e72d52181c461d3e9f4c601b0b7bca81beb2e1, archived at Zenodo Version DOI 10.5281/zenodo.24990954 / Concept DOI 10.5281/zenodo.24990953), containing the 23-page LaTeX manuscript, independent 65- and 95-digit FLINT/Arb numerical cross-check suite, and all 25 sharded comparator-checked theorems plus 3 headline theorems across 276 Lean files. This Palomar repository retains the exact minimal 266-module pure-Mathlib proof closure (dropping the 11 sharded Statement*/Solution*/Headline/VerifyAxioms wrapper files), ports all modules to Lean v4.36.0's module system under a clean root-level Apache-2.0 layout (preserving all upstream Apache-2.0 attributions in NOTICE), and exposes the three zero-custom-definition flagship theorems directly in Challenge.lean.",
+        "relationship": "adapts"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "github": "syz51",
+        "name": "Yizhe Sun",
+        "orcid": "0009-0005-6505-5461",
+        "orcid_record_checked_at": "2026-12-09T04:19:51Z"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-09T16:02:24Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "c01ec5db34b5b9be4a2ae9e610f3d2797665c1ec",
+    "report": {
+      "sha256": "8727db9e37ee9789ec77f04a4d96978b9e9b2ee3b0b7bd51a1cb001f7d7f13ab"
+    },
+    "reviewed_at": "2026-12-09T09:49:54Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "dedafdea8dbec384081ef402f80643e28889226f",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "repository": "syz51/rh-critical-khalf-micro-window-mvt-palomar",
+    "repository_url": "https://github.com/syz51/rh-critical-khalf-micro-window-mvt-palomar",
+    "tree_url": "https://github.com/syz51/rh-critical-khalf-micro-window-mvt-palomar/tree/dedafdea8dbec384081ef402f80643e28889226f"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "ax21zuk2myta"
+  },
+  "title": "Critical k = 1/2 Negative Moments, Endpoint Large Deviations, and Rational Mean Value Theorems for ζ(s) Under RH",
+  "trust": {
+    "challenge_bytes": 9887,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Analysis.Analytic.Order",
+      "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+      "Mathlib.Analysis.SpecialFunctions.Pow.Complex",
+      "Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt",
+      "Mathlib.NumberTheory.LSeries.RiemannZeta"
+    ],
+    "challenge_lines": 148,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "dcf88e0456ad1f5f0ba726b65235806525c8648a6967b90c7eb900cc54c83558",
+    "evidence_path": "evidence/PALOMAR-2026-12-09-000044-v1/5437feb6b124308444619a63968ddd48d6e1f156f72d2a76eac79c6b73f32560/",
+    "evidence_tree_sha256": "5437feb6b124308444619a63968ddd48d6e1f156f72d2a76eac79c6b73f32560",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "f24157092c609358381f1b3322b0cd46791cac42f2e113b557caa16bf98710c0",
+    "protected_config_sha256": "d8fd1db8c1a071afacfefcf47453ab63feb2660cc2ede1f4139c8a40df6e7c67",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 48227590211,
+    "solution_sha256": "096ef85f2a189247c961296cce2a3657e69ac68bd617d2865a5f70f76d08ef54",
+    "tool_digests": {
+      "bwrap": "db3203b47f634532f887f8155c46e85f4bdbdefe53d3ca5a670cc47eee5d3244",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2",
+      "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "verified_at": "2026-12-09T04:32:00Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/48227590211"
+  },
+  "version": 1
+}

@@ -1,0 +1,261 @@
+{
+  "abstract": "Pure core Lean 4 formalization (zero external dependencies, zero sorry) of zero-blend 2-register Boolean Top-L selection schedules, where each round permutes the second L-lane Boolean register by a bijection pi : Bij L and applies uniform lane-wise (min, max) with the first register. Establishes: (1) an exact iff characterization showing SolvesTopL sched holds if and only if for every ordered lane pair (i, j) on Fin L, some cumulative prefix bijection phi in cumBijs (Bij.id L) sched satisfies phi.toFun i = j; (2) the exact round-count lower bound proving that for 1 <= L, no schedule of length < L solves Top-L; (3) universal soundness of cyclicSchedule sigma for 1 <= L and any bijection sigma : Bij L whose powers sigma^t (t < L) act transitively on Fin L; (4) the exact cross-block shuffle lower bound proving that for 1 <= W and 1 <= B, every schedule on W * B lanes satisfying SolvesTopL uses at least B - 1 cross-block bijections; (5) soundness and simultaneous exact optimality of the explicit Z_B x Z_4 Cayley schedule cayleySchedule B hB for every 1 <= B, achieving 4 * B rounds and B - 1 cross-block bijections on 4 * B lanes; and (6) the concrete parameter instantiations at B = 2 (L = 8, 8 rounds, 1 cross-block bijection) and B = 4 (L = 16, 16 rounds, 3 cross-block bijections). All formal results are proved in the abstract 2-register Boolean bijection model; lifting via the zero-one principle, x86 SIMD ISA lowering, multi-register streaming, and empirical throughput benchmarks in the companion paper are outside the Lean module.",
+  "authors": [
+    {
+      "github": "totomanov",
+      "name": "Anton Totomanov",
+      "orcid": "0009-0006-9055-602X",
+      "orcid_record_checked_at": "2026-12-09T07:14:05Z"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-09-000054-v1/2daf9679b2d6065263823e1b3e9de02f06c436d2d350fa9e1f696395cafd3431/",
+    "artifact_tree_sha256": "2daf9679b2d6065263823e1b3e9de02f06c436d2d350fa9e1f696395cafd3431",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-09T13:01:48Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "cs.DS",
+      "cs.DM",
+      "math.CO"
+    ],
+    "msc2020": [
+      "68P10",
+      "68Q06",
+      "68R05",
+      "68W10"
+    ]
+  },
+  "first_registered_on": "2026-12-09",
+  "formalization": {
+    "challenge_path": "palomar/CayleyTopL/Challenge.lean",
+    "comparator_config_path": "palomar/CayleyTopL/comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "palomar/CayleyTopL/formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [],
+    "solution_path": "proofs/CayleyTopL.lean",
+    "theorem_names": [
+      "CayleyTopL.schedule_topL_iff_covering",
+      "CayleyTopL.zero_blend_rounds_lower_bound",
+      "CayleyTopL.cyclic_schedule_topL_sound",
+      "CayleyTopL.cross_block_lower_bound",
+      "CayleyTopL.cayley_ZBxZ4_topL_sound",
+      "CayleyTopL.cayley_ZBxZ4_exact_optimal",
+      "CayleyTopL.avx2_2x8_exact_optimal",
+      "CayleyTopL.avx512_2x16_exact_optimal"
+    ]
+  },
+  "id": "PALOMAR-2026-12-09-000054",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-09T20:09:31Z",
+    "receipt_sha256": "0497c4f866331f9fea628b7627c70165e88fcd01122e7df78e590620afd9372a",
+    "repositories": [
+      {
+        "commit": "cd7532db2420bbc993cd2d0c1aea8144035de691",
+        "fork_repository": "PalomarArchive/totomanov--sortforge--1d58febf341e",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-09-000054-v1/cd7532db2420bbc993cd2d0c1aea8144035de691",
+        "source_repository": "totomanov/sortforge"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "github": "totomanov",
+            "name": "Anton Totomanov",
+            "orcid": "0009-0006-9055-602X",
+            "orcid_record_checked_at": "2026-12-09T07:14:05Z"
+          }
+        ],
+        "identifier": "https://doi.org/10.5281/zenodo.24969641",
+        "license": "MIT",
+        "location": "https://github.com/totomanov/sortforge/blob/main/papers/06_cayley_simd_crossbar_selection/main.pdf",
+        "relationship": "other",
+        "title": "Zero-Blend Cyclic Schedules for Vectorized Top-L Selection",
+        "type": "original-proof"
+      },
+      {
+        "authors": [
+          {
+            "name": "Kenneth E. Batcher"
+          }
+        ],
+        "identifier": "https://doi.org/10.1145/1468075.1468121",
+        "relationship": "background",
+        "title": "Sorting Networks and Their Applications",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "T. Furtak"
+          },
+          {
+            "name": "J. N. Amaral"
+          },
+          {
+            "name": "R. Niewiadomski"
+          }
+        ],
+        "relationship": "background",
+        "title": "Using SIMD Registers and Instructions to Enable Instruction-Level Parallelism in Sorting Algorithms",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Jatin Chhugani"
+          },
+          {
+            "name": "Anthony D. Nguyen"
+          },
+          {
+            "name": "Victor W. Lee"
+          },
+          {
+            "name": "William Macy"
+          },
+          {
+            "name": "Mostafa Hagog"
+          },
+          {
+            "name": "Yen-Kuang Chen"
+          },
+          {
+            "name": "Akram Baransi"
+          },
+          {
+            "name": "Sanjeev Kumar"
+          },
+          {
+            "name": "Pradeep Dubey"
+          }
+        ],
+        "relationship": "background",
+        "title": "Efficient Implementation of Sorting on Multi-Core SIMD CPU Architecture",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Donald E. Knuth"
+          }
+        ],
+        "relationship": "background",
+        "title": "The Art of Computer Programming, Volume 3: Sorting and Searching",
+        "type": "book"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "github": "totomanov",
+        "name": "Anton Totomanov",
+        "orcid": "0009-0006-9055-602X",
+        "orcid_record_checked_at": "2026-12-09T07:14:05Z"
+      }
+    ],
+    "result_origin": "original"
+  },
+  "registered_at": "2026-12-09T20:09:21Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "c01ec5db34b5b9be4a2ae9e610f3d2797665c1ec",
+    "report": {
+      "sha256": "244954d4395a9077f3da14ad8dad2b9f940ca33138540dafecbb8047df822bd5"
+    },
+    "reviewed_at": "2026-12-09T13:58:23Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "cd7532db2420bbc993cd2d0c1aea8144035de691",
+    "license": {
+      "declared_identifier": "MIT",
+      "detected_identifier": "MIT",
+      "path": "LICENSE",
+      "sha256": "23c04928113f8ef04d46b507bd7685eacde0cab6b03f05eeae85143a1017aade"
+    },
+    "repository": "totomanov/sortforge",
+    "repository_url": "https://github.com/totomanov/sortforge",
+    "tree_url": "https://github.com/totomanov/sortforge/tree/cd7532db2420bbc993cd2d0c1aea8144035de691"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "k2z8sxg9p0p3"
+  },
+  "title": "Zero-Blend Cyclic Schedules and Exact Z_B x Z_4 Cayley Bounds for Two-Register Top-L Selection",
+  "trust": {
+    "challenge_bytes": 14248,
+    "challenge_dependencies": [],
+    "challenge_imports": [],
+    "challenge_lines": 277,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "f528dc24949c12e6190d1abb152bd3ec37a1f3ab1c47d07013fcada447e2f7cb",
+    "evidence_path": "evidence/PALOMAR-2026-12-09-000054-v1/901de1896dc934f341f961c3c7326b5e65f2a22ce60a00f2847909a1219e89eb/",
+    "evidence_tree_sha256": "901de1896dc934f341f961c3c7326b5e65f2a22ce60a00f2847909a1219e89eb",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "93a29dfc3d795c718fcec0cd41fd54e1cdf00acdd19c9f160f4d2c7179f88a0f",
+    "protected_config_sha256": "d296b35e9528a8cf83eb77e9888faceef558159549959ec589d0a85a018db433",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 48250168363,
+    "solution_sha256": "8b33f29e0ca24deaa107c4fb2fcd7fd62ca1613037ee42b2ceb03666bb04f6b7",
+    "tool_digests": {
+      "bwrap": "90d7a382f56f57358be2cf1ac0f9344ef4397ec3ff75e83bb4c1e83bf9db766d",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-09T07:15:24Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/48250168363"
+  },
+  "version": 1
+}

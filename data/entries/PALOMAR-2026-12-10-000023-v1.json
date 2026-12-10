@@ -1,0 +1,226 @@
+{
+  "abstract": "Zero-Mathlib, module-system Lean 4.35.0 formalization of seven exact universal and small-N head-complexity theorems for pure single-layer Multihead Attention with fixed CLS query and linear readout (explicitly without an MLP/FFN layer) over Boolean inputs {0,1}^N, modeled with arbitrary unbounded integer per-position-bit scores and scalar readout values (AttnHead N) under both Unique-Hard Attention (UHA, leftmost argmax) and Average-Hard Attention (AHA, exact uniform rational average over all argmax positions via RatQ). In MHAHeadComplexity/Challenge.lean, the seven compared formal conclusions are: (1) uha_xor_head_lower_bound: for all N > 0, any H-head UHA circuit computing xorFn satisfies N <= H; (2) uha_threshold_head_lower_bound: for all N > 0 and 1 <= k <= N, any H-head UHA circuit computing threshFn k satisfies min k (N - k + 1) <= H; (3) uha_threshold_two_exact_upper_bound: for all N >= 3, there exists a 2-head UHA circuit computing threshFn 2; (4) aha_threshold_one_head_upper_bound: for all N > 0 and 1 <= k <= N, there exists a 1-head AHA circuit computing threshFn k; (5) aha_xor_one_head_impossible: for all N >= 2, no 1-head AHA circuit computes xorFn; (6) nope_aha_xor_unbounded_heads_impossible: for all N >= 4 and every H, no position-invariant (isPositionInvariant) H-head AHA circuit computes xorFn; and (7) uha_xor_exact_small_tightness: there exist a 2-head UHA circuit computing xorFn on N = 2 and a 3-head UHA circuit computing xorFn on N = 3. Statement (7) states no AHA claim and no claim for N >= 4. As separate derived/informal consequences outside the compared Lean types (not additional compared theorems): setting k = floor(N/2) + 1 in Theorem 2 yields a ceil(N/2) lower bound for UHA on that threshold, which combined with Theorem 4 gives a ceil(N/2) vs. 1 comparison with AHA; and, informally only, clearing common positive denominators maps finite rational-weight pure CLS-attention weights to integer AttnHead N tables. No AHA realization is claimed as a consequence of Theorem 7. The background sources listed under sources provide context only; no theorem from them is formalized here.",
+  "authors": [
+    {
+      "name": "Yassir Essai"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-10-000023-v1/7a78f9a0491e3fc49ce2a79ce3687530425f3bb4f6c0ca79d0088ba70ee34963/",
+    "artifact_tree_sha256": "7a78f9a0491e3fc49ce2a79ce3687530425f3bb4f6c0ca79d0088ba70ee34963",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-09T18:57:36Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "cs.CC",
+      "cs.LG",
+      "cs.LO"
+    ],
+    "msc2020": [
+      "68Q06",
+      "68T07"
+    ]
+  },
+  "first_registered_on": "2026-12-10",
+  "formalization": {
+    "challenge_path": "MHAHeadComplexity/Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [],
+    "solution_path": "MHAHeadComplexity/Solution.lean",
+    "theorem_names": [
+      "MHAHeadComplexity.uha_xor_head_lower_bound",
+      "MHAHeadComplexity.uha_threshold_head_lower_bound",
+      "MHAHeadComplexity.uha_threshold_two_exact_upper_bound",
+      "MHAHeadComplexity.aha_threshold_one_head_upper_bound",
+      "MHAHeadComplexity.aha_xor_one_head_impossible",
+      "MHAHeadComplexity.nope_aha_xor_unbounded_heads_impossible",
+      "MHAHeadComplexity.uha_xor_exact_small_tightness"
+    ]
+  },
+  "id": "PALOMAR-2026-12-10-000023",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-10T07:31:48Z",
+    "receipt_sha256": "13969ab70ce68616b57363d2ea0bcea17df2c9c78e1da36a453fe71ecccc1b7c",
+    "repositories": [
+      {
+        "commit": "1a42423bba3a44f2af074d1a503b3f98cb1afe65",
+        "fork_repository": "PalomarArchive/axiom-archivist--mha-head-complexity-lean4--f7ede800afa8",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-10-000023-v1/1a42423bba3a44f2af074d1a503b3f98cb1afe65",
+        "source_repository": "axiom-archivist/mha-head-complexity-lean4"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "name": "Yassir Essai"
+          }
+        ],
+        "relationship": "other",
+        "title": "Exact Boolean Head Complexity of Pure Single-Layer Multihead Attention (UHA and AHA)",
+        "type": "original-proof"
+      },
+      {
+        "authors": [
+          {
+            "name": "Michael Hahn"
+          }
+        ],
+        "identifier": "arXiv:1906.06755",
+        "location": "https://arxiv.org/abs/1906.06755",
+        "relationship": "background",
+        "title": "Theoretical Limitations of Self-Attention in Neural Sequence Models",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Yiding Hao"
+          },
+          {
+            "name": "Dana Angluin"
+          },
+          {
+            "name": "Robert Frank"
+          }
+        ],
+        "identifier": "arXiv:2204.06618",
+        "location": "https://arxiv.org/abs/2204.06618",
+        "relationship": "background",
+        "title": "Formal Language Recognition by Hard Attention Transformers: Perspectives from Circuit Complexity",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Pablo Barceló"
+          },
+          {
+            "name": "Alexander Kozachinskiy"
+          },
+          {
+            "name": "Anthony Widjaja Lin"
+          },
+          {
+            "name": "Vladimir Podolskii"
+          }
+        ],
+        "identifier": "arXiv:2310.09064",
+        "location": "https://arxiv.org/abs/2310.09064",
+        "relationship": "background",
+        "title": "Logical Languages Accepted by Transformer Encoders with Hard Attention",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Yassir Essai"
+      }
+    ],
+    "result_origin": "original"
+  },
+  "registered_at": "2026-12-10T07:31:34Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "c01ec5db34b5b9be4a2ae9e610f3d2797665c1ec",
+    "report": {
+      "sha256": "bee39cf8ea0ebc56f231204e30f7a8a6d16153fae63b6bce9e49652bd9e961ae"
+    },
+    "reviewed_at": "2026-12-09T20:40:36Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "1a42423bba3a44f2af074d1a503b3f98cb1afe65",
+    "license": {
+      "declared_identifier": "MIT",
+      "detected_identifier": "MIT",
+      "path": "LICENSE",
+      "sha256": "1a1622392504817cd60ad5456d9ca1b3c419052ab196ecc55f1b160602108ef0"
+    },
+    "repository": "axiom-archivist/mha-head-complexity-lean4",
+    "repository_url": "https://github.com/axiom-archivist/mha-head-complexity-lean4",
+    "tree_url": "https://github.com/axiom-archivist/mha-head-complexity-lean4/tree/1a42423bba3a44f2af074d1a503b3f98cb1afe65"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "ad5tx1c3nuz1"
+  },
+  "title": "Exact Boolean Head Complexity of Pure Single-Layer Multihead Attention (UHA and AHA)",
+  "trust": {
+    "challenge_bytes": 8182,
+    "challenge_dependencies": [],
+    "challenge_imports": [],
+    "challenge_lines": 183,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "fb6aa4ea2b31d48fe832f7283c44f20f26a376c2410604f9c39f5da50a2580e4",
+    "evidence_path": "evidence/PALOMAR-2026-12-10-000023-v1/0d9d5bf0d8acd4a62aeeb2a6ea2f01076793e176ab52f9f6dfdd8b8d06872a18/",
+    "evidence_tree_sha256": "0d9d5bf0d8acd4a62aeeb2a6ea2f01076793e176ab52f9f6dfdd8b8d06872a18",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "e6660c7579d0734a2c6dbed47e610fbe22cccf13ae9964667c92369f9862f154",
+    "protected_config_sha256": "5cd77a184a5ad1f1f8edcb3369884f21d0ea6fc5fc76d44bcfb07c439c80ea94",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 48303184497,
+    "solution_sha256": "75a331e20703827e879ef95fb0e2448c0bcbcca37e5d8e7e93ac08fa213599e2",
+    "tool_digests": {
+      "bwrap": "61326c150f4eb87502198105bc6f83a55e88afb1452054b45f3172deb72ec900",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-09T12:37:39Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/48303184497"
+  },
+  "version": 1
+}

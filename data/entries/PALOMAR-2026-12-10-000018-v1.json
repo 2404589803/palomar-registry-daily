@@ -1,0 +1,438 @@
+{
+  "abstract": "A Lean 4.35.0 formalization of the algebraic, Diophantine, and cohomological results on explicit complex Lie exterior DGAs and finite Fourier-mode complexes underlying all 13 numbered results of \"Stelzig's (2022) refined Betti and 3-fold problems are solved, and Frolicher non-degeneracy reaches n-1\" (Dave Goel, v1.00, 24 pp.). In the paper, passing from these verified DGA and Fourier-mode results to the compact-complex-manifold resolutions of Stelzig's refined Betti problem in even complex dimensions n >= 4, the 3-fold universal-ring and Chern-Hirzebruch-Riemann-Roch conjecture, and the maximal Frolicher non-degeneracy ceiling r(n) = n - 1 for odd complex dimensions n >= 3 and for 3 <= n <= 6 relies on two separate ingredients outside Lean: (i) on the threefold X_3, an analytic Fourier-assembly step constructing mode contractions with sufficient bounds to assemble them on rapidly decreasing Fourier coefficients of the full smooth Dolbeault complex (beyond the verified per-mode acyclicity and Diophantine lower bound); and (ii) classical external geometric comparison and structure theorems (Malcev lattice existence, Nomizu and Console-Fino/Rollenske invariant-cohomology comparisons, Haar averaging, Stelzig's universal-ring basis reduction, LUV2023's 8D classification, and compact SKT integration). The compared Lean theorems establish strictly the algebraic DGA, Diophantine, and individual Fourier-mode results below, not that analytic assembly step or those external geometric deductions. The standalone Mathlib-only Palomar challenge (lean/RegistryChallenge.lean, 295 lines, pure term-mode, zero external hypotheses) compares six flagship 100%-unconditional theorems proved in lean/StelzigBetti/ and lean/RegistrySolution.lean from Lean's three standard axioms (propext, Classical.choice, Quot.sound) alone, with zero custom Lean axioms, zero native_decide, and zero proof holes: (1) Theorem 1 (thm_1_refined_betti_all_even): for every m : Nat (even complex dimension n = 2m + 4 >= 4), the explicit 3-step Gaussian-integer nilpotent complex Lie exterior DGA N_{2m+4} is integrable and has exact corner refined Betti dimension b_{2m+3}^{2m+3,2m+3}(N_{2m+4}) = 1; (2) Theorem 2 (thm_2_dim3_universal_ring): for the 3-dimensional complex Lie exterior DGA X_3 and its twisted Fourier-mode differentials x3ModeDiff(a, b), integrability of X_3, the quadratic-norm Diophantine bound |k_1 + k_2 (sqrt(5)-1)/2| >= 1 / (|k_1| + 2|k_2|) for all nonzero integer pairs (k_1, k_2) != (0, 0), exact dbar-acyclicity (E_1^{p,q} = 0 for all p, q in Fin 4) of x3ModeDiff(a, b) for every integer pair (a, b) outside {(0,0), (0,2), (0,-2)}, exact E_1 dimension sums matching the 48-dimensional table dimE1TableX3 across V_{0,0} + V_{0,2} + V_{0,-2}, d_2 = 0 (rank 0 for all p in Fin 2 and q in {1, 2, 3}) on V_{0,2} and V_{0,-2}, and exact rank 1 for both extremal arrows d_2^{0,1} and d_2^{0,2} on V_{0,0}; (3) Theorem 3 (thm_3_odd_extremal_all_k): for every k : Nat (odd complex dimension n = 2k + 3 >= 3), the explicit complex Lie exterior DGA M_{2k+3} has zero-sum symmetric integer weights (sum_{j=0}^{2k+1} oddWeightR(k, j) = 0), nonzero final weight oddBeta(k, 2k+1) != 0, is integrable, and its twisted mode differential mOddModeDiff(k) realizes both extremal page-(2k+2) Frolicher nonvanishing conditions d_{2k+2}^{0,2k+1} != 0 and d_{2k+2}^{0,2k+2} != 0 simultaneously; (4) Theorem 4 (thm_4_low_dim_nilmanifolds): the explicit Gaussian-integer nilpotent complex Lie exterior DGAs Y_4 (n = 4, 4-step), P_5 (n = 5, 3-step), and P_6 (n = 6, 3-step) are integrable with explicit Frolicher nonvanishing d_3^{0,3} != 0 on Y_4 (landing in bidegree (3,1)), d_4^{0,4} != 0 on P_5 (landing in (4,1)), and d_5^{0,5} != 0 on P_6 (landing in (5,1)), witnessed on P_5 and P_6 by explicit Pure-Stokes dual certificates (beta, psi) (Appendix A); (5) Theorem 5 (thm_5_all_r_edge_bounds): uniform all-page Frolicher edge nonvanishing d_r^{0,r-1} != 0 via integrable complex Lie exterior DGAs S_{n(r)} (dimension 2r - 1 for even r >= 2, 2r + 1 for odd r >= 3, indexed by k = r - 2 : Nat) and 2-step Gaussian-integer nilpotent complex Lie exterior DGAs B_{t+3} (dimension 3r - 2 for all r = t + 3 >= 3, t : Nat); and (6) Theorem 6 (thm_6_structural_obstructions): two structural obstruction results: (a) for any integrable 4-dimensional complex Lie exterior DGA, any closed (3,0)-form Omega (d Omega = 0), and any degree-two primitive gamma = gamma_{2,0} + gamma_{1,1} + gamma_{0,2} with anti-real (1,1)-component gamma_{1,1} (conj(gamma_{1,1}) = -gamma_{1,1}), gamma_{0,2} = -conj(gamma_{2,0}), and d gamma = Omega - conj(Omega), setting beta = del(gamma_{1,1}) yields the exact SKT non-primitivity identity Omega ^ conj(Omega) - beta ^ conj(beta) = -del dbar (gamma_{2,0} ^ gamma_{0,2}); and (b) no 6x6 integer matrix A_1 with det(A_1) = 1 has complex characteristic polynomial equal to the degree-6 Beltrami-chain polynomial with roots u^{a_i} alpha and u^{a_i} alpha^{-1} for i = 1, 2, 3, where u > 1 is real, |alpha| = 1, and a_1, a_2, a_3 in Z are nonzero integers with a_1 + a_2 + a_3 = 0. The companion 13-declaration library (StelzigBetti.Paper.Statements and comparator/) further proves Lemma 2.1 (bounded double-complex retraction lifting), Lemma 2.2 (abstract Pure-Stokes dual certificate lemma), Proposition 1.1 (exact 256-dimensional E_1, d_1-rank, and Betti tables for N_4 and K_4 with b_3^{3,3}(N_4) = 1 and b_3^{3,3}(K_4) = 0), Lemma 5.1 (exact (0, 2k+1)-support lemma on M_{2k+3}), Theorems 6.1-6.3 individually, and the remaining three algebraic obstructions of Theorem 6 (product vanishing, 2-step 8D coframe types A and B, and 8D LUV2023 Families I and II), all 100% unconditionally without ExternalInputs.",
+  "authors": [
+    {
+      "name": "Dave Goel"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-10-000018-v1/943799590019efe0a2921e18eedeb599d9c39635da66b6c3a7cce6ab30406b7f/",
+    "artifact_tree_sha256": "943799590019efe0a2921e18eedeb599d9c39635da66b6c3a7cce6ab30406b7f",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-09T13:20:01Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.DG",
+      "math.CV",
+      "math.AG"
+    ],
+    "msc2020": [
+      "32Q55",
+      "53C56",
+      "22E25",
+      "17B30"
+    ]
+  },
+  "first_registered_on": "2026-12-10",
+  "formalization": {
+    "challenge_path": "lean/RegistryChallenge.lean",
+    "comparator_config_path": "lean/comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "lean/formalization.yaml",
+    "lakefile_path": "lean/lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "lean/RegistrySolution.lean",
+    "theorem_names": [
+      "StelzigBettiRegistry.thm_1_refined_betti_all_even",
+      "StelzigBettiRegistry.thm_2_dim3_universal_ring",
+      "StelzigBettiRegistry.thm_3_odd_extremal_all_k",
+      "StelzigBettiRegistry.thm_4_low_dim_nilmanifolds",
+      "StelzigBettiRegistry.thm_5_all_r_edge_bounds",
+      "StelzigBettiRegistry.thm_6_structural_obstructions"
+    ]
+  },
+  "id": "PALOMAR-2026-12-10-000018",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-10T05:39:58Z",
+    "receipt_sha256": "41e6b20b9ab73d376a7ab3e1154300bd4f1ff5363a49dd07f0cf1628213a7fba",
+    "repositories": [
+      {
+        "commit": "5d779ce0980efa1be58cd931dfe8d4467ba6a6d3",
+        "fork_repository": "PalomarArchive/david44hello--paper_stelzig-2022-refined-betti-frolicher--c149d19e6329",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-10-000018-v1/5d779ce0980efa1be58cd931dfe8d4467ba6a6d3",
+        "source_repository": "david44hello/paper_stelzig-2022-refined-betti-frolicher"
+      },
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-10-000018-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-10-000018-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-10-000018-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-10-000018-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-10-000018-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-10-000018-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-10-000018-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-10-000018-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-10-000018-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "name": "Dave Goel"
+          }
+        ],
+        "identifier": "10.5281/zenodo.24952303",
+        "location": "https://doi.org/10.5281/zenodo.24952303",
+        "relationship": "formalizes",
+        "title": "Stelzig's (2022) refined Betti and 3-fold problems are solved, and Frolicher non-degeneracy reaches n-1",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Jonas Stelzig"
+          }
+        ],
+        "identifier": "10.1016/j.aim.2022.108560",
+        "location": "https://doi.org/10.1016/j.aim.2022.108560",
+        "relationship": "background",
+        "title": "On linear combinations of cohomological invariants of compact complex manifolds",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Jonas Stelzig"
+          }
+        ],
+        "identifier": "10.1112/jlms.12453",
+        "location": "https://doi.org/10.1112/jlms.12453",
+        "relationship": "background",
+        "title": "On the structure of double complexes",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Jonas Stelzig"
+          }
+        ],
+        "identifier": "10.1515/coma-2025-0011",
+        "location": "https://doi.org/10.1515/coma-2025-0011",
+        "relationship": "background",
+        "title": "Differential forms and invariants of complex manifolds",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Sönke Rollenske"
+          }
+        ],
+        "identifier": "10.1007/s00208-007-0206-z",
+        "location": "https://doi.org/10.1007/s00208-007-0206-z",
+        "relationship": "background",
+        "title": "The Frolicher spectral sequence can be arbitrarily non-degenerate",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Laura Bigalke"
+          },
+          {
+            "name": "Sönke Rollenske"
+          }
+        ],
+        "identifier": "10.1007/s00208-013-0996-0",
+        "location": "https://doi.org/10.1007/s00208-013-0996-0",
+        "relationship": "background",
+        "title": "Erratum to: The Frolicher spectral sequence can be arbitrarily non-degenerate",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Adela Latorre"
+          },
+          {
+            "name": "Luis Ugarte"
+          },
+          {
+            "name": "Raquel Villacampa"
+          }
+        ],
+        "identifier": "10.1016/j.jalgebra.2022.09.021",
+        "location": "https://doi.org/10.1016/j.jalgebra.2022.09.021",
+        "relationship": "background",
+        "title": "Complex structures on nilpotent Lie algebras with one-dimensional center",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Katsumi Nomizu"
+          }
+        ],
+        "identifier": "10.2307/1969716",
+        "location": "https://doi.org/10.2307/1969716",
+        "relationship": "background",
+        "title": "On the cohomology of compact homogeneous spaces of nilpotent Lie groups",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Sergio Console"
+          },
+          {
+            "name": "Anna Fino"
+          }
+        ],
+        "identifier": "10.1007/BF01597131",
+        "location": "https://doi.org/10.1007/BF01597131",
+        "relationship": "background",
+        "title": "Dolbeault cohomology of compact nilmanifolds",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Sönke Rollenske"
+          }
+        ],
+        "identifier": "10.1112/plms/pdp001",
+        "location": "https://doi.org/10.1112/plms/pdp001",
+        "relationship": "background",
+        "title": "Geometry of nilmanifolds with left-invariant complex structure and deformations in the large",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Manuel Ceballos"
+          },
+          {
+            "name": "Antonio Otal"
+          },
+          {
+            "name": "Luis Ugarte"
+          },
+          {
+            "name": "Raquel Villacampa"
+          }
+        ],
+        "identifier": "10.1007/s12220-014-9548-4",
+        "location": "https://doi.org/10.1007/s12220-014-9548-4",
+        "relationship": "background",
+        "title": "Invariant complex structures on 6-nilmanifolds: classification, Frolicher spectral sequence and special Hermitian metrics",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Dave Goel"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-10T05:39:40Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "c01ec5db34b5b9be4a2ae9e610f3d2797665c1ec",
+    "report": {
+      "sha256": "322d6e85166cbab61334a71b14f51c1b3f3dd06c717550d994aa2fec141da71b"
+    },
+    "reviewed_at": "2026-12-09T18:27:26Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "5d779ce0980efa1be58cd931dfe8d4467ba6a6d3",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "project_path": "lean",
+    "repository": "david44hello/paper_stelzig-2022-refined-betti-frolicher",
+    "repository_url": "https://github.com/david44hello/paper_stelzig-2022-refined-betti-frolicher",
+    "tree_url": "https://github.com/david44hello/paper_stelzig-2022-refined-betti-frolicher/tree/5d779ce0980efa1be58cd931dfe8d4467ba6a6d3/lean"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "i93osbso1oj5"
+  },
+  "title": "Unconditional Algebraic, Diophantine, and Cohomological Core of Stelzig's (2022) Refined Betti and 3-Fold Problems and Maximal Frolicher Non-Degeneracy",
+  "trust": {
+    "challenge_bytes": 17948,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+      "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+      "Mathlib.Analysis.SpecialFunctions.Sqrt",
+      "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
+      "Mathlib.Basic.Complex.Basic",
+      "Mathlib.Data.Finset.Card",
+      "Mathlib.Data.Finset.Prod",
+      "Mathlib.Data.Finsupp.Basic",
+      "Mathlib.Data.Finsupp.SMul",
+      "Mathlib.Data.Matrix.Basic",
+      "Mathlib.LinearAlgebra.Dimension.Finrank",
+      "Mathlib.LinearAlgebra.Matrix.Charpoly.Basic"
+    ],
+    "challenge_lines": 295,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "3cb80f8f54227bb077fc38f1a70bdeba4c87d561135f63aff8cb8d2599571060",
+    "evidence_path": "evidence/PALOMAR-2026-12-10-000018-v1/0a2e8656047771794ad2d0627733fe8c2cd01cbb62ba06dce09ff0dfd25f5e1f/",
+    "evidence_tree_sha256": "0a2e8656047771794ad2d0627733fe8c2cd01cbb62ba06dce09ff0dfd25f5e1f",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "1b3ef21c9356fea5d55a01924ce8420ad9408ee241bc4924f56d1a62ef63fd97",
+    "protected_config_sha256": "28fd888c7f7b176b80c30575e44fe49fd69e6edc1693dfd3ad03c52a12169517",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 48286222290,
+    "solution_sha256": "b64776095ef5175c4b52fa91f6d4cd01009658f6e99e3f029749071541e5fe18",
+    "tool_digests": {
+      "bwrap": "560d783848f1a3874f3d101214f26e95b163621eb802eaa1dd2d5bf99e31b3f2",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-09T11:02:40Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/48286222290"
+  },
+  "version": 1
+}

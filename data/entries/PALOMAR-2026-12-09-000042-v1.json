@@ -1,0 +1,309 @@
+{
+  "abstract": "Complete, sorry-free Lean 4.35.0 / Mathlib formalization of all four ERH-conditional density theorems for Artin's conjecture on primitive roots from `google-deepmind/formal-conjectures` (`FormalConjectures/Wikipedia/ArtinPrimitiveRootsConjecture.lean` @ `18f6ef9d92b92f79bfa97afddfd781152d51db89`), with zero unproved seams.\nCommon definitions and hypothesis: For an integer `a : ℤ`, let `S a` be the set of primes `p` such that `a` is a primitive root modulo `p` (i.e., `orderOf (a : ZMod p) = p - 1`). All four theorems measure asymptotic density *relative to the set of all primes*: `(S a).HasDensity α {p | p.Prime}` means `((S a ∩ {p | p.Prime}) ∩ Iio b).ncard / ({p | p.Prime} ∩ Iio b).ncard → α` as `b → ∞`. All four theorems share the common ERH hypothesis `HooleyHypothesis a`, which assumes `ERH.ExtendedRiemannHypothesis K` for the Kummer splitting field `K = SplittingField (X ^ k - C (a : ℚ))` = `ℚ(ζ_k, a^(1/k))` over `ℚ` for every squarefree natural number `k` (meaning every zero `s` with `0 < s.re < 1` of any analytic continuation `Z : ℂ → ℂ` of `NumberField.dedekindZeta K` holomorphic on `ℂ \\ {1}` satisfies `s.re = 1 / 2`). Unconditional analytic continuation of `ζ_K(s)` to `ℂ \\ {1}` is proved for every `[NumberField K]`, ensuring `HooleyHypothesis a` is non-vacuous.\nPlain-language account of all four compared theorems, their domains, exclusions, and correction factors (where Artin's constant is `A = ∏_{p prime} (1 - 1 / (p * (p - 1)))`): (1) `conditional_artin_primitive_roots.parts.i` (Positive relative prime density): for every integer `a : ℤ` that is *not a perfect square* (`¬IsSquare a`) and *not equal to `-1`* (`a ≠ -1`), assuming `HooleyHypothesis a`, there exists `x > 0` such that `S a` has relative prime density `x`. (Exclusions of squares and `-1` are necessary because `S a ⊆ {2, 3}` has relative prime density `0` in those cases.) (2) `conditional_artin_primitive_roots.parts.ii` (Exact density = Artin's constant): for integers `a, a_0, b : ℤ` with `a = a_0 * b ^ 2` where `a` is *not a perfect power* (`∀ n : ℤ, ∀ m : ℕ, m ≠ 1 → a ≠ n ^ m`, excluding `0`, `±1`, squares, and all higher powers), `a_0` is squarefree, and `a_0 ≢ 1 (mod 4)`, assuming `HooleyHypothesis a`, the relative prime density of `S a` equals Artin's constant `A` with no power-correction or entanglement factors. (3) `conditional_artin_primitive_roots.variants.part_ii_power_squarefreePart_not_modeq_one` (Exact density for odd powers with `b₀ ≢ 1 (mod 4)`): for natural numbers `a, m, b : ℕ` with `a = b ^ m` where the base `b` is *free of proper powers* (`∀ u v : ℕ, 1 < u → b ≠ v ^ u`, so `m` is the maximal power exponent of `a` and fixes the set of primes dividing `m`), `1 < m`, `m` is odd, and the squarefree part `b₀ = b.squarefreePart` satisfies `b₀ ≢ 1 (mod 4)`, assuming `HooleyHypothesis (a : ℤ)`, the relative prime density of `S (a : ℤ)` equals `A * powCorrectionFactor m`, multiplying Artin's constant `A` by the odd-power correction factor `powCorrectionFactor m = ∏_{p ∣ m} p(p - 2) / (p^2 - p - 1)` only (no entanglement factor, because `b₀ ≢ 1 (mod 4)` avoids `ℚ(√b₀) ⊆ ℚ(ζ_{b₀})`). (4) `conditional_artin_primitive_roots.variants.part_ii_power_squarefreePart_modeq_one` (Exact density for odd powers with `b₀ ≡ 1 (mod 4)`): for natural numbers `a, m, b : ℕ` with `a = b ^ m` where the base `b` is *free of proper powers* (`∀ u v : ℕ, 1 < u → b ≠ v ^ u`, so `m` is maximal), `1 < m`, `m` is odd, and `b₀ = b.squarefreePart` satisfies `b₀ ≡ 1 (mod 4)`, assuming `HooleyHypothesis (a : ℤ)`, the relative prime density of `S (a : ℤ)` equals `A * powCorrectionFactor m * entanglementFactor b m`, multiplying Artin's constant `A` by *both* the odd-power correction factor `powCorrectionFactor m = ∏_{p ∣ m} p(p - 2) / (p^2 - p - 1)` and the quadratic entanglement factor `entanglementFactor b m = 1 - (∏_{p ∣ gcd(b₀, m)} 1 / (2 - p)) * (∏_{p ∣ b₀, p ∤ m} 1 / (1 + p - p^2))`, accounting for the cyclotomic-quadratic intersection `ℚ(√b₀) ⊆ ℚ(ζ_{b₀})` when `b₀ ≡ 1 (mod 4)`.",
+  "authors": [
+    {
+      "name": "Skyler Niedzielski"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-09-000042-v1/dfea1c8f8f45e1b9f597dc2f84e29fa6be3c8a81a33f9a08ee8a559130183d02/",
+    "artifact_tree_sha256": "dfea1c8f8f45e1b9f597dc2f84e29fa6be3c8a81a33f9a08ee8a559130183d02",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-09T06:54:55Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.NT"
+    ],
+    "msc2020": [
+      "11N37",
+      "11R42",
+      "11A07"
+    ]
+  },
+  "first_registered_on": "2026-12-09",
+  "formalization": {
+    "challenge_path": "Palomar/ArtinPrimitiveRootsERH/Challenge.lean",
+    "comparator_config_path": "Palomar/ArtinPrimitiveRootsERH/comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "Palomar/ArtinPrimitiveRootsERH/formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "Palomar/ArtinPrimitiveRootsERH/Solution.lean",
+    "theorem_names": [
+      "ArtinPrimitiveRootsConjecture.conditional_artin_primitive_roots.parts.i",
+      "ArtinPrimitiveRootsConjecture.conditional_artin_primitive_roots.parts.ii",
+      "ArtinPrimitiveRootsConjecture.conditional_artin_primitive_roots.variants.part_ii_power_squarefreePart_not_modeq_one",
+      "ArtinPrimitiveRootsConjecture.conditional_artin_primitive_roots.variants.part_ii_power_squarefreePart_modeq_one"
+    ]
+  },
+  "id": "PALOMAR-2026-12-09-000042",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-09T15:21:06Z",
+    "receipt_sha256": "5a58dc1fdae2df77c16ffce255022c8b45d390d72d8f9152a175e707a0f35c03",
+    "repositories": [
+      {
+        "commit": "4f4dc23aefc93e4b4aa5cd95af74f59c34de425b",
+        "fork_repository": "PalomarArchive/ChironTheCentaur--formal-conjectures-proofs--63f2d980366f",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-09-000042-v1/4f4dc23aefc93e4b4aa5cd95af74f59c34de425b",
+        "source_repository": "ChironTheCentaur/formal-conjectures-proofs"
+      },
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-09-000042-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-09-000042-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-09-000042-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-09-000042-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-09-000042-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-09-000042-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-09-000042-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-09-000042-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-09-000042-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Christopher Hooley"
+          }
+        ],
+        "location": "J. Reine Angew. Math. 225 (1967), 209–220",
+        "relationship": "formalizes",
+        "title": "On Artin's conjecture",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Hendrik W. Lenstra, Jr."
+          },
+          {
+            "name": "Pieter Moree"
+          },
+          {
+            "name": "Peter Stevenhagen"
+          }
+        ],
+        "location": "arXiv:1112.4816 (2014), Eqs. (1.2), (1.4)",
+        "relationship": "formalizes",
+        "title": "Character sums for primitive root densities",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/18f6ef9d92b92f79bfa97afddfd781152d51db89/FormalConjectures/Wikipedia/ArtinPrimitiveRootsConjecture.lean",
+        "note": "Reproduces `HooleyHypothesis`, `S`, `ArtinConstant`, `powCorrectionFactor`, `entanglementFactor`, and all four `conditional_artin_primitive_roots.*` theorems verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/18f6ef9d92b92f79bfa97afddfd781152d51db89/FormalConjectures/Millennium/RiemannHypothesis.lean",
+        "note": "Reproduces `ERH.IsDedekindZeta` and `ERH.ExtendedRiemannHypothesis` verbatim.",
+        "relationship": "builds-on"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Skyler Niedzielski"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-09T15:20:39Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "c01ec5db34b5b9be4a2ae9e610f3d2797665c1ec",
+    "report": {
+      "sha256": "6d0627d5e43123df995a026e406d79ca326c1498a7ee163dd606497d7fd935a3"
+    },
+    "reviewed_at": "2026-12-09T07:33:00Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "4f4dc23aefc93e4b4aa5cd95af74f59c34de425b",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "repository": "ChironTheCentaur/formal-conjectures-proofs",
+    "repository_url": "https://github.com/ChironTheCentaur/formal-conjectures-proofs",
+    "tree_url": "https://github.com/ChironTheCentaur/formal-conjectures-proofs/tree/4f4dc23aefc93e4b4aa5cd95af74f59c34de425b"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "inpbowgrtajx"
+  },
+  "title": "Hooley's Theorem on Artin's Primitive Root Conjecture under ERH",
+  "trust": {
+    "challenge_bytes": 4319,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib"
+    ],
+    "challenge_lines": 120,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "88f91166ba55bbf13a8025cb65caa1472d2a2876af81fafa8aa2775bea7bfc07",
+    "evidence_path": "evidence/PALOMAR-2026-12-09-000042-v1/2e6ca04a619a161761f221dac28952f74e5649f442f3a9af92a26b67e27be502/",
+    "evidence_tree_sha256": "2e6ca04a619a161761f221dac28952f74e5649f442f3a9af92a26b67e27be502",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "9c75a872f8367197c07d1c5dd22ad09db05bc542716d7d28d39c66884cfa1bbe",
+    "protected_config_sha256": "ae33ed5ba34d62c82205f37416b915c028a07d417ad24418299c2676ad6ffdac",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 48206998006,
+    "solution_sha256": "c2c99a3992c7bf628975f338ff24332687a4a0842c8602208ef64f311355adb3",
+    "tool_digests": {
+      "bwrap": "c379926d23e5bc8a0e887487da27392a8b0528933632d8c67e5e76dd286ade20",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-09T01:49:06Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/48206998006"
+  },
+  "version": 1
+}

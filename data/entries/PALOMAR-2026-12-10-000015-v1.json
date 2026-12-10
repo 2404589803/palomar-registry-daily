@@ -1,0 +1,475 @@
+{
+  "abstract": "A standalone Lean 4.35.0 formalization of Proposition 4.3 (thm_measure_tensor_additivity) of \"Runde, Spronk, and Wiersma's (2026) connected-group and tensor-product problems for Fourier-Stieltjes algebras have negative answers\" (Dave Goel, v1.01, 33 pp.). The standalone Mathlib-only Palomar challenge (lean/RegistryChallenge.lean, 57 lines, pure term-mode, zero custom definitions, zero external hypotheses) directly compares one unconditional harmonic- analysis and measure-concentration theorem proved in lean/Rsw084/ and lean/RegistrySolution.lean from Lean's three standard axioms (propext, Classical.choice, Quot.sound) alone, with zero custom Lean axioms, zero native_decide, and zero proof holes: given a positive integer k > 0, real parameters 0 <= a < delta < 1, t_1, t_2 > 0, gamma > delta, B, D, M >= 0, a finite Borel measure nu on R, a kernel phi(t, r) that is measurable in t for each fixed r >= 0 and satisfies on [a, delta) for all r >= 0: e^{-tr} <= phi(t, r) <= M e^{-tr}, lim_{r -> infinity} e^{tr} phi(t, r) = c(t) > 0, and |phi(t, r) - c(t) e^{-tr}| <= C_1(t) e^{-(t + gamma) r} with a nonnegative constant C_1(t) that may depend on t, a remainder |R(r)| <= B (1 + r)^{1/k} e^{-delta r} for all r >= 0, and psi(r) = int_{[a, delta)} phi(t, r) dnu(t) + R(r) satisfying |psi(r) - C_w e^{-(t_1 + t_2) r}| <= D e^{-(t_1 + t_2 + 1) r} for all r >= 0: (1) when t_1 + t_2 >= delta, the restriction of nu to [a, delta) vanishes, nu([a, delta)) = 0; and (2) when a <= t_1 + t_2 < delta, the restriction of nu to [a, delta) vanishes on both [a, t_1 + t_2) and (t_1 + t_2, delta) and is supported on {t_1 + t_2} with exact mass nu({t_1 + t_2}) = C_w / c(t_1 + t_2) (which is a single atom when C_w > 0, and the restricted measure is zero when C_w = 0). In the paper, this measure-concentration theorem is combined with classical external locally-compact-group, Fourier-Stieltjes algebra B(G), Effros-Ruan operator-space, semisimple Lie-group, and arithmetic-lattice theorems (all outside the Lean development) to deduce non-amenability and tensor-product obstructions for Fourier-Stieltjes algebras. Supporting companion modules in lean/Rsw084/ (20 declarations in Rsw084.Paper.Statements, not selected in lean/comparator.json) additionally formalize auxiliary analytical, algebraic, Lie-algebraic, and congruence-subgroup engines from the paper.",
+  "authors": [
+    {
+      "name": "Dave Goel"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-10-000015-v1/18fbc8353329bad6c49fb8842aebcb3ee67febe2b109a9dc90f0f65f788f78b8/",
+    "artifact_tree_sha256": "18fbc8353329bad6c49fb8842aebcb3ee67febe2b109a9dc90f0f65f788f78b8",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-09T13:17:59Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.FA",
+      "math.OA",
+      "math.RT",
+      "math.GR"
+    ],
+    "msc2020": [
+      "43A30",
+      "46L07",
+      "46H20",
+      "22D10"
+    ]
+  },
+  "first_registered_on": "2026-12-10",
+  "formalization": {
+    "challenge_path": "lean/RegistryChallenge.lean",
+    "comparator_config_path": "lean/comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "lean/formalization.yaml",
+    "lakefile_path": "lean/lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "lean/RegistrySolution.lean",
+    "theorem_names": [
+      "Rsw084Registry.thm_measure_tensor_additivity"
+    ]
+  },
+  "id": "PALOMAR-2026-12-10-000015",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-10T04:32:45Z",
+    "receipt_sha256": "6220811dedbed3fa7eb017c52a8ae283c8c86f10e434dedd48ae258e06c7b13f",
+    "repositories": [
+      {
+        "commit": "7aeba10a710728966a8e65579b90ed99a9ac9e58",
+        "fork_repository": "PalomarArchive/david44hello--paper_runde-spronk-wiersma-2026-operator-connes-amenability--8ce186cc5c37",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-10-000015-v1/7aeba10a710728966a8e65579b90ed99a9ac9e58",
+        "source_repository": "david44hello/paper_runde-spronk-wiersma-2026-operator-connes-amenability"
+      },
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-10-000015-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-10-000015-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-10-000015-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-10-000015-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-10-000015-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-10-000015-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-10-000015-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-10-000015-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-10-000015-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "name": "Dave Goel"
+          }
+        ],
+        "identifier": "10.5281/zenodo.24959372",
+        "location": "https://doi.org/10.5281/zenodo.24959372",
+        "relationship": "formalizes",
+        "title": "Runde, Spronk, and Wiersma's (2026) connected-group and tensor-product problems for Fourier-Stieltjes algebras have negative answers",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Volker Runde"
+          },
+          {
+            "name": "Nico Spronk"
+          },
+          {
+            "name": "Matthew Wiersma"
+          }
+        ],
+        "identifier": "10.1090/proc/17816",
+        "location": "https://doi.org/10.1090/proc/17816",
+        "relationship": "background",
+        "title": "On operator Connes-amenability of the Fourier-Stieltjes algebra",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Volker Runde"
+          },
+          {
+            "name": "Nico Spronk"
+          }
+        ],
+        "identifier": "10.1017/s030500410300745x",
+        "location": "https://doi.org/10.1017/s030500410300745x",
+        "relationship": "background",
+        "title": "Operator amenability of Fourier-Stieltjes algebras",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Pierre Eymard"
+          }
+        ],
+        "identifier": "10.24033/bsmf.1607",
+        "location": "https://doi.org/10.24033/bsmf.1607",
+        "relationship": "background",
+        "title": "L'algebre de Fourier d'un groupe localement compact",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Alain Connes"
+          }
+        ],
+        "identifier": "10.1016/0022-1236(78)90088-5",
+        "location": "https://doi.org/10.1016/0022-1236(78)90088-5",
+        "relationship": "background",
+        "title": "On the cohomology of operator algebras",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Zhong-Jin Ruan"
+          }
+        ],
+        "identifier": "10.2307/2375026",
+        "location": "https://doi.org/10.2307/2375026",
+        "relationship": "background",
+        "title": "The Operator Amenability of A(G)",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Volker Runde"
+          }
+        ],
+        "identifier": "10.1017/s0004972700037709",
+        "location": "https://doi.org/10.1017/s0004972700037709",
+        "relationship": "background",
+        "title": "Connes-amenability and normal, virtual diagonals for measure algebras, II",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Volker Runde"
+          }
+        ],
+        "identifier": "10.7146/math.scand.a-14452",
+        "location": "https://doi.org/10.7146/math.scand.a-14452",
+        "relationship": "background",
+        "title": "Dual Banach algebras: Connes-amenability, normal, virtual diagonals, and injectivity of the predual bimodule",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Hyman Bass"
+          },
+          {
+            "name": "John Milnor"
+          },
+          {
+            "name": "Jean-Pierre Serre"
+          }
+        ],
+        "identifier": "10.1007/BF02684586",
+        "location": "https://doi.org/10.1007/BF02684586",
+        "relationship": "background",
+        "title": "Solution of the congruence subgroup problem for SL_n (n >= 3) and Sp_{2n} (n >= 2)",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Joe Repka"
+          }
+        ],
+        "identifier": "10.2307/2373909",
+        "location": "https://doi.org/10.2307/2373909",
+        "relationship": "background",
+        "title": "Tensor Products of Unitary Representations of SL_2(R)",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Michael Cowling"
+          },
+          {
+            "name": "Uffe Haagerup"
+          },
+          {
+            "name": "Roger Howe"
+          }
+        ],
+        "identifier": "10.1515/crll.1988.387.97",
+        "location": "https://doi.org/10.1515/crll.1988.387.97",
+        "relationship": "background",
+        "title": "Almost L^2 matrix coefficients",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Jun Tomiyama"
+          }
+        ],
+        "identifier": "10.2748/tmj/1178243318",
+        "location": "https://doi.org/10.2748/tmj/1178243318",
+        "relationship": "background",
+        "title": "Applications of Fubini type theorem to the tensor products of C*-algebras",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Simon Wassermann"
+          }
+        ],
+        "identifier": "10.1112/plms/s3-32.3.537",
+        "location": "https://doi.org/10.1112/plms/s3-32.3.537",
+        "relationship": "background",
+        "title": "The Slice Map Problem for C*-Algebras",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Jon Kraus"
+          }
+        ],
+        "identifier": "10.1090/s0002-9947-1983-0704620-0",
+        "location": "https://doi.org/10.1090/s0002-9947-1983-0704620-0",
+        "relationship": "background",
+        "title": "The slice map problem for sigma-weakly closed subspaces of von Neumann algebras",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Valentine Bargmann"
+          }
+        ],
+        "identifier": "10.2307/1969129",
+        "location": "https://doi.org/10.2307/1969129",
+        "relationship": "background",
+        "title": "Irreducible Unitary Representations of the Lorentz Group",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Dave Goel"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-10T04:32:20Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "c01ec5db34b5b9be4a2ae9e610f3d2797665c1ec",
+    "report": {
+      "sha256": "19ff388df22e4950fbd2da7989631c604fea5051f15c7f3883c03ec32d22c864"
+    },
+    "reviewed_at": "2026-12-09T17:41:13Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "7aeba10a710728966a8e65579b90ed99a9ac9e58",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "project_path": "lean",
+    "repository": "david44hello/paper_runde-spronk-wiersma-2026-operator-connes-amenability",
+    "repository_url": "https://github.com/david44hello/paper_runde-spronk-wiersma-2026-operator-connes-amenability",
+    "tree_url": "https://github.com/david44hello/paper_runde-spronk-wiersma-2026-operator-connes-amenability/tree/7aeba10a710728966a8e65579b90ed99a9ac9e58/lean"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "wak39yi4792p"
+  },
+  "title": "Measure-Theoretic Tensor-Product Additivity for Exponentially Decaying Kernels (Runde-Spronk-Wiersma Problem)",
+  "trust": {
+    "challenge_bytes": 3138,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Analysis.Complex.Exponential",
+      "Mathlib.Analysis.InnerProductSpace.Basic",
+      "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+      "Mathlib.MeasureTheory.Integral.Bochner.Basic",
+      "Mathlib.MeasureTheory.Measure.MeasureSpaceDef"
+    ],
+    "challenge_lines": 57,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "212b8938724d97d59fcce2d46fc3becb7c7c8f6968a85baa96b5049041ac67d8",
+    "evidence_path": "evidence/PALOMAR-2026-12-10-000015-v1/7817cbc776853c2b924a79bf512b38a8a96620a93a20d81161c7351e4a2f902c/",
+    "evidence_tree_sha256": "7817cbc776853c2b924a79bf512b38a8a96620a93a20d81161c7351e4a2f902c",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "1a46cf692a0c37285dd96286334a7d758d369d778ea7b120418e02b262edfd43",
+    "protected_config_sha256": "af74279ac95f0f5cdb96d2606e6f0c7a3bab3a2fd9444ac7aa1faea8eaf41a24",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 48282043326,
+    "solution_sha256": "4c410f5215b6909e11053681e6fc22d0eea1262c6194c47b1c80df0516e41687",
+    "tool_digests": {
+      "bwrap": "207ed000af08801be5828885747a5e84a20f26b54b8a082830e8dfeddf4f4ec1",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-09T10:35:19Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/48282043326"
+  },
+  "version": 1
+}
