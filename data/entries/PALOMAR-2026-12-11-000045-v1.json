@@ -1,0 +1,311 @@
+{
+  "abstract": "Complete, sorry-free Lean 4.35.0 / Mathlib formalization of five RH/ERH-conditional analytic number theory theorems with zero unproved seams: (1) `Mills.lower_bound_of_RH` (Caldwell–Cheng 2005), matching the statement in `FormalConjectures/Wikipedia/Mills.lean` verbatim from Mathlib's `RiemannHypothesis`, proved in `FormalConjecturesProofs.MillsCC05RH`; and (2–5) explicit, looser effective counting and least-prime bounds in the spirit of Lagarias–Odlyzko (1977, Theorem 1.1 and Corollary 1.2) restricted to the completely-split (identity) conjugacy class in any Galois number field `K/ℚ` under `ERH.ExtendedRiemannHypothesis K`, with integer cutoffs `x ∈ ℕ`, `x ≥ 2`.\nDefinitions and hypotheses: - `Mills.IsMills A` means `∀ n : ℕ+, Prime ⌊A ^ (3 ^ (n : ℕ))⌋₊`; `Mills.IsMinMills A` means\n  `A` is the least real `> 1` with `IsMills A`. `RiemannHypothesis` is Mathlib's statement\n  that every nontrivial zero of `riemannZeta` has `Re s = 1/2`.\n- `ERH.IsDedekindZeta K Z` asserts `Z` is analytic on `ℂ \\ {1}` and agrees with\n  `NumberField.dedekindZeta K` on `Re s > 1` (unconditional existence is proved in\n  `FormalConjecturesProofs.Artin.DedekindContinuation`, ensuring non-vacuity).\n  `ERH.ExtendedRiemannHypothesis K` asserts every zero of any such `Z` in `0 < Re s < 1` has\n  `Re s = 1/2`.\n- For a Galois number field `K/ℚ`, `ChebotarevSplitERH.splitsCompletely K p` means `p` is a\n  rational prime such that every prime ideal `P` of `𝓞 K` above `p` has `e(P|p) = 1` and\n  `f(P|p) = 1`; for `x : ℕ`, `splitPrimeCounting K x` counts such `p ≤ x`, and\n  `splitTheta K x` sums `log p` over such `p ≤ x`.\n\nPlain-language account of all 5 compared theorems: (1) `Mills.lower_bound_of_RH` (conditional on Mathlib's `RiemannHypothesis`): for the minimal Mills constant `A` (`IsMinMills A`), `1.3063778838 < A < 1.3063778839`. Proved in `FormalConjecturesProofs.MillsCC05RH` by bridging `RiemannHypothesis → ERH.ExtendedRiemannHypothesis ℚ`, applying the explicit Dedekind Chebyshev bound to obtain a prime in `(n^3, (n+1)^3 - 2]` for all `n ≥ 10^64`, and certifying the Mills primes `2, 11, 1361, 2521008887, P_5, P_6` via pure kernel Lucas/Proth certificates. (2) `ChebotarevSplitERH.abs_splitTheta_sub_le` (conditional on `ERH K`, for Galois `K/ℚ` and every natural number `x ∈ ℕ` with `x ≥ 2`): `|θ_split(K, x) - x / [K:ℚ]| ≤ 2·10^7 √x ([K:ℚ] (log x)^4 + (log x)^3 log |d_K|)`. (3) `ChebotarevSplitERH.abs_splitPrimeCounting_sub_integral_le` (conditional on `ERH K`, for Galois `K/ℚ` and every natural number `x ∈ ℕ` with `x ≥ 2`): `|π_split(K, x) - ∫_2^x dt / ([K:ℚ] log t)| ≤ 5·10^7 √x ([K:ℚ] (log x)^4 + (log x)^3 log |d_K|)`. (4) `ChebotarevSplitERH.abs_splitPrimeCounting_sub_primeCounting_div_le` (conditional on both `ERH K` and `ERH ℚ`, for Galois `K/ℚ` and every natural number `x ∈ ℕ` with `x ≥ 2`): `|π_split(K, x) - π(x) / [K:ℚ]| ≤ 10^8 √x ([K:ℚ] (log x)^4 + (log x)^3 log |d_K|)`. (5) `ChebotarevSplitERH.exists_splitsCompletely_le` (conditional on `ERH K`, for Galois `K/ℚ`): there exists a rational prime `p` splitting completely in `K` with `p ≤ 2^100 ([K:ℚ] + log |d_K|)^2 (log(|d_K| + [K:ℚ] + 2))^8`.\nRelationship to Lagarias–Odlyzko (1977): Lagarias–Odlyzko Theorem 1.1 (under GRH for `ζ_L` on a general Galois extension `L/F` and any conjugacy class `C ⊆ Gal(L/F)`, for real `x ≥ 2`) bounds `|π_C(x, L/F) - (|C|/|G|) Li(x)|` by `O((|C|/|G|) √x (log |d_L| + [L:ℚ] log x) + log |d_L|)` with unspecified absolute constants, and Corollary 1.2 yields an unramified prime ideal in `C` of norm `O((log |d_L|)^2 (log log |d_L|)^4)` (for `L ≠ ℚ`). Theorems (2–5) here specialize to base field `ℚ` and the identity (completely-split) conjugacy class (`|C|/|G| = 1/[K:ℚ]`), where only `ERH.ExtendedRiemannHypothesis K` for `ζ_K` (plus `ERH ℚ` in theorem 4 to compare against `π(x)/[K:ℚ]`) is required, and prove fully explicit constants from an elementary Dedekind explicit formula + Abel summation at integer cutoffs `x ∈ ℕ`, `x ≥ 2`. Consequently, the error terms in (2–4) are looser by extra powers of `log x` (`(log x)^4` and `(log x)^3` instead of `log x` and `1`), and the explicit least-prime cutoff in (5) (valid for all Galois `K/ℚ`, including `K = ℚ`) has a looser constant `2^100`, an extra `[K:ℚ]` summand, and a `(log(|d_K| + [K:ℚ] + 2))^8` factor compared to Corollary 1.2.",
+  "authors": [
+    {
+      "name": "Skyler Niedzielski"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-11-000045-v1/fc27573407639d589b171b8715935fbec5649f0517a1c38d2293b1bf8d74f369/",
+    "artifact_tree_sha256": "fc27573407639d589b171b8715935fbec5649f0517a1c38d2293b1bf8d74f369",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-10T20:32:04Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.NT"
+    ],
+    "msc2020": [
+      "11A41",
+      "11R44",
+      "11R45",
+      "11M26"
+    ]
+  },
+  "first_registered_on": "2026-12-11",
+  "formalization": {
+    "challenge_path": "Palomar/MillsCC05AndChebotarevERH/Challenge.lean",
+    "comparator_config_path": "Palomar/MillsCC05AndChebotarevERH/comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "Palomar/MillsCC05AndChebotarevERH/formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "Palomar/MillsCC05AndChebotarevERH/Solution.lean",
+    "theorem_names": [
+      "Mills.lower_bound_of_RH",
+      "ChebotarevSplitERH.abs_splitTheta_sub_le",
+      "ChebotarevSplitERH.abs_splitPrimeCounting_sub_integral_le",
+      "ChebotarevSplitERH.abs_splitPrimeCounting_sub_primeCounting_div_le",
+      "ChebotarevSplitERH.exists_splitsCompletely_le"
+    ]
+  },
+  "id": "PALOMAR-2026-12-11-000045",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-11T15:49:45Z",
+    "receipt_sha256": "aa545f4980bbbd547ae4cc19fbd43f075816f8a447b6ad67d25092fa7b3f3051",
+    "repositories": [
+      {
+        "commit": "93c923cba9c9bd0fcff6fef4d59daf2b58d0627e",
+        "fork_repository": "PalomarArchive/ChironTheCentaur--formal-conjectures-proofs--63f2d980366f",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-11-000045-v1/93c923cba9c9bd0fcff6fef4d59daf2b58d0627e",
+        "source_repository": "ChironTheCentaur/formal-conjectures-proofs"
+      },
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-11-000045-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-11-000045-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-11-000045-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-11-000045-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-11-000045-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-11-000045-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-11-000045-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-11-000045-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-11-000045-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Chris K. Caldwell"
+          },
+          {
+            "name": "Yuanyou Cheng"
+          }
+        ],
+        "location": "J. Integer Seq. 8 (2005), Article 05.4.1",
+        "relationship": "formalizes",
+        "title": "Determining Mills' constant and a note on Honaker's problem",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Jeffrey C. Lagarias"
+          },
+          {
+            "name": "Andrew M. Odlyzko"
+          }
+        ],
+        "location": "Algebraic Number Fields (Proc. Sympos., Univ. Durham, 1975), Academic Press (1977), 409–464",
+        "relationship": "other",
+        "title": "Effective versions of the Chebotarev density theorem",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f/FormalConjectures/Wikipedia/Mills.lean",
+        "note": "Upstream source of the `Mills.IsMills`, `Mills.IsMinMills`, and `Mills.lower_bound_of_RH` statement (left `by sorry` in that pinned revision, with no upstream proof). The compared sorry-free proof is supplied in this repository by `FormalConjecturesProofs.MillsCC05RH`.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/18f6ef9d92b92f79bfa97afddfd781152d51db89/FormalConjectures/Millennium/RiemannHypothesis.lean",
+        "note": "Upstream source of the definitions `ERH.IsDedekindZeta` and `ERH.ExtendedRiemannHypothesis` reproduced verbatim here.",
+        "relationship": "builds-on"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Skyler Niedzielski"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-11T15:49:25Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "948d98a183daabdf3936c9524d3900ebe896d790",
+    "report": {
+      "sha256": "bb124a6b8d3254242f6e9bedf499b07ba3bbc5a6621283eb977077319ac06598"
+    },
+    "reviewed_at": "2026-12-10T22:34:59Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "93c923cba9c9bd0fcff6fef4d59daf2b58d0627e",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "repository": "ChironTheCentaur/formal-conjectures-proofs",
+    "repository_url": "https://github.com/ChironTheCentaur/formal-conjectures-proofs",
+    "tree_url": "https://github.com/ChironTheCentaur/formal-conjectures-proofs/tree/93c923cba9c9bd0fcff6fef4d59daf2b58d0627e"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "a48iag7ol5in"
+  },
+  "title": "Caldwell–Cheng Mills' Constant Bound under RH and Effective Completely-Split Chebotarev under ERH",
+  "trust": {
+    "challenge_bytes": 5216,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib"
+    ],
+    "challenge_lines": 141,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "13ca920f352329cda3f05149b1b7be6571dccceb9f63f7e958fdcef403ec6461",
+    "evidence_path": "evidence/PALOMAR-2026-12-11-000045-v1/9e357a491cc6135e3521e5010fb711534767aba05f468ec3fb41752e2dcf2880/",
+    "evidence_tree_sha256": "9e357a491cc6135e3521e5010fb711534767aba05f468ec3fb41752e2dcf2880",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "a933265ed0b8c454b3fd555737d98d92a2b65b12069509c686b4a4ccfe36226d",
+    "protected_config_sha256": "2cc33f3ad6350f1b8a20f1b5d638e7d8e87eb0c4d1616c9dc555863c892ead65",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 48605022840,
+    "solution_sha256": "9ed4beec574a758635ba4eee560e0f4e47bc131463471f9a8dcb9eec59cd0649",
+    "tool_digests": {
+      "bwrap": "769b0dafa79c6cf2d1587590bac002a110bcb0982851a6c72d8db81243274b41",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-10T17:37:40Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/48605022840"
+  },
+  "version": 1
+}

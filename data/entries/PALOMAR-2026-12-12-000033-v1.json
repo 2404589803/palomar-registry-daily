@@ -1,0 +1,410 @@
+{
+  "abstract": "Standalone Lean 4.35.0 formalization over Mathlib adapting Hector Pasten's rational weighted-interpolation and determinant-contraction framework (arXiv:2612.02284, unrefereed preprint) from Q to prove an unconditional sub-exponential abc inequality over every fixed algebraic number field K ([Field K] [NumberField K]) of degree d = [K : Q], with zero hypotheses on class number, unit rank, or prime factors, and without Baker's theory of linear forms in logarithms. Let h_K(x) = Height.logHeight₁ x / d denote the absolute logarithmic Weil height (absoluteLogHeight) and let r_K(x) denote the degree-normalized logarithmic radical (logarithmicRadical), summing log N_{K/Q}(p) / d over all height-one prime ideals p of O_K where v_p(x) != 1 or v_p(1 - x) != 1. Three headline theorems are formalized: (1) number_field_abc_subexponential_quantitative: for every number field K, there exists C_K > 0 such that for all x in K \\ {0, 1} with W = max(r_K(x), 16), log+(h_K(x)) <= C_K * (W * log(log W) / log W); (2) number_field_abc_subexponential: for every K and every epsilon > 0, there exists C > 0 such that for all x in K \\ {0, 1}, h_K(x) <= C * exp(epsilon * r_K(x)); (3) number_field_abc_triple_subexponential: for every K and every epsilon > 0, there exists C > 0 such that for all a, b, c in K \\ {0} with a + b = c, Height.logHeight ![a, b, c] / d <= C * exp(epsilon * r_K(a / c)). Carried over from Pasten's Q proof are the sub-exponential bound strategy, the weighted-degree polynomial interpolation grid (gridV, gridS) and evaluation injectivity, the Pasten interpolation matrix and nonsingular minor extraction, finite binomial row reduction, determinant contraction against projective height, and dyadic prime / Fejer-kernel arc selection. New to this number-field extension are the extension to arbitrary fixed number fields K of degree d = [K : Q], the place-by-place Weil-height and logarithmic-radical framework across all finite and infinite places with global Product Formula determinant contraction (without coprimality hypotheses), archimedean and non-archimedean valuation bookkeeping via S_3-involution proximity extraction, Dedekind prime-ideal counting with explicit d-dependence, class-group/torsion/Dirichlet-unit generator balancing, measure-free Z-basis shell pigeonholing across residue classes and complex polar boxes, and an independently written Lean 4.35.0 formalization over Mathlib. This breaks the standing published exponential barrier log+(h_K(x)) <<_K 1 + r_K(x) of Gyory-Yu (2006) and Gyory (2008, 2022) over arbitrary number fields K. Scope boundaries: the quantitative bound carries a log(log W) numerator factor (whereas Pasten proves W / log W over Q); the constants C_K and C(K, epsilon) depend on K and are existentially quantified in the headline statements; and the linear Oesterle-Masser-Vojta abc conjecture over number fields remains open and outside scope. Verified in Lean 4.35.0 with zero sorry outside Challenge.lean, zero native_decide, and only the three standard Lean axioms (propext, Classical.choice, Quot.sound).",
+  "authors": [
+    {
+      "name": "Toru Tanaka"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-12-000033-v1/83b086366ab1558cfcccb3c3a51359f98084b7211f4167dcdb4e014385cfbd40/",
+    "artifact_tree_sha256": "83b086366ab1558cfcccb3c3a51359f98084b7211f4167dcdb4e014385cfbd40",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-11T08:31:10Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.NT"
+    ],
+    "msc2020": [
+      "11D75",
+      "11G50",
+      "11R04",
+      "11R27"
+    ]
+  },
+  "first_registered_on": "2026-12-12",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "NumberFieldSubexponentialAbc.number_field_abc_subexponential_quantitative",
+      "NumberFieldSubexponentialAbc.number_field_abc_subexponential",
+      "NumberFieldSubexponentialAbc.number_field_abc_triple_subexponential"
+    ]
+  },
+  "id": "PALOMAR-2026-12-12-000033",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-12T08:55:14Z",
+    "receipt_sha256": "82143a2ae20436524b1f37832655d62f0e52e9410677f38992d80e70c726442e",
+    "repositories": [
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000033-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000033-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000033-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000033-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000033-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000033-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000033-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000033-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000033-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "e92dc93a86e2d164fd0f4148809d153c9ed3fb7a",
+        "fork_repository": "PalomarArchive/truth-mines--number-field-subexponential-abc--ddf70359d453",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000033-v1/e92dc93a86e2d164fd0f4148809d153c9ed3fb7a",
+        "source_repository": "truth-mines/number-field-subexponential-abc"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "name": "Hector Pasten"
+          }
+        ],
+        "identifier": "doi:10.48550/arXiv.2612.02284",
+        "location": "arXiv:2612.02284 [math.NT] (2026-12-01, unrefereed preprint)",
+        "relationship": "adapts",
+        "title": "A bound related to the abc conjecture",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Kálmán Győry"
+          },
+          {
+            "name": "Kunrui Yu"
+          }
+        ],
+        "identifier": "doi:10.4064/aa123-1-2",
+        "location": "Acta Arithmetica 123 (2006), 9-41",
+        "relationship": "background",
+        "title": "Bounds for the solutions of S-unit equations and decomposable form equations",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Kálmán Győry"
+          }
+        ],
+        "identifier": "doi:10.4064/aa133-3-6",
+        "location": "Acta Arithmetica 133 (2008), 281-295",
+        "relationship": "background",
+        "title": "On the abc conjecture in algebraic number fields",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Kálmán Győry"
+          }
+        ],
+        "identifier": "doi:10.5486/PMD.2022.9431",
+        "location": "Publicationes Mathematicae Debrecen 100 (2022), 499-511",
+        "relationship": "background",
+        "title": "S-unit equations and Masser's ABC conjecture in algebraic number fields",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Andrew Scoones"
+          }
+        ],
+        "identifier": "doi:10.1112/mtk.12230",
+        "location": "Mathematika 70 (2024); arXiv:2111.07791",
+        "relationship": "background",
+        "title": "On the abc conjecture in algebraic number fields",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Ruiyi Zhang"
+          }
+        ],
+        "identifier": "doi:10.5281/zenodo.24407806",
+        "location": "Zenodo archive (2026); Palomar Registry PALOMAR-2026-11-20-000026",
+        "relationship": "background",
+        "title": "A subexponential upper bound for log c in the abc conjecture",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "C. L. Stewart"
+          },
+          {
+            "name": "R. Tijdeman"
+          }
+        ],
+        "identifier": "doi:10.1007/bf01294603",
+        "location": "Monatshefte für Mathematik 102 (1986), 251-257",
+        "relationship": "background",
+        "title": "On the Oesterlé-Masser conjecture",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "C. L. Stewart"
+          },
+          {
+            "name": "Kunrui Yu"
+          }
+        ],
+        "identifier": "doi:10.1007/bf01445201",
+        "location": "Mathematische Annalen 291 (1991), 225-230",
+        "relationship": "background",
+        "title": "On the abc conjecture",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "C. L. Stewart"
+          },
+          {
+            "name": "Kunrui Yu"
+          }
+        ],
+        "identifier": "doi:10.1215/s0012-7094-01-10815-6",
+        "location": "Duke Mathematical Journal 108 (2001), 169-181",
+        "relationship": "background",
+        "title": "On the abc conjecture, II",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Paul Vojta"
+          }
+        ],
+        "identifier": "doi:10.1007/BFb0072989",
+        "location": "Lecture Notes in Mathematics 1239, Springer (1987)",
+        "relationship": "background",
+        "title": "Diophantine Approximations and Value Distribution Theory",
+        "type": "book"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "PALOMAR-2026-11-20-000026",
+        "note": "Ruiyi Zhang's Lean 4 formalization of an unconditional sub-exponential abc bound over Q (AbcSubexp.subexp). The present standalone repository is code-independent and extends the unconditional sub-exponential abc inequality from Q to every fixed algebraic number field K using adelic determinant contraction, class-group/Dirichlet-unit balancing, and Z-basis shell pigeonholing.",
+        "relationship": "other"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Toru Tanaka"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-12T08:54:47Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "948d98a183daabdf3936c9524d3900ebe896d790",
+    "report": {
+      "sha256": "01ce3611a52a447f3a634636d30d67130a7106f0967ac5bd09c689e496498dd7"
+    },
+    "reviewed_at": "2026-12-11T10:01:22Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": [
+      "The README describes proximity extraction as capturing the degree-normalized height. In Lean, the total proximity is controlled by `Height.logHeight₁ x / L`, where `L = ⌊Height.logHeight₁ x / (abcScaleC1 K * W)⌋`. This choice gives the size bounds used for the shell and sets the prime-search interval `(L/2, L]`. Give the auxiliary parameter its own symbol in the README and distinguish this estimate from the division by `[K : ℚ]` in the theorem statement."
+    ]
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "e92dc93a86e2d164fd0f4148809d153c9ed3fb7a",
+    "license": {
+      "declared_identifier": "MIT",
+      "detected_identifier": "MIT",
+      "path": "LICENSE",
+      "sha256": "fb33acb3d563cbe4ceaff79b78f7ee45f184a3ca64fcd52c2f9ec61e6c310169"
+    },
+    "repository": "truth-mines/number-field-subexponential-abc",
+    "repository_url": "https://github.com/truth-mines/number-field-subexponential-abc",
+    "tree_url": "https://github.com/truth-mines/number-field-subexponential-abc/tree/e92dc93a86e2d164fd0f4148809d153c9ed3fb7a"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "lq8bwi9yjwg6"
+  },
+  "title": "Unconditional Sub-Exponential abc Inequality over Arbitrary Algebraic Number Fields",
+  "trust": {
+    "challenge_bytes": 6125,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Analysis.SpecialFunctions.Log.PosLog",
+      "Mathlib.Data.Fin.VecNotation",
+      "Mathlib.NumberTheory.Height.NumberField"
+    ],
+    "challenge_lines": 105,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "4b839b8b7204b4df71afa5162c2fcf6d82eda7017dbb819d363b6a602d1c22a5",
+    "evidence_path": "evidence/PALOMAR-2026-12-12-000033-v1/6e6ddfe0d40d8c109dce8d24c703b029772d718f4be6c989ce3f6f3d15cf935d/",
+    "evidence_tree_sha256": "6e6ddfe0d40d8c109dce8d24c703b029772d718f4be6c989ce3f6f3d15cf935d",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "077debc6ff015f5a7e08bb6ee8766d3969571404b8966b874761e11b0b622e7b",
+    "protected_config_sha256": "6cd2e093b55b663cd512b2f3244461167daf003aa5d0e7fd7c92bdfd7c8cd2a5",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 48732109735,
+    "solution_sha256": "3d6c5660cd886cfdc702610eb3f339b4003f049865b91775e3c576dd17d7ccfa",
+    "tool_digests": {
+      "bwrap": "314e026dfa83b6d0e8136152fb80f1a7adcc45ab6e4a6718305046ae8cb8503b",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-11T07:00:45Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/48732109735"
+  },
+  "version": 1
+}

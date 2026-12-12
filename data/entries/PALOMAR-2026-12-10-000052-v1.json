@@ -1,0 +1,319 @@
+{
+  "abstract": "Complete, sorry-free Lean 4.35.0 / Mathlib formalization of Cramér's (1936) two classical RH-conditional theorems on consecutive prime gaps, matching both `CramerConjecture.cramer_conjecture.variants.conditional_rh` (`FormalConjectures/Wikipedia/CramerConjecture.lean`) and `Erdos233.erdos_233.variants.upper_bound` (`FormalConjectures/ErdosProblems/233.lean`) from `google-deepmind/formal-conjectures` verbatim with zero unproved seams.\nCommon definitions and hypothesis: Write `p_n = Nat.nth Nat.Prime n` for the 0-indexed `n`-th prime (`p_0 = 2`, `p_1 = 3`, ...) and `primeGap n = (n + 1).nth Nat.Prime - n.nth Nat.Prime` for the `n`-th consecutive prime gap `g_n = p_{n+1} - p_n`. Both compared theorems assume Mathlib's `RiemannHypothesis` (every nontrivial zero `s` of `riemannZeta` — i.e., `riemannZeta s = 0`, `s ≠ 1`, and `s ≠ -2(n+1)` — satisfies `s.re = 1/2`), and neither claims an unconditional prime-gap bound.\nPlain-language account of the two compared theorems: (1) `CramerConjecture.cramer_conjecture.variants.conditional_rh`: Assuming `RiemannHypothesis`, the consecutive prime gaps satisfy the big-O bound `(fun n : ℕ => (primeGap n : ℝ)) =O[Filter.atTop] (fun n : ℕ => Real.sqrt (Nat.nth Nat.Prime n) * Real.log (Nat.nth Nat.Prime n))`, i.e. `p_{n+1} - p_n = O(√p_n log p_n)` as `n → ∞`. (2) `Erdos233.erdos_233.variants.upper_bound`: Assuming `RiemannHypothesis`, the sum of squares of the first `N` prime gaps satisfies `(fun N => ((∑ n ∈ Finset.range N, (primeGap n) ^ 2) : ℝ)) =O[Filter.atTop] (fun N => N * (Real.log N) ^ 4)`, i.e. `∑_{n < N} (p_{n+1} - p_n)^2 = O(N (log N)^4)` as `N → ∞`.\nProof method (Selberg 1943 smoothed explicit formula + Layer A dyadic assembly): A pointwise error bound on `ψ(x) - x` does not suffice (at `h = 1/X` it loses `log` powers). Instead, Layer B (`Cramer1936Variance.*`, 9 modules) proves Selberg's short-interval `L²` variance bound `∫_X^{2X} (ψ(x + hx) - ψ(x) - hx)² dx ≤ C h X² (log X)²` (`X ≥ 4`, `1/X ≤ h ≤ 1/2`) directly from Mathlib's `RiemannHypothesis`: (a) Cesàro `ψ₂` relative second-difference smoothing and absolutely convergent Perron integral; (b) polynomial growth of `(s - 1)ζ(s)`, Jensen's local zero-count bound `O(log(|T| + 5))` per unit height, and Landau's `ζ'/ζ` partial-fraction lemma; (c) residue-theorem contour shift from `Re s = 2` to `Re s = 1/4` across unit tiles under RH; and (d) Selberg triangle-kernel `L²` mean-square bounds on the zero sum and contour tail. Layer A (`Cramer1936GapsLayerA.lean`) then deduces both `g_n = O(√p_n log p_n)` and `∑_{n < N} g_n² = O(N (log N)⁴)` from the variance bound via prime-power remainder control, dyadic layer-cake summation, and Chebyshev's bound `p_N ≤ 24 N log N`.",
+  "authors": [
+    {
+      "name": "Skyler Niedzielski"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-10-000052-v1/b20a98d9399872ecbd10ca11942f179bf1f1ff924e3c3dcdd22f16f49572fbc6/",
+    "artifact_tree_sha256": "b20a98d9399872ecbd10ca11942f179bf1f1ff924e3c3dcdd22f16f49572fbc6",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-10T04:09:14Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.NT"
+    ],
+    "msc2020": [
+      "11N05",
+      "11M26"
+    ]
+  },
+  "first_registered_on": "2026-12-10",
+  "formalization": {
+    "challenge_path": "Palomar/Cramer1936PrimeGapsRH/Challenge.lean",
+    "comparator_config_path": "Palomar/Cramer1936PrimeGapsRH/comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "Palomar/Cramer1936PrimeGapsRH/formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "Palomar/Cramer1936PrimeGapsRH/Solution.lean",
+    "theorem_names": [
+      "CramerConjecture.cramer_conjecture.variants.conditional_rh",
+      "Erdos233.erdos_233.variants.upper_bound"
+    ]
+  },
+  "id": "PALOMAR-2026-12-10-000052",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-10T18:37:11Z",
+    "receipt_sha256": "0be4dbd243cf12189843ca1db94acc84a5d959ae33904c46d09b70dc45bb0fcb",
+    "repositories": [
+      {
+        "commit": "a79b03d35fe67f323ccccccca794b8ac691c2912",
+        "fork_repository": "PalomarArchive/ChironTheCentaur--formal-conjectures-proofs--63f2d980366f",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-10-000052-v1/a79b03d35fe67f323ccccccca794b8ac691c2912",
+        "source_repository": "ChironTheCentaur/formal-conjectures-proofs"
+      },
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-10-000052-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-10-000052-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-10-000052-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-10-000052-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-10-000052-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-10-000052-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-10-000052-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-10-000052-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-10-000052-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Harald Cramér"
+          }
+        ],
+        "location": "Acta Arith. 2 (1936), no. 1, 23–46",
+        "relationship": "formalizes",
+        "title": "On the order of magnitude of the difference between consecutive prime numbers",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Atle Selberg"
+          }
+        ],
+        "location": "Arch. Math. Naturvid. 47 (1943), no. 6, 87–105",
+        "relationship": "formalizes",
+        "title": "On the normal density of primes in small intervals, and the difference between consecutive primes",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Bahman Saffari"
+          },
+          {
+            "name": "Robert C. Vaughan"
+          }
+        ],
+        "location": "Ann. Inst. Fourier (Grenoble) 27 (1977), no. 2, 1–30",
+        "relationship": "other",
+        "title": "On the fractional parts of x/n and related sequences. II",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/CramerConjecture.lean",
+        "note": "Reproduces `CramerConjecture.cramer_conjecture.variants.conditional_rh` verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/233.lean",
+        "note": "Reproduces `Erdos233.erdos_233.variants.upper_bound` verbatim.",
+        "relationship": "builds-on"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Skyler Niedzielski"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-10T18:36:47Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "c01ec5db34b5b9be4a2ae9e610f3d2797665c1ec",
+    "report": {
+      "sha256": "4198aec85f27fcee7230f40e6bada179eeea799347f2214e2dbb707178d31727"
+    },
+    "reviewed_at": "2026-12-10T06:29:29Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "a79b03d35fe67f323ccccccca794b8ac691c2912",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "repository": "ChironTheCentaur/formal-conjectures-proofs",
+    "repository_url": "https://github.com/ChironTheCentaur/formal-conjectures-proofs",
+    "tree_url": "https://github.com/ChironTheCentaur/formal-conjectures-proofs/tree/a79b03d35fe67f323ccccccca794b8ac691c2912"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "16z8vj2hjdce"
+  },
+  "title": "Cramér (1936) Prime Gap and Mean-Square Prime Gap Bounds under the Riemann Hypothesis",
+  "trust": {
+    "challenge_bytes": 2350,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Analysis.Complex.ExponentialBounds",
+      "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+      "Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics",
+      "Mathlib.Data.Nat.Nth",
+      "Mathlib.NumberTheory.LSeries.RiemannZeta"
+    ],
+    "challenge_lines": 71,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "d56664697c398c692cb0f094d4a9f9fd740cf8d4f6d590eb06dc9725fb0ae48a",
+    "evidence_path": "evidence/PALOMAR-2026-12-10-000052-v1/ad81ac711e9eb14a7246dbcfc5b92a4e06a0a95d8c25f2c2a955432a0a8c1d39/",
+    "evidence_tree_sha256": "ad81ac711e9eb14a7246dbcfc5b92a4e06a0a95d8c25f2c2a955432a0a8c1d39",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "de9f1dfd2c9c22f6af1c8822eb59c9bc0f6500244c1e4e7b05e38c1c01e4c862",
+    "protected_config_sha256": "d73937e7b5d703d057b6022c25184a08d4358d99707ae56ff0be168d81ac4f7e",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 48452774835,
+    "solution_sha256": "c7bc2464ce97b6edfaf927d1b23bbc3f7ee1c09f86e3f5db012e7201e5c9c3d6",
+    "tool_digests": {
+      "bwrap": "2969a3f2195e3aa8f0c9dd9ba509f5486985b6bdfcdbdaea11e3023eee04ce23",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-10T02:05:55Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/48452774835"
+  },
+  "version": 1
+}

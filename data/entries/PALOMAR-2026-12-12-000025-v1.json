@@ -1,0 +1,366 @@
+{
+  "abstract": "A Lean 4.35.0 formalization of Proposition 5.3 (the exact product-action permutation-index formula and Cauchy mixed-orbit theorem) from \"Strong Malle Asymptotics Hold with Power Savings for Concentrated Abelian-Kernel Extensions and Critical Products\" (Dave Goel, v1.01, 36 pp.). All 30 library modules (lean/StrongMalle/) and lean/RegistrySolution.lean compile with zero sorry, zero custom Lean axioms, and zero native_decide on Lean's three standard axioms (propext, Classical.choice, Quot.sound). The standalone Mathlib-only Palomar challenge (lean/RegistryChallenge.lean, 74 lines, pure term-mode, 3 Mathlib imports, 1 deliberate statement-side sorry placeholder) compares the single unconditional theorem StrongMalleRegistry.critical_mixed_minimizers (Proposition 5.3 complete): for any finite group H acting faithfully and transitively on a finite set X (|X| = m >= 2) and any finite abelian group A acting faithfully and transitively on a finite set Y (|Y| = n >= 2), with p the smallest prime factor of |A|, proves (1) regularity of the A-action, n = |A|, minimum index a(A) = n - n/p, and exact minimizer characterization orderOf x = p; (2) for every (h, x) in H x A with d = orderOf x, the exact index formula ind(h, x) = m n - (n/d) sum_c gcd(len c, d) over all cycles of h including fixed points, both lower bounds max(n ind(h), m ind(x)) <= ind(h, x), and both divisibility equality criteria (d divides every cycle length; every cycle length divides d); and (3) a(H x A) = min(n a(H), m a(A)), criticality equivalence n a(H) = m a(A) iff p a(H) = m(p - 1), and at the critical tie: p divides m, m divides |H|, every order-p element of H acts freely and minimizes index, mixed pairs minimize iff both entries have order p, and such a mixed minimizer exists. The companion proof library (lean/StrongMalle/) additionally proves unconditionally Lemma 4.1 (block-action index comparison), Corollary 1.3's finite permutation concentration threshold a(B) >= 2 for trace-zero semidirect products, Lemma 3.3's finite stabilizer-character algebra (conjugation invariance, unique irreducible-character expansion, integral trivial coefficient counting stabilizer-trivial orbits, and maximal-locus subgroup characterization), Lemma B.1's exact hyperbola identity, Lemma B.1(b) (complete asymmetric power-saving Dirichlet hyperbola convolution), and Lemma B.2 (Vandermonde coefficient decay); and proves conditionally (companion modules only, never imported by StrongMalle.lean, RegistryChallenge.lean, or RegistrySolution.lean) Lemma 2.1(2)-(4) relative base-field transfer and zero-free Dedekind zeta continuation from explicit named Prop hypotheses restating Alpoge's (2026, unrefereed) A1 and A3 inputs. All number-field counting and analytic number theory theorems of the paper (Theorems 1.1, 1.5-1.8, Corollaries 1.2, 1.3 field-counting asymptotic, 1.4, 3.2, 3.6, 7.1, Theorem 2.2, Lemmas 2.1(1),(5), 2.3, 3.1, 3.4, 4.2, 4.3, B.1(a), Theorem 3.5, Propositions 4.4, 5.2, 6.1, and Conjecture 8.1) are NOT formalized in Lean.",
+  "authors": [
+    {
+      "name": "Dave Goel"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-12-000025-v1/e6b8b7412a0ed7f7d8aae6c30861f2bc2cc2513fb580c13520e04c1b6ae7582e/",
+    "artifact_tree_sha256": "e6b8b7412a0ed7f7d8aae6c30861f2bc2cc2513fb580c13520e04c1b6ae7582e",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-11T05:28:41Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.NT",
+      "math.GR"
+    ],
+    "msc2020": [
+      "11R45",
+      "11R29",
+      "20B05",
+      "11N37"
+    ]
+  },
+  "first_registered_on": "2026-12-12",
+  "formalization": {
+    "challenge_path": "lean/RegistryChallenge.lean",
+    "comparator_config_path": "lean/comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "lean/formalization.yaml",
+    "lakefile_path": "lean/lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "lean/RegistrySolution.lean",
+    "theorem_names": [
+      "StrongMalleRegistry.critical_mixed_minimizers"
+    ]
+  },
+  "id": "PALOMAR-2026-12-12-000025",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-12T07:04:56Z",
+    "receipt_sha256": "e53b2f8e284155d8a6df9e686bcaca28a6331ae2bd1da92f83a0c4d89f0a6d47",
+    "repositories": [
+      {
+        "commit": "455fe04301eb7d0a15647e7cf8d46e0e609a2f59",
+        "fork_repository": "PalomarArchive/david44hello--paper_strong-malle-concentrated-abelian-critical-products--de5ff2a14740",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000025-v1/455fe04301eb7d0a15647e7cf8d46e0e609a2f59",
+        "source_repository": "david44hello/paper_strong-malle-concentrated-abelian-critical-products"
+      },
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000025-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000025-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000025-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000025-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000025-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000025-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000025-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000025-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000025-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "name": "Dave Goel"
+          }
+        ],
+        "identifier": "10.5281/zenodo.24990618",
+        "location": "https://doi.org/10.5281/zenodo.24990618",
+        "relationship": "formalizes",
+        "title": "Strong Malle Asymptotics Hold with Power Savings for Concentrated Abelian-Kernel Extensions and Critical Products",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Gunter Malle"
+          }
+        ],
+        "identifier": "10.1006/jnth.2001.2713",
+        "location": "https://doi.org/10.1006/jnth.2001.2713",
+        "relationship": "background",
+        "title": "On the Distribution of Galois Groups",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Gunter Malle"
+          }
+        ],
+        "identifier": "10.1080/10586458.2004.10504527",
+        "location": "https://doi.org/10.1080/10586458.2004.10504527",
+        "relationship": "background",
+        "title": "On the Distribution of Galois Groups, II",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Jürgen Klüners"
+          }
+        ],
+        "identifier": "10.1016/j.crma.2005.02.010",
+        "location": "https://doi.org/10.1016/j.crma.2005.02.010",
+        "relationship": "background",
+        "title": "A counter example to Malle's conjecture on the asymptotics of discriminants",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "David J. Wright"
+          }
+        ],
+        "identifier": "10.1112/plms/s3-58.1.17",
+        "location": "https://doi.org/10.1112/plms/s3-58.1.17",
+        "relationship": "background",
+        "title": "Distribution of Discriminants of Abelian Extensions",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Lillian B. Pierce"
+          },
+          {
+            "name": "Caroline L. Turnage-Butterbaugh"
+          },
+          {
+            "name": "Melanie Matchett Wood"
+          }
+        ],
+        "identifier": "10.1007/s00222-019-00915-z",
+        "location": "https://doi.org/10.1007/s00222-019-00915-z",
+        "relationship": "background",
+        "title": "An effective Chebotarev density theorem for families of number fields, with an application to l-torsion in class groups",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Jürgen Neukirch"
+          },
+          {
+            "name": "Alexander Schmidt"
+          },
+          {
+            "name": "Kay Wingberg"
+          }
+        ],
+        "identifier": "10.1007/978-3-540-37889-1",
+        "location": "https://doi.org/10.1007/978-3-540-37889-1",
+        "relationship": "background",
+        "title": "Cohomology of Number Fields",
+        "type": "book"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Dave Goel"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-12T07:04:35Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "948d98a183daabdf3936c9524d3900ebe896d790",
+    "report": {
+      "sha256": "05b560386de3c232a1adddfc1a11e9290e1ec22b1afe8f9ad41f443d64ef7773"
+    },
+    "reviewed_at": "2026-12-11T07:39:31Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "455fe04301eb7d0a15647e7cf8d46e0e609a2f59",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "project_path": "lean",
+    "repository": "david44hello/paper_strong-malle-concentrated-abelian-critical-products",
+    "repository_url": "https://github.com/david44hello/paper_strong-malle-concentrated-abelian-critical-products",
+    "tree_url": "https://github.com/david44hello/paper_strong-malle-concentrated-abelian-critical-products/tree/455fe04301eb7d0a15647e7cf8d46e0e609a2f59/lean"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "ik2ak9natucd"
+  },
+  "title": "Critical Mixed Minimal-Index Elements in Transitive Product Actions (Proposition 5.3 of Strong Malle Asymptotics for Concentrated Abelian-Kernel Extensions and Critical Products)",
+  "trust": {
+    "challenge_bytes": 3385,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Dynamics.PeriodicPts.Lemmas",
+      "Mathlib.GroupTheory.GroupAction.Quotient",
+      "Mathlib.GroupTheory.Perm.Cycle.Type"
+    ],
+    "challenge_lines": 74,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "4c87cb31254a2ea70fd8c6e09714eed490dc484cb98c0d85215d7be672220c71",
+    "evidence_path": "evidence/PALOMAR-2026-12-12-000025-v1/33da2b4062111aa33697b1e9105f140a757c7a4b9531a23230d19371eb3e9b05/",
+    "evidence_tree_sha256": "33da2b4062111aa33697b1e9105f140a757c7a4b9531a23230d19371eb3e9b05",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "bc7764e76ab05e8bc5b15ee172a4f4facde4bf37b98cbab82e84acc21033064f",
+    "protected_config_sha256": "4e03c94636381bddeea63d6387a17648141ee177a32c0c774f7e1e4cb660c8ec",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 48703349760,
+    "solution_sha256": "ae4b75ff169b75c6c3f413cbac496991207216d0ea81b92f8af844b3b3420b56",
+    "tool_digests": {
+      "bwrap": "b884da34c3ec36c9eb8830a7f5799e5b28739e85e3b139a13a670cd579bd3332",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-11T03:09:08Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/48703349760"
+  },
+  "version": 1
+}

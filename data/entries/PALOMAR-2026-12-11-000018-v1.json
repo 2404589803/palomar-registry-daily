@@ -1,0 +1,364 @@
+{
+  "abstract": "A Lean 4.35.0 formalization of the uniform Chow-chart cutout degree bound (Lemma 2.2, Part 2(b)) and supporting algebraic, spectral, and combinatorial companion engines from \"Rank-Free Uniform Boundedness and Explicit Effective Heights in Every Degree: Isolated Points on Curves, Symmetric-Power Mordell-Lang, and Bombieri-Lang\" (Dave Goel, v1.10, 34 pp.). All 26 library modules (lean/IsolatedPoints085/) and lean/RegistrySolution.lean compile with zero sorry, zero custom Lean axioms, and zero native_decide on Lean's three standard axioms (propext, Classical.choice, Quot.sound). The standalone Mathlib-only Palomar challenge (lean/RegistryChallenge.lean, pure term-mode, single deliberate statement-side sorry placeholder) compares the headline effective algebraic-geometry target lem_2_2_chart_cutout_weight (Lemma 2.2, Part 2(b), conditional on Brill's equations hBrill): over an algebraically closed field K of characteristic 0, for any N, d, sigma, m in N and any family G of homogeneous polynomials in K[X_0, ..., X_N] of degrees at most sigma cutting out X subset P^N, transporting the Vandermonde affine chart U_m = {l_m(x) = sum_{j=0}^N m^j x_j != 0} onto V_0 via the projective linear map g_m : [x_0 : x_1 : ... : x_N] |-> [l_m(x) : x_1 : ... : x_N] sends d-tuples x^(1), ..., x^(d) on X cap U_m to affine Chow coordinates chowCoord y' (y'^(r)_i = x^(r)_{i+1} / l_m(x^(r))); assuming Split_d(P^N) cap V_0 (Set.range chowCoord) is cut out set-theoretically in total degree at most d + 1 (Brill's equations, hBrill: Brill 1893, Gordan 1894, Gelfand-Kapranov-Zelevinsky 1994 Ch. 4 Sec. 2.H Thm 2.12, Briand 2010 Thm 1), the resulting affine Chow-coordinate image of Sym^d X in U_m is cut out set-theoretically in total degree at most max(d + 1, d * sigma). Additional algebraic, spectral, and combinatorial supporting engines (Vandermonde cover, Chow coordinate injectivity, Galois rationality, coordinate count M(N,d) = C(N+d,d) - 1, power-sum degree bound, Newton cutout, Tate telescoping, |GL_{2g}(F_3)| < 3^{4g^2}, spectral floor and Poincare-Rosati spectral descent, univariate Chow specialization, Lemma 6.1(1)-(3) stabilizer spectrum/Reid-Tai age/determinant and tangent-level diagonal codimension m, Remark 6.5 Jacobian/combinatorial checks, and Theorem 3.1 Step 1 conditional on hBrill, hC, and unrefereed Input A(a)) are proved in the companion library lean/IsolatedPoints085/. The paper's arithmetic-geometric theorems on curves, Jacobians, symmetric-power Mordell-Lang, heights, and higher-dimensional Bombieri-Lang (Theorems 1.1-1.4, 3.1 Steps 2-5, 4.7, 5.4-5.6, 6.3-6.4; Corollaries 3.2-3.3, 4.8) rest on external literature results (Inputs A-D) and geometric infrastructure not yet in Mathlib, and are NOT formalized in Lean.",
+  "authors": [
+    {
+      "name": "Dave Goel"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-11-000018-v1/ff2e5764d293e926da6ee2b063eb542fc6a354553a5921204a42a31a853c5609/",
+    "artifact_tree_sha256": "ff2e5764d293e926da6ee2b063eb542fc6a354553a5921204a42a31a853c5609",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-10T10:53:45Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.AG",
+      "math.NT"
+    ],
+    "msc2020": [
+      "14C05",
+      "14G05",
+      "11G30"
+    ]
+  },
+  "first_registered_on": "2026-12-11",
+  "formalization": {
+    "challenge_path": "lean/RegistryChallenge.lean",
+    "comparator_config_path": "lean/comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "lean/formalization.yaml",
+    "lakefile_path": "lean/lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "lean/RegistrySolution.lean",
+    "theorem_names": [
+      "IsolatedPoints085Registry.lem_2_2_chart_cutout_weight"
+    ]
+  },
+  "id": "PALOMAR-2026-12-11-000018",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-11T06:33:29Z",
+    "receipt_sha256": "d66e77bc519fa2b5df8ed58d6eab165a81732ccd15502ae7b21df52b6c6e23f4",
+    "repositories": [
+      {
+        "commit": "6757e1e9181932a4d5c3cc573ba3602f865eefd6",
+        "fork_repository": "PalomarArchive/david44hello--paper_isolated-points-curves-uniform-effective--9a0e23fecd16",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-11-000018-v1/6757e1e9181932a4d5c3cc573ba3602f865eefd6",
+        "source_repository": "david44hello/paper_isolated-points-curves-uniform-effective"
+      },
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-11-000018-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-11-000018-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-11-000018-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-11-000018-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-11-000018-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-11-000018-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-11-000018-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-11-000018-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-11-000018-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "name": "Dave Goel"
+          }
+        ],
+        "identifier": "10.5281/zenodo.24997087",
+        "location": "https://doi.org/10.5281/zenodo.24997087",
+        "relationship": "formalizes",
+        "title": "Rank-Free Uniform Boundedness and Explicit Effective Heights in Every Degree: Isolated Points on Curves, Symmetric-Power Mordell-Lang, and Bombieri-Lang",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Paul Gordan"
+          }
+        ],
+        "identifier": "10.1007/BF01446687",
+        "location": "https://doi.org/10.1007/BF01446687",
+        "relationship": "other",
+        "title": "Das Zerfallen der Curven in gerade Linien",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Israel M. Gelfand"
+          },
+          {
+            "name": "Mikhail M. Kapranov"
+          },
+          {
+            "name": "Andrei V. Zelevinsky"
+          }
+        ],
+        "identifier": "10.1007/978-0-8176-4771-1",
+        "location": "https://doi.org/10.1007/978-0-8176-4771-1",
+        "relationship": "other",
+        "title": "Discriminants, Resultants, and Multidimensional Determinants",
+        "type": "book"
+      },
+      {
+        "authors": [
+          {
+            "name": "Emmanuel Briand"
+          }
+        ],
+        "identifier": "10.1007/978-3-0346-0201-3_14",
+        "location": "https://doi.org/10.1007/978-3-0346-0201-3_14",
+        "relationship": "other",
+        "title": "Covariants Vanishing on Totally Decomposable Forms",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Alice Silverberg"
+          }
+        ],
+        "identifier": "10.1016/0022-4049(92)90141-2",
+        "location": "https://doi.org/10.1016/0022-4049(92)90141-2",
+        "relationship": "background",
+        "title": "Fields of definition for homomorphisms of abelian varieties",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Yung-sheng Tai"
+          }
+        ],
+        "identifier": "10.1007/BF01389411",
+        "location": "https://doi.org/10.1007/BF01389411",
+        "relationship": "background",
+        "title": "On the Kodaira dimension of the moduli space of abelian varieties",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Donu Arapura"
+          },
+          {
+            "name": "Sviatoslav Archava"
+          }
+        ],
+        "identifier": "10.1090/S0002-9939-02-06797-7",
+        "location": "https://doi.org/10.1090/S0002-9939-02-06797-7",
+        "relationship": "background",
+        "title": "Kodaira dimension of symmetric powers",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Dave Goel"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-11T06:33:11Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "c01ec5db34b5b9be4a2ae9e610f3d2797665c1ec",
+    "report": {
+      "sha256": "735c524d0770c20b8736324285f4fd91be47064a471719abe00752b467e4176c"
+    },
+    "reviewed_at": "2026-12-10T12:00:41Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "6757e1e9181932a4d5c3cc573ba3602f865eefd6",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "project_path": "lean",
+    "repository": "david44hello/paper_isolated-points-curves-uniform-effective",
+    "repository_url": "https://github.com/david44hello/paper_isolated-points-curves-uniform-effective",
+    "tree_url": "https://github.com/david44hello/paper_isolated-points-curves-uniform-effective/tree/6757e1e9181932a4d5c3cc573ba3602f865eefd6/lean"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "33xxd3yh1ndt"
+  },
+  "title": "Uniform Chow-Chart Cutout Degree Bound for Symmetric Powers of Projective Varieties",
+  "trust": {
+    "challenge_bytes": 5574,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Algebra.CharZero.Defs",
+      "Mathlib.Algebra.MvPolynomial.Degrees",
+      "Mathlib.Data.Finsupp.Weight",
+      "Mathlib.FieldTheory.IsAlgClosed.Basic",
+      "Mathlib.RingTheory.MvPolynomial.Homogeneous"
+    ],
+    "challenge_lines": 93,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "8c84d5d58c1ef70a44623ab9126c1dec8c7abe4126360160d017577044730576",
+    "evidence_path": "evidence/PALOMAR-2026-12-11-000018-v1/4f27fcc5ea6a533a73d28277df1762bacc3cbbac4b0c4fd4e4f73eb4b3692e64/",
+    "evidence_tree_sha256": "4f27fcc5ea6a533a73d28277df1762bacc3cbbac4b0c4fd4e4f73eb4b3692e64",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "d6bb93068eba0fc64c7c79708d0755668a3bf7a05a4b63b99f5fb548b3122bc5",
+    "protected_config_sha256": "b40b478552bddee2a3296ece649b6df622db99332087299a5ddce783e7c8e835",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 48508231179,
+    "solution_sha256": "46f58d1a15d40431ae10da696a864ee81d5cda73325812432002009722d3a636",
+    "tool_digests": {
+      "bwrap": "1bf0c07d90e62b81bc77e2ef964ff61353fdefa34915ec63a0cba4fe22112a07",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-10T08:51:33Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/48508231179"
+  },
+  "version": 1
+}

@@ -1,0 +1,359 @@
+{
+  "abstract": "A Lean 4 / Mathlib formalization of parts of Delcourt and Postle, Reducing linear Hadwiger's conjecture to coloring small graphs. Unconditional: duchet_meyniel (Duchet–Meyniel 1982, the paper's Theorem 3.3 with 2t − 3 in place of 2(t − 1): for t ≥ 2, if G has no K_t minor then every vertex set S contains an independent set I with |S| ≤ (2t − 3)|I|); colorable_of_hallRatio (Lemma 3.1 and Corollary 3.2: if every vertex set S contains an independent set I with |S| ≤ p|I|, where p is a positive integer (p ≥ 1), then χ(G) ≤ ⌊(2 + max(log(|V|/p), 0))·p⌋); colorable_of_not_isMinor (a K_t-minor-free graph on n vertices, t ≥ 2, is ⌊(2 + max(log(n/(2t − 3)), 0))·(2t − 3)⌋-colourable); little_lemma (Lemma 4.2: for r > 2, δ > 0 and (r − 2)e(G[S]) > (r − 1)δ|S| + e(S, V∖S), some nonempty S' ⊆ S has minimum degree at least δ in G[S'] and deg_G(v) ≤ r|N(v) ∩ S'| for v ∈ S'). Conditional, with the missing theorems as explicit hypotheses: thm15_of_thm16 (Section 3: if Theorem 1.6 holds with some constant C, stated as the Prop Thm16 C, then there is C' > 0 with χ(G) ≤ ⌈C' t log log t⌉ for every t ≥ 3 and every finite graph G without a K_t minor; this is Theorem 1.5 conditional on Theorem 1.6); small_dense_subgraph_of_np (Theorem 2.3 before its final appeal to Mader's lemma, assuming the Norin–Postle unbalanced bipartite density theorem, Theorem 4.1, stated as the Prop NPBipartite C₁: there is an integer C ≥ 1 such that for integers 1 ≤ t ≤ k every finite graph with at least one vertex ([Nonempty V]) and at least Ck|V| edges and no K_t minor has a nonempty vertex set R with |R| ≤ C² t log³ t spanning at least 2k|R| edges). Theorem 1.5 and Theorem 1.6 are not proved unconditionally. Minors are branch-set models with the definition of the registered entry PALOMAR-2026-10-16-000001; the Kostochka–Thomason bound comes from PALOMAR-2026-11-04-000001 (pinned dependency). log is the natural logarithm (Real.log). Six statements.",
+  "authors": [
+    {
+      "name": "Juan Pablo Traverso Gianini"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-11-000009-v1/7ab32f22edf7018adcccc4d21a1a5ec4e97607c92c367c331d40534020a28ede/",
+    "artifact_tree_sha256": "7ab32f22edf7018adcccc4d21a1a5ec4e97607c92c367c331d40534020a28ede",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-10T07:34:01Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "8fc7a297f14d5adc1a551b5b4ecf283c08bd691f"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO"
+    ],
+    "msc2020": [
+      "05C15",
+      "05C83",
+      "05C35"
+    ]
+  },
+  "first_registered_on": "2026-12-11",
+  "formalization": {
+    "challenge_path": "DelcourtPostleChallenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [
+      "DelcourtPostle.Thm16",
+      "DelcourtPostle.nbr",
+      "DelcourtPostle.inSum",
+      "DelcourtPostle.outSum",
+      "DelcourtPostle.NPBipartite"
+    ],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0-rc3",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "c55e6e786f49471c72fbddbec5415808896aec1e"
+      },
+      {
+        "name": "kostochka_thomason",
+        "repository": "jtraverso/kostochka-thomason-minors",
+        "revision": "c7ddf34b1e4f9ba71932003c91176e2e6bb92d9f"
+      },
+      {
+        "name": "clique_minors",
+        "repository": "jtraverso/hadwiger-mader",
+        "revision": "cb10154cd439a419d0bbf34052839dd27242b619"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "fb13df72ecefd8ddbf9291021d7f33a8673eb57b"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "29ff470276c725ae01505d55b17148c18fc7dfd3"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "7e81a29bda33a6b257bd37557a6aa6aebe175d96"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "c643bbb3c24f8a25f9c14e3a6b1ceb13d01f3de1"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "a90fbf7b02ff06a0deebf74088dff9e5fe02c9ea"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "37b0ba0b26109cf9f9c541f0f9557e50cfa1a3b9"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "3b7c8101932390d60e92a3f3d917901d5b5a773b"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "843844fa601dd56767b1eb22b7ada5b64d5e567a"
+      }
+    ],
+    "solution_path": "DelcourtPostleSolution.lean",
+    "theorem_names": [
+      "DelcourtPostle.duchet_meyniel",
+      "DelcourtPostle.colorable_of_hallRatio",
+      "DelcourtPostle.colorable_of_not_isMinor",
+      "DelcourtPostle.thm15_of_thm16",
+      "DelcourtPostle.little_lemma",
+      "DelcourtPostle.small_dense_subgraph_of_np"
+    ]
+  },
+  "id": "PALOMAR-2026-12-11-000009",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-11T03:34:20Z",
+    "receipt_sha256": "b391f9c9c655fb7bb72152cf14602fa91202ce1057d00819595b650894cb355d",
+    "repositories": [
+      {
+        "commit": "7cd9a726d09e2cf5e47abb3f4ef94536508c2032",
+        "fork_repository": "PalomarArchive/jtraverso--delcourt-postle-small-graphs--c46be9099824",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-11-000009-v1/7cd9a726d09e2cf5e47abb3f4ef94536508c2032",
+        "source_repository": "jtraverso/delcourt-postle-small-graphs"
+      },
+      {
+        "commit": "cb10154cd439a419d0bbf34052839dd27242b619",
+        "fork_repository": "PalomarArchive/jtraverso--hadwiger-mader--a4b96dfb7362",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-11-000009-v1/cb10154cd439a419d0bbf34052839dd27242b619",
+        "source_repository": "jtraverso/hadwiger-mader"
+      },
+      {
+        "commit": "c7ddf34b1e4f9ba71932003c91176e2e6bb92d9f",
+        "fork_repository": "PalomarArchive/jtraverso--kostochka-thomason-minors--045d5f0fff3c",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-11-000009-v1/c7ddf34b1e4f9ba71932003c91176e2e6bb92d9f",
+        "source_repository": "jtraverso/kostochka-thomason-minors"
+      },
+      {
+        "commit": "a90fbf7b02ff06a0deebf74088dff9e5fe02c9ea",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-11-000009-v1/a90fbf7b02ff06a0deebf74088dff9e5fe02c9ea",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "3b7c8101932390d60e92a3f3d917901d5b5a773b",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-11-000009-v1/3b7c8101932390d60e92a3f3d917901d5b5a773b",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "7e81a29bda33a6b257bd37557a6aa6aebe175d96",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-11-000009-v1/7e81a29bda33a6b257bd37557a6aa6aebe175d96",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "29ff470276c725ae01505d55b17148c18fc7dfd3",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-11-000009-v1/29ff470276c725ae01505d55b17148c18fc7dfd3",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "c55e6e786f49471c72fbddbec5415808896aec1e",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-11-000009-v1/c55e6e786f49471c72fbddbec5415808896aec1e",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "fb13df72ecefd8ddbf9291021d7f33a8673eb57b",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-11-000009-v1/fb13df72ecefd8ddbf9291021d7f33a8673eb57b",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "c643bbb3c24f8a25f9c14e3a6b1ceb13d01f3de1",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-11-000009-v1/c643bbb3c24f8a25f9c14e3a6b1ceb13d01f3de1",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "37b0ba0b26109cf9f9c541f0f9557e50cfa1a3b9",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-11-000009-v1/37b0ba0b26109cf9f9c541f0f9557e50cfa1a3b9",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "843844fa601dd56767b1eb22b7ada5b64d5e567a",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-11-000009-v1/843844fa601dd56767b1eb22b7ada5b64d5e567a",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Michelle Delcourt"
+          },
+          {
+            "name": "Luke Postle"
+          }
+        ],
+        "identifier": "arXiv:2108.01633",
+        "license": "unknown",
+        "location": "Journal of the American Mathematical Society (2024); arXiv:2108.01633v5: Section 3 (Lemma 3.1, Corollary 3.2, Theorem 3.3, proof of Theorem 1.5 from Theorem 1.6), Lemma 4.2, Theorem 2.3 (Section 4.2).",
+        "relationship": "formalizes",
+        "title": "Reducing linear Hadwiger's conjecture to coloring small graphs",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Sergey Norin"
+          },
+          {
+            "name": "Luke Postle"
+          }
+        ],
+        "identifier": "arXiv:2004.10367",
+        "license": "unknown",
+        "location": "arXiv:2004.10367: Theorem 3.2 (Theorem 4.1 of Delcourt–Postle).",
+        "relationship": "background",
+        "title": "Connectivity and choosability of graphs with no K_t minor",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Pierre Duchet"
+          },
+          {
+            "name": "Henri Meyniel"
+          }
+        ],
+        "license": "unknown",
+        "location": "P. Duchet, H. Meyniel, On Hadwiger's number and the stability number, Annals of Discrete Mathematics 13 (1982), 71–74.",
+        "relationship": "formalizes",
+        "title": "On Hadwiger's number and the stability number",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "PALOMAR-2026-11-04-000001 (jtraverso/kostochka-thomason-minors @ c7ddf34)",
+        "note": "Pinned dependency: KostochkaThomason.kostochka_thomason gives the density bound used in Theorem 2.3.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "PALOMAR-2026-10-16-000001 (jtraverso/hadwiger-mader @ cb10154)",
+        "note": "Transitive dependency. The definitions MinorModel and IsMinor are copied verbatim from its library (CliqueMinorsLib/Minors.lean) into the Challenge; its connectivity lemmas for branch sets are used in the proofs.",
+        "relationship": "builds-on"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Juan Pablo Traverso Gianini"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-11T03:33:51Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "c01ec5db34b5b9be4a2ae9e610f3d2797665c1ec",
+    "report": {
+      "sha256": "71a74d9eecbb72fa130bb98d9e1b86da279ec451085600fd59037e529e25b95e"
+    },
+    "reviewed_at": "2026-12-10T09:12:11Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "7cd9a726d09e2cf5e47abb3f4ef94536508c2032",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "repository": "jtraverso/delcourt-postle-small-graphs",
+    "repository_url": "https://github.com/jtraverso/delcourt-postle-small-graphs",
+    "tree_url": "https://github.com/jtraverso/delcourt-postle-small-graphs/tree/7cd9a726d09e2cf5e47abb3f4ef94536508c2032"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "d59ufbkyfqpf"
+  },
+  "title": "Delcourt–Postle: colouring small K_t-minor-free graphs, Lemma 4.2 and small dense subgraphs",
+  "trust": {
+    "challenge_bytes": 8082,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib"
+    ],
+    "challenge_lines": 160,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "50a8508eb551160630f095800b040cfa8d9a2849631bd34588f510b8fad4ce0d",
+    "evidence_path": "evidence/PALOMAR-2026-12-11-000009-v1/d9d44c3d8c45576f430839bf5307f6f9a94d3a3de25ce0f0617275e35f004d6b/",
+    "evidence_tree_sha256": "d9d44c3d8c45576f430839bf5307f6f9a94d3a3de25ce0f0617275e35f004d6b",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0-rc3/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "7bbf807ef5ba9716f46e5beca5d3266558738befd93488c77a8049de8f0bedc6",
+    "protected_config_sha256": "47b49fdfada76e2ce4da49913e8cf1129be8c339fa89917f056efcf7456de069",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 48485452044,
+    "solution_sha256": "ad6eb13b5e05cccedfda9450d34190bb89e567250e8d88831707b6fd222d7bc5",
+    "tool_digests": {
+      "bwrap": "87f22e965af1df1eecf4334542c2c6b5facaa8555a2151d8133bf89f46ac6a80",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "9e36e955a251b1313c8eb5b7fa101282d51df109d34d8bb7c1cfdf51985aba29",
+      "leanexport": "c5bc1a10a21e22cbb3671d65987cdef2076833b14182d823ccb2153adf2fa954",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "470d5ce1400764999581fd26d5d72b00d990b0f4",
+    "verified_at": "2026-12-10T06:16:58Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/48485452044"
+  },
+  "version": 1
+}

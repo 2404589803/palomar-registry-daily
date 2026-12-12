@@ -1,0 +1,326 @@
+{
+  "abstract": "A 100% unconditional Lean 4.35.0 formalization of Theorem 1 (disproof of Anton Petrunin's 2018 connected-set shortcut problem in every Euclidean dimension n >= 3) and Corollary 1.1 (exact critical Hausdorff and box-counting dimension 2, plus left-slab attachments realizing every prescribed Hausdorff dimension d in [2, n]) from \"Petrunin's (2018) Shortcut Problem Has a Negative Answer in Three and Higher Dimensions\" (Dave Goel, v1.00, 26 pp.). All 99 modules under lean/Shortcut/, root lean/Shortcut.lean, and lean/RegistrySolution.lean (101 zero-sorry proof modules total) compile with zero sorry, zero custom Lean axioms, zero external hypotheses, and zero native_decide on Lean's three standard axioms (propext, Classical.choice, Quot.sound). The standalone Mathlib-only Palomar challenge (lean/RegistryChallenge.lean, 92 lines, 2 deliberate statement-side sorry placeholders) compares both unconditional main theorems: (1) Shortcut.euclidean_shortcut_counterexample (Theorem 1 complete): constructs an explicit compact connected subset K of [0, 1]^3 with opposite-face points p, q in K (p 0 = 0, q 0 = 1) satisfying shortcutDist K p q >= 5e-9 and outsideLength (zeroPad k '' K) gamma >= 5e-9 for every k >= 0 (ambient dimension 3 + k) and every continuous curve gamma joining zeroPad k p to zeroPad k q in R^(3 + k) (allowing infinite total variation); and (2) Shortcut.critical_dimension_shortcut_counterexample (Corollary 1.1 complete): constructs a second compact connected subset K of [0, 1]^3 with opposite-face points p, q satisfying shortcutDist K p q >= 2.5e-9 and dimH K = lowerBoxDim K = upperBoxDim K = 2, and for every k >= 0 and real d in [2, 3 + k], produces a compact connected attachment A in [0, 1]^(3 + k) contained in the left slab x_0 <= 1/20 with zeroPad k p in A, dimH A = dimH (zeroPad k '' K union A) = d, and shortcutDist (zeroPad k '' K union A) (zeroPad k p) (zeroPad k q) >= 2.5e-9. The companion library (lean/Shortcut/) additionally proves unconditionally C^{1,1} Bishop tube regularity and homeomorphic cylinder parametrization (Lemmas 2.1-2.3, Proposition 3.1, Lemma 3.2), Theorem 2(a) complete (every metric continuum with H^2(K) = 0 has vanishing subcontinuum-chain cost, intrinsic shortcut distance, and geodesic ambient outside-length shortcut distance, including Lemma 5.1 Banakh recursion), and Theorem 3(a)'s general geodesic ambient independence and Lipschitz pushforward. Corollary 1.2 (Bing planar embedding, Banakh planar theorem, bi-Lipschitz non-embeddability), Theorem 2(b)-(d), Theorem 3(a)'s Peano/arc identities, Theorem 3(b)-(d), Proposition 7.1, and Open Question 7.1 are NOT formalized in Lean.",
+  "authors": [
+    {
+      "name": "Dave Goel"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-12-000028-v1/257ec0328877b8aed761ed1b81fd2f0130e02af599b52057594d19b601da9559/",
+    "artifact_tree_sha256": "257ec0328877b8aed761ed1b81fd2f0130e02af599b52057594d19b601da9559",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-11T05:34:15Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.MG",
+      "math.GN",
+      "math.CA"
+    ],
+    "msc2020": [
+      "51F99",
+      "54F15",
+      "28A75",
+      "28A78"
+    ]
+  },
+  "first_registered_on": "2026-12-12",
+  "formalization": {
+    "challenge_path": "lean/RegistryChallenge.lean",
+    "comparator_config_path": "lean/comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "lean/formalization.yaml",
+    "lakefile_path": "lean/lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "lean/RegistrySolution.lean",
+    "theorem_names": [
+      "Shortcut.euclidean_shortcut_counterexample",
+      "Shortcut.critical_dimension_shortcut_counterexample"
+    ]
+  },
+  "id": "PALOMAR-2026-12-12-000028",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-12T07:38:11Z",
+    "receipt_sha256": "72d63b433728575cfa751f613cd935c11a34e53456cafa4a67fe348f5ec2a429",
+    "repositories": [
+      {
+        "commit": "c07841cf715e4dcb106fea1b884bfd58702c245f",
+        "fork_repository": "PalomarArchive/david44hello--paper_petrunin-2018-shortcut-problem--199cf2fe5c66",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000028-v1/c07841cf715e4dcb106fea1b884bfd58702c245f",
+        "source_repository": "david44hello/paper_petrunin-2018-shortcut-problem"
+      },
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000028-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000028-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000028-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000028-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000028-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000028-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000028-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000028-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000028-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "name": "Dave Goel"
+          }
+        ],
+        "identifier": "10.5281/zenodo.24936205",
+        "location": "https://doi.org/10.5281/zenodo.24936205",
+        "relationship": "formalizes",
+        "title": "Petrunin's (2018) Shortcut Problem Has a Negative Answer in Three and Higher Dimensions",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Anton Petrunin"
+          }
+        ],
+        "identifier": "10.56994/armj.012.003.004",
+        "location": "https://doi.org/10.56994/armj.012.003.004",
+        "relationship": "background",
+        "title": "A gallery of open problems in geometry that keep me puzzled and amused",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Anton Petrunin"
+          },
+          {
+            "name": "Stephan Stadler"
+          }
+        ],
+        "identifier": "10.2140/gt.2019.23.3111",
+        "location": "https://doi.org/10.2140/gt.2019.23.3111",
+        "relationship": "background",
+        "title": "Metric-minimizing surfaces revisited",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Anton Petrunin"
+          }
+        ],
+        "identifier": "10.1090/S1061-0022-2011-01169-0",
+        "location": "https://doi.org/10.1090/S1061-0022-2011-01169-0",
+        "relationship": "background",
+        "title": "On intrinsic isometries to Euclidean space",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Dave Goel"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-12T07:37:50Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "948d98a183daabdf3936c9524d3900ebe896d790",
+    "report": {
+      "sha256": "d14aa3b18f4a11c3c563c429960a0aef161d950f0d56237bbb5f9a022b775a47"
+    },
+    "reviewed_at": "2026-12-11T08:10:42Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "c07841cf715e4dcb106fea1b884bfd58702c245f",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "project_path": "lean",
+    "repository": "david44hello/paper_petrunin-2018-shortcut-problem",
+    "repository_url": "https://github.com/david44hello/paper_petrunin-2018-shortcut-problem",
+    "tree_url": "https://github.com/david44hello/paper_petrunin-2018-shortcut-problem/tree/c07841cf715e4dcb106fea1b884bfd58702c245f/lean"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "d3sz7g122g3a"
+  },
+  "title": "Disproof of Petrunin's (2018) Shortcut Problem and Exact Critical Dimension Two (Theorem 1 and Corollary 1.1)",
+  "trust": {
+    "challenge_bytes": 4296,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Analysis.InnerProductSpace.PiL2",
+      "Mathlib.Data.Fin.Tuple.Basic",
+      "Mathlib.Topology.Algebra.InfiniteSum.ENNReal",
+      "Mathlib.Topology.Connected.Basic",
+      "Mathlib.Topology.EMetricSpace.BoundedVariation",
+      "Mathlib.Topology.MetricSpace.HausdorffDimension"
+    ],
+    "challenge_lines": 92,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "f29b04bbde7005ad0215885e5e515551d9eeb6d5a73bb6f909eac7a423155c24",
+    "evidence_path": "evidence/PALOMAR-2026-12-12-000028-v1/0ca12c9bfa6826d7a3572c9b0b83aa76a9b8ec1a997be0d494ec95791aaec853/",
+    "evidence_tree_sha256": "0ca12c9bfa6826d7a3572c9b0b83aa76a9b8ec1a997be0d494ec95791aaec853",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "17f3fcf662d2a30177935c8d445258eedbadb60aee6653aaaa869490c56ae630",
+    "protected_config_sha256": "b2aa9ce39995de600012737cf969efc389a6554f7f15e24b8170fef7fdafc947",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 48711961999,
+    "solution_sha256": "c309d62c01dd9670ba9ba36673a66d862ed2c1e350edb9fbc3658f4d3898c47b",
+    "tool_digests": {
+      "bwrap": "ce0c625dda4282cacf6b226770a815081d9caac1a047a3a03b5e27ffb23bacf5",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-11T04:20:59Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/48711961999"
+  },
+  "version": 1
+}

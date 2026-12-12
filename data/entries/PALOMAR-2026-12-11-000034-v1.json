@@ -1,0 +1,431 @@
+{
+  "abstract": "A Lean 4.35.0 formalization of \"The smallest non-abelian finite quotient of the handlebody group is PSL_g(2)\" (Dave Goel, v1.00), with zero custom Lean axioms, zero native_decide, and zero proof holes in lean/Handlebody081/ or lean/RegistrySolution.lean. The standalone Mathlib-only Palomar challenge (lean/RegistryChallenge.lean, three deliberate statement-side sorry placeholders) compares three unconditional algebraic flagship theorems proved in lean/RegistrySolution.lean from Lean's three standard axioms (propext, Classical.choice, Quot.sound) alone: (1) thm_1_5_genus2_fibonacci_psl4 (Theorems 1.5(2)-(3), 6.2, Proposition 6.3 at g = 2, Appendix B): on Popescu's concrete 6-generator, 17-relation presentation PopescuG2 of the genus-2 handlebody group, the rescaled Z[zeta_5] Fibonacci representation yields surjections [PopescuG2, PopescuG2] ->> PSL_4(F_p) (via SL_4(F_p)) with non-scalar meridian twist a_1 for every prime p == 1 (mod 5), and twist-nontrivial surjections PopescuG2 ->> PSL_4(F_p) equipped with a strictly outer order-2 algebraic duality automorphism tau (X |-> H^{-1} (X^{-1})^T H) for every prime p == 1 (mod 40), proved using a from-scratch SL_2(F_p) generation criterion (for primes p == 1 (mod 5), two elements A, B in SL_2(F_p) of order 5 with noncommuting projective images in PSL_2(F_p), no common invariant line in F_p^2, and tr(A B^{-1}) avoiding {0, +-1} and the roots of t^2 +- t - 1 = 0 generate SL_2(F_p) and its commutator subgroup); (2) thm_1_2_low_genus_minimal_quotients (Theorems 1.2(2)-(3) and 2.3): universal minimal finite group orders and uniqueness (S_3 of order 6, D_8/Q_8 of order 8, A_5 of order 60), together with realizations and unconditional Q_8 exclusion for g = 1 (D_infty x Z/2) and g = 2 (PopescuG2 and every semidirect extension PopescuG2 rtimes Z/2); (3) thm_1_4_siegel_and_outf2 (Theorem 1.4 boundary-homology congruence criterion and Proposition 5.4): for every g >= 3 and prime p, the reduction SL_g(Z) ->> PSL_g(F_p) extends to GL_g(Z) if and only if g is odd, p = 2, or 2^{v_2(g)+1} | (p - 1), and every finite non-abelian simple quotient of GL_2(Z) has a (2,3)-generating pair (x, y) with xy conjugate to (xy)^{-1}, unconditionally excluding A_6 and PSL_2(7). All 18 numbered results of the paper (Theorems 1.1-1.6, 2.3, 4.1, 6.1, 6.2; Propositions 5.2, 5.4, 6.3; Lemmas 2.1, 3.1, 3.3, 5.1; Corollary 2.2) — including the supporting unconditional p-rank bounds, PSL_2(F_q) centralizer classification, and 7-conjugate lantern codimension-1 reflection obstruction — are formalized in the companion library lean/Handlebody081/Paper/Statements.lean, where 3-manifold topology and external literature results (Luft 1978, Birman exact sequence, Baumeister-Kielak-Pierro 2019, CFSG centralizer envelopes, Bass-Milnor-Serre 1967, and general-genus Fibonacci TQFT) enter explicitly as named Lean hypothesis structures in Handlebody081/Defs/ExternalHypotheses.lean.",
+  "authors": [
+    {
+      "name": "Dave Goel"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-11-000034-v1/a1b30f52aefe94d90c2416493c430c7a53c90ed0e56aab193bc8cdac4fc21e44/",
+    "artifact_tree_sha256": "a1b30f52aefe94d90c2416493c430c7a53c90ed0e56aab193bc8cdac4fc21e44",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-10T16:12:32Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.GT",
+      "math.GR"
+    ],
+    "msc2020": [
+      "57K20",
+      "20F65",
+      "20D06",
+      "20E26",
+      "20F38",
+      "57K16"
+    ]
+  },
+  "first_registered_on": "2026-12-11",
+  "formalization": {
+    "challenge_path": "lean/RegistryChallenge.lean",
+    "comparator_config_path": "lean/comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "lean/formalization.yaml",
+    "lakefile_path": "lean/lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "lean/RegistrySolution.lean",
+    "theorem_names": [
+      "Handlebody081Registry.thm_1_5_genus2_fibonacci_psl4",
+      "Handlebody081Registry.thm_1_2_low_genus_minimal_quotients",
+      "Handlebody081Registry.thm_1_4_siegel_and_outf2"
+    ]
+  },
+  "id": "PALOMAR-2026-12-11-000034",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-11T12:14:10Z",
+    "receipt_sha256": "0933b77de344c621c78cd897ca180ca61405978653a8c6b70b79f23605318c53",
+    "repositories": [
+      {
+        "commit": "f23dfeb690569c396b2fdac79a6491100a7125c4",
+        "fork_repository": "PalomarArchive/david44hello--paper_handlebody-group-smallest-finite-quotient--6682afea65e2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-11-000034-v1/f23dfeb690569c396b2fdac79a6491100a7125c4",
+        "source_repository": "david44hello/paper_handlebody-group-smallest-finite-quotient"
+      },
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-11-000034-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-11-000034-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-11-000034-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-11-000034-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-11-000034-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-11-000034-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-11-000034-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-11-000034-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-11-000034-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "name": "Dave Goel"
+          }
+        ],
+        "identifier": "10.5281/zenodo.24986594",
+        "location": "https://doi.org/10.5281/zenodo.24986594",
+        "relationship": "formalizes",
+        "title": "The smallest non-abelian finite quotient of the handlebody group is PSL_g(2)",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Naomi Andrew"
+          },
+          {
+            "name": "Sebastian Hensel"
+          },
+          {
+            "name": "Sam Hughes"
+          },
+          {
+            "name": "Richard D. Wade"
+          }
+        ],
+        "identifier": "10.1098/rsos.250502",
+        "location": "https://doi.org/10.1098/rsos.250502",
+        "relationship": "background",
+        "title": "Problems on handlebody groups",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Barbara Baumeister"
+          },
+          {
+            "name": "Dawid Kielak"
+          },
+          {
+            "name": "Emilio Pierro"
+          }
+        ],
+        "identifier": "10.1112/plms.12232",
+        "location": "https://doi.org/10.1112/plms.12232",
+        "relationship": "background",
+        "title": "On the smallest non-abelian quotient of Aut(F_n)",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Dawid Kielak"
+          },
+          {
+            "name": "Emilio Pierro"
+          }
+        ],
+        "identifier": "10.4171/GGD/552",
+        "location": "https://doi.org/10.4171/GGD/552",
+        "relationship": "background",
+        "title": "On the smallest non-trivial quotients of mapping class groups",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Hyman Bass"
+          },
+          {
+            "name": "John Milnor"
+          },
+          {
+            "name": "Jean-Pierre Serre"
+          }
+        ],
+        "identifier": "10.1007/BF02684586",
+        "location": "https://doi.org/10.1007/BF02684586",
+        "relationship": "background",
+        "title": "Solution of the congruence subgroup problem for SL_n (n >= 3) and Sp_{2n} (n >= 2)",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Christian Blanchet"
+          },
+          {
+            "name": "Nathan Habegger"
+          },
+          {
+            "name": "Gregor Masbaum"
+          },
+          {
+            "name": "Pierre Vogel"
+          }
+        ],
+        "identifier": "10.1016/0040-9383(94)00051-4",
+        "location": "https://doi.org/10.1016/0040-9383(94)00051-4",
+        "relationship": "background",
+        "title": "Topological quantum field theories derived from the Kauffman bracket",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Michael Larsen"
+          },
+          {
+            "name": "Zhenghan Wang"
+          }
+        ],
+        "identifier": "10.1007/s00220-005-1382-x",
+        "location": "https://doi.org/10.1007/s00220-005-1382-x",
+        "relationship": "background",
+        "title": "Density of the SO(3) TQFT representation of mapping class groups",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Ernst Luft"
+          }
+        ],
+        "identifier": "10.1007/BF01420650",
+        "location": "https://doi.org/10.1007/BF01420650",
+        "relationship": "background",
+        "title": "Actions of the homeotopy group of an orientable 3-dimensional handlebody",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Clement Radu Popescu"
+          }
+        ],
+        "identifier": "arXiv:0811.4365",
+        "location": "https://arxiv.org/abs/0811.4365",
+        "relationship": "background",
+        "title": "A simple presentation of the handlebody group of genus 2",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Dave Goel"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-11T12:13:48Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "c01ec5db34b5b9be4a2ae9e610f3d2797665c1ec",
+    "report": {
+      "sha256": "441eb0dd43293b8bad6c507cddba0a8c65de757cf344a03c5345b45355ef18ba"
+    },
+    "reviewed_at": "2026-12-10T18:54:24Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "f23dfeb690569c396b2fdac79a6491100a7125c4",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "project_path": "lean",
+    "repository": "david44hello/paper_handlebody-group-smallest-finite-quotient",
+    "repository_url": "https://github.com/david44hello/paper_handlebody-group-smallest-finite-quotient",
+    "tree_url": "https://github.com/david44hello/paper_handlebody-group-smallest-finite-quotient/tree/f23dfeb690569c396b2fdac79a6491100a7125c4/lean"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "7o0v1twxsr15"
+  },
+  "title": "Genus-2 Fibonacci PSL_4(F_p) Quotients, Low-Genus Classification, and Boundary-Homology Obstructions for the Handlebody Group",
+  "trust": {
+    "challenge_bytes": 12980,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Data.ZMod.Basic",
+      "Mathlib.GroupTheory.Commutator.Basic",
+      "Mathlib.GroupTheory.FreeGroup.Basic",
+      "Mathlib.GroupTheory.Nilpotent",
+      "Mathlib.GroupTheory.PresentedGroup",
+      "Mathlib.GroupTheory.SemidirectProduct",
+      "Mathlib.GroupTheory.Solvable",
+      "Mathlib.GroupTheory.SpecificGroups.Alternating",
+      "Mathlib.GroupTheory.SpecificGroups.Dihedral",
+      "Mathlib.GroupTheory.SpecificGroups.Quaternion",
+      "Mathlib.GroupTheory.Subgroup.Simple",
+      "Mathlib.LinearAlgebra.Dimension.Finrank",
+      "Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs",
+      "Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup",
+      "Mathlib.LinearAlgebra.Matrix.ToLin",
+      "Mathlib.NumberTheory.Padics.PadicVal.Basic"
+    ],
+    "challenge_lines": 245,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "4a3b1bf0f690e984e8a1398a7d6ac85205f6d13315beef7838f64839c9440492",
+    "evidence_path": "evidence/PALOMAR-2026-12-11-000034-v1/64991c1cf3837ab393627c5daf48ea773e975eb1972311f41c60c4a328767091/",
+    "evidence_tree_sha256": "64991c1cf3837ab393627c5daf48ea773e975eb1972311f41c60c4a328767091",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "9cdbb586ac6c52d01ca37c825c1caddc3497bfb8d0e3464903d41614fdf9bfb3",
+    "protected_config_sha256": "d860118da3d1dbf0d0d4706610a8136dc628097e65d02465f7a1a38029439816",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 48580141648,
+    "solution_sha256": "945c2ecf1604c28dd13ea29b2e21f71bb95bb561212572fd7dd2d4064931f890",
+    "tool_digests": {
+      "bwrap": "c1226772dca1edf4be8982a2f27f5a69f0f0037865b0c382fbb24c80b5978781",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-10T15:46:18Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/48580141648"
+  },
+  "version": 1
+}

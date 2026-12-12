@@ -1,0 +1,999 @@
+{
+  "abstract": "For European call options priced from log-return variance v, third central moment m_3, and fourth central moment m_4 across the Hamburger moment cone m_4 >= m_3^2/v + v^2 (v > 0), this formalization proves two complementary results. First, on three non-Gaussian martingale families over closed parameter boxes (two-state stochastic volatility, Bernoulli jump, and three-component multi-scale laws), a moment-band lower envelope yields a four-moment operator satisfying the four weak one-maturity call-surface axioms, matching Black-Scholes on Gaussian inputs, and achieving worst-case all-strike pricing error at most 3/4 of the matched-variance Black-Scholes worst-case error uniformly across all three families. Second, explicit two-Gaussian martingale mixtures (including the coupled-cubic M2GM-Reg regularization with strictly positive strict-interior component variances and proved tail-shift bounds) match (v, m_3, m_4) alongside E[e^X] = 1 across the entire cone, alongside a martingale convex blend. Lean 4 + Mathlib verifies 11 of 13 main results (51 of 53 claims); two empirical and numerical benchmarks lie outside Lean. https://mathdiscoveries.org/results/four-moment-martingale-option-pricing",
+  "authors": [
+    {
+      "name": "Tyler B. Hughes"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-12-000046-v1/7cb9f67e197d22faf1bf874166f252af4e5888b52a110fc9c4a91ec446e5c8f8/",
+    "artifact_tree_sha256": "7cb9f67e197d22faf1bf874166f252af4e5888b52a110fc9c4a91ec446e5c8f8",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-11T12:47:16Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "q-fin.PR",
+      "math.PR"
+    ],
+    "msc2020": [
+      "91G20",
+      "60E05",
+      "60G42",
+      "65G40"
+    ]
+  },
+  "first_registered_on": "2026-12-12",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "FourMomentOptionPricing.bsMeasure_mgf_one",
+      "FourMomentOptionPricing.callPrice_homog",
+      "FourMomentOptionPricing.bsCall_homog",
+      "FourMomentOptionPricing.callPrice_arbitrageFree",
+      "FourMomentOptionPricing.bsMeasure_isMartingaleLaw",
+      "FourMomentOptionPricing.svMeasure_isMartingaleLaw",
+      "FourMomentOptionPricing.jumpMeasure_isMartingaleLaw",
+      "FourMomentOptionPricing.multiScaleMeasure_isMartingaleLaw",
+      "FourMomentOptionPricing.svMeasure_moments",
+      "FourMomentOptionPricing.jumpMeasure_moments",
+      "FourMomentOptionPricing.multiScaleMeasure_moments",
+      "FourMomentOptionPricing.MomentBands.surface_free",
+      "FourMomentOptionPricing.MomentBands.surface_fits",
+      "FourMomentOptionPricing.MomentBands.common_surface_iff",
+      "FourMomentOptionPricing.volatilityParams_identified",
+      "FourMomentOptionPricing.jumpParams_identified",
+      "FourMomentOptionPricing.multiParams_identified",
+      "FourMomentOptionPricing.volatility_jump_disjoint",
+      "FourMomentOptionPricing.CertSV.sv_ms_compatible",
+      "FourMomentOptionPricing.CertJump.jump_ms_compatible",
+      "FourMomentOptionPricing.better_than_black_scholes_first_principles",
+      "FourMomentOptionPricing.depressedCubic_exists_pos",
+      "FourMomentOptionPricing.depressedCubicRoot_eq_cardano",
+      "FourMomentOptionPricing.mix2Martingale_isMartingaleLaw",
+      "FourMomentOptionPricing.mix2Martingale_moments",
+      "FourMomentOptionPricing.m2gmJumpMeasure_isMartingaleLaw",
+      "FourMomentOptionPricing.m2gmJumpMeasure_moments",
+      "FourMomentOptionPricing.m2gmMeasure_isMartingaleLaw",
+      "FourMomentOptionPricing.m2gmMeasure_moments",
+      "FourMomentOptionPricing.m2gmJumpCall_gaussian",
+      "FourMomentOptionPricing.m2gmCall_gaussian",
+      "FourMomentOptionPricing.m2gmMeasure_symSV",
+      "FourMomentOptionPricing.m2gmJumpCall_arbitrageFree",
+      "FourMomentOptionPricing.m2gmCall_arbitrageFree",
+      "FourMomentOptionPricing.m2gmMeasure_exact_svMeasure",
+      "FourMomentOptionPricing.m2gmCall_exact_svMeasure",
+      "FourMomentOptionPricing.m2gmCall_supPricingError_svMeasure",
+      "FourMomentOptionPricing.m2gmJumpMeasure_exact_jumpMeasure",
+      "FourMomentOptionPricing.m2gmJumpCall_exact_jumpMeasure",
+      "FourMomentOptionPricing.m2gmJumpCall_supPricingError_jumpMeasure",
+      "FourMomentOptionPricing.m2gmBlendMeasure_isMartingaleLaw",
+      "FourMomentOptionPricing.m2gmBlendCall_eq_callPrice",
+      "FourMomentOptionPricing.m2gmCall_convex_mixture_arbitrageFree",
+      "FourMomentOptionPricing.m2gmBlendCall_gaussian",
+      "FourMomentOptionPricing.m2gmRegCall_gaussian",
+      "FourMomentOptionPricing.m2gmRegMeasure_isMartingaleLaw",
+      "FourMomentOptionPricing.m2gmRegCall_arbitrageFree",
+      "FourMomentOptionPricing.m2gmRegMeasure_moments",
+      "FourMomentOptionPricing.m2gmReg_negSkew_exp_bound",
+      "FourMomentOptionPricing.m2gmReg_posSkew_shift_bound",
+      "FourMomentOptionPricing.m2gmRegMeasure_strictInterior_pos"
+    ]
+  },
+  "id": "PALOMAR-2026-12-12-000046",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-12T12:48:49Z",
+    "receipt_sha256": "1d0b8bf76998a3c45f5e3e6104ed95a935e3fbabf248c7529aff1f8019cb05e9",
+    "repositories": [
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000046-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000046-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000046-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000046-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000046-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000046-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000046-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000046-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000046-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "9712255c0ecbf9a7c3a326ea06e29c03c80cc7f8",
+        "fork_repository": "PalomarArchive/mathdiscoveries--four-moment-martingale-option-pricing--684797287005",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000046-v1/9712255c0ecbf9a7c3a326ea06e29c03c80cc7f8",
+        "source_repository": "mathdiscoveries/four-moment-martingale-option-pricing"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Tyler B. Hughes"
+          }
+        ],
+        "identifier": "https://doi.org/10.5281/zenodo.24989170",
+        "location": "https://doi.org/10.5281/zenodo.24989170",
+        "relationship": "formalizes",
+        "title": "Four-Moment Martingale Option Pricing: Uniform Black-Scholes Dominance and Globally Regularized Two-Gaussian Mixtures",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Karl Pearson"
+          }
+        ],
+        "identifier": "doi:10.1098/rsta.1894.0003",
+        "location": "Philosophical Transactions of the Royal Society of London A 185 (1894), 71-110",
+        "relationship": "background",
+        "title": "III. Contributions to the Mathematical Theory of Evolution",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Karl Pearson"
+          }
+        ],
+        "identifier": "doi:10.1098/rsta.1916.0009",
+        "location": "Philosophical Transactions of the Royal Society of London A 216 (1916), 429-457",
+        "relationship": "background",
+        "title": "IX. Mathematical contributions to the theory of evolution.—XIX. Second supplement to a memoir on skew variation",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "D. E. Barton"
+          },
+          {
+            "name": "K. E. Dennis"
+          }
+        ],
+        "identifier": "doi:10.1093/biomet/39.3-4.425",
+        "location": "Biometrika 39 (1952), no. 3-4, 425-427",
+        "relationship": "background",
+        "title": "The Conditions Under Which Gram-Charlier and Edgeworth Curves Are Positive Definite and Unimodal",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "N. Aronszajn"
+          },
+          {
+            "name": "P. Panitchpakdi"
+          }
+        ],
+        "identifier": "doi:10.2140/pjm.1956.6.405",
+        "location": "Pacific Journal of Mathematics 6 (1956), no. 3, 405-439",
+        "relationship": "adapts",
+        "title": "Extension of Uniformly Continuous Transformations and Hyperconvex Metric Spaces",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Fischer Black"
+          },
+          {
+            "name": "Myron Scholes"
+          }
+        ],
+        "identifier": "doi:10.1086/260062",
+        "location": "Journal of Political Economy 81 (1973), no. 3, 637-654",
+        "relationship": "background",
+        "title": "The Pricing of Options and Corporate Liabilities",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Robert C. Merton"
+          }
+        ],
+        "identifier": "doi:10.1016/0304-405X(76)90022-2",
+        "location": "Journal of Financial Economics 3 (1976), no. 1-2, 125-144",
+        "relationship": "background",
+        "title": "Option pricing when underlying stock returns are discontinuous",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "A. Clifford Cohen"
+          }
+        ],
+        "identifier": "doi:10.1080/00401706.1967.10490438",
+        "location": "Technometrics 9 (1967), no. 1, 15-28",
+        "relationship": "independently-proves",
+        "title": "Estimation in Mixtures of Two Normal Distributions",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Robert Jarrow"
+          },
+          {
+            "name": "Andrew Rudd"
+          }
+        ],
+        "identifier": "doi:10.1016/0304-405X(82)90007-1",
+        "location": "Journal of Financial Economics 10 (1982), no. 3, 347-369",
+        "relationship": "background",
+        "title": "Approximate Option Valuation for Arbitrary Stochastic Processes",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Whitney K. Newey"
+          },
+          {
+            "name": "Kenneth D. West"
+          }
+        ],
+        "identifier": "doi:10.2307/1913610",
+        "location": "Econometrica 55 (1987), no. 3, 703-708",
+        "relationship": "background",
+        "title": "A Simple, Positive Semi-Definite, Heteroskedasticity and Autocorrelation Consistent Covariance Matrix",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Vijay K. Rohatgi"
+          },
+          {
+            "name": "Gabor J. Szekely"
+          }
+        ],
+        "identifier": "doi:10.1016/0167-7152(89)90035-7",
+        "location": "Statistics & Probability Letters 8 (1989), no. 4, 297-299",
+        "relationship": "background",
+        "title": "Sharp Inequalities Between Skewness and Kurtosis",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Robert J. Ritchey"
+          }
+        ],
+        "identifier": "doi:10.1111/j.1475-6803.1990.tb00633.x",
+        "location": "Journal of Financial Research 13 (1990), no. 4, 285-296",
+        "relationship": "background",
+        "title": "Call Option Valuation for Discrete Normal Mixtures",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Francis X. Diebold"
+          },
+          {
+            "name": "Roberto S. Mariano"
+          }
+        ],
+        "identifier": "doi:10.1080/07350015.1995.10524599",
+        "location": "Journal of Business & Economic Statistics 13 (1995), no. 3, 253-263",
+        "relationship": "background",
+        "title": "Comparing Predictive Accuracy",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Charles J. Corrado"
+          },
+          {
+            "name": "Tie Su"
+          }
+        ],
+        "identifier": "doi:10.1111/j.1475-6803.1996.tb00592.x",
+        "location": "Journal of Financial Research 19 (1996), no. 2, 175-192",
+        "relationship": "background",
+        "title": "Skewness and Kurtosis in S&P 500 Index Returns Implied by Option Prices",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Bhupinder Bahra"
+          }
+        ],
+        "identifier": "doi:10.2139/ssrn.77429",
+        "location": "Bank of England Working Paper No. 66 (1997); SSRN record",
+        "relationship": "background",
+        "title": "Implied Risk-Neutral Probability Density Functions from Option Prices: Theory and Application",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Peter Carr"
+          },
+          {
+            "name": "Dilip B. Madan"
+          }
+        ],
+        "identifier": "doi:10.1080/713665549",
+        "location": "Quantitative Finance 1 (2001), no. 1, 19-37",
+        "relationship": "independently-proves",
+        "title": "Optimal Positioning in Derivative Securities",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Eric Jondeau"
+          },
+          {
+            "name": "Michael Rockinger"
+          }
+        ],
+        "identifier": "doi:10.1016/S0165-1889(99)00082-2",
+        "location": "Journal of Economic Dynamics and Control 25 (2001), no. 10, 1457-1483",
+        "relationship": "background",
+        "title": "Gram-Charlier Densities",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Dimitris Bertsimas"
+          },
+          {
+            "name": "Ioana Popescu"
+          }
+        ],
+        "identifier": "doi:10.1287/opre.50.2.358.424",
+        "location": "Operations Research 50 (2002), no. 2, 358-374",
+        "relationship": "background",
+        "title": "On the Relation Between Option and Stock Prices: A Convex Optimization Approach",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Damiano Brigo"
+          },
+          {
+            "name": "Fabio Mercurio"
+          }
+        ],
+        "identifier": "doi:10.1142/S0219024902001511",
+        "location": "International Journal of Theoretical and Applied Finance 5 (2002), no. 4, 427-446",
+        "relationship": "background",
+        "title": "Lognormal-Mixture Dynamics and Calibration to Market Volatility Smiles",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Christine A. Brown"
+          },
+          {
+            "name": "David M. Robinson"
+          }
+        ],
+        "identifier": "doi:10.1111/1475-6803.t01-1-00008",
+        "location": "Journal of Financial Research 25 (2002), no. 2, 279-282",
+        "relationship": "background",
+        "title": "Skewness and Kurtosis Implied by Option Prices: A Correction",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Gurdip Bakshi"
+          },
+          {
+            "name": "Nikunj Kapadia"
+          },
+          {
+            "name": "Dilip B. Madan"
+          }
+        ],
+        "identifier": "doi:10.1093/rfs/16.1.0101",
+        "location": "Review of Financial Studies 16 (2003), no. 1, 101-143",
+        "relationship": "background",
+        "title": "Stock Return Characteristics, Skew Laws, and the Differential Pricing of Individual Equity Options",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Carol Alexander"
+          }
+        ],
+        "identifier": "doi:10.1016/j.jbankfin.2003.10.017",
+        "location": "Journal of Banking & Finance 28 (2004), no. 12, 2957-2980",
+        "relationship": "background",
+        "title": "Normal Mixture Diffusion with Uncertain Volatility: Modelling Short- and Long-Term Smile Effects",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Emmanuel Jurczenko"
+          },
+          {
+            "name": "Bertrand Maillet"
+          },
+          {
+            "name": "Bogdan Negrea"
+          }
+        ],
+        "identifier": "doi:10.1080/14697680400000032",
+        "location": "Quantitative Finance 4 (2004), no. 5, 479-488",
+        "relationship": "background",
+        "title": "A Note on Skewness and Kurtosis Adjusted Option Pricing Models Under the Martingale Restriction",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Carol Alexander"
+          },
+          {
+            "name": "Leonardo M. Nogueira"
+          }
+        ],
+        "identifier": "doi:10.1016/j.jbankfin.2006.11.011",
+        "location": "Journal of Banking & Finance 31 (2007), no. 6, 1839-1861",
+        "relationship": "background",
+        "title": "Model-Free Hedge Ratios and Scale-Invariant Models",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Ángel León"
+          },
+          {
+            "name": "Javier Mencía"
+          },
+          {
+            "name": "Enrique Sentana"
+          }
+        ],
+        "identifier": "doi:10.1198/jbes.2009.0013",
+        "location": "Journal of Business & Economic Statistics 27 (2009), no. 2, 176-192",
+        "relationship": "background",
+        "title": "Parametric Properties of Semi-Nonparametric Distributions, with Applications to Option Valuation",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "C. Yuan"
+          },
+          {
+            "name": "F. Laurent"
+          },
+          {
+            "name": "R. O. Fox"
+          }
+        ],
+        "identifier": "doi:10.1016/j.jaerosci.2012.04.003",
+        "location": "Journal of Aerosol Science 51 (2012), 1-23",
+        "relationship": "background",
+        "title": "An Extended Quadrature Method of Moments for Population Balance Equations",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Marcos López de Prado"
+          },
+          {
+            "name": "Matthew D. Foreman"
+          }
+        ],
+        "identifier": "doi:10.1080/14697688.2013.861075",
+        "location": "Quantitative Finance 14 (2014), no. 5, 913-930",
+        "relationship": "background",
+        "title": "A Mixture of Gaussians Approach to Mathematical Portfolio Oversight: The EF3M Algorithm",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "C. Chalons"
+          },
+          {
+            "name": "R. O. Fox"
+          },
+          {
+            "name": "F. Laurent"
+          },
+          {
+            "name": "M. Massot"
+          },
+          {
+            "name": "A. Vie"
+          }
+        ],
+        "identifier": "doi:10.1137/16M109209X",
+        "location": "Multiscale Modeling & Simulation 15 (2017), no. 4, 1553-1583 (arXiv:1609.00139)",
+        "relationship": "independently-proves",
+        "title": "Multivariate Gaussian Extended Quadrature Method of Moments for Turbulent Disperse Multiphase Flow",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Jaehyuk Choi"
+          },
+          {
+            "name": "Lilian Hu"
+          },
+          {
+            "name": "Yue Kuen Kwok"
+          }
+        ],
+        "identifier": "doi:10.1016/j.ejor.2025.09.027",
+        "location": "European Journal of Operational Research (2025), arXiv:2408.01898",
+        "relationship": "background",
+        "title": "Efficient and Accurate Simulation of the Stochastic-Alpha-Beta-Rho Model",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Pakorn Aschakulporn"
+          },
+          {
+            "name": "Jin E. Zhang"
+          }
+        ],
+        "identifier": "doi:10.1007/s11147-025-09224-5",
+        "location": "Review of Derivatives Research 29 (2026), no. 1, article 2",
+        "relationship": "background",
+        "title": "Option-Pricing Formulas with Skewness and Kurtosis",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Hans Buehler"
+          },
+          {
+            "name": "Blanka Horvath"
+          },
+          {
+            "name": "Anastasis Kratsios"
+          },
+          {
+            "name": "Yannick Limmer"
+          },
+          {
+            "name": "Raeid Saqur"
+          }
+        ],
+        "identifier": "doi:10.48550/arXiv.2601.11209",
+        "location": "arXiv:2601.11209 (2026)",
+        "relationship": "background",
+        "title": "SANOS Smooth strictly Arbitrage-free Non-parametric Option Surfaces",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Raphael Coelho"
+          }
+        ],
+        "identifier": "doi:10.5281/zenodo.24639235",
+        "location": "arXiv:2606.01356 (2026); Zenodo software record",
+        "relationship": "background",
+        "title": "A Formally Verified Library of Mathematical Finance in Lean 4",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Lars Ericson"
+          }
+        ],
+        "identifier": "doi:10.5281/zenodo.24615960",
+        "location": "Zenodo (2026)",
+        "relationship": "background",
+        "title": "Formal Verification and Counterexamples for Signature Volatility Models in Lean 4",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Espen Gaarder Haug"
+          }
+        ],
+        "identifier": "doi:10.2139/ssrn.6677278",
+        "location": "SSRN Working Paper No. 6677278 (2026)",
+        "relationship": "background",
+        "title": "A Saddlepoint-Corrected Corrado-Su Model for European Option Pricing with Skewness and Kurtosis",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Dongdong Hu"
+          },
+          {
+            "name": "Hasanjan Sayit"
+          },
+          {
+            "name": "Steve Tchoneteck"
+          },
+          {
+            "name": "Frederi Viens"
+          }
+        ],
+        "identifier": "arXiv:2608.21498",
+        "location": "arXiv:2608.21498 (2026)",
+        "relationship": "background",
+        "title": "Beyond Lognormal Sums: A Four-Moment Probability Framework for Basket and Spread Option Pricing",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Jörg Kienitz"
+          }
+        ],
+        "identifier": "doi:10.1007/s00591-026-00417-z",
+        "location": "Mathematische Semesterberichte 73 (2026), no. 2, 125-147",
+        "relationship": "background",
+        "title": "Some New Applications of Gaussian Mixture Models for Applications in Quantitative Finance",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Tamás Nagy"
+          }
+        ],
+        "identifier": "doi:10.5281/zenodo.18910551",
+        "location": "Zenodo (2026)",
+        "relationship": "background",
+        "title": "From Itô to Black-Scholes: A Machine-Verified Derivation in Lean 4",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Lennon J. Shikhman"
+          },
+          {
+            "name": "Michael Galarnyk"
+          },
+          {
+            "name": "Aadi Dash"
+          },
+          {
+            "name": "Nicholas A. Welsh"
+          }
+        ],
+        "identifier": "arXiv:2607.27188",
+        "location": "arXiv:2607.27188 (2026)",
+        "relationship": "background",
+        "title": "Inverse Learning of Latent Risk-Neutral Densities from Irregular Option Quotes",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Karamfil Todorov"
+          },
+          {
+            "name": "Steven L. Heston"
+          }
+        ],
+        "identifier": "doi:10.2139/ssrn.7028238",
+        "location": "SSRN Working Paper No. 7028238 (2026)",
+        "relationship": "background",
+        "title": "Pricing and Hedging Options with Higher Moments",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Alexander S. Ushakov"
+          },
+          {
+            "name": "Yuri N. Berdinsky"
+          }
+        ],
+        "identifier": "doi:10.5281/zenodo.21600941",
+        "location": "Zenodo (2026); arXiv:2608.19223",
+        "relationship": "background",
+        "title": "Henstock-Kurzweil Path Integral in Financial Mathematics: A Machine-Verified Pricing of European and Barrier Options",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Thijs van den Berg"
+          }
+        ],
+        "identifier": "doi:10.48550/arXiv.2606.12717",
+        "location": "arXiv:2606.12717 (2026)",
+        "relationship": "background",
+        "title": "Mixture-Preserving, Arbitrage-Free Interpolation for Volatility-Surface Models",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "doi:10.5281/zenodo.24639235",
+        "note": "Separate Lean 4 finance development (Coelho 2026, arXiv:2606.01356); no declaration imported; this package's bsMeasure and bsCall were developed independently.",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "doi:10.5281/zenodo.24615960",
+        "note": "Separate Lean 4 finance development (Ericson 2026, signature volatility models); no declaration imported; this package's bsMeasure and bsCall were developed independently.",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "doi:10.5281/zenodo.18910551",
+        "note": "Separate Lean 4 finance development (Nagy 2026, Itô calculus and Black-Scholes); no declaration imported; this package's bsMeasure and bsCall were developed independently.",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "doi:10.5281/zenodo.21600941",
+        "note": "Separate Lean 4 finance development (Ushakov & Berdinsky 2026, arXiv:2608.19223, Henstock-Kurzweil option pricing); no declaration imported; this package's bsMeasure and bsCall were developed independently.",
+        "relationship": "independent"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Tyler B. Hughes"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-12T12:48:21Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "948d98a183daabdf3936c9524d3900ebe896d790",
+    "report": {
+      "sha256": "3accbe1bf24ef2f63c12f8407fa1375e547368692166d02c96764839746bdb69"
+    },
+    "reviewed_at": "2026-12-11T14:39:56Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "9712255c0ecbf9a7c3a326ea06e29c03c80cc7f8",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "repository": "mathdiscoveries/four-moment-martingale-option-pricing",
+    "repository_url": "https://github.com/mathdiscoveries/four-moment-martingale-option-pricing",
+    "tree_url": "https://github.com/mathdiscoveries/four-moment-martingale-option-pricing/tree/9712255c0ecbf9a7c3a326ea06e29c03c80cc7f8"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "ty6l43vyi68a"
+  },
+  "title": "Four-Moment Martingale Option Pricing: Uniform Black-Scholes Dominance and Globally Regularized Two-Gaussian Mixtures",
+  "trust": {
+    "challenge_bytes": 27610,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Probability.Distributions.Gaussian.Real"
+    ],
+    "challenge_lines": 609,
+    "level": "high",
+    "reasons": [
+      "Challenge exceeds the preferred audit surface"
+    ]
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "21c4a7213bbc51f842a0720c9a4b91cc615504900bc84cf9cda3b685e6dc7a40",
+    "evidence_path": "evidence/PALOMAR-2026-12-12-000046-v1/4b88cd96cdad53eb09c64914637febfbcb93cd338a37774544d26b8ae7e6def8/",
+    "evidence_tree_sha256": "4b88cd96cdad53eb09c64914637febfbcb93cd338a37774544d26b8ae7e6def8",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "5f94dd7036e49ba82fa6b9163c20f4684434d8ba29759b4a6fbd1aa9d63684c3",
+    "protected_config_sha256": "0b75e30ab1f58d0442fd66790d8e1e0bd61d4da453cf04021214f4cc64b293e2",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 48759756135,
+    "solution_sha256": "8e1ea19fe958af1cbb408d9a4f7440033d5debdd8f2a5dfcbf6d028d2102c29e",
+    "tool_digests": {
+      "bwrap": "2faaaa7470ec55785ce49de17ed5e7060194eeed9510fa4b65369c64e089f9f7",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-11T10:45:51Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/48759756135"
+  },
+  "version": 1
+}

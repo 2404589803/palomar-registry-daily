@@ -1,0 +1,381 @@
+{
+  "abstract": "A Lean 4.35.0 formalization of two unconditional core mathematical engines from \"Multiple reachability is decidable for diagonalizable linear maps of the plane and for rotations in every dimension\" (Dave Goel, v1.05, 32 pp.). All 23 library modules (lean/MultipleReachability/) and lean/RegistrySolution.lean compile with zero sorry, zero custom Lean axioms, and zero native_decide on Lean's three standard axioms (propext, Classical.choice, Quot.sound). The standalone Mathlib-only Palomar challenge (lean/RegistryChallenge.lean, 202 lines, pure term-mode, two deliberate statement-side sorry placeholders) compares two unconditional research engines: (1) lemma_6_1_slope_structure (Lemma 6.1, Parts (1)-(4), unconditional): for a transcendental real number theta over Q and integer matrices A, B in Z^{s x k} whose pencil V = A + theta B has full row rank s over R, the dual-lattice span U = span_R {y in R^s : y^T V in Z^k} and its orthogonal complement W_R = U^perp are rational subspaces of R^s with dim_Q W_Q + dim_Q U_Q = s; F_U = A^T U_Q + B^T U_Q has dim_Q F_U = dim_Q U_Q and z |-> z^T V maps U_Q tensor Q(theta) bijectively onto F_U tensor Q(theta) (realized as Q(theta)-spans inside R^s and R^k); the rational annihilator K_U of F_U contains ker V and satisfies closure(V(K_U cap Z^k)) = W_R (proved via Pontryagin/Kronecker duality in R^n); and every w = a + theta b = y^T V with a, b in Z^k splits via some r in W_Q with y - r in U and w - r^T V in F_U + theta F_U (existence is proved; effective computability in (1) and (4) is not formalized); and (2) prop_7_2_real_spectrum_inf (Proposition 7.2, characterization step over R, unconditional): for any real d x d matrix M diagonalizable over R and any quantifier-free semialgebraic formula T over R, there exists a quantifier-free semialgebraic formula Phi over R such that for every x in R^d, Phi(x) holds if and only if {n in N : M^n x satisfies T} is infinite (computability of Phi over R_alg and the Tarski-Seidenberg decision procedure are not formalized). The companion proof library (lean/MultipleReachability/) additionally proves unconditionally Lemma 5.1 (dense integer-point images of polyhedra in compact abelian groups), Kronecker's duality criterion in R^n, the exponent clustering step of Propositions 5.2 and 6.2, Section 2.3 Weil height properties, Liouville's inequality, Lemma 2.2(a) finiteness (explicit enumeration and count not formalized) and Lemma 2.2(b) place-support bound, Proposition 7.3 Subcase 2(i) unit-circle steps, Remark 7.4 angle-proximity bounds, Question 8.1's rational rotation witness, and Examples 3.5, 5.3, and 6.3; and proves conditionally (Theorem 3.1, existence of a monotone uniform S-unit height bound; explicit computability not formalized) from a named Prop restatement (AlpogeSubspace) of Alpoge's UNREFEREED Theorem 2.1 (never in the Comparator). The paper's main decidability theorems (Theorems 1.1-1.3), Theorems 3.2 and 3.4, Lemmas 4.1-4.2, Propositions 5.2, 6.2, 7.1, 7.3 (decidability), and all effective computability and explicit enumeration claims rest on paper deductions and external results and are NOT formalized in Lean.",
+  "authors": [
+    {
+      "name": "Dave Goel"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-12-000026-v1/fcba0af9f5128f9041cb52cc5a797f7bf0df05dbebe61a32728225e8461356a6/",
+    "artifact_tree_sha256": "fcba0af9f5128f9041cb52cc5a797f7bf0df05dbebe61a32728225e8461356a6",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-11T05:28:40Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.NT",
+      "math.DS",
+      "cs.LO"
+    ],
+    "msc2020": [
+      "68Q60",
+      "11B37",
+      "11D61",
+      "14P10"
+    ]
+  },
+  "first_registered_on": "2026-12-12",
+  "formalization": {
+    "challenge_path": "lean/RegistryChallenge.lean",
+    "comparator_config_path": "lean/comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "lean/formalization.yaml",
+    "lakefile_path": "lean/lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "lean/RegistrySolution.lean",
+    "theorem_names": [
+      "MultipleReachabilityRegistry.lemma_6_1_slope_structure",
+      "MultipleReachabilityRegistry.prop_7_2_real_spectrum_inf"
+    ]
+  },
+  "id": "PALOMAR-2026-12-12-000026",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-12T07:12:41Z",
+    "receipt_sha256": "360c19a65105eaac8430b0a2fe99e0e5d1bf39a8c1f089d9aedef1a4df8c6af1",
+    "repositories": [
+      {
+        "commit": "366e4430e5ef1c2969fb6fbe34bae34fa084d8df",
+        "fork_repository": "PalomarArchive/david44hello--paper_multiple-reachability-diagonalizable-linear-maps--2330c0bb7b47",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000026-v1/366e4430e5ef1c2969fb6fbe34bae34fa084d8df",
+        "source_repository": "david44hello/paper_multiple-reachability-diagonalizable-linear-maps"
+      },
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000026-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000026-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000026-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000026-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000026-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000026-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000026-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000026-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000026-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "name": "Dave Goel"
+          }
+        ],
+        "identifier": "10.5281/zenodo.25021378",
+        "location": "https://doi.org/10.5281/zenodo.25021378",
+        "relationship": "formalizes",
+        "title": "Multiple reachability is decidable for diagonalizable linear maps of the plane and for rotations in every dimension",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Toghrul Karimov"
+          },
+          {
+            "name": "Edon Kelmendi"
+          },
+          {
+            "name": "Joël Ouaknine"
+          },
+          {
+            "name": "James Worrell"
+          }
+        ],
+        "identifier": "10.1109/LICS65433.2025.00055",
+        "location": "https://doi.org/10.1109/LICS65433.2025.00055",
+        "relationship": "background",
+        "title": "Multiple Reachability in Linear Dynamical Systems",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "R. Kannan"
+          },
+          {
+            "name": "R. J. Lipton"
+          }
+        ],
+        "identifier": "10.1145/6490.6496",
+        "location": "https://doi.org/10.1145/6490.6496",
+        "relationship": "background",
+        "title": "Polynomial-time algorithm for the orbit problem",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Shaull Almagor"
+          },
+          {
+            "name": "Joël Ouaknine"
+          },
+          {
+            "name": "James Worrell"
+          }
+        ],
+        "identifier": "10.4230/LIPIcs.STACS.2019.6",
+        "location": "https://doi.org/10.4230/LIPIcs.STACS.2019.6",
+        "relationship": "background",
+        "title": "The Semialgebraic Orbit Problem",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Jacek Bochnak"
+          },
+          {
+            "name": "Michel Coste"
+          },
+          {
+            "name": "Marie-Françoise Roy"
+          }
+        ],
+        "identifier": "10.1007/978-3-662-03718-8",
+        "location": "https://doi.org/10.1007/978-3-662-03718-8",
+        "relationship": "background",
+        "title": "Real Algebraic Geometry",
+        "type": "book"
+      },
+      {
+        "authors": [
+          {
+            "name": "Enrico Bombieri"
+          },
+          {
+            "name": "Walter Gubler"
+          }
+        ],
+        "identifier": "10.1017/CBO9780511542879",
+        "location": "https://doi.org/10.1017/CBO9780511542879",
+        "relationship": "background",
+        "title": "Heights in Diophantine Geometry",
+        "type": "book"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Dave Goel"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-12T07:12:17Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "948d98a183daabdf3936c9524d3900ebe896d790",
+    "report": {
+      "sha256": "bcbcc0fc75aeb74e4a6adca6205cef38be13dee560654874e5cc048b8aa3920c"
+    },
+    "reviewed_at": "2026-12-11T07:45:00Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "366e4430e5ef1c2969fb6fbe34bae34fa084d8df",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "project_path": "lean",
+    "repository": "david44hello/paper_multiple-reachability-diagonalizable-linear-maps",
+    "repository_url": "https://github.com/david44hello/paper_multiple-reachability-diagonalizable-linear-maps",
+    "tree_url": "https://github.com/david44hello/paper_multiple-reachability-diagonalizable-linear-maps/tree/366e4430e5ef1c2969fb6fbe34bae34fa084d8df/lean"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "zz2n8wtfk32c"
+  },
+  "title": "Transcendental-Slope Rationality and Fiber Density (Lemma 6.1) and Real-Spectrum Infinite Reachability Characterization (Proposition 7.2) for Diagonalizable Linear Maps",
+  "trust": {
+    "challenge_bytes": 10861,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Algebra.Algebra.Pi",
+      "Mathlib.Algebra.Algebra.Rat",
+      "Mathlib.Algebra.MvPolynomial.Eval",
+      "Mathlib.Basic.Real.Basic",
+      "Mathlib.Data.Matrix.Mul",
+      "Mathlib.Data.Set.Finite.Basic",
+      "Mathlib.FieldTheory.IntermediateField.Adjoin.Basic",
+      "Mathlib.LinearAlgebra.BilinearForm.Orthogonal",
+      "Mathlib.LinearAlgebra.Matrix.IsDiag",
+      "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+      "Mathlib.LinearAlgebra.Matrix.ToLin",
+      "Mathlib.RingTheory.Algebraic.Defs",
+      "Mathlib.Topology.Algebra.Module.FiniteDimension"
+    ],
+    "challenge_lines": 202,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "29fd3bd8ed42e2f94cde60cb63d4c2d61ae13cb2b104e476337f50a5a5a46512",
+    "evidence_path": "evidence/PALOMAR-2026-12-12-000026-v1/a88d86e65c59f6ebad0eb03c2477fb0d2d21c9bd3bb0d3de8c4d5ffba41abcb8/",
+    "evidence_tree_sha256": "a88d86e65c59f6ebad0eb03c2477fb0d2d21c9bd3bb0d3de8c4d5ffba41abcb8",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "6d78b1be03376c4ec5be092927d89836eed0902f8fd91de2845b95d7cf1bfc9d",
+    "protected_config_sha256": "0803659aee52535a06d3bf7628aeb5dc532a30302ad7184ecab9c4691ff6f559",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 48705296770,
+    "solution_sha256": "245a18ae7ac8ffd0d4f8fe28a1963d6ccaf0be49623f698c27b787484cf35e2f",
+    "tool_digests": {
+      "bwrap": "db50f0c43cb891068f5a5f5ddec10cea19cb5535c62b66879d157f475689850c",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-11T03:25:37Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/48705296770"
+  },
+  "version": 1
+}

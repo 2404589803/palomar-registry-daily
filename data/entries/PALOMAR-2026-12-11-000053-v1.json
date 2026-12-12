@@ -1,0 +1,207 @@
+{
+  "abstract": "Scope: Exactly six compared theorems (comparator.json theorem_names), no\nmore and no less. Definitions are exactly those in\nCorrelatedJudges/Challenge.lean: binom2(k) = Int.ofNat (k * (k - 1) / 2);\nfinSum over Fin; totalMass(w) = sum_k w(k);\nmomentS1(w) = sum_k k * w(k); momentS2(w) = sum_k binom2(k) * w(k);\nIsFeasibleDist(D,S1,S2,w) means every w(k) >= 0 and totalMass w = D and\nmomentS1 w = S1 and momentS2 w = S2; tailMass(r,w) = sum_{k >= r} w(k);\nIsValidPolicy(Q,a) on Fin(m+1) means 0 < Q and 0 <= a(j) <= Q for all j,\nand IsDetPolicy(Q,a) means 0 < Q and a(j) = 0 or a(j) = Q for all j;\nscaledRisk(Q,a,l,L,w) is the finSum over j : Fin(m+1) of\nL * a(j) * w(m+1+j) + l * (Q - a(j)) * (w(m+1+j) + w(m-j)), in the let form\nof Challenge.lean; Feasible3(D,S1,S2) means 0 < D, 0 <= S2, S2 <= S1,\nS1 - S2 <= D and 2*S1 - S2 <= 3*D; val3Esc, val3Unam, val3Maj, val3Rand,\nV3Det and V3Minimax are the Int definitions in Challenge.lean.\nProbability normalization and distribution domain: for total mass\nD > 0 write P_k = w(k) / D, so sum_k P_k = 1, with normalized first\nmoment S1 / D and normalized second binomial moment S2 / D. Then\nscaledRisk Q a l L w / (Q * L) is the total unnormalized weighted loss\nin units of L (sum_j [(a_j/Q) * w(m+1+j) + (l/L) * (1 - a_j/Q) *\n(w(m+1+j) + w(m-j))], which equals D times expected risk), whereas\nscaledRisk Q a l L w / (Q * L * D) is the normalized expected risk in\nprobabilities P_k = w(k) / D (sum_j [(a_j/Q) * P_{m+1+j} + (l/L) *\n(1 - a_j/Q) * (P_{m+1+j} + P_{m-j})], with lambda = l / L). For n = 3\nthe normalized saddle value is V3Minimax / (3 * L * D) and the\nnormalized deterministic minimax value is V3Det / (3 * L * D). The\nexact saddle value V3Minimax / (3 * L * D), the deterministic minimax\nvalue V3Det / (3 * L * D), the strict randomization criterion\nV3Minimax < V3Det, and the sharp 9/7 price of determinism\n(7 * V3Det <= 9 * V3Minimax) describe the rational probability-\ndistribution game over all P in Delta_Q({0, 1, 2, 3}) matching the\nnormalized moments (S1/D, S2/D) (equivalently, nonnegative integer\nweight vectors w with IsFeasibleDist (K*D) (K*S1) (K*S2) w for\narbitrary positive integer denominator scalings K > 0, normalized as\nP_k = w(k) / (K * D)). How the rescaled witnesses certify Theorems\n2-4: Theorem 2's upper bound quantifies over all K > 0, so dividing\nby 3 * Q * L * K * D shows the chosen policy (Q, a) caps normalized\nrisk at <= V3Minimax / (3 * L * D) for every rational probability\ndistribution matching (S1/D, S2/D); Theorem 2's lower-bound witness\nw* has total mass 3 * L * D (K = 3 * L), so normalizing by 3 * L * D\ngives a valid rational probability distribution\nP*_k = w*(k) / (3 * L * D) with normalized moments (S1/D, S2/D)\nforcing normalized risk >= V3Minimax / (3 * L * D) against every\nvalid policy (Q, a); Theorem 3's deterministic upper bound\nquantifies over all K > 0, so dividing by 3 * Q * L * K * D shows\nthe chosen deterministic policy caps normalized risk at\n<= V3Det / (3 * L * D) for every rational probability distribution\nmatching (S1/D, S2/D); Theorem 3's deterministic lower-bound\nwitnesses have total mass 3 * D (K = 3), so normalizing by 3 * D\ngives a valid rational probability distribution\nP_det(k) = w_det(k) / (3 * D) with normalized moments (S1/D, S2/D)\nforcing normalized risk >= V3Det / (3 * L * D) against each\ndeterministic policy. NO\nsaddle-point, strict-separation, or 9/7 claim is made for a\nfixed-mass integer-weight game restricted to integer weights of\nfixed sum D (where fractional probabilities requiring denominator\n3 * D or 3 * L * D are excluded, e.g. (D, S1, S2, l, L) =\n(2, 2, 1, 1, 3)).\n(1) boros_prekopa_two_moment_upper_tail_sharp: for all n r : Nat and\nD S1 S2 : Int and w : Fin (n+1) -> Int with 1 <= r, r <= n and\nIsFeasibleDist D S1 S2 w: (i) 2 <= r implies binom2(r) * tailMass r w <= S2;\n(ii) (r : Int) * tailMass r w <= S1; (iii) for every u : Nat with u+1 < r,\n(((r-u)*(r-u-1) : Nat) : Int) * tailMass r w <=\n2*S2 - 2*(u:Int)*S1 + (u:Int)*((u:Int)+1)*D; (iv)\n(((r*n) : Nat) : Int) * tailMass r w <= ((n:Int)+(r:Int)-1)*S1 - 2*S2;\n(v) conditional equality (low-moment branch): for u+1 < r, every\nfeasible w already supported on {u, u+1, r} (i.e. w(k) = 0 whenever\nk.val is none of u, u+1, r) attains equality in (iii); (vi) conditional\nequality (high-moment branch): every feasible w already supported on\n{0, r, n} (i.e. w(k) = 0 whenever k.val is none of 0, r, n) attains\nequality in (iv). Theorem 1 proves the upper-tail inequalities for all\nfeasible w and proves conditional equality only for such already-\nsupported feasible w; it does NOT formalize existence of an attaining\ninteger or rational distribution for every feasible moment triple.\n(2) three_judge_minimax_saddle_point: for all D S1 S2 l L : Int with\nFeasible3 D S1 S2, 0 < L, 0 <= l and l <= L: there exists a valid policy\n(Q,a) with a : Fin 2 -> Int such that for every integer K > 0 and every\nw : Fin 4 -> Int with IsFeasibleDist (K*D) (K*S1) (K*S2) w,\n3 * scaledRisk Q a l L w <= Q * (K * V3Minimax D S1 S2 l L); and there\nexists a feasible w : Fin 4 -> Int for the scaled moments\n(3*L*D, 3*L*S1, 3*L*S2) such that for every valid policy (Q,a),\nQ * (3*L*V3Minimax ...) <= 3 * scaledRisk Q a l L w.\n(3) three_judge_randomization_separation_iff: for the same hypotheses,\nthere exists a deterministic policy (Q,a) with a : Fin 2 -> Int such\nthat for every K > 0 and every w : Fin 4 -> Int with\nIsFeasibleDist (K*D) (K*S1) (K*S2) w, 3 * scaledRisk Q a l L w <=\nQ * (K * V3Det D S1 S2 l L); every deterministic policy (Q,a) has a\nfeasible w : Fin 4 -> Int for the scaled moments (3*D, 3*S1, 3*S2)\nwith Q * (3 * V3Det ...) <= 3 * scaledRisk Q a l L w; and\nV3Minimax < V3Det holds if and only if\nL * max 0 (2*S2-S1) < L*S2 - l*(S1-S2) and\nL*S2 - l*(S1-S2) < min (L * min S2 (3*(D-S1+S2))) (3*l*(D-S1+S2)).\n(4) three_judge_price_of_determinism_exact: for the same hypotheses,\n7 * V3Det <= 9 * V3Minimax; and the bound is attained at\nD = 18, S1 = 21, S2 = 9, l = 1, L = 2, where V3Minimax = 42 and\nV3Det = 54 (7*54 = 9*42).\n(5) odd_panel_quadratic_randomized_oversight_bound: for all m : Nat with\n1 <= m, all l L : Int with 0 < L, 0 <= l, l <= L, and all\nw : Fin (2*m+2) -> Int with every w(k) >= 0, writing n = 2*m+1,\nQ = (((2*m+1)*(2*m) : Nat) : Int) and\na(j) = (((m+1+j.val)*(m+j.val) : Nat) : Int): IsValidPolicy Q a holds and\n((m+1 : Nat) : Int) * scaledRisk Q a l L w <=\n((m+1 : Nat) : Int) * L * (2 * momentS2 w) +\nl * (((3*m+1) : Nat) : Int) * (((2*m : Nat) : Int) * momentS1 w - 2 * momentS2 w).\n(6) odd_panel_universal_randomization_separation: for every m : Nat with\n1 <= m, writing D = (((2*m+1)*(2*m+1) : Nat) : Int),\nS1 = (((m+1)*(2*m+1)*(2*m) : Nat) : Int),\nS2 = (((m*m)*(m+1)*(2*m+1) : Nat) : Int), l = ((2*m : Nat) : Int)\n(which is n-1 for n = 2*m+1) and L = ((2*m+1 : Nat) : Int): every\ndeterministic policy (Q,a) has a feasible w : Fin (2*m+2) -> Int for\n(D,S1,S2) with Q * (l * D) <= scaledRisk Q a l L w; the quadratic policy\nof (5) is valid; for every feasible w,\n2 * D * scaledRisk Qquad aquad l L w <=\n(8*(m:Int)*(m:Int) + 5*(m:Int) + 1) * Qquad * (l * D); and\n8*(m:Int)*(m:Int) + 5*(m:Int) + 1 < 2 * D.\nOnly these exact Int statements are formalized and claimed. The exact\nverbatim types are listed under theorems: below and in Challenge.lean.",
+  "authors": [
+    {
+      "name": "Yassir Essai <yassirarchivist@proton.me>"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-11-000053-v1/52ce648b6e66681cd3eeedd83111df6ee7d995d5bdfd6f7fde61bf5b9c5dceac/",
+    "artifact_tree_sha256": "52ce648b6e66681cd3eeedd83111df6ee7d995d5bdfd6f7fde61bf5b9c5dceac",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-10T20:36:26Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "cs.AI",
+      "cs.GT",
+      "math.OC",
+      "math.PR"
+    ],
+    "msc2020": [
+      "90C05",
+      "68T37"
+    ]
+  },
+  "first_registered_on": "2026-12-11",
+  "formalization": {
+    "challenge_path": "CorrelatedJudges/Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [],
+    "solution_path": "CorrelatedJudges/Solution.lean",
+    "theorem_names": [
+      "CorrelatedJudges.boros_prekopa_two_moment_upper_tail_sharp",
+      "CorrelatedJudges.three_judge_minimax_saddle_point",
+      "CorrelatedJudges.three_judge_randomization_separation_iff",
+      "CorrelatedJudges.three_judge_price_of_determinism_exact",
+      "CorrelatedJudges.odd_panel_quadratic_randomized_oversight_bound",
+      "CorrelatedJudges.odd_panel_universal_randomization_separation"
+    ]
+  },
+  "id": "PALOMAR-2026-12-11-000053",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-11T18:15:56Z",
+    "receipt_sha256": "92d6a9c2f361cb6b3ea5375c0ef78fcddbc3e62d34596938e0cd8970ffd580f8",
+    "repositories": [
+      {
+        "commit": "9f7aa578d1e3442d7232ccc302aa5b5ff255ad79",
+        "fork_repository": "PalomarArchive/axiom-archivist--correlated-judges-minimax-lean4--4c4b42f938bb",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-11-000053-v1/9f7aa578d1e3442d7232ccc302aa5b5ff255ad79",
+        "source_repository": "axiom-archivist/correlated-judges-minimax-lean4"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "name": "Endre Boros"
+          },
+          {
+            "name": "Andras Prekopa"
+          }
+        ],
+        "identifier": "doi:10.1287/moor.14.2.317",
+        "relationship": "formalizes",
+        "title": "Closed Form Two-Sided Bounds for Probabilities That at Least r and Exactly r out of n Events Occur",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Guneet Kohli"
+          }
+        ],
+        "identifier": "arXiv:2605.29800",
+        "relationship": "background",
+        "title": "Nine Judges, Two Effective Votes: Correlated Errors Undermine LLM Evaluation Panels",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Matt Gorbett"
+          },
+          {
+            "name": "Sina Shaham"
+          },
+          {
+            "name": "Suman Jana"
+          }
+        ],
+        "identifier": "arXiv:2611.38906",
+        "relationship": "background",
+        "title": "Decomposing and Detecting Shared Error Across Models",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Yassir Essai <yassirarchivist@proton.me>"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-11T18:15:38Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "948d98a183daabdf3936c9524d3900ebe896d790",
+    "report": {
+      "sha256": "a14bc76eb77bd12b56382de0facab3cdfdf709cd28dd9b789a0a93428c14ebb5"
+    },
+    "reviewed_at": "2026-12-10T23:42:40Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "9f7aa578d1e3442d7232ccc302aa5b5ff255ad79",
+    "license": {
+      "declared_identifier": "MIT",
+      "detected_identifier": "MIT",
+      "path": "LICENSE",
+      "sha256": "17a93867e3c7b3bf54daa9f9edea291175facf10124d94d1697f1ce262119260"
+    },
+    "repository": "axiom-archivist/correlated-judges-minimax-lean4",
+    "repository_url": "https://github.com/axiom-archivist/correlated-judges-minimax-lean4",
+    "tree_url": "https://github.com/axiom-archivist/correlated-judges-minimax-lean4/tree/9f7aa578d1e3442d7232ccc302aa5b5ff255ad79"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "3sgs3qguhbtl"
+  },
+  "title": "Minimax Selective-Oversight Games for Correlated Binary Judge Panels: Exact Saddle-Point Duality, Sharp 9/7 Price of Determinism, and General Odd-Panel Randomization Separation",
+  "trust": {
+    "challenge_bytes": 7394,
+    "challenge_dependencies": [],
+    "challenge_imports": [],
+    "challenge_lines": 153,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "ae981d6e93d04e6d0619816e69f98d9e2f7a3801d581385ac27ba8587f15ac0b",
+    "evidence_path": "evidence/PALOMAR-2026-12-11-000053-v1/6db857c3d884db7242e39479798bd5293b9f5252e8d99179aba1645f6bf00ad6/",
+    "evidence_tree_sha256": "6db857c3d884db7242e39479798bd5293b9f5252e8d99179aba1645f6bf00ad6",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "8f59ef96c783354ada9c9849445af52677782a249d974217a63cad684763260a",
+    "protected_config_sha256": "e02df90060f150c9689dedd1b2e6fbb95d6ad8c7145331788e3de0a170c43c38",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 48617728819,
+    "solution_sha256": "c13cae590a37f2ab0e48722fbf070a0522fa9158b5f2c41c1bcd4c2c92d37420",
+    "tool_digests": {
+      "bwrap": "8f0ef2543471ee3a4d986d3b8b2f45d57370c4e2f296502440c22e9bfa1cdc7e",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-10T18:36:28Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/48617728819"
+  },
+  "version": 1
+}

@@ -1,0 +1,582 @@
+{
+  "abstract": "For the Brocard (1876) and Ramanujan (1913) equation n! + 1 = m^2, rising-factorial curves F_k(x) = prod_{j=1}^k (x+j) + 1 = y^2, and shifted factorials n! + A = m^2, this pure-kernel Lean 4 + Mathlib formalization proves 63 compared theorems across all eight analytical results with zero external compute certificates: polynomial square uniqueness F_k in Q[x]^2 iff k = 4; the all-even-k (k = 2r) mod-8 2-adic Laurent denominator trichotomy D(2r) = 1 (4 | r), 2^(v_2((r/2)!)) (r = 2 mod 4), and 2^(2r-s_2(r)) (odd r); Horner-Taylor Runge exclusion and complete Z^2 classifications for all ten even curves k in {2,4,6,8,10,12,14,16,20,24}; an unconditional Euclid-Jacobi cutoff p_min(A) < 8|A|; 2-adic absorption, primorial(n) < 3^n for n >= 1, and an effective cutoff conditional on WeakABC; Reyssat's radical inequality, the minimal crossover 3^(10n) < n! iff n >= 160,505, pure-kernel exclusion on 8 <= n <= 161,000, and the unconditional Reyssat-quality ABC barrier for all n > 7; local solubility for n >= 4 over R and at primes p <= n; and sieve cost-model bounds. https://mathdiscoveries.org/results/brocard-ramanujan-factorial",
+  "authors": [
+    {
+      "name": "Tyler B. Hughes"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-11-000044-v1/bec5fae0646c9aa7d8d70b7c2bb4fe1b13e9b2341e7ceb54cbcd8ad8ba4ceaa8/",
+    "artifact_tree_sha256": "bec5fae0646c9aa7d8d70b7c2bb4fe1b13e9b2341e7ceb54cbcd8ad8ba4ceaa8",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-10T20:31:57Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.NT"
+    ],
+    "msc2020": [
+      "11D41",
+      "11D61",
+      "11A41",
+      "11Y50"
+    ]
+  },
+  "first_registered_on": "2026-12-11",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "BrocardFactorial.brown_four",
+      "BrocardFactorial.brown_five",
+      "BrocardFactorial.brown_seven",
+      "BrocardFactorial.brown_six_at_one",
+      "BrocardFactorial.brown_six_at_neg_eight",
+      "BrocardFactorial.euler_k4_identity",
+      "BrocardFactorial.theorem_1_1_isSquare_brocardPolyQ_iff",
+      "BrocardFactorial.theorem_1_1_isSquare_brocardPoly_iff",
+      "BrocardFactorial.laurentTrunc_monic",
+      "BrocardFactorial.laurentTrunc_natDegree",
+      "BrocardFactorial.laurentTrunc_sq_sub_natDegree_le",
+      "BrocardFactorial.laurentTrunc_unique",
+      "BrocardFactorial.laurentDenom_pos",
+      "BrocardFactorial.polyClearedBy_laurentTrunc_iff",
+      "BrocardFactorial.laurentDenom_le_of_polyClearedBy",
+      "BrocardFactorial.laurentDenom_mod_four_eq_zero",
+      "BrocardFactorial.exists_int_poly_laurentTrunc_four_mul",
+      "BrocardFactorial.laurentDenom_mod_four_eq_two",
+      "BrocardFactorial.laurentDenom_odd",
+      "BrocardFactorial.theorem_1_2_laurent_denom_trichotomy",
+      "BrocardFactorial.laurentIntPoly_map",
+      "BrocardFactorial.theorem_1_3_delta_natDegree_le",
+      "BrocardFactorial.theorem_1_3_delta_ne_zero",
+      "BrocardFactorial.abs_sq_sub_sq_ge",
+      "BrocardFactorial.theorem_1_3_horner_taylor_runge_exclusion",
+      "BrocardFactorial.theorem_1_3_horner_taylor_runge_exclusion_both",
+      "BrocardFactorial.theorem_1_3_solutions_k2",
+      "BrocardFactorial.theorem_1_3_solutions_k4",
+      "BrocardFactorial.theorem_1_3_solutions_k6",
+      "BrocardFactorial.theorem_1_3_solutions_k8",
+      "BrocardFactorial.theorem_1_3_solutions_k12",
+      "BrocardFactorial.theorem_1_3_solutions_k10",
+      "BrocardFactorial.theorem_1_3_solutions_k14",
+      "BrocardFactorial.theorem_1_3_solutions_k16",
+      "BrocardFactorial.theorem_1_3_solutions_k20",
+      "BrocardFactorial.theorem_1_3_solutions_k24",
+      "BrocardFactorial.theorem_2_1_exists_odd_prime_nonresidue",
+      "BrocardFactorial.theorem_2_1_no_factorial_shift_solution",
+      "BrocardFactorial.theorem_2_2_two_adic_absorption",
+      "BrocardFactorial.theorem_2_2_two_adic_absorption_finset",
+      "BrocardFactorial.theorem_2_2_primorial_lt_three_pow",
+      "BrocardFactorial.theorem_2_2_effective_weak_abc_cutoff",
+      "BrocardFactorial.theorem_2_3_reyssat_below_five_thirds",
+      "BrocardFactorial.theorem_2_3_reyssat_radical_eq",
+      "BrocardFactorial.theorem_2_3_reyssat_radical_below_five_thirds",
+      "BrocardFactorial.factorial_gt_59049_pow_base",
+      "BrocardFactorial.factorial_lt_59049_pow_pred",
+      "BrocardFactorial.factorial_gt_three_pow_ten_mul",
+      "BrocardFactorial.factorial_gt_three_pow_ten_mul_iff",
+      "BrocardFactorial.theorem_2_3_reyssat_barrier_of_ge",
+      "BrocardFactorial.theorem_2_3_of_noBrownInInterval",
+      "BrocardFactorial.no_brown_solutions_8_to_161000",
+      "BrocardFactorial.theorem_2_3_reyssat_barrier_unconditional",
+      "BrocardFactorial.theorem_3_1_padic_and_real_solubility",
+      "BrocardFactorial.theorem_3_1_universal_local_solubility",
+      "BrocardFactorial.theorem_3_2_sieve_prime_gt",
+      "BrocardFactorial.theorem_3_2_two_regime_lower_bound",
+      "BrocardFactorial.theorem_3_2_two_regime_tail_upper_bound",
+      "BrocardFactorial.theorem_3_2_block_checkpoint_factorization",
+      "BrocardFactorial.theorem_3_2_checkpoint_step",
+      "BrocardFactorial.theorem_3_2_forward_diff_const",
+      "BrocardFactorial.theorem_3_2_shared_checkpoint_mul_ops",
+      "BrocardFactorial.theorem_3_2_shared_checkpoint_ring_ops"
+    ]
+  },
+  "id": "PALOMAR-2026-12-11-000044",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-11T15:25:21Z",
+    "receipt_sha256": "27920823ec96be0173fbc8c8e55161c0bdecfa9041e6d4ecfd28bab29f7f99c5",
+    "repositories": [
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-11-000044-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-11-000044-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-11-000044-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-11-000044-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-11-000044-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-11-000044-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-11-000044-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-11-000044-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-11-000044-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "299288a9ddb092c354a3b3878a43c05138b4e0a6",
+        "fork_repository": "PalomarArchive/mathdiscoveries--brocard-ramanujan-factorial--db908e2cf771",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-11-000044-v1/299288a9ddb092c354a3b3878a43c05138b4e0a6",
+        "source_repository": "mathdiscoveries/brocard-ramanujan-factorial"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Tyler B. Hughes"
+          }
+        ],
+        "identifier": "https://doi.org/10.5281/zenodo.24999794",
+        "location": "https://doi.org/10.5281/zenodo.24999794",
+        "relationship": "formalizes",
+        "title": "Brocard-Ramanujan Rising Factorials: 2-Adic Trichotomy, Linear Cutoff, ABC Barrier, and Sieve Regimes",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Henri Brocard"
+          }
+        ],
+        "location": "Nouvelle Correspondance Mathematique 2 (1876), p. 287; re-posed as Question 1532, Nouvelles Annales de Mathematiques (3) 4 (1885), p. 391",
+        "relationship": "background",
+        "title": "Question 166 (Brocard's problem n! + 1 = m^2)",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "S. Ramanujan"
+          }
+        ],
+        "identifier": "https://zbmath.org/?q=an:1110.11001",
+        "location": "Journal of the Indian Mathematical Society 5 (1913), p. 59; reprinted in Collected Papers of Srinivasa Ramanujan, AMS Chelsea Publishing, Providence, RI, 2000",
+        "relationship": "background",
+        "title": "Question 469 (reprinted in Collected Papers of Srinivasa Ramanujan)",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "R. K. Guy"
+          }
+        ],
+        "identifier": "https://doi.org/10.1007/978-0-387-26677-0",
+        "location": "3rd ed., Problem Books in Mathematics, Springer, New York, 2004, Problem D25 (recording Brocard 1876/1885 and Ramanujan 1913)",
+        "relationship": "background",
+        "title": "Unsolved Problems in Number Theory",
+        "type": "book"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "D. Hanson"
+          }
+        ],
+        "identifier": "https://doi.org/10.4153/CMB-1972-007-7",
+        "location": "Canadian Mathematical Bulletin 15 (1972), no. 1, 33-37",
+        "relationship": "independently-proves",
+        "title": "On the product of the primes",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "N. Abe"
+          }
+        ],
+        "identifier": "https://doi.org/10.3792/pjaa.76.16",
+        "location": "Proceedings of the Japan Academy, Series A, Mathematical Sciences 76 (2000), no. 2, 16-17",
+        "relationship": "independently-proves",
+        "title": "On the Diophantine equation x(x+1)...(x+n)+1 = y^2",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "H. Wada"
+          }
+        ],
+        "identifier": "https://doi.org/10.3792/pjaa.79.99",
+        "location": "Proceedings of the Japan Academy, Series A, Mathematical Sciences 79 (2003), no. 5, 99-100",
+        "relationship": "independently-proves",
+        "title": "On the Diophantine equation x(x+1)...(x+n)+1 = y^2 (17 <= n = odd <= 27)",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "M. Overholt"
+          }
+        ],
+        "identifier": "https://doi.org/10.1112/blms/25.2.104",
+        "location": "Bulletin of the London Mathematical Society 25 (1993), no. 2, 104",
+        "relationship": "background",
+        "title": "The Diophantine equation n! + 1 = m^2",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "A. Dabrowski"
+          }
+        ],
+        "location": "Nieuw Archief voor Wiskunde (4) 14 (1996), no. 3, 321-324",
+        "relationship": "background",
+        "title": "On the Diophantine equation x! + A = y^2",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "B. C. Berndt"
+          },
+          {
+            "name": "W. F. Galway"
+          }
+        ],
+        "identifier": "https://doi.org/10.1023/A:1009873805276",
+        "location": "The Ramanujan Journal 4 (2000), no. 1, 41-42",
+        "relationship": "background",
+        "title": "On the Brocard-Ramanujan Diophantine equation n! + 1 = m^2",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "P. G. Walsh"
+          }
+        ],
+        "identifier": "https://doi.org/10.4064/aa-62-2-157-172",
+        "location": "Acta Arithmetica 62 (1992), no. 2, 157-172",
+        "relationship": "background",
+        "title": "A quantitative version of Runge's theorem on diophantine equations",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Y. F. Bilu"
+          },
+          {
+            "name": "M. Kulkarni"
+          },
+          {
+            "name": "B. Sury"
+          }
+        ],
+        "identifier": "https://doi.org/10.4064/aa113-4-1",
+        "location": "Acta Arithmetica 113 (2004), no. 4, 303-308",
+        "relationship": "background",
+        "title": "The Diophantine equation x(x+1)...(x+(m-1)) + r = y^n",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "V. Strassen"
+          }
+        ],
+        "identifier": "https://zbmath.org/?q=an:0361.68070",
+        "location": "Jahresbericht der Deutschen Mathematiker-Vereinigung 78 (1976), 1-8",
+        "relationship": "background",
+        "title": "Einige Resultate uber Berechnungskomplexitat",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "A. Bostan"
+          },
+          {
+            "name": "P. Gaudry"
+          },
+          {
+            "name": "E. Schost"
+          }
+        ],
+        "identifier": "https://doi.org/10.1137/S0097539704443793",
+        "location": "SIAM Journal on Computing 36 (2007), no. 6, 1777-1806",
+        "relationship": "background",
+        "title": "Linear recurrences with polynomial coefficients and application to integer factorization and Cartier-Manin operator",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "A. Dabrowski"
+          },
+          {
+            "name": "M. Ulas"
+          }
+        ],
+        "identifier": "https://doi.org/10.1016/j.jnt.2012.09.005",
+        "location": "Journal of Number Theory 133 (2013), no. 4, 1168-1185",
+        "relationship": "background",
+        "title": "Variations on the Brocard-Ramanujan equation",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "P. Pollack"
+          }
+        ],
+        "identifier": "https://doi.org/10.1090/proc/13432",
+        "location": "Proceedings of the American Mathematical Society 145 (2017), no. 7, 2815-2826 (arXiv:1508.05035)",
+        "relationship": "background",
+        "title": "Bounds for the first several prime character nonresidues",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "A. Epstein"
+          },
+          {
+            "name": "J. Glickman"
+          }
+        ],
+        "identifier": "https://github.com/jhg023/brocard",
+        "location": "GitHub repository jhg023/brocard (2020)",
+        "relationship": "background",
+        "title": "Brocard's problem quadratic-residue sieve (n <= 10^15)",
+        "type": "other"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Tyler B. Hughes"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-11T15:24:49Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "948d98a183daabdf3936c9524d3900ebe896d790",
+    "report": {
+      "sha256": "2652e59b235740c98560e64495fc30043dff0cdd0d057238d7cad365dcf757b0"
+    },
+    "reviewed_at": "2026-12-10T22:28:55Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "299288a9ddb092c354a3b3878a43c05138b4e0a6",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "repository": "mathdiscoveries/brocard-ramanujan-factorial",
+    "repository_url": "https://github.com/mathdiscoveries/brocard-ramanujan-factorial",
+    "tree_url": "https://github.com/mathdiscoveries/brocard-ramanujan-factorial/tree/299288a9ddb092c354a3b3878a43c05138b4e0a6"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "7xd3qnfhlws3"
+  },
+  "title": "Brocard-Ramanujan Rising-Factorial Theory: 2-Adic Laurent Trichotomy, Linear Non-Square Cutoff, ABC Barrier, Local Solubility, and Sieve Regimes",
+  "trust": {
+    "challenge_bytes": 22490,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Algebra.Polynomial.FieldDivision",
+      "Mathlib.Data.Nat.Log",
+      "Mathlib.Data.Nat.ModEq",
+      "Mathlib.Data.Nat.Sqrt",
+      "Mathlib.Data.Real.Basic",
+      "Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol",
+      "Mathlib.NumberTheory.LegendreSymbol.QuadraticChar.Basic",
+      "Mathlib.NumberTheory.Padics.Hensel",
+      "Mathlib.NumberTheory.Padics.PadicVal.Basic",
+      "Mathlib.Order.Interval.Finset.Nat",
+      "Mathlib.RingTheory.PowerSeries.Binomial",
+      "Mathlib.RingTheory.PowerSeries.Inverse",
+      "Mathlib.RingTheory.PowerSeries.Substitution"
+    ],
+    "challenge_lines": 515,
+    "level": "high",
+    "reasons": [
+      "Challenge exceeds the preferred audit surface"
+    ]
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "97a027ea723db2df84a30eb559937c77eced4f07db76634c852a63325395a759",
+    "evidence_path": "evidence/PALOMAR-2026-12-11-000044-v1/3fc44a5692632f8cb825ae3e69246e74bc40723d11c9cce54ef2573b4866497d/",
+    "evidence_tree_sha256": "3fc44a5692632f8cb825ae3e69246e74bc40723d11c9cce54ef2573b4866497d",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "5245643a99afc99c5511abb62f559b9e9937d8090e030c9d5d0f59aa56e0ed30",
+    "protected_config_sha256": "04760e7c42b4ccf1d584ae5beefa895200e7fef578df88e060f70197df81ef34",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 48604176610,
+    "solution_sha256": "c3c3c3b29d76e36cd49e5376f1c70b059d39d30c0f006dbe16682d65a80b7c97",
+    "tool_digests": {
+      "bwrap": "3eb280b254e680f4acab127037f39d6fb36a5be716e81ee5c680d6a78eba40d3",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-10T17:33:18Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/48604176610"
+  },
+  "version": 1
+}

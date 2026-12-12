@@ -1,0 +1,472 @@
+{
+  "abstract": "A complete, 100% unconditional Lean 4.35.0 formalization of \"The Blekherman-Lindberg-Shu (2023) conjecture on hook-shaped symmetric hyperbolic polynomials is true\" (Dave Goel, v1.00, 19 pp.), with zero custom Lean axioms, zero external literature hypotheses, zero structural envelopes, zero native_decide, and zero proof holes in lean/BLS082/ or lean/RegistrySolution.lean. The standalone Mathlib-only Palomar challenge (lean/RegistryChallenge.lean, pure term-mode, four deliberate statement-side sorry placeholders) compares the four headline research theorems proved in lean/BLS082/ and lean/RegistrySolution.lean from Lean's three standard axioms (propext, Classical.choice, Quot.sound) alone: (1) thm_1_1_main (Theorem 1.1): for every n >= d >= 1, a full-degree (gamma_0 != 0) diagonal linear map T on the zero-sum hyperplane R[t]_{n,0} -> R[t]_{d,0} preserves real-rootedness if and only if T((t - 1)^{n-1}(t + n - 1)) has d real roots with at least d - 1 on one closed half-line (equivalently, a hook-shaped symmetric polynomial p in Gamma_{n,d} with p(1) != 0 is hyperbolic with respect to 1 iff the single univariate slice t |-> p(e_1 + (t - 1/n) 1) has d real roots, counted with multiplicity, with at least d - 1 all nonnegative or all nonpositive (lying in one closed half-line through zero)), while a degree-losing map (gamma_0 = 0) preserves real-rootedness iff T((t - 1)^{n-1}(t + n - 1)) is either zero or a nonzero real-rooted polynomial whose roots lie on one closed half-line through zero; (2) thm_1_3_smoothness_bezout (Theorem 1.3): for every d >= 2 and interior symbol g in int(H_{+,0,d}), the real projective hypersurface {p_g(y) = 0} subset RP^{d-1} is smooth away from {e_1(y) = 0}, every nonzero root of P = T_g(h_x) is simple for all x in H_0 \\ {0}, the root multiplicity at 0 matches h_x, Q = D(P) strictly interlaces P' when x has distinct coordinates, and the (d-1) x (d-1) Bezoutian B(P', -Q) = d H(P) - P'(s)P'(t) is positive semidefinite and yields Delta_{1,1} p_g(x - t 1) = (1/d) B(P', -Q)(t,t) + (1/d) P'(t)^2 >= 0; (3) thm_1_4_nonext (Theorem 1.4): for every d >= 5, g_d(t) = t^{d-5}(t+6)(t-1)^2(t-2)^2 gives a 0-sum hyperbolicity preserver T_{g_d} admitting no linear hyperbolicity-preserving extension (diagonal or non-diagonal) on R[t]_d; and (4) thm_1_5_conj22_disproof (Theorem 1.5): for every d >= 3 and n >= 2, p_{n,d}(x) = 2 e_tilde_1^d - e_tilde_1^{d-2} e_tilde_2 has p_{n,d}(1) = 1 and is not hyperbolic with respect to 1, yet Delta_{1,1} p_{n,d} is an explicit rational sum of squares. All supporting results — Theorem 1.2 (2-Block Krawtchouk-Descartes-Euler-Rolle Theorem), Lemmas 2.1 through 2.4, Lemma 3.1, and Propositions 3.2 and 3.3 (12/12 numbered paper results) — are proved unconditionally in the companion library lean/BLS082/ (zero external bridges).",
+  "authors": [
+    {
+      "name": "Dave Goel"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-11-000019-v1/346203f38b3e55fb5a3775a83be144ccce221769afdc4148232ea01d607baad7/",
+    "artifact_tree_sha256": "346203f38b3e55fb5a3775a83be144ccce221769afdc4148232ea01d607baad7",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-10T10:54:24Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.AG",
+      "math.OC",
+      "math.CO"
+    ],
+    "msc2020": [
+      "14P10",
+      "26C10",
+      "05E05"
+    ]
+  },
+  "first_registered_on": "2026-12-11",
+  "formalization": {
+    "challenge_path": "lean/RegistryChallenge.lean",
+    "comparator_config_path": "lean/comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "lean/formalization.yaml",
+    "lakefile_path": "lean/lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "lean/RegistrySolution.lean",
+    "theorem_names": [
+      "BLS082Registry.thm_1_1_main",
+      "BLS082Registry.thm_1_3_smoothness_bezout",
+      "BLS082Registry.thm_1_4_nonext",
+      "BLS082Registry.thm_1_5_conj22_disproof"
+    ]
+  },
+  "id": "PALOMAR-2026-12-11-000019",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-11T06:52:10Z",
+    "receipt_sha256": "3ef20c18a4973d9f003d3b7dde2298e638cbaeb1c10f46008ba092536a89ca5e",
+    "repositories": [
+      {
+        "commit": "f6748da70ac9981e275e8008400cea7ca557a970",
+        "fork_repository": "PalomarArchive/david44hello--paper_blekherman-lindberg-shu-2023-hook-shaped-hyperbolic--ea18e71b7661",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-11-000019-v1/f6748da70ac9981e275e8008400cea7ca557a970",
+        "source_repository": "david44hello/paper_blekherman-lindberg-shu-2023-hook-shaped-hyperbolic"
+      },
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-11-000019-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-11-000019-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-11-000019-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-11-000019-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-11-000019-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-11-000019-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-11-000019-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-11-000019-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-11-000019-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "name": "Dave Goel"
+          }
+        ],
+        "identifier": "10.5281/zenodo.24945581",
+        "location": "https://doi.org/10.5281/zenodo.24945581",
+        "relationship": "formalizes",
+        "title": "The Blekherman-Lindberg-Shu (2023) conjecture on hook-shaped symmetric hyperbolic polynomials is true",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Grigoriy Blekherman"
+          },
+          {
+            "name": "Julia Lindberg"
+          },
+          {
+            "name": "Kevin Shu"
+          }
+        ],
+        "identifier": "10.1016/j.jpaa.2025.107869",
+        "location": "https://doi.org/10.1016/j.jpaa.2025.107869",
+        "relationship": "background",
+        "title": "Symmetric hyperbolic polynomials",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Kevin Shu"
+          },
+          {
+            "name": "Grigoriy Blekherman"
+          },
+          {
+            "name": "Julia Lindberg"
+          }
+        ],
+        "identifier": "10.4171/OWR/2023/15",
+        "location": "https://doi.org/10.4171/OWR/2023/15",
+        "relationship": "background",
+        "title": "Symmetrically hyperbolic polynomials (New Directions in Real Algebraic Geometry, Oberwolfach Report 15/2023)",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Heinz H. Bauschke"
+          },
+          {
+            "name": "Osman Guler"
+          },
+          {
+            "name": "Adrian S. Lewis"
+          },
+          {
+            "name": "Hristo S. Sendov"
+          }
+        ],
+        "identifier": "10.4153/CJM-2001-020-6",
+        "location": "https://doi.org/10.4153/CJM-2001-020-6",
+        "relationship": "background",
+        "title": "Hyperbolic polynomials and convex analysis",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Julius Borcea"
+          },
+          {
+            "name": "Petter Branden"
+          }
+        ],
+        "identifier": "10.1007/s00222-009-0189-3",
+        "location": "https://doi.org/10.1007/s00222-009-0189-3",
+        "relationship": "background",
+        "title": "The Lee-Yang and Polya-Schur programs. I. Linear operators preserving stability",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Julius Borcea"
+          },
+          {
+            "name": "Petter Branden"
+          }
+        ],
+        "identifier": "10.4007/annals.2009.170.465",
+        "location": "https://doi.org/10.4007/annals.2009.170.465",
+        "relationship": "background",
+        "title": "Polya-Schur master theorems for circular domains and their boundaries",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Lars Garding"
+          }
+        ],
+        "identifier": "10.1512/iumj.1959.8.58061",
+        "location": "https://doi.org/10.1512/iumj.1959.8.58061",
+        "relationship": "background",
+        "title": "An inequality for hyperbolic polynomials",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "J. William Helton"
+          },
+          {
+            "name": "Victor Vinnikov"
+          }
+        ],
+        "identifier": "10.1002/cpa.20155",
+        "location": "https://doi.org/10.1002/cpa.20155",
+        "relationship": "background",
+        "title": "Linear matrix inequality representation of sets",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Mario Kummer"
+          },
+          {
+            "name": "Daniel Plaumann"
+          },
+          {
+            "name": "Cynthia Vinzant"
+          }
+        ],
+        "identifier": "10.1007/s10107-013-0736-y",
+        "location": "https://doi.org/10.1007/s10107-013-0736-y",
+        "relationship": "background",
+        "title": "Hyperbolic polynomials, interlacers, and sums of squares",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Georg Polya"
+          },
+          {
+            "name": "Issai Schur"
+          }
+        ],
+        "identifier": "10.1515/crll.1914.144.89",
+        "location": "https://doi.org/10.1515/crll.1914.144.89",
+        "relationship": "background",
+        "title": "Uber zwei Arten von Faktorenfolgen in der Theorie der algebraischen Gleichungen",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "James Saunderson"
+          }
+        ],
+        "identifier": "10.1137/19M1253551",
+        "location": "https://doi.org/10.1137/19M1253551",
+        "relationship": "background",
+        "title": "Certifying polynomial nonnegativity via hyperbolic optimization",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Gabor Szego"
+          }
+        ],
+        "identifier": "10.1007/BF01485280",
+        "location": "https://doi.org/10.1007/BF01485280",
+        "relationship": "background",
+        "title": "Bemerkungen zu einem Satz von J. H. Grace uber die Wurzeln algebraischer Gleichungen",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "David G. Wagner"
+          }
+        ],
+        "identifier": "10.1090/S0273-0979-2010-01321-5",
+        "location": "https://doi.org/10.1090/S0273-0979-2010-01321-5",
+        "relationship": "background",
+        "title": "Multivariate stable polynomials: theory and applications",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Dave Goel"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-11T06:51:49Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "c01ec5db34b5b9be4a2ae9e610f3d2797665c1ec",
+    "report": {
+      "sha256": "4b6271c0ff38245694bfc1037676eab78138fa39190449726b88fa718f1ba934"
+    },
+    "reviewed_at": "2026-12-10T12:08:50Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "f6748da70ac9981e275e8008400cea7ca557a970",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "project_path": "lean",
+    "repository": "david44hello/paper_blekherman-lindberg-shu-2023-hook-shaped-hyperbolic",
+    "repository_url": "https://github.com/david44hello/paper_blekherman-lindberg-shu-2023-hook-shaped-hyperbolic",
+    "tree_url": "https://github.com/david44hello/paper_blekherman-lindberg-shu-2023-hook-shaped-hyperbolic/tree/f6748da70ac9981e275e8008400cea7ca557a970/lean"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "299nlm7fx6ra"
+  },
+  "title": "Resolution of the Blekherman-Lindberg-Shu Conjecture on Hook-Shaped Symmetric Hyperbolic Polynomials",
+  "trust": {
+    "challenge_bytes": 13610,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Algebra.MvPolynomial.PDeriv",
+      "Mathlib.Algebra.Polynomial.Derivative",
+      "Mathlib.Algebra.Polynomial.Splits",
+      "Mathlib.Basic.Real.Basic",
+      "Mathlib.LinearAlgebra.Matrix.PosDef",
+      "Mathlib.RingTheory.MvPolynomial.Symmetric.Defs",
+      "Mathlib.RingTheory.Polynomial.Basic"
+    ],
+    "challenge_lines": 263,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "1e15b59d0eedacb0f0f0af4d6b0742310849a1d9588f1b7ce0adc26108580ff5",
+    "evidence_path": "evidence/PALOMAR-2026-12-11-000019-v1/69eba19ad956c351403f0225fa6e6f38b297c5c7c6da1b29b883dd2c95d21fe8/",
+    "evidence_tree_sha256": "69eba19ad956c351403f0225fa6e6f38b297c5c7c6da1b29b883dd2c95d21fe8",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "69ef28d2d432ecf49c469cbfa11e920193e00bed273c61cefcf20c4864dac65e",
+    "protected_config_sha256": "0b8e15b5bb0dde9407d82ffe744854b930e733086d8e3a06e6a209bf85c9d2ed",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 48509774762,
+    "solution_sha256": "922de7159ab1be717921df24429cc6d41664ffe786cb2869ea17e34c44cfa38e",
+    "tool_digests": {
+      "bwrap": "e0e7402912bd8a962d4aa426ef133b23c5e5f26007674c50ea59befa9b239a5e",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-10T09:05:12Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/48509774762"
+  },
+  "version": 1
+}

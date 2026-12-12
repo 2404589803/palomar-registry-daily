@@ -1,0 +1,461 @@
+{
+  "abstract": "This entry formalizes, at the level of the defining differential equations, the Louca–Pennell congruence of time-dependent birth–death models on extant timetrees and its breaking by serial sampling at a known rate. For any positive differentiable speciation rate λ₁ with λ₁(0) = λ₀(0), it constructs a rate function μ₁ and solutions E₁, q₁ of the birth–death equations with the same pulled diversification rate, the same pulled speciation rate, and the same values of the defined extant crown and stem likelihood products as a given model (λ₀, μ₀, E₀, q₀). These are algebraic identities between solutions of the equations: they do not assume μ₁ ≥ 0 or E₀ and E₁ in [0, 1], and they describe congruent biological models only under these admissibility conditions. E₁ can exceed 1 even when E₀ is a probability, and an identically zero E₀ makes every branch factor and likelihood product 0, since Lean defines division by zero as 0. Positive solutions of the pulled-speciation Bernoulli equation are determined by their value at the present; and an explicit pure-birth model and an accelerating birth–death model are shown to be congruent. With sampling through time at a rate ψ > 0 shared by two models, equality of the pulled diversification and pulled speciation rates, or of the pulled speciation rate and either the function ψE or the function ψ(1 − E), forces equal speciation and extinction rates, and the congruent pairs above are separated. These are also algebraic identities for solutions of the equations; ψE and ψ(1 − E) are the sampled-ancestor and serial-tip rates only when ψ ≥ 0 and E lies in [0, 1], which the theorems do not assume. For constant rates, the entry proves that Stadler's closed forms of p₀(t) and q(t) solve the birth–death–sampling equations, bounds and limits for p₀, and a one-parameter rescaling of (λ, μ, ψ, ρ) that leaves q(t) and λ(1 − p₀(t)) unchanged at every age t ≥ 0. The timetree likelihood is a defined product formula; its derivation from the branching process, and the identifiability of the pulled rates from sampled trees, are not formalized.",
+  "authors": [
+    {
+      "name": "X. Lee"
+    },
+    {
+      "name": "N. Volkov"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-12-000058-v1/a2b2ff7f9e9de1f2a1644c788ec0ac31e80a618b0842788ba115faf194d1df89/",
+    "artifact_tree_sha256": "a2b2ff7f9e9de1f2a1644c788ec0ac31e80a618b0842788ba115faf194d1df89",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-11T16:32:56Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "8fc7a297f14d5adc1a551b5b4ecf283c08bd691f"
+  },
+  "classification": {
+    "arxiv": [
+      "q-bio.PE",
+      "math.CA"
+    ],
+    "msc2020": [
+      "92D15",
+      "92B10",
+      "34A05",
+      "62F99"
+    ]
+  },
+  "first_registered_on": "2026-12-12",
+  "formalization": {
+    "challenge_path": "Palomar/PhylodynamicCongruenceAndSerialBreaking/Challenge.lean",
+    "comparator_config_path": "Palomar/PhylodynamicCongruenceAndSerialBreaking/comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "Palomar/PhylodynamicCongruenceAndSerialBreaking/formalization.yaml",
+    "lakefile_path": "lakefile.lean",
+    "lean_toolchain": "leanprover/lean4:v4.35.0-rc3",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "c55e6e786f49471c72fbddbec5415808896aec1e"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "fb13df72ecefd8ddbf9291021d7f33a8673eb57b"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "29ff470276c725ae01505d55b17148c18fc7dfd3"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "7e81a29bda33a6b257bd37557a6aa6aebe175d96"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "c643bbb3c24f8a25f9c14e3a6b1ceb13d01f3de1"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "a90fbf7b02ff06a0deebf74088dff9e5fe02c9ea"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "37b0ba0b26109cf9f9c541f0f9557e50cfa1a3b9"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "3b7c8101932390d60e92a3f3d917901d5b5a773b"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "843844fa601dd56767b1eb22b7ada5b64d5e567a"
+      }
+    ],
+    "solution_path": "Palomar/PhylodynamicCongruenceAndSerialBreaking/Solution.lean",
+    "theorem_names": [
+      "Rhone.Statistics.Phylogenetics.Phylodynamics.bdsRoots_bounds",
+      "Rhone.Statistics.Phylogenetics.Phylodynamics.bdsRootMinus_pure_bd",
+      "Rhone.Statistics.Phylogenetics.Phylodynamics.stadlerP0_mem_Icc",
+      "Rhone.Statistics.Phylogenetics.Phylodynamics.hasDerivAt_stadlerP0",
+      "Rhone.Statistics.Phylogenetics.Phylodynamics.hasDerivAt_stadlerQ",
+      "Rhone.Statistics.Phylogenetics.Phylodynamics.stadlerP0_tendsto_rootMinus",
+      "Rhone.Statistics.Phylogenetics.Phylodynamics.stadler_constant_rate_biological_congruence",
+      "Rhone.Statistics.Phylogenetics.Phylodynamics.hasDerivAt_pulledSpeciation",
+      "Rhone.Statistics.Phylogenetics.Phylodynamics.hasDerivAt_extantBranchFactor",
+      "Rhone.Statistics.Phylogenetics.Phylodynamics.louca_pennell_congruence_nonidentifiable",
+      "Rhone.Statistics.Phylogenetics.Phylodynamics.pulledSpeciation_unique_of_eq_pulledDiversification",
+      "Rhone.Statistics.Phylogenetics.Phylodynamics.louca_pennell_yule_vs_accelerating_bd_witness",
+      "Rhone.Statistics.Identifiability.SamplingDesign.hasDerivAt_fbd_pulledSpeciation",
+      "Rhone.Statistics.Identifiability.SamplingDesign.fbd_pulledSpeciation_breaks_congruence",
+      "Rhone.Statistics.Identifiability.SamplingDesign.fbd_serial_sampling_recovers_rates",
+      "Rhone.Statistics.Identifiability.SamplingDesign.fbd_serial_sampling_breaks_louca_pennell",
+      "Rhone.Statistics.Identifiability.SamplingDesign.louca_pennell_congruent_separated_by_serial_sampling",
+      "Rhone.Statistics.Identifiability.SamplingDesign.louca_pennell_yule_vs_accelerating_bd_separated_by_fbd"
+    ]
+  },
+  "id": "PALOMAR-2026-12-12-000058",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-12T16:24:04Z",
+    "receipt_sha256": "f626be0a5982b3922ad309c002db3e6b69f8182506201ae3663b44ea7546e368",
+    "repositories": [
+      {
+        "commit": "70929f6570b87bfa989a64a2038a80e4b825a83c",
+        "fork_repository": "PalomarArchive/cenozoic-works--rhone-theory--fb903f3fec24",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000058-v1/70929f6570b87bfa989a64a2038a80e4b825a83c",
+        "source_repository": "cenozoic-works/rhone-theory"
+      },
+      {
+        "commit": "a90fbf7b02ff06a0deebf74088dff9e5fe02c9ea",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000058-v1/a90fbf7b02ff06a0deebf74088dff9e5fe02c9ea",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "3b7c8101932390d60e92a3f3d917901d5b5a773b",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000058-v1/3b7c8101932390d60e92a3f3d917901d5b5a773b",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "7e81a29bda33a6b257bd37557a6aa6aebe175d96",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000058-v1/7e81a29bda33a6b257bd37557a6aa6aebe175d96",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "29ff470276c725ae01505d55b17148c18fc7dfd3",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000058-v1/29ff470276c725ae01505d55b17148c18fc7dfd3",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "c55e6e786f49471c72fbddbec5415808896aec1e",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000058-v1/c55e6e786f49471c72fbddbec5415808896aec1e",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "fb13df72ecefd8ddbf9291021d7f33a8673eb57b",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000058-v1/fb13df72ecefd8ddbf9291021d7f33a8673eb57b",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "c643bbb3c24f8a25f9c14e3a6b1ceb13d01f3de1",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000058-v1/c643bbb3c24f8a25f9c14e3a6b1ceb13d01f3de1",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "37b0ba0b26109cf9f9c541f0f9557e50cfa1a3b9",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000058-v1/37b0ba0b26109cf9f9c541f0f9557e50cfa1a3b9",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "843844fa601dd56767b1eb22b7ada5b64d5e567a",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000058-v1/843844fa601dd56767b1eb22b7ada5b64d5e567a",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "name": "Stilianos Louca"
+          },
+          {
+            "name": "Matthew W. Pennell"
+          }
+        ],
+        "identifier": "doi:10.1038/s41586-020-2176-1",
+        "location": "Nature 580 (2020), pp. 502-505: main text and Methods (pulled diversification rate, pulled speciation rate, congruence classes)",
+        "relationship": "formalizes",
+        "title": "Extant timetrees are consistent with a myriad of diversification histories"
+      },
+      {
+        "authors": [
+          {
+            "name": "Stilianos Louca"
+          },
+          {
+            "name": "Angela McLaughlin"
+          },
+          {
+            "name": "Ailene MacPherson"
+          },
+          {
+            "name": "Jeffrey B. Joy"
+          },
+          {
+            "name": "Matthew W. Pennell"
+          }
+        ],
+        "identifier": "doi:10.1093/molbev/msab149",
+        "location": "Molecular Biology and Evolution 38 (2021), pp. 4010-4024: Results (congruence classes of birth–death–sampling scenarios; if λ or ψ is known beforehand the remaining rates become identifiable) and Supplementary S.1.5",
+        "relationship": "formalizes",
+        "title": "Fundamental Identifiability Limits in Molecular Epidemiology"
+      },
+      {
+        "authors": [
+          {
+            "name": "Tanja Stadler"
+          }
+        ],
+        "identifier": "doi:10.1016/j.jtbi.2010.09.010",
+        "location": "Journal of Theoretical Biology 267 (2010), pp. 396-404: the closed forms of p₀(t) and of the branch function q(t) for constant λ, μ, ψ and present-day sampling probability ρ; section and equation numbers not checked against the published text",
+        "relationship": "formalizes",
+        "title": "Sampling-through-time in birth–death trees"
+      },
+      {
+        "authors": [
+          {
+            "name": "Alexandra Gavryushkina"
+          },
+          {
+            "name": "David Welch"
+          },
+          {
+            "name": "Tanja Stadler"
+          },
+          {
+            "name": "Alexei J. Drummond"
+          }
+        ],
+        "identifier": "doi:10.1371/journal.pcbi.1003919",
+        "location": "PLoS Computational Biology 10 (2014), e1003919: Methods (tree densities (1)-(3)) and Supporting Information, Text S1, Theorem 2 (the constant-rate density depends on λ − μ − ψ, λψ, and ψ(1 − r) only)",
+        "relationship": "background",
+        "title": "Bayesian Inference of Sampled Ancestor Trees for Epidemiology and Fossil Calibration"
+      },
+      {
+        "authors": [
+          {
+            "name": "Tracy A. Heath"
+          },
+          {
+            "name": "John P. Huelsenbeck"
+          },
+          {
+            "name": "Tanja Stadler"
+          }
+        ],
+        "identifier": "doi:10.1073/pnas.1319091111",
+        "location": "Proceedings of the National Academy of Sciences 111 (2014), E2957-E2966",
+        "relationship": "background",
+        "title": "The fossilized birth–death process for coherent calibration of divergence-time estimates"
+      },
+      {
+        "authors": [
+          {
+            "name": "Kate Truman"
+          },
+          {
+            "name": "Timothy G. Vaughan"
+          },
+          {
+            "name": "Alex Gavryushkin"
+          },
+          {
+            "name": "Alexandra Gavryushkina"
+          }
+        ],
+        "identifier": "doi:10.1093/sysbio/syae058",
+        "location": "Systematic Biology 74 (2025), pp. 112-123: Theorem 4 (reconstructed trees, fixed origin, ψ > 0 almost everywhere)",
+        "relationship": "background",
+        "title": "The Fossilized Birth–Death Model Is Identifiable"
+      },
+      {
+        "authors": [
+          {
+            "name": "Hélène Morlon"
+          },
+          {
+            "name": "Todd L. Parsons"
+          },
+          {
+            "name": "Joshua B. Plotkin"
+          }
+        ],
+        "identifier": "doi:10.1073/pnas.1102543108",
+        "location": "Proceedings of the National Academy of Sciences 108 (2011), pp. 16327-16332",
+        "relationship": "background",
+        "title": "Reconciling molecular phylogenies with the fossil record"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/vltanh/lean4-adr11",
+        "note": "Lean 4 formalization registered as PALOMAR-2026-10-04-000005 (identifiability of the rooted species tree from unrooted gene trees under the multispecies coalescent). A different model (coalescent gene trees within a species tree); no statement in common with this entry.",
+        "relationship": "other"
+      },
+      {
+        "identifier": "https://github.com/formal-phylogenetics/lean4-astral",
+        "note": "Lean 4 formalization registered as PALOMAR-2026-12-06-000055 (ASTRAL and its statistical consistency under the multispecies coalescent). A different model; no statement in common with this entry.",
+        "relationship": "other"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "X. Lee"
+      },
+      {
+        "name": "N. Volkov"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-12T16:23:45Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "948d98a183daabdf3936c9524d3900ebe896d790",
+    "report": {
+      "sha256": "86d2ad53503426617ca7976ede59587f2dbaec85964cfa21d36bdc373fb3bc41"
+    },
+    "reviewed_at": "2026-12-11T17:22:29Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "70929f6570b87bfa989a64a2038a80e4b825a83c",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "d8a7b66008acc4cfaaa4ac8bba587d2c6aa17f636a584fbfe642ddb22ebc1423"
+    },
+    "repository": "cenozoic-works/rhone-theory",
+    "repository_url": "https://github.com/cenozoic-works/rhone-theory",
+    "tree_url": "https://github.com/cenozoic-works/rhone-theory/tree/70929f6570b87bfa989a64a2038a80e4b825a83c"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "p1l47egs5pss"
+  },
+  "title": "Congruence classes of birth–death diversification models, the birth–death–sampling closed forms, and identifiability under serial sampling at a known rate",
+  "trust": {
+    "challenge_bytes": 20897,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Algebra.BigOperators.Group.Finset.Sigma",
+      "Mathlib.Algebra.BigOperators.Intervals",
+      "Mathlib.Algebra.BigOperators.Ring.Finset",
+      "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+      "Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset",
+      "Mathlib.Analysis.Calculus.MeanValue",
+      "Mathlib.Analysis.Complex.ExponentialBounds",
+      "Mathlib.Analysis.Convex.Jensen",
+      "Mathlib.Analysis.Convex.SpecificFunctions.Basic",
+      "Mathlib.Analysis.Normed.Algebra.MatrixExponential",
+      "Mathlib.Analysis.Real.Sqrt",
+      "Mathlib.Analysis.SpecialFunctions.Exp",
+      "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+      "Mathlib.Analysis.SpecialFunctions.Exponential",
+      "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+      "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
+      "Mathlib.Analysis.SpecialFunctions.Log.NegMulLog",
+      "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+      "Mathlib.Analysis.SpecificLimits.Basic",
+      "Mathlib.Basic.Real.Basic",
+      "Mathlib.Combinatorics.Enumerative.Stirling",
+      "Mathlib.Data.Nat.Choose.Cast",
+      "Mathlib.LinearAlgebra.Matrix.Stochastic",
+      "Mathlib.MeasureTheory.Integral.IntegralEqImproper",
+      "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus",
+      "Mathlib.MeasureTheory.Integral.Prod",
+      "Mathlib.NumberTheory.Harmonic.Int",
+      "Mathlib.Probability.Distributions.Exponential",
+      "Mathlib.Probability.Kernel.IonescuTulcea.Traj",
+      "Mathlib.Probability.ProbabilityMassFunction.Constructions",
+      "Mathlib.Probability.ProductMeasure",
+      "Mathlib.RingTheory.Polynomial.Pochhammer",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Ring",
+      "Mathlib.Tactic.Ring.Basic",
+      "Mathlib.Topology.Order.IntermediateValue"
+    ],
+    "challenge_lines": 472,
+    "level": "high",
+    "reasons": [
+      "Challenge exceeds the preferred audit surface"
+    ]
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "45f49e35dd1e18e21a33715e3d164399f445e258915f6ea3ee2176cde4ce9b80",
+    "evidence_path": "evidence/PALOMAR-2026-12-12-000058-v1/1ef8f8a4cedcea9cc139ab536ebcd062149c0ba817ef0b83a5789ab926893452/",
+    "evidence_tree_sha256": "1ef8f8a4cedcea9cc139ab536ebcd062149c0ba817ef0b83a5789ab926893452",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0-rc3/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "64e75114756d6ad56b8e8dedea40daad34139499c2b2f948ce65be0bf242607c",
+    "protected_config_sha256": "71a932d6b6d846ddea40286847eb515ba3d16af353f89bc8c010406038f486e2",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 48789265192,
+    "solution_sha256": "0fc99636f3edbed7f44d19c11f59125f01260709c05e97f0ec3bcbb04a937054",
+    "tool_digests": {
+      "bwrap": "8cc92c9b318c6b808cdb40877627c81adb66af5cd1ec3cfb0e16035de5d6e523",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "9e36e955a251b1313c8eb5b7fa101282d51df109d34d8bb7c1cfdf51985aba29",
+      "leanexport": "c5bc1a10a21e22cbb3671d65987cdef2076833b14182d823ccb2153adf2fa954",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "470d5ce1400764999581fd26d5d72b00d990b0f4",
+    "verified_at": "2026-12-11T13:14:47Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/48789265192"
+  },
+  "version": 1
+}

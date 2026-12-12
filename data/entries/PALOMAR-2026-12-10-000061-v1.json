@@ -1,0 +1,509 @@
+{
+  "abstract": "A complete, 100% unconditional Lean 4.35.0 formalization of \"Minimal Apolar Schemes Have Unbounded Regularity: Negative Answers to the Bernardi-Oneto-Taufer (2024) Questions\" (Dave Goel, v1.02, 24 pp.), with zero custom Lean axioms, zero external literature hypotheses, zero structural envelopes, zero native_decide, and zero proof holes. The standalone Mathlib-only Palomar challenge (lean/RegistryChallenge.lean, pure term-mode, zero external hypotheses) compares the three headline research theorems proved in lean/Apolar071/ and lean/RegistrySolution.lean from Lean's three standard axioms (propext, Classical.choice, Quot.sound) alone: (1) thm_1_1_main (Theorem 1.1): over any algebraically closed field K of characteristic 0, for every d >= 3, k >= 2, m > k^3 + 11k^2 + 12k, and pairwise non-proportional nonzero linear forms L_1, ..., L_k in P, the form F_{k,m}^{(d)} = sum_r L_r^{d-2} sum_i U_{r,i}^2 has exact cactus rank cr(F_{k,m}^{(d)}) = k(m + 2), every minimal apolar scheme W has exact collinear support S = {p_1, ..., p_k} and decomposes into k local Artinian Gorenstein components of exact length m + 2 and local Hilbert function (1, m, 1), every minimal apolar scheme satisfies h^1(I_W(j)) >= max(0, k - j - 1) and reg(W) >= k - 1 (the natural scheme Z has reg(Z) = max(2, k - 1), i.e. regularity 2 at k = 2 where the lower bound k - 1 is 1, and attains the lower bound k - 1 for all k >= 3, failing d-regularity whenever k >= d + 2 and answering Bernardi-Oneto-Taufer Questions 1 and 2 and AGATES Problems 4 and 6(1) in the negative), with strict uniqueness W = Z at (d, k) = (3, 2) versus, for all k >= d + 1, dim_K(K_d) = (k - d)km and an injective function from the K-points of the syzygy vector space K_d to ideals of minimal apolar schemes (realized by an explicit construction in Apolar071.Proofs.NaturalSchemeAndSharpness via proof_thm_1_1_moduli_family); (2) thm_1_2_d2_sharpness (Theorem 1.2): exact degree sharpness at d in {1, 2} — every minimal apolar scheme of a nonzero linear or quadratic form satisfies reg(W) <= d - 1 < d; and (3) thm_1_3_m2_collapse (Theorem 1.3): block-rank necessity at m = 2, d = 3 (k >= 5) — F_{k,2}^{(3)} admits a 3-regular apolar scheme of length 4k supported exclusively on four collinear points {p_1, p_2, p_3, p_4} (constructed explicitly in Apolar071.Proofs.NaturalSchemeAndSharpness). All supporting results of the paper — Lemma 2.1 (natural scheme Z), Lemma 2.2 (collinear subscheme regularity obstruction), Proposition 2.3 (colon-ideal reduction from d >= 4 to d = 3), and Lemmas 3.1 through 3.5 (global surplus-overlap ceiling, symmetric submatrix rank and local-ring unit-invariance and socle rank bounds, private-annihilator off-line bound, curvilinear-safe S_0-collapse, and unit-automorphism pigeonhole on-line bounds) — are proved unconditionally in the companion library lean/Apolar071/ (11/11 numbered paper results, zero external bridges).",
+  "authors": [
+    {
+      "name": "Dave Goel"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-10-000061-v1/0c7c1a1b09a47db8376108a95a608ae51b21c29133b640d5a5e3b67d07b459aa/",
+    "artifact_tree_sha256": "0c7c1a1b09a47db8376108a95a608ae51b21c29133b640d5a5e3b67d07b459aa",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-10T07:29:58Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.AG",
+      "math.AC"
+    ],
+    "msc2020": [
+      "14N07",
+      "13D02",
+      "13D40",
+      "13H10",
+      "14C05",
+      "15A69"
+    ]
+  },
+  "first_registered_on": "2026-12-10",
+  "formalization": {
+    "challenge_path": "lean/RegistryChallenge.lean",
+    "comparator_config_path": "lean/comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "lean/formalization.yaml",
+    "lakefile_path": "lean/lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "lean/RegistrySolution.lean",
+    "theorem_names": [
+      "Apolar071Registry.thm_1_1_main",
+      "Apolar071Registry.thm_1_2_d2_sharpness",
+      "Apolar071Registry.thm_1_3_m2_collapse"
+    ]
+  },
+  "id": "PALOMAR-2026-12-10-000061",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-10T23:58:38Z",
+    "receipt_sha256": "85d5873ccc20983120351c7360e77a26e99fe392ec5efbba2dd4fbc44a444ef4",
+    "repositories": [
+      {
+        "commit": "b6c5a2ebf7ea915d1102d798483614b6250590bc",
+        "fork_repository": "PalomarArchive/david44hello--paper_minimal-apolar-regularity--166cbdd80fdf",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-10-000061-v1/b6c5a2ebf7ea915d1102d798483614b6250590bc",
+        "source_repository": "david44hello/paper_minimal-apolar-regularity"
+      },
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-10-000061-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-10-000061-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-10-000061-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-10-000061-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-10-000061-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-10-000061-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-10-000061-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-10-000061-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-10-000061-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "name": "Dave Goel"
+          }
+        ],
+        "identifier": "10.5281/zenodo.24923878",
+        "location": "https://doi.org/10.5281/zenodo.24923878",
+        "relationship": "formalizes",
+        "title": "Minimal Apolar Schemes Have Unbounded Regularity: Negative Answers to the Bernardi-Oneto-Taufer (2024) Questions",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Alessandra Bernardi"
+          },
+          {
+            "name": "Alessandro Oneto"
+          },
+          {
+            "name": "Daniele Taufer"
+          }
+        ],
+        "identifier": "10.1016/j.matpur.2024.06.007",
+        "location": "https://doi.org/10.1016/j.matpur.2024.06.007",
+        "relationship": "background",
+        "title": "On schemes evinced by generalized additive decompositions and their regularity",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Fulvio Gesmundo"
+          }
+        ],
+        "identifier": "arXiv:2304.10570",
+        "location": "https://arxiv.org/abs/2304.10570",
+        "relationship": "background",
+        "title": "Geometry of Tensors: Open problems and research directions",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Alessandra Bernardi"
+          },
+          {
+            "name": "Daniele Taufer"
+          }
+        ],
+        "identifier": "10.1016/j.matpur.2020.07.003",
+        "location": "https://doi.org/10.1016/j.matpur.2020.07.003",
+        "relationship": "background",
+        "title": "Waring, tangential and cactus decompositions",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Alessandra Bernardi"
+          },
+          {
+            "name": "Joachim Jelisiejew"
+          },
+          {
+            "name": "Pedro Macias Marques"
+          },
+          {
+            "name": "Kristian Ranestad"
+          }
+        ],
+        "identifier": "10.1007/s13348-016-0190-2",
+        "location": "https://doi.org/10.1007/s13348-016-0190-2",
+        "relationship": "background",
+        "title": "On polynomials with given Hilbert function and applications",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Alessandra Bernardi"
+          },
+          {
+            "name": "Kristian Ranestad"
+          }
+        ],
+        "identifier": "10.1016/j.jsc.2012.08.001",
+        "location": "https://doi.org/10.1016/j.jsc.2012.08.001",
+        "relationship": "background",
+        "title": "On the cactus rank of cubic forms",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Weronika Buczynska"
+          },
+          {
+            "name": "Jaroslaw Buczynski"
+          }
+        ],
+        "identifier": "10.1090/s1056-3911-2013-00595-0",
+        "location": "https://doi.org/10.1090/s1056-3911-2013-00595-0",
+        "relationship": "background",
+        "title": "Secant varieties to high degree Veronese reembeddings, catalecticant matrices and smoothable Gorenstein schemes",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Anthony Iarrobino"
+          },
+          {
+            "name": "Vassil Kanev"
+          }
+        ],
+        "identifier": "10.1007/bfb0093426",
+        "location": "https://doi.org/10.1007/bfb0093426",
+        "relationship": "background",
+        "title": "Power Sums, Gorenstein Algebras, and Determinantal Loci",
+        "type": "book"
+      },
+      {
+        "authors": [
+          {
+            "name": "Joseph M. Landsberg"
+          }
+        ],
+        "identifier": "10.1090/gsm/128",
+        "location": "https://doi.org/10.1090/gsm/128",
+        "relationship": "background",
+        "title": "Tensors: Geometry and Applications",
+        "type": "book"
+      },
+      {
+        "authors": [
+          {
+            "name": "Alessandra Bernardi"
+          },
+          {
+            "name": "Oriol Reig Fite"
+          }
+        ],
+        "identifier": "arXiv:2508.15062",
+        "location": "https://arxiv.org/abs/2508.15062",
+        "relationship": "background",
+        "title": "A refinement on the local cactus rank algorithm",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Emanuele Barrilli"
+          },
+          {
+            "name": "Bernard Mourrain"
+          },
+          {
+            "name": "Daniele Taufer"
+          }
+        ],
+        "identifier": "arXiv:2510.25681",
+        "location": "https://arxiv.org/abs/2510.25681",
+        "relationship": "background",
+        "title": "Generalized Additive Decompositions of Symmetric Tensors",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Weronika Buczynska"
+          },
+          {
+            "name": "Jaroslaw Buczynski"
+          }
+        ],
+        "identifier": "arXiv:2601.19558",
+        "location": "https://arxiv.org/abs/2601.19558",
+        "relationship": "background",
+        "title": "Apolarity for border cactus decompositions",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Oriol Reig Fite"
+          },
+          {
+            "name": "Daniele Taufer"
+          }
+        ],
+        "identifier": "arXiv:2603.08836",
+        "location": "https://arxiv.org/abs/2603.08836",
+        "relationship": "background",
+        "title": "Determinantal computation of minimal local GADs",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Alessandra Bernardi"
+          },
+          {
+            "name": "Joachim Jelisiejew"
+          },
+          {
+            "name": "Oriol Reig Fite"
+          }
+        ],
+        "identifier": "arXiv:2606.30600",
+        "location": "https://arxiv.org/abs/2606.30600",
+        "relationship": "background",
+        "title": "Hankel and Multiplication Tensor Completions for Cactus Rank",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "sntntHb"
+          }
+        ],
+        "identifier": "10.5281/zenodo.24776977",
+        "location": "https://doi.org/10.5281/zenodo.24776977",
+        "relationship": "background",
+        "title": "Unbounded regularity of irredundant apolar schemes: Complete resolution of ARXP-30028 Problem 5",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Dave Goel"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-10T22:43:32Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "c01ec5db34b5b9be4a2ae9e610f3d2797665c1ec",
+    "report": {
+      "sha256": "2ff96c1dd96789ca331b8183d4b5615d89f7d3cf95c99e14af5bc2c73aafea35"
+    },
+    "reviewed_at": "2026-12-10T07:56:58Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "b6c5a2ebf7ea915d1102d798483614b6250590bc",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "project_path": "lean",
+    "repository": "david44hello/paper_minimal-apolar-regularity",
+    "repository_url": "https://github.com/david44hello/paper_minimal-apolar-regularity",
+    "tree_url": "https://github.com/david44hello/paper_minimal-apolar-regularity/tree/b6c5a2ebf7ea915d1102d798483614b6250590bc/lean"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "tfiy2d4giba0"
+  },
+  "title": "Unbounded Regularity of Minimal Apolar Schemes and Negative Resolution of the Bernardi-Oneto-Taufer (2024) Questions",
+  "trust": {
+    "challenge_bytes": 14847,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Algebra.MvPolynomial.Basic",
+      "Mathlib.Algebra.MvPolynomial.Eval",
+      "Mathlib.Data.Nat.Factorial.Basic",
+      "Mathlib.FieldTheory.IsAlgClosed.Basic",
+      "Mathlib.LinearAlgebra.Dimension.Finrank",
+      "Mathlib.LinearAlgebra.Finsupp.LinearCombination",
+      "Mathlib.RingTheory.Ideal.Colon",
+      "Mathlib.RingTheory.Ideal.Quotient.Operations",
+      "Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic",
+      "Mathlib.RingTheory.MvPolynomial.Homogeneous"
+    ],
+    "challenge_lines": 277,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "412c1afb9feb90d542ec310282fff01e83136aa9f5457d6f28028a341b0c8886",
+    "evidence_path": "evidence/PALOMAR-2026-12-10-000061-v1/3bf39ec9feb621b3680dff7f0468494475b61b47e20bbd08c98fc171e192fb3b/",
+    "evidence_tree_sha256": "3bf39ec9feb621b3680dff7f0468494475b61b47e20bbd08c98fc171e192fb3b",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "c889c49b054500e53ba3ab0c11f370bdcb1cf1c01a4a5a3e2ae4827da5db0a07",
+    "protected_config_sha256": "64f8f8b7ecd3739aae2b9b9489114b97bf86a4830c2794d1a60085d00bd9e455",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 48470531103,
+    "solution_sha256": "9732fccb9d349a2be362d7ee47cd63eb73053170c74c31695d9bcbe3267ffb1d",
+    "tool_digests": {
+      "bwrap": "ddfa96ab67032456c8ceedcd6ec92a99db5537a8b57c6b71fa9f6fcfd4186bf6",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-10T04:21:25Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/48470531103"
+  },
+  "version": 1
+}

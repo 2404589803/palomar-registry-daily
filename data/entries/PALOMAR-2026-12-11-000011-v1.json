@@ -1,0 +1,242 @@
+{
+  "abstract": "Pure core Lean 4.35.0 formalization (zero external dependencies, zero sorry, zero native_decide, zero external SAT solver in the trusted computing base) establishing explicit standard-oriented Boolean comparator sorting networks and row-major Young-diagram mergers that improve upon Van Voorhis's 1974 upper bounds across both finite benchmarks and two infinite families. Every sorting network and Young-diagram merger is formalized as a finite list of standard compare-exchange gates (a, b) with 0 <= a < b < N acting on Boolean wire arrays (Nat -> Bool): sorting networks (IsSortingNet) guarantee sorted output on all 2^N Boolean inputs, whereas Young-diagram mergers (IsYoungMerger) guarantee sorted output for row-major Boolean inputs whose rows and columns are nondecreasing. Establishes: (1) an explicit 60-comparator 16-input sorting network (exists_sort16_60, establishing S(16) <= 60), certified inside the Lean kernel across all 2^16 = 65,536 inputs; (2) an explicit 1,719-comparator row-major 16 x 16 Young-diagram merger (exists_young16_1719), built from four copies of a kernel-certified 221-gate 8 x 8 Young merger and a kernel-certified 835-gate four-quadrant merger verified over all 25,017 quadrant zero-count tuples admitted by the quadratic parity-corner inequality, lifted to row-major standard form via Knuth's standard-form conversion; (3) an unconditional 3,639-comparator 256-input sorting network (exists_sort256_3639) across all 2^256 inputs (12 comparators below f_VV/S_VV's 3,651); (4) an exact dense sorting-network family on N = 16^k wires for every k >= 2 (exists_sort_pow16_exact) with exact integer-cleared size 2304 * |net| + 3702 * k * 16^k + 2816 = 9216 * k^2 * 16^k + 3302 * 16^k, equivalently (1/4) N (log_2 N)^2 - (617/1536) N log_2 N + (1651/1152) N - 11/9 (c = -617/1536, approximately -0.401693), instantiated at k = 3 to S(4,096) <= 133,581 (exists_sort4096_133581); (5) an unconditional infinite [2^r, 2^r] Young-diagram merger family for every r >= 4 (exists_young_pow2_beats_vv) satisfying 64 * |net| + 3 * 4^r = 64 * fVV r, obtained by seeding a complete in-kernel formalization of Van Voorhis (1974) Theorem 3 and Constructions 1-6 with the 1,719-gate 16 x 16 merger; (6) an unconditional infinite sorting-network family on N = 4^(2^k) wires for every k >= 2 (exists_sort_4pow2k_beats_vv) satisfying 256 * |net| + (3 * 2^(k+1) - 12) * 4^(2^k) = 256 * sVV k (lowering the secondary constant by 3/256 relative to the explicit recurrence sVV of Van Voorhis 1974 Constructions 1-6, to c_VV - 3/256, approximately -0.407086); and (7) the concrete k = 3 milestone S(65,536) <= 3,864,267 (exists_sort_65536_3864267, 9,216 below sVV 3 = 3,873,483). All formal statements are over Boolean wire arrays (Nat -> Bool), with fVV and sVV defined explicitly by their recurrences in Challenge.lean; lifting to arbitrary totally ordered domains via Knuth's zero-one principle and historical comparison context from Van Voorhis (1974), Drysdale and Young (1975), and Batcher (1968) are external literature context.",
+  "authors": [
+    {
+      "github": "totomanov",
+      "name": "Anton Totomanov",
+      "orcid": "0009-0006-9055-602X",
+      "orcid_record_checked_at": "2026-12-10T07:03:37Z"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-11-000011-v1/97646377a0bbac313eb5d2df18bfb6c9d8568edadac1be5e50d376a78dd3db0f/",
+    "artifact_tree_sha256": "97646377a0bbac313eb5d2df18bfb6c9d8568edadac1be5e50d376a78dd3db0f",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-10T07:33:33Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "cs.DS",
+      "math.CO",
+      "cs.DM"
+    ],
+    "msc2020": [
+      "68P10",
+      "68Q06",
+      "68R05",
+      "05A17"
+    ]
+  },
+  "first_registered_on": "2026-12-11",
+  "formalization": {
+    "challenge_path": "proofs/palomar/CornerstoneSort/Challenge.lean",
+    "comparator_config_path": "proofs/palomar/CornerstoneSort/comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "proofs/palomar/CornerstoneSort/formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [],
+    "solution_path": "proofs/CornerstoneSort.lean",
+    "theorem_names": [
+      "CornerstoneSort.exists_sort16_60",
+      "CornerstoneSort.exists_young16_1719",
+      "CornerstoneSort.exists_sort256_3639",
+      "CornerstoneSort.exists_sort_pow16_exact",
+      "CornerstoneSort.exists_sort4096_133581",
+      "CornerstoneSort.exists_young_pow2_beats_vv",
+      "CornerstoneSort.exists_sort_4pow2k_beats_vv",
+      "CornerstoneSort.exists_sort_65536_3864267"
+    ]
+  },
+  "id": "PALOMAR-2026-12-11-000011",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-11T04:18:59Z",
+    "receipt_sha256": "463b28e286b16d4c03ae9868bb1ee8aafe7ac1a5705adf6df9d7d78b1160d998",
+    "repositories": [
+      {
+        "commit": "056f0a2c61c456b4f4b895ce2989908203c8b333",
+        "fork_repository": "PalomarArchive/totomanov--sortforge--1d58febf341e",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-11-000011-v1/056f0a2c61c456b4f4b895ce2989908203c8b333",
+        "source_repository": "totomanov/sortforge"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "github": "totomanov",
+            "name": "Anton Totomanov",
+            "orcid": "0009-0006-9055-602X",
+            "orcid_record_checked_at": "2026-12-10T07:03:37Z"
+          }
+        ],
+        "identifier": "https://doi.org/10.5281/zenodo.24969641",
+        "license": "MIT",
+        "location": "https://github.com/totomanov/sortforge",
+        "relationship": "other",
+        "title": "Improved Sorting Networks via Periodic Merging and Young Quarter-Splits",
+        "type": "original-proof"
+      },
+      {
+        "authors": [
+          {
+            "name": "David C. Van Voorhis"
+          }
+        ],
+        "identifier": "https://doi.org/10.1145/1500175.1500347",
+        "relationship": "background",
+        "title": "An Economical Construction for Sorting Networks",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Kenneth E. Batcher"
+          }
+        ],
+        "identifier": "https://doi.org/10.1145/1468075.1468121",
+        "relationship": "background",
+        "title": "Sorting Networks and Their Applications",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "R. L. Drysdale, III"
+          },
+          {
+            "name": "Frank H. Young"
+          }
+        ],
+        "identifier": "https://doi.org/10.1137/0204022",
+        "relationship": "background",
+        "title": "Improved Divide/Sort/Merge Sorting Networks",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Donald E. Knuth"
+          }
+        ],
+        "relationship": "background",
+        "title": "The Art of Computer Programming, Volume 3: Sorting and Searching",
+        "type": "book"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "PALOMAR-2026-12-09-000024",
+        "note": "Reuses the promoted periodic 4-column cleanup template promotedF4Pow4 (at m = 2) and the quadratic parity-corner inequality from PeriodicMerge (PALOMAR-2026-12-09-000024) inside the internal proof of the dense N = 16^k sorting-network family and the 16 x 16 Young-diagram merger.",
+        "relationship": "builds-on"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "github": "totomanov",
+        "name": "Anton Totomanov",
+        "orcid": "0009-0006-9055-602X",
+        "orcid_record_checked_at": "2026-12-10T07:03:37Z"
+      }
+    ],
+    "result_origin": "original"
+  },
+  "registered_at": "2026-12-11T04:18:50Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "c01ec5db34b5b9be4a2ae9e610f3d2797665c1ec",
+    "report": {
+      "sha256": "1c683b020ca0c4fe46531cc0895d0c2420c297c0b73c144be1ea3d6cb510234a"
+    },
+    "reviewed_at": "2026-12-10T09:57:54Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "056f0a2c61c456b4f4b895ce2989908203c8b333",
+    "license": {
+      "declared_identifier": "MIT",
+      "detected_identifier": "MIT",
+      "path": "LICENSE",
+      "sha256": "23c04928113f8ef04d46b507bd7685eacde0cab6b03f05eeae85143a1017aade"
+    },
+    "repository": "totomanov/sortforge",
+    "repository_url": "https://github.com/totomanov/sortforge",
+    "tree_url": "https://github.com/totomanov/sortforge/tree/056f0a2c61c456b4f4b895ce2989908203c8b333"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "2ezmyhm7knty"
+  },
+  "title": "CornerstoneSort: Constructive Sorting Networks Beating Van Voorhis (1974) on S(256), N = 16^k, and N = 4^(2^k)",
+  "trust": {
+    "challenge_bytes": 5842,
+    "challenge_dependencies": [],
+    "challenge_imports": [],
+    "challenge_lines": 123,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "3f01f0d0bc7b04d79ee39184fdf2b66dd14eca778b1145b930431b1336d53b98",
+    "evidence_path": "evidence/PALOMAR-2026-12-11-000011-v1/9c3fae5f1dcd5bdaa390ed3968ecb1bcdbb6eb90c4336a86023babb637484c3b/",
+    "evidence_tree_sha256": "9c3fae5f1dcd5bdaa390ed3968ecb1bcdbb6eb90c4336a86023babb637484c3b",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "2c616a53deb0ec94296dd52873c29dab848e9675499749ff871bbf8d1b02ae5e",
+    "protected_config_sha256": "d814ac6f06173a65f8e605cd71a9edf537a65bf2700459a6cc655393b381d3f8",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 48492341929,
+    "solution_sha256": "b4e6cf9a5dbcb9c8d1d0eac92888427317c477bbe356dc8e9cc1ee588bbee1a5",
+    "tool_digests": {
+      "bwrap": "dbd5a0d33f46c6cc2d58ac3e7d11a638730a7003049091727c6b303cc6a49e44",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-10T07:06:31Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/48492341929"
+  },
+  "version": 1
+}

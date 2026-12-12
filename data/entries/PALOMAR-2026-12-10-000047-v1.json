@@ -1,0 +1,284 @@
+{
+  "abstract": "Complete, unconditional, sorry-free Lean 4.35.0 / Mathlib formalization of Terence Tao's logarithmic lower bound on the gap of loneliness, `LonelyRunnerConjecture.lonely_runner_conjecture.variants.tao_2017`, matching `google-deepmind/formal-conjectures` (`FormalConjectures/Wikipedia/LonelyRunnerConjecture.lean` @ `6fbb54f24ccc2e64dcfaffc28c58950e377110d2`) verbatim with zero unproved hypotheses.\nDefinitions and theorem statement: - `LonelyRunnerConjecture.deltaTuple v` is `sup { δ : ℝ | ∃ t : ℝ/ℤ, ∀ i, δ ≤ dist (v i • t) 0 }`\n  for an `n`-tuple `v : Fin n → ℤ` of velocities.\n- `LonelyRunnerConjecture.deltaGap n` is `inf { deltaTuple v | v : Fin n ↪ ℤ, ∀ i, v i ≠ 0 }`,\n  the `n`-th gap of loneliness `δ_n`.\n- `LonelyRunnerConjecture.lonely_runner_conjecture.variants.tao_2017` asserts unconditionally\n  that there exists an absolute constant `c > 0` such that for all sufficiently large `n`,\n  `deltaGap n ≥ 1 / (2 * n) + c * log n / (n^2 * (log (log n))^2)`.\n  (The open Lonely Runner Conjecture itself, `δ_n ≥ 1 / (n + 1)`, is not claimed.)\n\nProof structure (four Mathlib-only modules totaling ~4,176 lines, proving explicit `c = 10⁻³⁰`): 1. `FormalConjecturesProofs.LonelyRunnerTao2017FC`: coverage, rank-one Bohr volumes,\n   Proposition 1.1 (`δ_n ≥ 1/(2n)`), second/third-moment Hölder inequality, Fourier/Dirichlet\n   kernel rank-`r` Bohr upper bounds (Lemma 2.2), dyadic pigeonhole, Propositions 3.3 and 3.4\n   (commensurable and incommensurable cases), union-excess and overlap bounds.\n2. `FormalConjecturesProofs.LonelyRunnerMertens`: self-contained elementary Mertens upper\n   estimates (`∑_{y < p ≤ z} 1/p` and `∏_{y < p ≤ z} (1 - 1/p)⁻¹`).\n3. `FormalConjecturesProofs.LonelyRunnerSieve`: Brun-type medium-prime upper sieve on\n   `(⌊log n⌋¹⁰, ⌊√n⌋]`.\n4. `FormalConjecturesProofs.LonelyRunnerTaoCore`: discharges `TaoCore (1 / 10^30)` via the\n   `K₁`/`K₂` major-arc and sifted-keys split and assembles the unconditional upstream theorem.",
+  "authors": [
+    {
+      "name": "Skyler Niedzielski"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-10-000047-v1/d2d9a1cfa6554328d03a65f1e1ad233a7313edbfd31498a232929d19d48a7067/",
+    "artifact_tree_sha256": "d2d9a1cfa6554328d03a65f1e1ad233a7313edbfd31498a232929d19d48a7067",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-10T00:17:51Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.NT",
+      "math.CO"
+    ],
+    "msc2020": [
+      "11J71",
+      "11K60",
+      "11N36"
+    ]
+  },
+  "first_registered_on": "2026-12-10",
+  "formalization": {
+    "challenge_path": "Palomar/LonelyRunnerTao2017Unconditional/Challenge.lean",
+    "comparator_config_path": "Palomar/LonelyRunnerTao2017Unconditional/comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "Palomar/LonelyRunnerTao2017Unconditional/formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "Palomar/LonelyRunnerTao2017Unconditional/Solution.lean",
+    "theorem_names": [
+      "LonelyRunnerConjecture.lonely_runner_conjecture.variants.tao_2017"
+    ]
+  },
+  "id": "PALOMAR-2026-12-10-000047",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-10T16:40:02Z",
+    "receipt_sha256": "8126e57bb15b74604e295988c5420951c756c3386f3c8dd299290f3f295d265e",
+    "repositories": [
+      {
+        "commit": "6c9545467e5763770cbc7ac7a56867fb3fdbf9ee",
+        "fork_repository": "PalomarArchive/ChironTheCentaur--formal-conjectures-proofs--63f2d980366f",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-10-000047-v1/6c9545467e5763770cbc7ac7a56867fb3fdbf9ee",
+        "source_repository": "ChironTheCentaur/formal-conjectures-proofs"
+      },
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-10-000047-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-10-000047-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-10-000047-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-10-000047-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-10-000047-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-10-000047-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-10-000047-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-10-000047-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-10-000047-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Terence Tao"
+          }
+        ],
+        "location": "Contrib. Discrete Math. 13 (2018), no. 2; arXiv:1701.02048",
+        "relationship": "formalizes",
+        "title": "Some remarks on the lonely runner conjecture",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/6fbb54f24ccc2e64dcfaffc28c58950e377110d2/FormalConjectures/Wikipedia/LonelyRunnerConjecture.lean",
+        "note": "Reproduces `LonelyRunnerConjecture.deltaTuple`, `LonelyRunnerConjecture.deltaGap`, and `LonelyRunnerConjecture.lonely_runner_conjecture.variants.tao_2017` verbatim.",
+        "relationship": "builds-on"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Skyler Niedzielski"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-10T16:39:40Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "c01ec5db34b5b9be4a2ae9e610f3d2797665c1ec",
+    "report": {
+      "sha256": "6e08cd2d79e4f38a3a74c1a7bf8de89a3fa3717d47f2d2182665f19bbdcd256c"
+    },
+    "reviewed_at": "2026-12-10T03:47:36Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "6c9545467e5763770cbc7ac7a56867fb3fdbf9ee",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "repository": "ChironTheCentaur/formal-conjectures-proofs",
+    "repository_url": "https://github.com/ChironTheCentaur/formal-conjectures-proofs",
+    "tree_url": "https://github.com/ChironTheCentaur/formal-conjectures-proofs/tree/6c9545467e5763770cbc7ac7a56867fb3fdbf9ee"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "rvrfl07idspd"
+  },
+  "title": "Lonely Runner Conjecture: Tao (2017) Logarithmic Improvement (Unconditional)",
+  "trust": {
+    "challenge_bytes": 2327,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib"
+    ],
+    "challenge_lines": 65,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "4712b9b9f66757866eb24cf10c8bb5dc8175bcc9df6444354aeac92457592165",
+    "evidence_path": "evidence/PALOMAR-2026-12-10-000047-v1/ac2c45af411f50cdfd754aeed6bb48198644ccec1a226b26f36a39030697c46d/",
+    "evidence_tree_sha256": "ac2c45af411f50cdfd754aeed6bb48198644ccec1a226b26f36a39030697c46d",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "95e07876fe7bad3d5fea70ce1e4a614e8033ebf9232549d27a31bc28782dfa3e",
+    "protected_config_sha256": "71f34401d11f9f77e6b23a621d0e0deb53fa44f0b54a96a3bbe2fb1e8c3c4e74",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 48412019419,
+    "solution_sha256": "8e6e85c0b3fb6ce5907441ce107d1871375af4b959d1c8ce2e4bf076063097ab",
+    "tool_digests": {
+      "bwrap": "e72e99f8becfcaf4b87cfe3b727ed0513741c099d395741622e39ba10b8d4ad1",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-09T21:48:16Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/48412019419"
+  },
+  "version": 1
+}
