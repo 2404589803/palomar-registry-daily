@@ -1,0 +1,423 @@
+{
+  "abstract": "Standalone Lean 4.35.0 formalization over Mathlib proving seven headline theorems on reset thresholds and corank-length gaps of complete synchronizing deterministic finite automata (DFAs) over arbitrary alphabets: (1) an all-n quadratic-remainder bound rt(A) <= (7/48 - 121/10^15) n^3 + quadConst * n^2 for all synchronizing DFAs on n >= 1 states (exists_quad_resetThreshold_le_sub_121_ten_pow_fifteen); (2) a pure asymptotic cubic bound rt(A) <= (7/48 - 1/10^13) n^3 for all synchronizing DFAs with n >= thresholdStates (exists_threshold_resetThreshold_le_sub_ten_pow_thirteen); (3) an explicit all-n bound rt(A) <= (41/250) n^3 + 41 n^2 for every strongly connected synchronizing DFA on n >= 1 states (Automaton.stronglyConnected_resetThreshold_le_fortyOne_twoFifty); (4) an explicit all-n bound rt(A) <= (41/250) n^3 + 42 n^2 for every synchronizing DFA on n >= 1 states (Automaton.resetThreshold_le_fortyOne_twoFifty); (5) a source-defect exact-transversal corank-gap bound delta(r) <= lambda(r) + max(r - d_1(A), 0) + 1 (written in Lean with natural-number subtraction r - A.sourceDefect truncated at 0) for every synchronizing n-state DFA and every 1 <= r with r + 1 < n (Automaton.corankGap_le_minCorankLength_add_sub_sourceDefect); (6) exact tightness and arbitrarily large separation d on the explicit infinite binary synchronizing family sourceExtendedCernyFour d for every d >= 1 at r = d + 1 > d (exists_automaton_strict_sourceDefect_improvement); and (7) a fiber-multiplicity cheap-gap theorem: for every synchronizing n-state DFA, every target corank 1 <= r with r + 1 < n, every tau with tau + 1 < n, and any length-lambda(r) word v of corank at least r satisfying |singletonFibers v| >= 2 and k = n - |singletonFibers v| < delta(tau), delta(r) <= lambda(tau) + k (Automaton.corankGap_le_minCorankLength_add_nonSingletonDefect). Provenance and distinction of contributions: (a) mathematically, Theorems (1)-(5) adapt and strengthen the existential sub-7/48 bound, explicit (24646/149769) n^3 + 50 n^2 bound, and global bound delta(r) <= lambda(r) + r + 1 of unrefereed Hexagon preprint 2611.00932v1 (accompanied by cerny-lean v1.0.0, doi:10.5281/zenodo.24463928), while Theorem (7) adapts and extends Shitov's (2019, arXiv:1901.06542) cheap-gap bound delta(r) <= lambda(tau) + 2 r, on top of background methods of Pin-Frankl (1982/1983), Szykula (2018), and Hexagon preprints 2611.00172v1 and 2611.00506v1 (sponsor Sungbin Hong); (b) all Lean 4.35.0 definitions and proofs in this repository are written independently from scratch over Mathlib without reusing code from cerny-lean v1.0.0 or existing Palomar entries; and (c) the new results proved here are the concrete 121/10^15 and 1/10^13 sub-7/48 savings, the unconditional (41/250) n^3 + 42 n^2 (41 n^2 strongly connected) all-state bounds, the source-defect corank-gap bound delta(r) <= lambda(r) + max(r - d_1(A), 0) + 1 with the explicit witness family sourceExtendedCernyFour d, and the fiber-multiplicity extension. Scope boundaries: quadConst and thresholdStates in Theorems (1)-(2) are existential in Challenge.lean and witnessed internally by explicit constants that are astronomically large (>= 2^(10^31)), whereas practical finite state counts are addressed separately by Theorems (3)-(4); Cerny's quadratic conjecture (n - 1)^2 and any subcubic o(n^3) bound remain open and outside scope. All seven theorems in Solution.lean are verified in Lean 4.35.0 with zero sorry outside Challenge.lean, zero native_decide, and only the three standard Lean axioms (propext, Classical.choice, Quot.sound).",
+  "authors": [
+    {
+      "name": "Toru Tanaka"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-13-000040-v1/53a7ac6c2c91734fa93d84e24dabf3bbafc566cf164409d677a269447731f3ad/",
+    "artifact_tree_sha256": "53a7ac6c2c91734fa93d84e24dabf3bbafc566cf164409d677a269447731f3ad",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-12T01:30:11Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "cs.FL",
+      "math.CO"
+    ],
+    "msc2020": [
+      "68Q45",
+      "05C20",
+      "68R10"
+    ]
+  },
+  "first_registered_on": "2026-12-13",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "CernyCubicResetBound.exists_quad_resetThreshold_le_sub_121_ten_pow_fifteen",
+      "CernyCubicResetBound.exists_threshold_resetThreshold_le_sub_ten_pow_thirteen",
+      "CernyCubicResetBound.Automaton.stronglyConnected_resetThreshold_le_fortyOne_twoFifty",
+      "CernyCubicResetBound.Automaton.resetThreshold_le_fortyOne_twoFifty",
+      "CernyCubicResetBound.Automaton.corankGap_le_minCorankLength_add_sub_sourceDefect",
+      "CernyCubicResetBound.exists_automaton_strict_sourceDefect_improvement",
+      "CernyCubicResetBound.Automaton.corankGap_le_minCorankLength_add_nonSingletonDefect"
+    ]
+  },
+  "id": "PALOMAR-2026-12-13-000040",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-13T10:35:38Z",
+    "receipt_sha256": "85dc776b4db185b3b83b471c11fc0b4c5507133648e26b4aedbde9aff4fe9af1",
+    "repositories": [
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-13-000040-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-13-000040-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-13-000040-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-13-000040-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-13-000040-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-13-000040-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-13-000040-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-13-000040-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-13-000040-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "d6f8ccb5ec559e903e4aecc6fd2989e11c6ebfa3",
+        "fork_repository": "PalomarArchive/truth-mines--cerny-cubic-reset-bound--c6498976985d",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-13-000040-v1/d6f8ccb5ec559e903e4aecc6fd2989e11c6ebfa3",
+        "source_repository": "truth-mines/cerny-cubic-reset-bound"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "name": "Ján Černý"
+          }
+        ],
+        "location": "Matematicko-fyzikálny časopis Slovenskej akadémie vied 14(3) (1964), 208-216",
+        "relationship": "background",
+        "title": "Poznámka k homogénnym experimentom s konečnými automatmi",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Peter Frankl"
+          }
+        ],
+        "identifier": "doi:10.1016/s0195-6698(82)80025-5",
+        "location": "European Journal of Combinatorics 3(2) (1982), 125-127",
+        "relationship": "background",
+        "title": "An Extremal Problem for two Families of Sets",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Jean-Éric Pin"
+          }
+        ],
+        "identifier": "doi:10.1016/s0304-0208(08)73432-7",
+        "location": "North-Holland Mathematics Studies 75 (1983), 535-548",
+        "relationship": "background",
+        "title": "On two Combinatorial Problems Arising from Automata Theory",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Andrzej Kisielewicz"
+          },
+          {
+            "name": "Jakub Kowalski"
+          },
+          {
+            "name": "Marek Szykuła"
+          }
+        ],
+        "identifier": "doi:10.48550/arXiv.1607.04025",
+        "location": "arXiv:1607.04025 (2016)",
+        "relationship": "background",
+        "title": "Experiments with Synchronizing Automata",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Marek Szykuła"
+          }
+        ],
+        "identifier": "doi:10.48550/arXiv.1702.05455",
+        "location": "STACS 2018 / arXiv:1702.05455",
+        "relationship": "background",
+        "title": "Improving the upper bound on the length of the shortest reset words",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Yaroslav Shitov"
+          }
+        ],
+        "identifier": "doi:10.48550/arXiv.1901.06542",
+        "location": "Journal of Automata, Languages and Combinatorics 24(2-4) (2019), 367-373 / arXiv:1901.06542",
+        "relationship": "adapts",
+        "title": "An improvement to a recent upper bound for synchronizing words of finite automata",
+        "type": "paper"
+      },
+      {
+        "authors": [],
+        "contributors": [
+          {
+            "name": "Sungbin Hong",
+            "role": "Hexagon sponsor / listed contributor"
+          }
+        ],
+        "identifier": "https://hexagonmath.org/works/2611.00172v1",
+        "location": "Hexagon preprint 2611.00172v1 (2026-11-07, unrefereed; no-human-author-claimed)",
+        "relationship": "background",
+        "title": "Degree Transport and a Smaller Cubic Coefficient for Reset Thresholds",
+        "type": "paper"
+      },
+      {
+        "authors": [],
+        "contributors": [
+          {
+            "name": "Sungbin Hong",
+            "role": "Hexagon sponsor / listed contributor"
+          }
+        ],
+        "identifier": "https://hexagonmath.org/works/2611.00506v1",
+        "location": "Hexagon preprint 2611.00506v1 (2026-11-16, unrefereed; no-human-author-claimed)",
+        "relationship": "background",
+        "title": "A uniform 7/48 cubic upper bound for reset thresholds",
+        "type": "paper"
+      },
+      {
+        "authors": [],
+        "contributors": [
+          {
+            "name": "Anton Borisov",
+            "role": "Hexagon sponsor / listed contributor"
+          }
+        ],
+        "identifier": "https://hexagonmath.org/works/2611.00932v1",
+        "location": "Hexagon preprint 2611.00932v1 (2026-11-23, unrefereed; no-human-author-claimed)",
+        "relationship": "adapts",
+        "title": "Breaking the 7/48 n^3 Barrier for Synchronizing Automata",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Anton Borisov"
+          }
+        ],
+        "identifier": "doi:10.5281/zenodo.24463928",
+        "location": "Zenodo archive / GitHub antonborisov571/cerny-lean v1.0.0 (2026-11)",
+        "relationship": "background",
+        "title": "cerny-lean: Machine-Verified Bounds on Reset Thresholds of Synchronizing Automata",
+        "type": "other"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "doi:10.5281/zenodo.24463928",
+        "note": "Lean 4.36.0 formalization (antonborisov571/cerny-lean v1.0.0) of hexagon:2611.00932v1 and companion papers. Our Lean 4.35.0 codebase is written independently from scratch over Mathlib while building mathematically on the block-compression cap, rational payment, and preimage-lift ideas from hexagon:2611.00932v1 to achieve the concrete 1/10^13 sub-7/48 margin, the all-n (41/250) n^3 + 42 n^2 bound, and the source-defect and fiber-multiplicity corank-gap strengthenings.",
+        "relationship": "other"
+      },
+      {
+        "identifier": "PALOMAR-2026-12-06-000045",
+        "note": "Palomar Registry entry (mathdiscoveries/cerny-synchronizing-automata) formalizing a cubic bound floor((8257/49923) n^3 + (1/5) n^2) conditional on Frankl (1982) as an axiom together with exact small-state reset-threshold bounds; our formalization proves Pin-Frankl from first principles with standard Lean axioms only and establishes stronger cubic and corank-gap bounds.",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "PALOMAR-2026-11-29-000015",
+        "note": "Palomar Registry entry formalizing the Cerny conjecture for quasi-Eulerian automata of degree one; complementary restricted-class quadratic result.",
+        "relationship": "other"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Toru Tanaka"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-13T10:35:10Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "948d98a183daabdf3936c9524d3900ebe896d790",
+    "report": {
+      "sha256": "dcf1ed14241d54b9e55ee21eb3012552c463ccdf60022d79b4d1b467b4e6f947"
+    },
+    "reviewed_at": "2026-12-12T01:55:44Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "d6f8ccb5ec559e903e4aecc6fd2989e11c6ebfa3",
+    "license": {
+      "declared_identifier": "MIT",
+      "detected_identifier": "MIT",
+      "path": "LICENSE",
+      "sha256": "fb33acb3d563cbe4ceaff79b78f7ee45f184a3ca64fcd52c2f9ec61e6c310169"
+    },
+    "repository": "truth-mines/cerny-cubic-reset-bound",
+    "repository_url": "https://github.com/truth-mines/cerny-cubic-reset-bound",
+    "tree_url": "https://github.com/truth-mines/cerny-cubic-reset-bound/tree/d6f8ccb5ec559e903e4aecc6fd2989e11c6ebfa3"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "bkm5c6v5vkv1"
+  },
+  "title": "Sub-7/48 Asymptotic, Explicit All-n, and Corank-Gap Reset-Threshold Bounds for Synchronizing Automata",
+  "trust": {
+    "challenge_bytes": 12905,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Data.Finset.Card",
+      "Mathlib.Data.Finset.Image",
+      "Mathlib.Data.Fintype.Card",
+      "Mathlib.Data.Rat.Cast.Order",
+      "Mathlib.Order.Lattice.Nat"
+    ],
+    "challenge_lines": 240,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "67fbdebdb73229818ab306dbbaddccfe5ceb499c5f716063b422dc88a7554e04",
+    "evidence_path": "evidence/PALOMAR-2026-12-13-000040-v1/c5245caccfbf36174d624e232f95d9a72818505f143975e272109b7b6edce644/",
+    "evidence_tree_sha256": "c5245caccfbf36174d624e232f95d9a72818505f143975e272109b7b6edce644",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "2237d1e9e06703feaa8c757b5d8fc60a105dd1c5bed62c69133ac5a662b9e95f",
+    "protected_config_sha256": "2a7867280e1e39c69aa430f849196ce31eb06606a20687325a665ba3c96fe88e",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 48879599410,
+    "solution_sha256": "72ded2144e0337bf498e10becf96ff8ef1d87fc9df87f7fc4e408763c0d988fb",
+    "tool_digests": {
+      "bwrap": "fd6c38d12aeecae68f548c099c7140f1b51e2c71cb91368f0ac3672370306866",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-11T21:33:55Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/48879599410"
+  },
+  "version": 1
+}

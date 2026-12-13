@@ -1,0 +1,695 @@
+{
+  "abstract": "Sorry-free Lean 4.35.0 / Mathlib formalization consolidating 25 checked statements from `google-deepmind/formal-conjectures` across 2 thematic sub-bundles (ListChromaticSubsetSumFreeAndCriticalGraphs, GeometryGraphsRulersAndSeries). The umbrella module `Palomar.GraphColoringCriticalityAndGeometryI.Challenge` imports Mathlib and states all 25 compared theorems directly, while `Palomar.GraphColoringCriticalityAndGeometryI.Solution` re-exports the 2 sub-bundle Solution modules. All compared theorems are proved using only Mathlib and standard axioms (`propext`, `Classical.choice`, `Quot.sound`), with their exact hypotheses fixed in `Challenge.lean` and summarized in the README and alignment entries. Per-sub-bundle plain-language summaries: [ListChromaticSubsetSumFreeAndCriticalGraphs — Bipartite List Chromatic Numbers, Subset-Sum-Free Sequences, and Edges in Critical Graphs (15 theorems)] Standalone Lean 4 / Mathlib clean-room formalizations of fifteen solved theorems across hypergraph and list coloring, additive subset-sum-free sequences, and extremal color-critical graphs, matching `google-deepmind/formal-conjectures` at commit `3c015386985e74819d9e30929dda3ed181f2d08e` verbatim: (1) Erdős #629 (`Erdos629.erdos_629.variants.property_b`, `ert_bounds`, `hmt_recursion`, `radhakrishnan_srinivasan`, `n_three`): Erdős–Rubin–Taylor's (1980) Property B comparison `m(k) ≤ n(k) ≤ 2 m(k)` for `k ≥ 2` and strict bounds `2^(k-1) < n(k) < k^2 2^(k+2)` for `k ≥ 1`, Hanson–MacGillivray–Toft's (1996) recurrence `n(k) ≤ k n(k-2) + 2^k` for `k ≥ 2` and exact determination `n(3) = 14`, and Radhakrishnan–Srinivasan's (2000) `Ω(2^k √(k / log k))` lower bound via a purely discrete Cherkashin–Kozik (2015) random greedy coloring; (2) Erdős #876 (`Erdos876.erdos_876.variants.density_zero`, `recip_sum_lt`, `recip_sum_bounds`, `dem_ratio`, `dem_polynomial`): Erdős's (1962) density-zero and `< 103` reciprocal-sum theorems, Levine–O'Sullivan's (1977) `< 4` upper bound (proved to `≤ 3.98` via disjoint-translate bounds and a 1D layer-cake integral) paired with Abbott's (1987) `> 2.064` lower bound (proved via a two-layer arithmetic-progression extension), and Deshouillers–Erdős–Melfi's (1999) `a_{k+1}/a_k → 1` construction together with `dem_polynomial` (for every `δ > 0`, an infinite subset-sum-free sequence `A` and constant `C`, both allowed to depend on `δ`, satisfying `a_k ≤ C (k + 1)^(3 + δ)` for all `k`) via golden-ratio Fibonacci discrepancy; and (3) Erdős #917 (`Erdos917.erdos_917.parts.i`, `variants.lower_construction`, `variants.not_asymptotic`, `parts.iii`, `variants.stiebitz_upper`): Toft's (1970) quadratic edge density `f_k(n) ≫_k n^2` for all `k ≥ 4`; Toft/Stiebitz's dense `k`-critical constructions (`lower_construction`) attaining `f_k(n) ≥ ½(1 - 1/(⌊k/3⌋ + δ_k)) n^2` (`δ_k ∈ {0, 1/7, 24/69}`) along arbitrarily large orders `n` for each `k ≥ 6`; pointwise refutation (`not_asymptotic`) of the conjectured asymptotic `f_k(n) ~ ½(1 - 1/⌊k/3⌋) n^2` for each `k ≥ 6` with `3 ∤ k`, and `parts.iii` refuting the universal claim that `f_k(n) ~ ½(1 - 1/⌊k/3⌋) n^2` holds for every `k ≥ 6`; and Stiebitz's (1987) upper bound `f_k(n) < ex(n; K_{k-1})` for `k ≥ 4` and sufficiently large `n` via regularity-free Kővári–Sós–Turán, Erdős–Stone stability, and Simonovits max-cut refinement. [GeometryGraphsRulersAndSeries — Empty Pentagons, Polynomial Lemniscates, Triangle Supersaturation, Triangle-Free Degree Sequences, Perfect Rulers, Euclidean Ramsey APs, and Ahmes Series (10 theorems)] Standalone Lean 4 / Mathlib clean-room formalizations of ten solved theorems across discrete and Euclidean geometry, extremal graph theory, complex polynomial lemniscates, restricted difference bases (perfect rulers), and irrationality sequences, matching `google-deepmind/formal-conjectures` at commit `3c015386985e74819d9e30929dda3ed181f2d08e` verbatim (with Erdős #170 copied from `5df6107b116f0228108cccd7ef0a8158c8aa7234` and verified byte-identical at `3c015386985e74819d9e30929dda3ed181f2d08e`): (1) Green #70: Abel–Ballinger–Bose–Collette–Dujmović–Hurtado–Kominers–Langerman–Pór–Wood (2011) generalised empty-pentagon theorem (`Green70.green_70.variants.empty_pentagon`) and five-mutually-visible points theorem (`Green70.green_70.variants.five_visible`), proved via purely algebraic `ccw` planar geometry, Erdős–Szekeres cup–cap, a 4-zone empty-pentagon engine, and arc-sector counting; (2) Erdős #1041: Erdős–Herzog–Piranian (1958) Component Lemma (`Erdos1041.exists_connected_component_contains_two_roots`) showing that for every monic complex polynomial `f ∈ ℂ[X]` of degree `≥ 2` whose roots all lie in the open unit disk `|z| < 1`, some connected component of `{z : |f(z)| < 1}` contains at least two roots counted with multiplicity (proved via Vandermonde Hadamard inequality and logarithmic-derivative contour-integral local constancy); (3) Erdős #1010: Erdős's (1962) triangle supersaturation bound `t * ⌊n/2⌋` triangles for `e(G) = ⌊n²/4⌋ + t` with `t < c n` (`Erdos1010.erdos_1010.variants.erdos`, explicit `c = 1/1000`), proved directly via Moon–Moser minimum-degree bounds and a maximum-cut internal-degree dichotomy; (4) Erdős–Fajtlowicz–Staton (1991): characterization of connected triangle-free graphs with degree-sequence multiplicity 2 (`SimpleGraph.theorem1`: every connected triangle-free graph with `f = 2` is bipartite, has minimum degree `δ = 1`, and has a compact degree sequence, proved via Mantel/Turán equality across `N mod 4`) and induced embedding of every connected triangle-free graph into a triangle-free graph with multiplicity 3 (`SimpleGraph.theorem2`); (5) Erdős #170 (Perfect Rulers / Restricted Difference Bases): existence of `lim F(N)/√N` (proved independently by Erdős–Gál 1948 and Rédei–Rényi 1949; formalized via Singer difference bases and Kronecker density of `4^a 9^b`), together with Leech's (1956) cosine lower bound (refining Rédei–Rényi) and Wichmann's (1963) `√3` upper bound (`Erdos170.erdos170.existing_bounds`); (6) Erdős #188: Juhász's (1979) lower bound `M ≥ 5` (explicit 6-vertex unit-circle/equilateral obstruction) and Erdős–Graham–Montgomery–Rothschild–Spencer–Straus's (1975) upper bound `M ≤ 10^7` (explicit `k = 6,000,000` via hexagonal macro-cells and 110-angle cone tilings) for unit-distance/unit-AP plane colorings (`Erdos188.erdos_188.variants.nonempty`, `Erdos188.erdos_188.variants.estimate`); and (7) Erdős #263: Kovač–Tao's (2024) sub-doubly-exponential non-irrationality criterion (`Erdos263.erdos_263.variants.sub_doubly_exponential`) showing that no strictly increasing positive integer sequence `a` with summable reciprocals `∑ 1/a_n < ∞` and `a(n+1)/a(n)² → 0` is an irrationality sequence, proved via greedy Kakeya interval covering.",
+  "authors": [
+    {
+      "name": "Skyler Niedzielski"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-13-000001-v1/f6a09f1f5390228eefb6974dd0ef31cc42695ecff04c05a40eee946236eaf01d/",
+    "artifact_tree_sha256": "f6a09f1f5390228eefb6974dd0ef31cc42695ecff04c05a40eee946236eaf01d",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-11T20:38:18Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO",
+      "math.NT",
+      "math.MG",
+      "math.CV"
+    ],
+    "msc2020": [
+      "05C15",
+      "05C35",
+      "05C65",
+      "11B75",
+      "52C10",
+      "05C07",
+      "30C15",
+      "11B13"
+    ]
+  },
+  "first_registered_on": "2026-12-13",
+  "formalization": {
+    "challenge_path": "Palomar/GraphColoringCriticalityAndGeometryI/Challenge.lean",
+    "comparator_config_path": "Palomar/GraphColoringCriticalityAndGeometryI/comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "Palomar/GraphColoringCriticalityAndGeometryI/formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "Palomar/GraphColoringCriticalityAndGeometryI/Solution.lean",
+    "theorem_names": [
+      "Erdos629.erdos_629.variants.property_b",
+      "Erdos629.erdos_629.variants.ert_bounds",
+      "Erdos629.erdos_629.variants.hmt_recursion",
+      "Erdos629.erdos_629.variants.radhakrishnan_srinivasan",
+      "Erdos629.erdos_629.variants.n_three",
+      "Erdos876.erdos_876.variants.density_zero",
+      "Erdos876.erdos_876.variants.recip_sum_lt",
+      "Erdos876.erdos_876.variants.recip_sum_bounds",
+      "Erdos876.erdos_876.variants.dem_ratio",
+      "Erdos876.erdos_876.variants.dem_polynomial",
+      "Erdos917.erdos_917.parts.i",
+      "Erdos917.erdos_917.variants.lower_construction",
+      "Erdos917.erdos_917.variants.not_asymptotic",
+      "Erdos917.erdos_917.parts.iii",
+      "Erdos917.erdos_917.variants.stiebitz_upper",
+      "Green70.green_70.variants.empty_pentagon",
+      "Green70.green_70.variants.five_visible",
+      "Erdos1041.exists_connected_component_contains_two_roots",
+      "Erdos1010.erdos_1010.variants.erdos",
+      "SimpleGraph.theorem1",
+      "SimpleGraph.theorem2",
+      "Erdos170.erdos170.existing_bounds",
+      "Erdos188.erdos_188.variants.nonempty",
+      "Erdos188.erdos_188.variants.estimate",
+      "Erdos263.erdos_263.variants.sub_doubly_exponential"
+    ]
+  },
+  "id": "PALOMAR-2026-12-13-000001",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-13T00:18:37Z",
+    "receipt_sha256": "fb153d38606fe5e885125341f734bc4da8ccd0b9a760860fe390e0df5734682f",
+    "repositories": [
+      {
+        "commit": "f3043aeea679b12dae5f447c0b11adab07bbde77",
+        "fork_repository": "PalomarArchive/ChironTheCentaur--formal-conjectures-proofs--63f2d980366f",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-13-000001-v1/f3043aeea679b12dae5f447c0b11adab07bbde77",
+        "source_repository": "ChironTheCentaur/formal-conjectures-proofs"
+      },
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-13-000001-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-13-000001-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-13-000001-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-13-000001-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-13-000001-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-13-000001-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-13-000001-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-13-000001-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-13-000001-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Paul Erdős"
+          },
+          {
+            "name": "Arthur L. Rubin"
+          },
+          {
+            "name": "Herbert Taylor"
+          }
+        ],
+        "location": "Congress. Numer. 26 (1980), 125-157; Erdős Problem 629",
+        "relationship": "formalizes",
+        "title": "Choosability in graphs",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Denis Hanson"
+          },
+          {
+            "name": "Gary MacGillivray"
+          },
+          {
+            "name": "Bjarne Toft"
+          }
+        ],
+        "location": "Ars Combin. 44 (1996), 183-192; Erdős Problem 629",
+        "relationship": "formalizes",
+        "title": "Choosability of bipartite graphs",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Jaikumar Radhakrishnan"
+          },
+          {
+            "name": "Aravind Srinivasan"
+          }
+        ],
+        "location": "Random Structures Algorithms 16 (2000), no. 1, 4-32; Erdős Problem 629",
+        "relationship": "formalizes",
+        "title": "Improved bounds and algorithms for hypergraph 2-coloring",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Danila Cherkashin"
+          },
+          {
+            "name": "Jakub Kozik"
+          }
+        ],
+        "location": "Random Structures Algorithms 47 (2015), no. 3, 407-413",
+        "relationship": "formalizes",
+        "title": "A note on random greedy coloring of uniform hypergraphs",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Paul Erdős"
+          }
+        ],
+        "location": "Mat. Lapok 13 (1962), 28-38; Erdős Problem 876",
+        "relationship": "formalizes",
+        "title": "Some remarks on number theory. III",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Eugene Levine"
+          },
+          {
+            "name": "Joseph O'Sullivan"
+          }
+        ],
+        "location": "Acta Arith. 34 (1977), 9-24; Erdős Problem 876",
+        "relationship": "formalizes",
+        "title": "An upper estimate for the reciprocal sum of a sum-free sequence",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Harvey L. Abbott"
+          }
+        ],
+        "location": "Acta Arith. 48 (1987), 93-96; Erdős Problem 876",
+        "relationship": "formalizes",
+        "title": "On sum-free sequences",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Jean-Marc Deshouillers"
+          },
+          {
+            "name": "Paul Erdős"
+          },
+          {
+            "name": "Giuseppe Melfi"
+          }
+        ],
+        "location": "Discrete Math. 200 (1999), 49-54; Erdős Problem 876",
+        "relationship": "formalizes",
+        "title": "On a question about sum-free sequences",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Bjarne Toft"
+          }
+        ],
+        "location": "Studia Sci. Math. Hungar. 5 (1970), 461-470; Erdős Problem 917",
+        "relationship": "formalizes",
+        "title": "On the maximal number of edges of critical k-chromatic graphs",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Michael Stiebitz"
+          }
+        ],
+        "location": "Combinatorica 7 (1987), 303-312; Erdős Problem 917",
+        "relationship": "formalizes",
+        "title": "Subgraphs of colour-critical graphs",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Zachary Abel"
+          },
+          {
+            "name": "Brad Ballinger"
+          },
+          {
+            "name": "Prosenjit Bose"
+          },
+          {
+            "name": "Sébastien Collette"
+          },
+          {
+            "name": "Vida Dujmović"
+          },
+          {
+            "name": "Ferran Hurtado"
+          },
+          {
+            "name": "Scott Duke Kominers"
+          },
+          {
+            "name": "Stefan Langerman"
+          },
+          {
+            "name": "Attila Pór"
+          },
+          {
+            "name": "David R. Wood"
+          }
+        ],
+        "location": "Graphs Combin. 27 (2011), 47-60; also B. Green, 100 Open Problems (2024), Problem 70",
+        "relationship": "formalizes",
+        "title": "Every large point set contains many collinear points or an empty pentagon",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Paul Erdős"
+          },
+          {
+            "name": "Fritz Herzog"
+          },
+          {
+            "name": "George Piranian"
+          }
+        ],
+        "location": "J. Analyse Math. 6 (1958), 125-148; also Erdős Problem 1041",
+        "relationship": "formalizes",
+        "title": "Metric properties of polynomials",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Paul Erdős"
+          }
+        ],
+        "location": "Illinois J. Math. 6 (1962), 122-127; also Erdős Problem 1010",
+        "relationship": "formalizes",
+        "title": "On a theorem of Rademacher-Turán",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Paul Erdős"
+          },
+          {
+            "name": "Siemion Fajtlowicz"
+          },
+          {
+            "name": "William Staton"
+          }
+        ],
+        "location": "Discrete Math. 92 (1991), 85-88",
+        "relationship": "formalizes",
+        "title": "Degree sequences in triangle-free graphs",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Paul Erdős"
+          },
+          {
+            "name": "István S. Gál"
+          }
+        ],
+        "location": "Nederl. Akad. Wetensch. Proc. 51 (1948), 1155-1158 = Indag. Math. 10 (1949), 379-382; Erdős Problem 170",
+        "relationship": "formalizes",
+        "title": "On the representation of 1, 2, ..., n by differences",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "László Rédei"
+          },
+          {
+            "name": "Alfréd Rényi"
+          }
+        ],
+        "location": "Mat. Sb. (N.S.) 24(66) (1949), no. 3, 385-389; Erdős Problem 170",
+        "relationship": "formalizes",
+        "title": "On the representation of the numbers 1, 2, ..., N by means of differences",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "John Leech"
+          }
+        ],
+        "location": "J. London Math. Soc. 31 (1956), 160-169; Erdős Problem 170",
+        "relationship": "formalizes",
+        "title": "On the representation of 1, 2, ..., n by differences",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Brian Wichmann"
+          }
+        ],
+        "location": "J. London Math. Soc. 38 (1963), 465-466; Erdős Problem 170",
+        "relationship": "formalizes",
+        "title": "A note on restricted difference bases",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Paul Erdős"
+          },
+          {
+            "name": "Ronald L. Graham"
+          },
+          {
+            "name": "Peter Montgomery"
+          },
+          {
+            "name": "Bruce L. Rothschild"
+          },
+          {
+            "name": "Joel Spencer"
+          },
+          {
+            "name": "Ernst G. Straus"
+          }
+        ],
+        "location": "Colloq. Math. Soc. János Bolyai 10 (1975), 529-557; Erdős Problem 188",
+        "relationship": "formalizes",
+        "title": "Euclidean Ramsey theorems. II",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Rozália Juhász"
+          }
+        ],
+        "location": "J. Combin. Theory Ser. A 27 (1979), 152-160; Erdős Problem 188",
+        "relationship": "formalizes",
+        "title": "Ramsey type theorems in the plane",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Vjekoslav Kovač"
+          },
+          {
+            "name": "Terence Tao"
+          }
+        ],
+        "identifier": "arXiv:2406.17593",
+        "location": "arXiv:2406.17593 (2024); also Erdős Problem 263",
+        "relationship": "formalizes",
+        "title": "On several irrationality problems for Ahmes series",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/629.lean",
+        "note": "Reproduces list-coloring and hypergraph chromatic definitions and all five solved variants verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/876.lean",
+        "note": "Reproduces `Set.HasDensity`, `subsetSums`, `IsSubsetSumFree`, `maxRecipSum`, and all five solved variants verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/917.lean",
+        "note": "Reproduces critical-graph definitions, `f`, `conjecturedValue`, `delta`, and all five unlinked solved targets verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/GreensOpenProblems/70.lean",
+        "note": "Reproduces `Green70.{HasCollinear, Visible, HasMutuallyVisible, HasEmptyPentagon}` and both variants verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/1041.lean",
+        "note": "Reproduces `Erdos1041.exists_connected_component_contains_two_roots` verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/1010.lean",
+        "note": "Reproduces `Erdos1010.erdos_1010.variants.erdos` verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/Paper/DegreeSequencesTriangleFree.lean",
+        "note": "Reproduces `IsCompactSequenceOn`, `degreeSequence`, `degreeSequenceMultiplicity`, `HasCompactdegreeSequence`, `theorem1`, and `theorem2` verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/170.lean",
+        "note": "Reproduces `PerfectRuler`, `PerfectRulersLengthN`, `TrivialRuler`, `F`, `lower_bound`, `upper_bound`, and `erdos170.existing_bounds` verbatim as copied from `5df6107b116f0228108cccd7ef0a8158c8aa7234`; checked byte-identical (`blob 0f080e54f45de6a25a481e7fd0a39a9bf1caa47e`) against `3c015386985e74819d9e30929dda3ed181f2d08e`.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/188.lean",
+        "note": "Reproduces `Set.IsAPOfLengthWith`, `Erdos188.s`, and both variants verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/263.lean",
+        "note": "Reproduces `Erdos263.IsIrrationalitySequence` and `erdos_263.variants.sub_doubly_exponential` verbatim.",
+        "relationship": "builds-on"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Skyler Niedzielski"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-13T00:18:18Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "948d98a183daabdf3936c9524d3900ebe896d790",
+    "report": {
+      "sha256": "9d532188569202ef62cf2bb7f555b651f33c6a99a39b46d12831241661ec2a24"
+    },
+    "reviewed_at": "2026-12-11T21:32:55Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": [
+      "The abstract and source entries credit Rédei and Rényi with independently proving the limit for rulers whose marks must lie in {0, …, N}. Their classical limit concerns unrestricted difference bases, where the marks may span more than N. The submitted theorem concerns the restricted minimum throughout. Attribute the restricted limit to Erdős and Gál, and describe Rédei and Rényi’s contribution through the unrestricted result and the lower-bound method that Leech refined."
+    ]
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "f3043aeea679b12dae5f447c0b11adab07bbde77",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "repository": "ChironTheCentaur/formal-conjectures-proofs",
+    "repository_url": "https://github.com/ChironTheCentaur/formal-conjectures-proofs",
+    "tree_url": "https://github.com/ChironTheCentaur/formal-conjectures-proofs/tree/f3043aeea679b12dae5f447c0b11adab07bbde77"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "zt49vtngigj0"
+  },
+  "title": "List Chromatic Number, Critical Graphs, Perfect Rulers (Restricted Difference Bases), and Discrete Geometry",
+  "trust": {
+    "challenge_bytes": 16967,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib"
+    ],
+    "challenge_lines": 466,
+    "level": "high",
+    "reasons": [
+      "Challenge exceeds the preferred audit surface"
+    ]
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "09a75a84dd1dc589d6ed683fe3f3179482cb2f68be11689dc1ba7ef4e2fcc3cd",
+    "evidence_path": "evidence/PALOMAR-2026-12-13-000001-v1/360786dbdae817e5ba4f27af7eb9da9a4bd9b5aa2271d070aab2ed619d93afac/",
+    "evidence_tree_sha256": "360786dbdae817e5ba4f27af7eb9da9a4bd9b5aa2271d070aab2ed619d93afac",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "e925bd756b2ba48b90b46ce8e5c5e59d68afd141f38f42c775ed7191e32dd1e0",
+    "protected_config_sha256": "9e66b074f3b30dc06a7c3ce61ae880752912894de87b7cde868ec2e5016320eb",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 48829634502,
+    "solution_sha256": "a5cf2cdec037fbb6bfde08a7753ff5c1cef5f587a8c804b1fb8a2d3fbd1a9a73",
+    "tool_digests": {
+      "bwrap": "d08c0759956984f2bd5516f5acc698401163d068a1d39232ea952a20ab6e40b0",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-11T16:56:54Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/48829634502"
+  },
+  "version": 1
+}

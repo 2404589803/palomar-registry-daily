@@ -1,0 +1,381 @@
+{
+  "abstract": "Standalone Lean 4.35.0 formalization over Mathlib proving an unconditional, pure-kernel lower bound on Bloch's constant B, the supremum of radii r such that every holomorphic function f on the open unit disk D = ball(0, 1) with f'(0) = 1 maps some open subdomain S subset D injectively onto an open disk ball(x, r). In this work, we prove the certified rational lower bound B >= 44841271 / 100000000 = 0.44841271 (blochConstant_ge_rational), together with its radical corollary B >= sqrt(3) / 4 + 77 / 5000 = sqrt(3) / 4 + 0.0154 (blochConstant_lower_bound_improved) and the strict numerical comparison B > sqrt(3) / 4 + 153 / 10000 (blochConstant_gt_wikstrom_2026). Numerically, 0.44841271 exceeds Wikstrom's cited August 2026 lower bound sqrt(3) / 4 + 0.0153 approx 0.44831270189 (arXiv:2608.17660, Theorem 1.1) by approximately 1.00008 * 10^-4 (and sqrt(3) / 4 + 0.0154 exceeds it by exactly 10^-4), and also exceeds the cited lower bounds of Ahlfors (1938, sqrt(3) / 4), Bonk (1990, sqrt(3) / 4 + 10^-14), and Chen and Gauthier (1996, sqrt(3) / 4 + 2 * 10^-4); broader mathematical priority in the literature beyond these cited benchmarks has not been established by an exhaustive literature search and is unknown. Because the Comparator selection also includes BlochConstantLowerBound.blochConstant_lower_bound (the Chen-Gauthier 1996 bound B >= sqrt(3) / 4 + 2 * 10^-4, matching the unproved target statement and blochConstant definition in google-deepmind/formal-conjectures, FormalConjectures/Wikipedia/Bloch.lean), proved independently here as a corollary of the stronger rational bound, the structured provenance in sources is source-based with Chen and Gauthier (1996) marked independently-proves. This package establishes lower bounds on Bloch's constant B only and does not claim any bound on Landau's constant L. The proof combines: (1) a normal-family-free hyperbolic reduction to Bloch-normalized derivatives f = G' satisfying (1 - |z|^2)|f(z)| <= 1 with Klein-four rotation/conjugation normalization a_2(G') = -r_2 (r_2 in [0, 1]) and a_3(G') = u_3 + i v_3 (u_3, v_3 >= 0), together with a first-principles proof of Bonk's 1990 sharp real-part distortion theorem on |z| < 1 / sqrt(3) and Ahlfors's bound sqrt(3) / 4 <= B; (2) 2^160-scaled biased-Nat dual linear-programming certificates with analytic Cauchy tail bounds beyond truncation degree K = 220 certifying |a_3(G')| <= 33 / 10, radial positivity slice chains Re G'(z) > 0 beyond Bonk's radius 1 / sqrt(3), and affine radial-integral minorants; and (3) a four-strip multi-radius partition over |a_3(G')| in [0, 33 / 10] comprising closed-form analytic center shifts on the inner strip (|a_3| <= 11 / 50, r = 1467 / 2500) and low-mid strip (|a_3| in (11 / 50, 9 / 20], r = 5841 / 10000), and 2^40-scaled 3D primal branch-and-bound trees with 8-octant Chebyshev unit-circle arc covers on the high-mid strip (|a_3| in (9 / 20, 39 / 50], r = 2904 / 5000; 1,435 3D boxes, 66,839 arc leaves) and outer strip (|a_3| in (39 / 50, 33 / 10], r = 28867513 / 50000000 < 1 / sqrt(3); 583 3D boxes, 30,015 arc leaves), totaling 2,018 3D parameter boxes across the entire proof. All 4 headline theorems in Challenge.lean are proved unconditionally in Lean 4.35.0 with zero sorry outside Challenge.lean, zero native_decide, and only the three standard Lean axioms (propext, Classical.choice, Quot.sound).",
+  "authors": [
+    {
+      "name": "Toru Tanaka"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-13-000041-v1/3235c7a1d9128bb437022c9e07a2fc796f8a7f5781835c9dab7d5a176d453eeb/",
+    "artifact_tree_sha256": "3235c7a1d9128bb437022c9e07a2fc796f8a7f5781835c9dab7d5a176d453eeb",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-12T01:40:22Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CV"
+    ],
+    "msc2020": [
+      "30C25",
+      "30C55",
+      "30C80",
+      "30C50",
+      "30-04"
+    ]
+  },
+  "first_registered_on": "2026-12-13",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "BlochConstantLowerBound.blochConstant_ge_rational",
+      "BlochConstantLowerBound.blochConstant_lower_bound_improved",
+      "BlochConstantLowerBound.blochConstant_gt_wikstrom_2026",
+      "BlochConstantLowerBound.blochConstant_lower_bound"
+    ]
+  },
+  "id": "PALOMAR-2026-12-13-000041",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-13T10:46:53Z",
+    "receipt_sha256": "419294194a6c861a9f63c242954ac3e0f873a0d14db2a9570718c02935fc9244",
+    "repositories": [
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-13-000041-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-13-000041-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-13-000041-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-13-000041-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-13-000041-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-13-000041-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-13-000041-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-13-000041-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-13-000041-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "73806a7d9065eaa7267c56624451b9357f6f5876",
+        "fork_repository": "PalomarArchive/truth-mines--bloch-constant-lower-bound--5fdea405f638",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-13-000041-v1/73806a7d9065eaa7267c56624451b9357f6f5876",
+        "source_repository": "truth-mines/bloch-constant-lower-bound"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "name": "Huaihui Chen"
+          },
+          {
+            "name": "Paul M. Gauthier"
+          }
+        ],
+        "identifier": "doi:10.1007/bf02787110",
+        "location": "Journal d'Analyse Mathématique 69 (1996), 275-291",
+        "relationship": "independently-proves",
+        "title": "On Bloch's constant",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Frank Wikström"
+          }
+        ],
+        "identifier": "arxiv:2608.17660",
+        "location": "arXiv:2608.17660 (August 2026 preprint), Theorem 1.1",
+        "relationship": "background",
+        "title": "An improved lower bound for Bloch's constant",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Mario Bonk"
+          }
+        ],
+        "identifier": "doi:10.2307/2047734",
+        "location": "Proceedings of the American Mathematical Society 110 (1990), 889-894",
+        "relationship": "background",
+        "title": "On Bloch's Constant",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Lars V. Ahlfors"
+          }
+        ],
+        "identifier": "doi:10.2307/1990065",
+        "location": "Transactions of the American Mathematical Society 43 (1938), 359-364",
+        "relationship": "background",
+        "title": "An Extension of Schwarz's Lemma",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Lars V. Ahlfors"
+          },
+          {
+            "name": "Helmut Grunsky"
+          }
+        ],
+        "identifier": "doi:10.1007/bf01160101",
+        "location": "Mathematische Zeitschrift 42 (1937), 671-673",
+        "relationship": "background",
+        "title": "Über die Blochsche Konstante",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Teng Zhang"
+          }
+        ],
+        "identifier": "arxiv:2610.16808",
+        "location": "arXiv:2610.16808 (October 2026 preprint)",
+        "relationship": "background",
+        "title": "The Bloch constant is strictly smaller than the Ahlfors--Grunsky value",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Edmund Landau"
+          }
+        ],
+        "identifier": "doi:10.1007/bf01187791",
+        "location": "Mathematische Zeitschrift 30 (1929), 608-634",
+        "relationship": "background",
+        "title": "Über die Blochsche Konstante und zwei verwandte Weltkonstanten",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "André Bloch"
+          }
+        ],
+        "identifier": "doi:10.5802/afst.335",
+        "location": "Annales de la Faculté des sciences de Toulouse : Mathématiques 17 (1925), 1-22",
+        "relationship": "background",
+        "title": "Les théorèmes de M. Valiron sur les fonctions entières et la théorie de l'uniformisation",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/Bloch.lean",
+        "note": "Statement-only Lean formalization benchmark recording the definition blochConstant and unproved sorry-placeholder targets blochConstant_lower_bound (Chen-Gauthier 1996) and blochConstant_lower_bound_wikstrom (Wikstrom 2026). This repository matches its blochConstant definition character-for-character and proves blochConstant_lower_bound (along with stronger lower bounds) independently without importing formal-conjectures.",
+        "relationship": "other"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Toru Tanaka"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-13T10:46:27Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "948d98a183daabdf3936c9524d3900ebe896d790",
+    "report": {
+      "sha256": "66a1f6cec586737bf756439ccebc5ed24d006ba272d9bf1c680a85d893df5bdc"
+    },
+    "reviewed_at": "2026-12-12T03:52:07Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "73806a7d9065eaa7267c56624451b9357f6f5876",
+    "license": {
+      "declared_identifier": "MIT",
+      "detected_identifier": "MIT",
+      "path": "LICENSE",
+      "sha256": "fb33acb3d563cbe4ceaff79b78f7ee45f184a3ca64fcd52c2f9ec61e6c310169"
+    },
+    "repository": "truth-mines/bloch-constant-lower-bound",
+    "repository_url": "https://github.com/truth-mines/bloch-constant-lower-bound",
+    "tree_url": "https://github.com/truth-mines/bloch-constant-lower-bound/tree/73806a7d9065eaa7267c56624451b9357f6f5876"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "o4al3gqn4r70"
+  },
+  "title": "Certified Multi-Radius Lower Bound for Bloch's Constant (B >= 0.44841271)",
+  "trust": {
+    "challenge_bytes": 3073,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Analysis.Calculus.Deriv.Basic",
+      "Mathlib.Analysis.Complex.Basic",
+      "Mathlib.Analysis.Real.Sqrt",
+      "Mathlib.Topology.MetricSpace.Basic"
+    ],
+    "challenge_lines": 69,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "c759b2025e94d4eaf660d165da79a49c71d0a0e89abff6b5e9f074156081721c",
+    "evidence_path": "evidence/PALOMAR-2026-12-13-000041-v1/a6b35549692a83690685585834197ceebfdae6e487c49477da1a1421c4a1ad07/",
+    "evidence_tree_sha256": "a6b35549692a83690685585834197ceebfdae6e487c49477da1a1421c4a1ad07",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "75d0d29af70ada5d9c011c368e9c24a67e1550b4bd5e9d612e551034effa45f2",
+    "protected_config_sha256": "85aa5d4823f88e8aa4fb472932111d2cfc15ed9d629a10f002be72dc0a459552",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 48901795972,
+    "solution_sha256": "41c7645e9cc10fe23b9ecc724de6a1a3ff9200b29e809e39902afcf79b829c1a",
+    "tool_digests": {
+      "bwrap": "50f0afb36e305cd04179e60105d42278db9e0229a2dd8ba476b7d60deaf62aab",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-12T00:27:44Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/48901795972"
+  },
+  "version": 1
+}

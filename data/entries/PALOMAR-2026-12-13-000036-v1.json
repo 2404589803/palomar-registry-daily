@@ -1,0 +1,424 @@
+{
+  "abstract": "This Lean 4 formalization proves the exact minimum diameter D(n) and congruence uniqueness h(n) = 1 for n = 10, 12, 13 in Erdős Problem #103. Here h(n) is the number of pairwise noncongruent unit-separated n-point planar diameter minimizers, modulo planar isometries including reflections, and the problem asks whether h(n) -> infinity. The Challenge is stated over Mathlib alone and uses the core definitions of PALOMAR-2026-11-30-000030 and PALOMAR-2026-12-09-000040, which restate those of DeepMind's Formal Conjectures over Mathlib.\n\nFor n = 12 we prove D(12) = sqrt(5 + 2 sqrt 3). For n = 10 (resp. 13) we prove D(n) = sqrt(z), where z is the unique real root in [7.71, 7.72] (resp. [9.93, 9.94]) of an explicit monic integer polynomial of degree 22 (resp. 18), and we also isolate z in a tighter bracket with endpoints written to 50 decimals (width about 1.19e-34 for n = 10 and 2.0e-38 for n = 13), which lies inside the paper's 30-digit enclosure. In all three cases Erdos103.h n = 1. This confirms global optimality and uniqueness of the candidate configurations credited to Ingo Rechenberg (n = 12, 2006) and David Cantrell (n = 10, 13, 2009). Each proof combines exact algebraic certificates for the candidate configuration and its diameter with the local-rigidity frames of the manuscript's Lemma 2.4 (called Lemma 3.1 in the Lean sources, after the local-rigidity Lemma 3.1 of Huang 2026 that Lemma 2.4 adapts). It adds kernel evaluation (decide +kernel) of a replay program for a Nat-only verification machine that closes every canonical root region of the branch-and-bound search, and soundness proofs for that machine over the reals. All five compared theorems are proved without sorry, native_decide, or nonstandard axioms.\n\nThis entry covers the exact-diameter and congruence-uniqueness conclusions of Theorem 1.1 of the companion manuscript (Zenodo DOI: 10.5281/zenodo.25035738). Outside its scope are the symmetry groups and chirality (Theorem 1.2) and the unit equilateral triangle counts (Corollary 1.3, the Erdős Problem #99 instances). Also outside its scope are irreducibility and real-root counts of the polynomials, enclosures of D(n) itself, all other n, and h(n) -> infinity.",
+  "authors": [
+    {
+      "github": "rathmango",
+      "name": "Mingyu Jeong",
+      "orcid": "0009-0004-7781-2004",
+      "orcid_record_checked_at": "2026-12-12T00:09:54Z"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-13-000036-v1/846dacdcd27394f39b4221fb9a646f8c2e41803c36e80c65e96b61771de6f928/",
+    "artifact_tree_sha256": "846dacdcd27394f39b4221fb9a646f8c2e41803c36e80c65e96b61771de6f928",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-12T04:06:22Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "classification": {
+    "arxiv": [
+      "math.MG",
+      "math.CO"
+    ],
+    "msc2020": [
+      "52C15",
+      "52C10",
+      "52A40"
+    ]
+  },
+  "first_registered_on": "2026-12-13",
+  "formalization": {
+    "challenge_path": "N101213Release/Challenge.lean",
+    "comparator_config_path": "N101213Release/comparator_n10_12_13.json",
+    "definition_names": [],
+    "formalization_metadata_path": "N101213Release/formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+      }
+    ],
+    "solution_path": "N101213Release/Solution.lean",
+    "theorem_names": [
+      "N101213Release.erdos103_n10",
+      "N101213Release.erdos103_n10_seal",
+      "N101213Release.erdos103_n12",
+      "N101213Release.erdos103_n13",
+      "N101213Release.erdos103_n13_seal"
+    ]
+  },
+  "id": "PALOMAR-2026-12-13-000036",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-13T09:57:51Z",
+    "receipt_sha256": "5bface3acc41a932c8525a46a79b4fd6f994a8a7beb6966e0955f36f5f85fae5",
+    "repositories": [
+      {
+        "commit": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-13-000036-v1/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-13-000036-v1/b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-13-000036-v1/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-13-000036-v1/4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-13-000036-v1/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-13-000036-v1/054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-13-000036-v1/2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-13-000036-v1/ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "50810f72af7618bee62fe9800dc26e806c188703",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-13-000036-v1/50810f72af7618bee62fe9800dc26e806c188703",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "06403d798e9a9b3173b6d3bebe5855d03435ef92",
+        "fork_repository": "PalomarArchive/rathmango--erdos-103--469c05531e28",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-13-000036-v1/06403d798e9a9b3173b6d3bebe5855d03435ef92",
+        "source_repository": "rathmango/erdos-103"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "name": "Mingyu Jeong"
+          }
+        ],
+        "identifier": "doi:10.5281/zenodo.25035738",
+        "location": "paper_n10_12_13/main.tex",
+        "relationship": "formalizes",
+        "title": "Exact Minimum Diameters of Ten, Twelve, and Thirteen Unit-Separated Planar Points: Algebraic Realizations and Congruence Uniqueness",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Hanchu Huang"
+          }
+        ],
+        "location": "https://hexagonmath.org/2612.00404v1",
+        "relationship": "background",
+        "title": "The minimum diameter of nine planar points with pairwise distances at least one",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Paul Bateman"
+          },
+          {
+            "name": "Paul Erdős"
+          }
+        ],
+        "identifier": "doi:10.1080/00029890.1951.11999682",
+        "location": "The American Mathematical Monthly 58(5), 306-314 (1951)",
+        "relationship": "background",
+        "title": "Geometrical extrema suggested by a lemma of Besicovitch",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "András Bezdek"
+          },
+          {
+            "name": "Ferenc Fodor"
+          }
+        ],
+        "identifier": "doi:10.1006/jcta.1998.2889",
+        "location": "Journal of Combinatorial Theory, Series A 85(1), 105-111 (1999)",
+        "relationship": "background",
+        "title": "Minimal diameter of certain sets in the plane",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Paul Erdős"
+          }
+        ],
+        "location": "Mathematica Pannonica 5(2), 261-269 (1994)",
+        "relationship": "background",
+        "title": "Some problems in number theory, combinatorics and combinatorial geometry",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Charles Audet"
+          },
+          {
+            "name": "Xavier Fournier"
+          },
+          {
+            "name": "Pierre Hansen"
+          },
+          {
+            "name": "Frédéric Messine"
+          }
+        ],
+        "identifier": "doi:10.1007/s11590-010-0185-y",
+        "location": "Optimization Letters 4(4), 585-595 (2010)",
+        "relationship": "background",
+        "title": "A note on diameters of point sets",
+        "type": "paper"
+      },
+      {
+        "authors": [],
+        "contributors": [
+          {
+            "name": "Thomas Bloom",
+            "role": "problem-curator"
+          },
+          {
+            "name": "Paul Erdős",
+            "role": "problem-proposer"
+          }
+        ],
+        "location": "https://www.erdosproblems.com/103",
+        "relationship": "background",
+        "title": "Erdős Problem #103",
+        "type": "web discussion"
+      },
+      {
+        "authors": [
+          {
+            "name": "Erich Friedman"
+          }
+        ],
+        "contributors": [
+          {
+            "name": "Ingo Rechenberg",
+            "role": "record-contributor"
+          },
+          {
+            "name": "David Cantrell",
+            "role": "record-contributor"
+          }
+        ],
+        "location": "https://erich-friedman.github.io/packing/maxmin/",
+        "relationship": "background",
+        "title": "Minimizing the Ratio of Maximum to Minimum Distance",
+        "type": "web discussion"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "PALOMAR-2026-11-30-000030",
+        "note": "Prior Palomar entry from this repository (n <= 8 exact classifications, planar lattice obstructions, constructive families). This entry uses its core definitions (Erdos103.Plane .. Erdos103.minDiam from Erdos103/Defs.lean) and reuses its basic lemmas on minimisers from Erdos103/Minimiser.lean (exists_isMinimiser, IsMinimiser.diam_eq, isMinimiser_iff_diam_eq, minDiam_le_of_mem, one_le_h), imported by N101213Core and used in the global soundness theorem from which minDiam n = sqrt(z) and h n = 1 are concluded. Both files are unchanged since that entry. The theorems proved here (n = 10, 12, 13) are distinct.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "PALOMAR-2026-12-09-000040",
+        "note": "Prior Palomar entry from this repository (n = 11: exact D(11) and h(11) = infinity). This entry uses the same core definitions and the same overall design (certified core algebra, local-rigidity frames named after Lemma 3.1 of Huang 2026, kernel-evaluated replay of a branch-and-bound certificate) with new libraries; no N11Gate2 file is imported or modified.",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "google-deepmind/formal-conjectures",
+        "note": "Core problem definitions (Plane, IsSeparated', separatedSets, IsMinimiser, Congruent, h) correspond to FormalConjectures/ErdosProblems/103.lean and FormalConjecturesForMathlib's Metric.IsSeparated' up to the Plane/R^2 abbreviation and the Erdos103.IsSeparated' namespace. N101213Release/Challenge.lean restates them over Mathlib alone, together with the auxiliary diamImage and minDiam definitions of PALOMAR-2026-11-30-000030.",
+        "relationship": "adapts"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "github": "rathmango",
+        "name": "Mingyu Jeong",
+        "orcid": "0009-0004-7781-2004",
+        "orcid_record_checked_at": "2026-12-12T00:09:54Z"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-13T09:57:30Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "948d98a183daabdf3936c9524d3900ebe896d790",
+    "report": {
+      "sha256": "6514dc66f9b43cb15efd7de6bed50c4a5571d23d8728be1b38eb01e0cd1051e8"
+    },
+    "reviewed_at": "2026-12-12T04:25:42Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": [
+      "The abstract says the selected theorems confirm global optimality and uniqueness of Cantrell’s specific configurations for n = 10 and n = 13. The statements establish the exact minimum diameter and the existence of one congruence class of minimisers in each case. Identifying that class with a historical configuration also requires establishing that the configuration attains the exact minimum. The manuscript supplies the numerical benchmark attribution without an exact identification of those historical point sets. Revise the abstract and source note to credit Cantrell’s numerical candidates alongside the exact classification, or supply an exact identification with the certified minimisers."
+    ]
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "06403d798e9a9b3173b6d3bebe5855d03435ef92",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "repository": "rathmango/erdos-103",
+    "repository_url": "https://github.com/rathmango/erdos-103",
+    "tree_url": "https://github.com/rathmango/erdos-103/tree/06403d798e9a9b3173b6d3bebe5855d03435ef92"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "nv6od16fj3bn"
+  },
+  "title": "Exact minimum diameters and congruence uniqueness for Erdős Problem #103 at n = 10, 12, 13",
+  "trust": {
+    "challenge_bytes": 10478,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Analysis.InnerProductSpace.PiL2",
+      "Mathlib.Analysis.Real.Sqrt",
+      "Mathlib.Data.ENat.Lattice",
+      "Mathlib.Order.Bounds.Defs",
+      "Mathlib.Order.ConditionallyCompleteLattice.Basic",
+      "Mathlib.Topology.MetricSpace.Bounded",
+      "Mathlib.Topology.MetricSpace.Isometry",
+      "Mathlib.Topology.MetricSpace.MetricSeparated"
+    ],
+    "challenge_lines": 179,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "a1b91588b2c6d2fdc32bdbfd8fd92932618e8ed2a8f76b61bf80e89d92449218",
+    "evidence_path": "evidence/PALOMAR-2026-12-13-000036-v1/e5fb07af60199a1d4569dfb7744a2b2725b92c3630076f9c2a0f088784e8b812/",
+    "evidence_tree_sha256": "e5fb07af60199a1d4569dfb7744a2b2725b92c3630076f9c2a0f088784e8b812",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "102d836a7f0b45686ca95e6a53b2488c4bdc339e24f1278392db1e1a1466174b",
+    "protected_config_sha256": "5a55b1d849a342d01bb7fb9f9dae122007020f1e0be5ee98a52c478f9dff0ba3",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 48903566047,
+    "solution_sha256": "b14291072f0a8e56cdd13bf0d48a7930db8c41d8c217efca817eda6e5bc44cf1",
+    "tool_digests": {
+      "bwrap": "042d43c7bc25566bed76971fc7ba44d16184a8503d8465bddcd0cf3b0af3cb5f",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2",
+      "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "verified_at": "2026-12-12T02:18:04Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/48903566047"
+  },
+  "version": 1
+}

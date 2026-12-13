@@ -1,0 +1,763 @@
+{
+  "abstract": "Sorry-free Lean 4.35.0 / Mathlib formalization consolidating 31 checked statements from `google-deepmind/formal-conjectures` across 4 thematic sub-bundles (AnticompleteBinomialBasisHausdorffCosetsAndCycles, 5 theorems from GraphsAnalysisAndPrimes, AdditiveAndEgyptianNT, HankelDeterminantsCofactorsHarmonicRankingAndRectanglePacking). The umbrella module `Palomar.CombinatoricsCosetsAndDeterminantsI.Challenge` imports Mathlib and states all 31 compared theorems directly, while `Palomar.CombinatoricsCosetsAndDeterminantsI.Solution` re-exports the 3 sub-bundle Solution modules together with the 5 corresponding proof modules (`Erdos165ShearerFC`, `SnakeInTheBoxBoundsFC`, `HardyLittlewoodIncompatibleFC`, `Erdos509CartanFC`, `Erdos503IsoscelesFC`). All compared theorems are proved using only Mathlib and standard axioms (`propext`, `Classical.choice`, `Quot.sound`), with their exact hypotheses (including Continuum Hypothesis `ℵ₁ = 𝔠` in `Erdos1154.erdos_1154.variants.continuumHypothesis_field`) fixed in `Challenge.lean` and summarized in the README and alignment entries. Per-sub-bundle plain-language summaries: [AnticompleteBinomialBasisHausdorffCosetsAndCycles — Anticomplete Subgraphs, Central Binomial Primes, Minimal Additive Bases, Hausdorff Dimension, Sumset Cosets, and Cycle Length Gaps (13 theorems)] Standalone Lean 4 / Mathlib clean-room formalizations of thirteen solved theorems across structural graph theory, analytic and additive number theory, fractal geometry, and additive combinatorics, matching `google-deepmind/formal-conjectures` at commit `3c015386985e74819d9e30929dda3ed181f2d08e` verbatim: (1) Erdős #1111 (`Erdos1111.erdos_1111.variants.three_three`, `el_zahar_erdos`): El-Zahar and Erdős's (1985) anticomplete 3-chromatic subgraph theorem `d(3, 3) ≤ 8` (every finite triangle-free graph with chromatic number `≥ 8` contains two anticomplete induced subgraphs of chromatic number `≥ 3`) and existence of `d(t, 3)` for every `t ≥ 1`; (2) Erdős #377 (`Erdos377.erdos_377.variants.limit.i`, `limit.ii`, `ae`): Erdős–Graham–Ruzsa–Straus's (1975) first-moment, second-moment, and natural-density-1 normal-order theorems for `f(n)`, the sum of reciprocals of primes `p ≤ n` not dividing `C(2n, n)` (converging to `γ₀ = ∑_{k ≥ 0} log(k + 2) / 2^(k + 2)`), proved elementarily via Kummer digit counting, Mertens estimates, and an explicit Fejér trigonometric majorant; (3) Erdős #868 (`Erdos868.erdos_868.variants.fixed_ε`): Erdős and Nathanson's (1979) existence of a minimal asymptotic additive basis `B ⊆ A` of order 2 whenever `A` is an order-2 asymptotic basis with `r_A(n) > c log n` eventually for some `c > (log (4/3))⁻¹`, proved via elementary finite powerset conditional expectations; (4) Erdős #1154 (`Erdos1154.erdos_1154.variants.group`, `continuumHypothesis_field`): Erdős–Volkmann's (1966) additive subgroups of `ℝ` of arbitrary Hausdorff dimension `a ∈ [0, 1]` and Mauldin's (2016) subfields of `ℝ` of arbitrary Hausdorff dimension `a ∈ [0, 1]` under the Continuum Hypothesis (`ℵ₁ = 𝔠`) via large-intersection `G_δ` hulls, binary-tree min-cut/max-flow duality, and transfinite induction; (5) Green #51 (`Green51.green_51.lower`, `upper`): for every `0 < α ≤ 1`, existence of `c > 0` such that eventually in `n`, every `A ⊆ 𝔽₂^n` of density `≥ α` has an affine coset of dimension `≥ c n` in `A + A` (via Walsh–Fourier orthogonality, Chang's lemma, and density increment), together with the upper obstruction showing there exists `0 < α ≤ 1` such that eventually `guaranteedMaxCosetDim n α < n - √n` via Hamming balls; and (6) Erdős #751 (`Erdos751.erdos_751.variants.bondy_vince`, `parts.i`, `parts.ii`): Bondy and Vince's (1998) theorem that every finite graph of minimum degree `≥ 3` contains two cycles whose lengths differ by `1` or `2` (via Thomassen non-separating induced cycles and 2-cut splicing), lifted via de Bruijn–Erdős compactness to refute the existence of 4-chromatic graphs with arbitrarily large cycle-length gaps (`parts.i`) even with arbitrarily large girth (`parts.ii`). [GraphsAnalysisAndPrimes — Ramsey Theory, Hypercube Snakes, Cartan's Lemma, Isosceles Sets, and Hardy–Littlewood Incompatibility (5 theorems)] Standalone Lean 4 / Mathlib formalizations of five solved theorems across extremal graph theory, complex analysis, discrete geometry, and prime number theory, matching `google-deepmind/formal-conjectures` at commit `5df6107b116f0228108cccd7ef0a8158c8aa7234` verbatim: (1) Erdős #165: Shearer's (1983) Ramsey upper bound `R(3, k) ≤ (1 + ε) k² / log k` for all `ε > 0` and sufficiently large `k` (`Erdos165.erdos_165.variants.upper`); (2) Snake-in-the-Box: Danzer–Klee's (1967) upper bound `LongestSnakeInTheBox n ≤ 2^(n - 1)` for all `n ≥ 1` (`SnakeInBox.snake_upper_bound`, proved via Huang's signed hypercube operator); (3) Hardy–Littlewood Conjectures: Richards's (1974) incompatibility theorem showing that the first and second Hardy–Littlewood conjectures cannot both hold (`HardyLittlewood.not_first_and_secondHardyLittlewoodConjecture`, verified via an explicit admissible 1411-tuple of even offsets with diameter 11774 and `π(11775) = 1409` using kernel `decide` and zero `native_decide`); (4) Erdős #509: Cartan's (1928) lemma covering the lemniscate `{z ∈ ℂ : ‖f(z)‖ ≤ 1}` of any monic non-constant complex polynomial `f` by closed discs of total radius at most `2e` (`Erdos509.erdos_509.variants.Cartan_bound`); and (5) Erdős #503: Alweiss's lower bound constructing an isosceles subset of `ℝ^n` of cardinality at least `C(n + 1, 2)` for every `n ∈ ℕ` (`Erdos503.erdos_503.variants.lower_bound`). [AdditiveAndEgyptianNT — Additive Number Theory and Egyptian Fractions (Erdős Problems #126, #168, #294, #295, #345) (5 theorems)] Standalone Lean 4 / Mathlib formalizations of five solved theorems in additive number theory and Egyptian fractions from the Erdős problem collection, matching `google-deepmind/formal-conjectures` at commit `5df6107b116f0228108cccd7ef0a8158c8aa7234` verbatim: (1) Erdős #126: Erdős and Turán's (1934) two-sided order-of-magnitude bounds `log n ≪ f(n) ≪ n / log n` (`Erdos126.erdos_126.variants.IsBigO`) on the greatest integer `f(n)` such that every `n`-element set `A ⊆ ℕ` satisfies `ω(∏_{a ≠ b ∈ A} (a + b)) ≥ f(n)`; (2) Erdős #168: Graham, Spencer, and Witsenhausen's (1977) theorem that the asymptotic density limit `lim_{N → ∞} F(N) / N` exists (`Erdos168.erdos_168.variants.limit_exists`), where `F(N)` is the largest cardinality of a subset of `{1, ..., N}` containing no triple `{n, 2n, 3n}`; (3) Erdős #294: Erdős and Graham's (1980) upper bound `t(N) ≪ N / log N` (`Erdos294.erdos_294.variants.erdos_graham_upper`) on the least positive integer `t(N)` such that `1` has no representation as a sum of distinct unit fractions with least denominator `t(N)` and largest denominator at most `N`; (4) Erdős #295: the Erdős–Straus bounds showing there exist constants `C > 0` and `O > 0` such that eventually `-C < k(N) - (e - 1) N ≤ O · N / log N` (`Erdos295.erdos_295.variants.erdos_straus`), where `k(N)` is the fewest distinct integers `N ≤ n_1 < ... < n_k` whose reciprocals sum to `1`; and (5) Erdős #345: additive completeness of the positive `k`-th powers (`Erdos345.kthPowers_isAddComplete`), proving that for every positive integer `k ≥ 1`, every sufficiently large natural number is a sum of distinct positive `k`-th powers (Sprague 1948; cited via Kim 2017 in upstream). [HankelDeterminantsCofactorsHarmonicRankingAndRectanglePacking — Hankel Determinants Mod p, Cofactor Thresholds, Harmonic Joint Ranking, and Reciprocal Rectangle Packing (8 theorems)] Standalone Lean 4 / Mathlib clean-room formalizations of eight solved theorems across combinatorial number theory, analytic asymptotics, and discrete packing geometry, matching `google-deepmind/formal-conjectures` at commit `3c015386985e74819d9e30929dda3ed181f2d08e` verbatim: (1) OEIS A228304 (`OeisA228304.conjecture_1`, `conjecture_2`): anti-triangular Hankel determinant reduction in `ZMod p` via Lucas's theorem showing that for every odd prime `p`, the `p × p` Hankel matrices built from `a(n) = ∑_{k=0}^n (-1)^k C(n,k)^4` and `c(n) = ∑_{k=0}^n (-1)^k C(n,k)^2 C(2k,k) C(2(n-k), n-k)` satisfy `det(a(i+j)) ≡ (-1)^((p-1)/2) (mod p)` and `det(c(i+j)) ≡ 1 (mod p)` (conjectures from OEIS A228304; known LLM-generated proofs cited upstream in Adamczewski, `arXiv:2608.11941`, with our Lean proofs developed independently and prior human proof history uncertain); (2) Erdős #539 (`Erdos539.erdos_539.variants.sq_isBigO`, `isBigO_sq_cube_root`): Erdős–Szemerédi lower bound `√n ≪ h(n)` via cofactor-pair injectivity and Granville–Roesler upper bound `h(n) ≪ n^(2/3)` via a two-prime diagonal strip `2^x 3^(k^2 - x + s)`, where `h(n)` (`cofactorThreshold n`) is the greatest `m` such that every `n`-element `A ⊆ ℕ` determines at least `m` distinct quotients `a / gcd(a, b)` for `a, b ∈ A`; (3) OEIS A206911 (`OeisA206911.conjecture_1`, `conjecture_2`): proof that consecutive differences of `a(n) = n + ⌊exp(H_n) - 1⌋` lie in `{2, 3}` for all `n ≥ 1` and the ratio `count3(N)/count2(N)` converges to a limit `l ∈ (3.5, 3.6)` (witnessed inside the proof by `(exp γ - 1) / (2 - exp γ)`; conjectures from Kimberling / OEIS A206911; known proofs cited upstream in `arXiv:2608.11941`, with our Lean proofs developed independently and prior human proof history uncertain); and (4) MathOverflow #34145 (`Mathoverflow34145.rectangles_pack_square_133_div_132`, `rectangles_pack_square_501_div_500`): explicit binary guillotine partition of `[0, 501/500]^2` combined with a telescoping greedy shelf-packing lemma packing the infinite family of `1/(n+1) × 1/(n+2)` (`n ≥ 0`) rectangles into the `501/500` square (Bálint 1992) and hence into the `133/132` square (Jennings 1994).",
+  "authors": [
+    {
+      "name": "Skyler Niedzielski"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-13-000005-v1/8d0b4aa33264809b1affd143e1491aff6bd1a2f735e14b0134152b708caf7000/",
+    "artifact_tree_sha256": "8d0b4aa33264809b1affd143e1491aff6bd1a2f735e14b0134152b708caf7000",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-11T20:39:10Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO",
+      "math.NT",
+      "math.MG",
+      "math.CV"
+    ],
+    "msc2020": [
+      "05C15",
+      "05C38",
+      "11B13",
+      "11N37",
+      "28A78",
+      "11B30",
+      "05C55",
+      "05C35"
+    ]
+  },
+  "first_registered_on": "2026-12-13",
+  "formalization": {
+    "challenge_path": "Palomar/CombinatoricsCosetsAndDeterminantsI/Challenge.lean",
+    "comparator_config_path": "Palomar/CombinatoricsCosetsAndDeterminantsI/comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "Palomar/CombinatoricsCosetsAndDeterminantsI/formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "Palomar/CombinatoricsCosetsAndDeterminantsI/Solution.lean",
+    "theorem_names": [
+      "Erdos1111.erdos_1111.variants.three_three",
+      "Erdos1111.erdos_1111.variants.el_zahar_erdos",
+      "Erdos377.erdos_377.variants.limit.i",
+      "Erdos377.erdos_377.variants.limit.ii",
+      "Erdos377.erdos_377.variants.ae",
+      "Erdos868.erdos_868.variants.fixed_ε",
+      "Erdos1154.erdos_1154.variants.group",
+      "Erdos1154.erdos_1154.variants.continuumHypothesis_field",
+      "Green51.green_51.lower",
+      "Green51.green_51.upper",
+      "Erdos751.erdos_751.variants.bondy_vince",
+      "Erdos751.erdos_751.parts.i",
+      "Erdos751.erdos_751.parts.ii",
+      "Erdos165.erdos_165.variants.upper",
+      "SnakeInBox.snake_upper_bound",
+      "HardyLittlewood.not_first_and_secondHardyLittlewoodConjecture",
+      "Erdos509.erdos_509.variants.Cartan_bound",
+      "Erdos503.erdos_503.variants.lower_bound",
+      "Erdos126.erdos_126.variants.IsBigO",
+      "Erdos168.erdos_168.variants.limit_exists",
+      "Erdos294.erdos_294.variants.erdos_graham_upper",
+      "Erdos295.erdos_295.variants.erdos_straus",
+      "Erdos345.kthPowers_isAddComplete",
+      "OeisA228304.conjecture_1",
+      "OeisA228304.conjecture_2",
+      "Erdos539.erdos_539.variants.sq_isBigO",
+      "Erdos539.erdos_539.variants.isBigO_sq_cube_root",
+      "OeisA206911.conjecture_1",
+      "OeisA206911.conjecture_2",
+      "Mathoverflow34145.rectangles_pack_square_133_div_132",
+      "Mathoverflow34145.rectangles_pack_square_501_div_500"
+    ]
+  },
+  "id": "PALOMAR-2026-12-13-000005",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-13T01:07:38Z",
+    "receipt_sha256": "b6d1edcc0f0e3f34e26a8555b62bc92ec39c5046cf7b65e566a0b102acfce145",
+    "repositories": [
+      {
+        "commit": "f3043aeea679b12dae5f447c0b11adab07bbde77",
+        "fork_repository": "PalomarArchive/ChironTheCentaur--formal-conjectures-proofs--63f2d980366f",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-13-000005-v1/f3043aeea679b12dae5f447c0b11adab07bbde77",
+        "source_repository": "ChironTheCentaur/formal-conjectures-proofs"
+      },
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-13-000005-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-13-000005-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-13-000005-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-13-000005-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-13-000005-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-13-000005-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-13-000005-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-13-000005-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-13-000005-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Mohamed El-Zahar"
+          },
+          {
+            "name": "Paul Erdős"
+          }
+        ],
+        "location": "Combinatorica 5 (1985), 295-300; Erdős Problem 1111",
+        "relationship": "formalizes",
+        "title": "On the existence of two non-neighboring subgraphs in a graph",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Paul Erdős"
+          },
+          {
+            "name": "Ronald L. Graham"
+          },
+          {
+            "name": "Imre Z. Ruzsa"
+          },
+          {
+            "name": "Ernst G. Straus"
+          }
+        ],
+        "location": "Math. Comp. 29 (1975), 83-92; Erdős Problem 377",
+        "relationship": "formalizes",
+        "title": "On the prime factors of C(2n, n)",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Paul Erdős"
+          },
+          {
+            "name": "Melvyn B. Nathanson"
+          }
+        ],
+        "location": "Number Theory, Carbondale 1979 (LNM 751), 89-107; Erdős Problem 868",
+        "relationship": "formalizes",
+        "title": "Systems of distinct representatives and minimal bases in additive number theory",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Paul Erdős"
+          },
+          {
+            "name": "Bodo Volkmann"
+          }
+        ],
+        "location": "J. Reine Angew. Math. 221 (1966), 203-208",
+        "relationship": "formalizes",
+        "title": "Additive Gruppen mit vorgegebener Hausdorffscher Dimension",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "R. Daniel Mauldin"
+          }
+        ],
+        "location": "Math. Proc. Cambridge Philos. Soc. 160 (2016), 157-165",
+        "relationship": "formalizes",
+        "title": "Subfields of ℝ with arbitrary Hausdorff dimension",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Ben Green"
+          }
+        ],
+        "location": "Green's Open Problems #51",
+        "relationship": "formalizes",
+        "title": "Restriction and Kakeya phenomena (2003 course notes)",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "J. Adrian Bondy"
+          },
+          {
+            "name": "Andrew Vince"
+          }
+        ],
+        "location": "J. Graph Theory 27 (1998), 11-15; Erdős Problem 751",
+        "relationship": "formalizes",
+        "title": "Cycles in a graph whose lengths differ by one or two",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "James B. Shearer"
+          }
+        ],
+        "location": "Discrete Math. 46 (1983), 83-87",
+        "relationship": "formalizes",
+        "title": "A note on the independence number of triangle-free graphs",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Ludwig Danzer"
+          },
+          {
+            "name": "Victor Klee"
+          }
+        ],
+        "location": "J. Combin. Theory 2 (1967), 258-265",
+        "relationship": "formalizes",
+        "title": "Lengths of snakes in boxes",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Hao Huang"
+          }
+        ],
+        "location": "Ann. of Math. (2) 190 (2019), 949-955",
+        "relationship": "adapts",
+        "title": "Induced subgraphs of hypercubes and a proof of the Sensitivity Conjecture",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Ian Richards"
+          }
+        ],
+        "location": "Bull. Amer. Math. Soc. 80 (1974), 419-438",
+        "relationship": "formalizes",
+        "title": "On the incompatibility of two conjectures concerning primes",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Henri Cartan"
+          }
+        ],
+        "location": "Ann. Sci. ÉNS (3) 45 (1928), 255-346",
+        "relationship": "formalizes",
+        "title": "Sur les systèmes de fonctions holomorphes à variétés linéaires lacunaires et leurs applications",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Ryan Alweiss"
+          }
+        ],
+        "location": "https://www.erdosproblems.com/503",
+        "relationship": "formalizes",
+        "title": "Erdős Problem 503 (Alweiss lower bound on isosceles sets in ℝ^n)",
+        "type": "other"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Paul Erdős"
+          },
+          {
+            "name": "Paul Turán"
+          }
+        ],
+        "location": "American Mathematical Monthly 41 (1934), 608-611",
+        "relationship": "formalizes",
+        "title": "On a Problem in the Elementary Theory of Numbers",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Ronald L. Graham"
+          },
+          {
+            "name": "Joel H. Spencer"
+          },
+          {
+            "name": "Hans S. Witsenhausen"
+          }
+        ],
+        "location": "Number Theory and Algebra, Academic Press (1977), 103-109",
+        "relationship": "formalizes",
+        "title": "On extremal density theorems for linear forms",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Paul Erdős"
+          },
+          {
+            "name": "Ronald L. Graham"
+          }
+        ],
+        "location": "Monographies de L'Enseignement Mathématique 28 (1980), pp. 35, 55",
+        "relationship": "formalizes",
+        "title": "Old and new problems and results in combinatorial number theory",
+        "type": "book"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Yuqiu Liu"
+          },
+          {
+            "name": "Mehtaab Sawhney"
+          }
+        ],
+        "identifier": "arXiv:2404.07113",
+        "location": "arXiv:2404.07113 (2024), Section 4",
+        "relationship": "formalizes",
+        "title": "On further questions regarding unit fractions",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Roland Sprague"
+          }
+        ],
+        "location": "Mathematische Zeitschrift 51 (1948), 466-468",
+        "relationship": "formalizes",
+        "title": "Über Zerlegungen in n-te Potenzen mit lauter verschiedenen Grundzahlen",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Tom Adamczewski"
+          }
+        ],
+        "identifier": "arXiv:2608.11941",
+        "location": "arXiv:2608.11941 (2026)",
+        "relationship": "independently-proves",
+        "title": "OEIS Open: How many conjectures can language models turn into theorems?",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "OEIS Foundation"
+          }
+        ],
+        "location": "https://oeis.org/A228304",
+        "relationship": "background",
+        "title": "OEIS Sequence A228304",
+        "type": "website"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Clark Kimberling"
+          }
+        ],
+        "location": "https://oeis.org/A206911",
+        "relationship": "background",
+        "title": "OEIS Sequence A206911",
+        "type": "website"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Paul Erdős"
+          }
+        ],
+        "location": "A Survey of Combinatorial Theory, North-Holland (1973), 117-138",
+        "relationship": "formalizes",
+        "title": "Problems and results on combinatorial number theory",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Andrew Granville"
+          },
+          {
+            "name": "Friedrich Roesler"
+          }
+        ],
+        "location": "Amer. Math. Monthly 106 (1999), 338-344",
+        "relationship": "formalizes",
+        "title": "The Set of Differences of a Given Set",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Derek Jennings"
+          }
+        ],
+        "location": "J. Combin. Theory Ser. A 68 (1994), 465-469",
+        "relationship": "formalizes",
+        "title": "On packing unequal rectangles in the unit square",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Vojtěch Bálint"
+          }
+        ],
+        "location": "Annals of Discrete Mathematics 51 (1992), 17-21",
+        "relationship": "formalizes",
+        "title": "A packing problem and the geometrical series",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/1111.lean",
+        "note": "Reproduces `Anticomplete`, `three_three`, and `el_zahar_erdos` verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/377.lean",
+        "note": "Reproduces `sumInvPrimesNotDvdCentralBinom`, `Set.HasDensity`, `limit.i`, `limit.ii`, and `ae` verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/868.lean",
+        "note": "Reproduces `Set.IsAsymptoticAddBasisOfOrder`, `ncard_add_repr`, and `fixed_ε` verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/1154.lean",
+        "note": "Reproduces `group` and `continuumHypothesis_field` verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/GreensOpenProblems/51.lean",
+        "note": "Reproduces `𝔽`, `𝔽₂`, `maxCosetDim`, `guaranteedMaxCosetDim`, `lower`, and `upper` verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/751.lean",
+        "note": "Reproduces `SimpleGraph.cycleLengths`, `bondy_vince`, `parts.i`, and `parts.ii` verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/165.lean",
+        "note": "Reproduces `SimpleGraph.classicalRamsey` and `Erdos165.erdos_165.variants.upper` verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/Wikipedia/SnakeInTheBox.lean",
+        "note": "Reproduces `SnakeInBox.{Hypercube, IsSnakeInGraphOfLength, LongestSnakeInGraph, LongestSnakeInTheBox}` and `snake_upper_bound` verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/leanprover-community/mathlib4/blob/master/Archive/Sensitivity.lean",
+        "note": "`SnakeInTheBoxBoundsFC` adapts Huang's signed hypercube operator setup from Mathlib's Apache-2.0 `Archive/Sensitivity.lean` to prove the induced-path bound `snake_upper_bound`.",
+        "relationship": "adapts"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/Wikipedia/HardyLittlewood.lean",
+        "note": "Reproduces the Hardy–Littlewood definitions and `not_first_and_secondHardyLittlewoodConjecture` verbatim at commit `5df6107b116f0228108cccd7ef0a8158c8aa7234`.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/509.lean",
+        "note": "Reproduces `Erdos509.BoundedDiscCover` and `Erdos509.erdos_509.variants.Cartan_bound` verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/503.lean",
+        "note": "Reproduces `Set.Triplewise`, `IsIsosceles`, `Set.IsIsosceles`, and `Erdos503.erdos_503.variants.lower_bound` verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/126.lean",
+        "note": "Reproduces `Erdos126.IsMaximalAddFactorsCard` and `erdos_126.variants.IsBigO` verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/tadamcz/erdos126/blob/2516785fe6bbc43e979cf6029c976d9f998a7fba/Erdos126/Resolutions/Erdos126_104usd_15h.lean",
+        "note": "The prime-code injection block in `Erdos126ErdosTuranFC.PrimeCode` (giving |A| ≤ 2^ω + 1) is adapted under Apache-2.0 from Tomasz Adamczewski / Epoch AI's `tadamcz/erdos126` resolution and ported from Lean v4.28 to v4.35.0; the Chebyshev upper bound and combination for `IsBigO` are our own.",
+        "relationship": "adapts"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/168.lean",
+        "note": "Reproduces `Erdos168.NonTernary`, `IntervalNonTernarySets`, `F`, and `erdos_168.variants.limit_exists` verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/294.lean",
+        "note": "Reproduces `Erdos294.HasUnitFractionSolution`, `t`, and `erdos_294.variants.erdos_graham_upper` verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/295.lean",
+        "note": "Reproduces `Erdos295.k` and `erdos_295.variants.erdos_straus` verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/345.lean",
+        "note": "Reproduces `subsetSums`, `IsAddComplete`, `Erdos345.kthPowers`, and `Erdos345.kthPowers_isAddComplete` verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/OEIS/228304.lean",
+        "note": "Reproduces `OeisA228304.a`, `OeisA228304.c`, and both Hankel determinant conjectures verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/539.lean",
+        "note": "Reproduces `IsCofactorLowerBound`, `cofactorThreshold`, and both unlinked solved bounds verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/OEIS/206911.lean",
+        "note": "Reproduces `a`, `diff`, `count3`, `count2`, and both Kimberling conjectures verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/Mathoverflow/34145.lean",
+        "note": "Reproduces `Rectangle`, `Configuration`, `IsPacking`, and both square-packing bounds verbatim.",
+        "relationship": "builds-on"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Skyler Niedzielski"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-13T01:07:18Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "948d98a183daabdf3936c9524d3900ebe896d790",
+    "report": {
+      "sha256": "4a8b7571091d46792f30ef231a8303b1da30d5b56ca6b56f1cb83b10f644d8e7"
+    },
+    "reviewed_at": "2026-12-11T22:05:04Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": [
+      "The account says that d(t, 3) exists for every t ≥ 1 without defining this threshold. State that for each t ≥ 1 there is a positive d such that every finite graph with no t-vertex clique and chromatic number at least d contains two anticomplete induced subgraphs, each of chromatic number at least three. The no-t-clique condition determines which graphs the general theorem covers.",
+      "The account gives the exact logarithmic threshold in terms of r_A(n) but leaves its counting convention implicit. Define r_A(n) as the number of pairs a ≤ b in A with a + b = n, allowing a = b. Counting ordered pairs can nearly double the count, which changes the strength of the stated hypothesis."
+    ]
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "f3043aeea679b12dae5f447c0b11adab07bbde77",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "repository": "ChironTheCentaur/formal-conjectures-proofs",
+    "repository_url": "https://github.com/ChironTheCentaur/formal-conjectures-proofs",
+    "tree_url": "https://github.com/ChironTheCentaur/formal-conjectures-proofs/tree/f3043aeea679b12dae5f447c0b11adab07bbde77"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "9owlzml624cx"
+  },
+  "title": "Anticomplete Graphs, Binomial Bases, Cosets, Hankel Determinants, and Primes",
+  "trust": {
+    "challenge_bytes": 21711,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib"
+    ],
+    "challenge_lines": 626,
+    "level": "high",
+    "reasons": [
+      "Challenge exceeds the preferred audit surface"
+    ]
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "84672f553009b8528111b475c31a261f9ae4b6c8454fbd3e3f5dc2bcd131c55b",
+    "evidence_path": "evidence/PALOMAR-2026-12-13-000005-v1/9c8434ae0008cfebbb5eeb44abcac6a8a400be392cfe73849544636150e6753b/",
+    "evidence_tree_sha256": "9c8434ae0008cfebbb5eeb44abcac6a8a400be392cfe73849544636150e6753b",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "843fdd799bda857b7c7dec8f2111bbb0d680c41becd3eedd158579f1c6dc0996",
+    "protected_config_sha256": "0002de15c5cfb4da0d706f3a1d295c777c248ca36c0f729e48e2995351905b12",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 48832809131,
+    "solution_sha256": "ee4980354ab346637be0d7f84cf26b76741db5cfe4a546d13d6826bc70529eca",
+    "tool_digests": {
+      "bwrap": "0cc311047163ea7aee1c681733ffb1834b818162b1de996afde38a2c8374a5c2",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-11T17:15:55Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/48832809131"
+  },
+  "version": 1
+}

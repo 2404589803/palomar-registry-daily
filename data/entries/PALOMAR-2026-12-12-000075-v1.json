@@ -1,0 +1,325 @@
+{
+  "abstract": "Complete, unconditional, sorry-free Lean 4.35.0 / Mathlib formalization of three classical theorems in algebraic number theory and cyclotomic fields, with zero custom hypotheses and standard axioms only:\n(1) `KummerHMinusFC.hMinusFormula` (`KummerPadicFC.HMinusFormula`, Kummer 1850; Washington Theorem 4.17): for every odd prime `p`, the relative class number of the cyclotomic field `K = ℚ(ζ_p)` over its maximal real subfield `K⁺ = NumberField.maximalRealSubfield K` satisfies `h(K) / h(K⁺) = 2p ∏_{χ odd} ‖B_{1,χ} / 2‖`, where `χ` ranges over odd `DirichletCharacter ℂ p` and `B_{1,χ} = (1/p) ∑_{a=1}^{p-1} a χ(a)`. Proved unconditionally from scratch by proving: the unit index `Q = 1` (`R_K = 2^((p-3)/2) R_{K⁺}`, `UnitIndexFC`), the discriminant `d_{K⁺} = p^((p-3)/2)` (`RealCyclotomicDiscrFC`), odd Dirichlet `L`-values `‖L(1, χ)‖ = π ‖B_{1,χ}‖ / √p` (`OddLValuesFC`), the Dedekind zeta factorizations for `Re(s) > 1`, `ζ_K(s) = ζ(s) ∏_{χ ≠ 1} L(s, χ)` (`CyclotomicZetaFC`) and `ζ_{K⁺}(s) = ζ(s) ∏_{χ even, χ ≠ 1} L(s, χ)` (`RealCyclotomicZetaFC`), and comparing residues at `s → 1⁺` via the analytic class number formula (`HMinusFC`).\n(2) `KummerHMinusFC.kummerCriterionMp` (`RegularPrimes.KummerCriterionMp`, forward half of Kummer's criterion): every regular prime `p` (`p.Coprime (Fintype.card (ClassGroup (𝓞 (CyclotomicField p ℚ))))`) divides no numerator of `bernoulli' k` for even `k ∈ [2, p - 3]`. Proved directly from the relative class number formula without class field theory (`KummerPadicFC`), by expressing `∏_{χ odd} p B_{1,χ}` as the determinant `N` of an `m × m` negacyclic integer matrix (`p = 2m + 1`) diagonalised by a Vandermonde matrix over `ℂ` and `ZMod (p^m)`, and applying Faulhaber's formula together with Kummer's congruence (via Voronoi's congruence in `IrregularPrimesFC`) to show `p ∣ num(B_k) ⇒ p^m ∣ N ⇒ p ∣ h(ℚ(ζ_p))`.\n(3) `RegularPrimes.infinitude_of_irregularprimes` (Jensen 1915, matching `FormalConjectures/Wikipedia/RegularPrimes.lean` verbatim): the set `RegularPrimes.irregularPrimes` of irregular primes is infinite (proved without restricting the primes to a residue class modulo 4). Proved unconditionally by combining Carlitz's (1954) Bernoulli-number proof of Jensen's theorem (`IrregularPrimesFC.bernoulliIrregularPrimes_infinite`, establishing that infinitely many primes divide numerators of even Bernoulli numbers) with `KummerHMinusFC.kummerCriterionMp`.\nScope note: only the forward implication (`→`) of Kummer's criterion is proved here; neither the converse (`←`) of `RegularPrimes.isRegularPrime_iff_Bernoulli` nor the open conjecture `RegularPrimes.regularprime_conjecture` is claimed.",
+  "authors": [
+    {
+      "name": "Skyler Niedzielski"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-12-000075-v1/db74b5f7fa78690199359702fd7fc8d8f4a3d46cbc6c7f84c7bc5c2b45c9eb6f/",
+    "artifact_tree_sha256": "db74b5f7fa78690199359702fd7fc8d8f4a3d46cbc6c7f84c7bc5c2b45c9eb6f",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-11T16:46:25Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.NT"
+    ],
+    "msc2020": [
+      "11R18",
+      "11R29",
+      "11B68"
+    ]
+  },
+  "first_registered_on": "2026-12-12",
+  "formalization": {
+    "challenge_path": "Palomar/KummerIrregularPrimes/Challenge.lean",
+    "comparator_config_path": "Palomar/KummerIrregularPrimes/comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "Palomar/KummerIrregularPrimes/formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "Palomar/KummerIrregularPrimes/Solution.lean",
+    "theorem_names": [
+      "RegularPrimes.infinitude_of_irregularprimes",
+      "KummerHMinusFC.kummerCriterionMp",
+      "KummerHMinusFC.hMinusFormula"
+    ]
+  },
+  "id": "PALOMAR-2026-12-12-000075",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-12T22:06:36Z",
+    "receipt_sha256": "3d0056ef37e6685d237ff25e70095f38d833161a63e25159a72d34bc3d208c03",
+    "repositories": [
+      {
+        "commit": "0c98af21ad46bed07d8c01233e73dba13aa46e13",
+        "fork_repository": "PalomarArchive/ChironTheCentaur--formal-conjectures-proofs--63f2d980366f",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000075-v1/0c98af21ad46bed07d8c01233e73dba13aa46e13",
+        "source_repository": "ChironTheCentaur/formal-conjectures-proofs"
+      },
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000075-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000075-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000075-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000075-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000075-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000075-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000075-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000075-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000075-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Kaj Løchte Jensen"
+          }
+        ],
+        "location": "Nyt Tidsskrift for Matematik, Afdeling B 26 (1915), 73–83",
+        "relationship": "independently-proves",
+        "title": "Om talteoretiske Egenskaber ved de Bernoulliske Tal",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Leonard Carlitz"
+          }
+        ],
+        "location": "Proc. Amer. Math. Soc. 5 (1954), 329–331",
+        "relationship": "formalizes",
+        "title": "Note on irregular primes",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Ernst Eduard Kummer"
+          }
+        ],
+        "location": "J. Reine Angew. Math. 40 (1850), 93–116",
+        "relationship": "formalizes",
+        "title": "Bestimmung der Anzahl nicht äquivalenter Classen für die aus λ-ten Wurzeln der Einheit gebildeten complexen Zahlen und die idealen Factoren derselben",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Lawrence C. Washington"
+          }
+        ],
+        "location": "2nd ed., Graduate Texts in Mathematics 83, Springer-Verlag, New York (1997)",
+        "relationship": "other",
+        "title": "Introduction to Cyclotomic Fields",
+        "type": "book"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/6fbb54f24ccc2e64dcfaffc28c58950e377110d2/FormalConjectures/Wikipedia/RegularPrimes.lean",
+        "note": "Upstream statement-only source of `RegularPrimes.IsRegularPrime`, `RegularPrimes.irregularPrimes`, and `RegularPrimes.infinitude_of_irregularprimes` (left `by sorry` in that pinned revision, with no upstream proof). The compared sorry-free proof is supplied in this repository by `FormalConjecturesProofs.Kummer.HMinusFC` (re-exported in `Palomar.KummerIrregularPrimes.Solution`).",
+        "relationship": "builds-on"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Skyler Niedzielski"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-12T22:06:10Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "948d98a183daabdf3936c9524d3900ebe896d790",
+    "report": {
+      "sha256": "1bb6a0b420c8a476f9b37f2bb720d33a23707c61cc00665c0058c9c8be6efb8b"
+    },
+    "reviewed_at": "2026-12-11T19:35:14Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "0c98af21ad46bed07d8c01233e73dba13aa46e13",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "repository": "ChironTheCentaur/formal-conjectures-proofs",
+    "repository_url": "https://github.com/ChironTheCentaur/formal-conjectures-proofs",
+    "tree_url": "https://github.com/ChironTheCentaur/formal-conjectures-proofs/tree/0c98af21ad46bed07d8c01233e73dba13aa46e13"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "khpje9avub97"
+  },
+  "title": "Analytic Relative Class Number Formula, Forward Kummer's Criterion, and Infinitude of Irregular Primes",
+  "trust": {
+    "challenge_bytes": 3818,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.NumberTheory.Bernoulli",
+      "Mathlib.NumberTheory.Cyclotomic.Basic",
+      "Mathlib.NumberTheory.DirichletCharacter.Orthogonality",
+      "Mathlib.NumberTheory.NumberField.ClassNumber",
+      "Mathlib.NumberTheory.NumberField.InfinitePlace.TotallyRealComplex"
+    ],
+    "challenge_lines": 97,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "c8149e4927eb9de474aa5914d9e36da01526d1f95caa18d1ed4791ba03207eed",
+    "evidence_path": "evidence/PALOMAR-2026-12-12-000075-v1/631a38884409947495767660449138ea34ec725b93159e2b0e003508d3d108c0/",
+    "evidence_tree_sha256": "631a38884409947495767660449138ea34ec725b93159e2b0e003508d3d108c0",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "7b74d36a919cdf5e82d28054ad8e2d69806989510898a0a898c4af003dbfc6a0",
+    "protected_config_sha256": "7cbb8eb38767ed8a14a9c9ca02529837dd5ef4ce20b68b46504722d353f0b433",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 48811764166,
+    "solution_sha256": "f1413d697cbf2acf2440dd9a4a3b308dfe9f013f301abb22e6750c449383489e",
+    "tool_digests": {
+      "bwrap": "037a19a78a1dbc44be53cc7ccd509d83177c9d3f8d562938699713567dca9a23",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-11T15:25:17Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/48811764166"
+  },
+  "version": 1
+}

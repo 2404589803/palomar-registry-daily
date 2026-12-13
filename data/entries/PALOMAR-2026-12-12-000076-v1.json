@@ -1,0 +1,446 @@
+{
+  "abstract": "Standalone Lean 4.35.0 formalization over Mathlib proving universal upper bounds for the ratios of the first three Dirichlet Laplacian eigenvalues 0 < lam1 <= lam2 <= lam3 of any bounded open planar domain Omega subset R^2 equipped with a sufficient weak-spectral interface (DirichletFirstThreeSpectrum Omega, where rayleigh_lam3 requires S.lam3 only to be a lower bound on Rayleigh quotients orthogonal to u1 and u2, so applying the bounds to the actual Dirichlet spectrum relies externally on the classical min-max theorem to supply the true third eigenvalue lam3). Under the sole external spectral theorem hypothesis lam2 / lam1 <= (j_{1,1} / j_{0,1})^2 (Ashbaugh-Benguria 1992, doi:10.2307/2946578), Theorem 1.1 proves lam3 / lam1 < 3775663 / 1024000 (< 3.6872, improving upon the cited 3.83103 benchmark of Ashbaugh-Benguria 1996) and (lam2 + lam3) / lam1 < 5400747 / 1024000 (< 5.2742, improving upon the cited 5.3507 benchmark of Chen-Zheng 2011); because no exhaustive literature search was performed, universal novelty beyond these two named benchmarks (whether equivalent or stronger estimates have already appeared elsewhere) is unknown. The formalization combines: (1) concrete C^1_c(Omega), H^1_0(Omega), and W^{1,1}_0(Omega) Sobolev calculus from Mathlib primitives (with weak gradients in MemH1Zero defined by H^1(R^2)-norm Sobolev approximation from C^1_c(Omega) test functions) and truncated-power closure u^s in H^1_0(Omega) for s > 1, accompanied separately by the classical C^2 Laplacian comparison with Mathlib's Laplacian.laplacian after coordinate change and classical Green's first identity pairing a C^2 function with a compactly supported C^1 test function; (2) a Lean formalization from Mathlib primitives of the planar (n = m = 2) case of Yang's first inequality (Yang 1991, yang_first_inequality_planar), following Yang's projected coordinate trial-function and Cauchy-Schwarz argument in H^1_0(Omega) to cover lam2 / lam1 <= 189 / 125; (3) alternating-series remainder bounds on the first positive zeros j_{0,1}, j_{1,1} of Mathlib's Complex.besselJ proving (j_{1,1} / j_{0,1})^2 < 367067281 / 144576576 < 2539 / 1000; and (4) a 29-moment semidefinite relaxation of affine-weighted trial functions built from f_0 = u_1 and f_1 = u_1^beta / ||u_1^beta||_2, refuted over all (p, m, c) in [0, infty) x [0, 1]^2 across 13 rational subintervals covering [189/125, 2539/1000] by 360 kernel-checked exact integer dual SDP certificates with shifted-Cholesky plus strict diagonal-dominance witnesses and linear-size BSP coverage trees (Theorem 1.2). Under the additional planar reciprocal-gap hypothesis of Li, Tang, and Zhang (2026 unrefereed preprint, arXiv:2607.01135), Corollary 1.3 further gives (lam2 + lam3) / lam1 < 1345251 / 256000 (< 5.2549). Provenance: yang_first_inequality_planar formalizes the planar n = m = 2 case of Yang (1991), while the eigenvalue-ratio bounds of Theorem 1.1, the 13-segment certified curve of Theorem 1.2, and Corollary 1.3 were obtained in this project (accompanied by self-contained Lean-verified classical statements for the C^2 planar Laplacian and Green's first identity, and rational enclosures of the classical Bessel zeros j_{0,1}, j_{1,1} and Ashbaugh-Benguria constant K), with global novelty beyond the named benchmarks unknown. Scope boundaries: constructing the spectral resolution of the Dirichlet Laplacian on general bounded open planar domains, instantiating DirichletFirstThreeSpectrum Omega on a concrete domain in Lean, establishing the classical min-max theorem externally supplying the true third eigenvalue lam3, formally relating MemH1Zero's Sobolev-approximated weak gradient to a Mathlib weak derivative, proving the Ashbaugh-Benguria 1992 inequality in Lean, and proving the reciprocal-gap hypothesis in Lean are outside the scope of this formalization. All 10 theorems in Solution.lean are verified in Lean 4.35.0 with zero sorry outside Challenge.lean, zero native_decide, and only the three standard Lean axioms (propext, Classical.choice, Quot.sound).",
+  "authors": [
+    {
+      "name": "Toru Tanaka"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-12-000076-v1/fd8ae15623e88e1caae65622c29098ad9b1b3edbb0f6712e4ef2a04682540aa4/",
+    "artifact_tree_sha256": "fd8ae15623e88e1caae65622c29098ad9b1b3edbb0f6712e4ef2a04682540aa4",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-11T16:46:38Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.SP",
+      "math.AP"
+    ],
+    "msc2020": [
+      "35P15",
+      "35J05",
+      "49R05",
+      "90C22",
+      "33C10"
+    ]
+  },
+  "first_registered_on": "2026-12-12",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "DirichletEigenvalueRatioBounds.planarLaplacian_eq_mathlib_laplacian",
+      "DirichletEigenvalueRatioBounds.greens_first_identity_testFunction",
+      "DirichletEigenvalueRatioBounds.besselFirstZeroZero_mem_and_bounds",
+      "DirichletEigenvalueRatioBounds.besselFirstZeroOne_mem_and_bounds",
+      "DirichletEigenvalueRatioBounds.ashbaughBenguriaConstant_lt_rational",
+      "DirichletEigenvalueRatioBounds.yang_first_inequality_planar",
+      "DirichletEigenvalueRatioBounds.planar_dirichlet_certified_curve_lt",
+      "DirichletEigenvalueRatioBounds.planar_dirichlet_third_eigenvalue_ratio_lt",
+      "DirichletEigenvalueRatioBounds.planar_dirichlet_sum_eigenvalue_ratio_lt",
+      "DirichletEigenvalueRatioBounds.planar_dirichlet_reciprocal_gap_sum_ratio_lt"
+    ]
+  },
+  "id": "PALOMAR-2026-12-12-000076",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-12T22:22:21Z",
+    "receipt_sha256": "2296e35b0b1496e38946481f8069cfdafff50915dea52f0690251b0db9ba874c",
+    "repositories": [
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000076-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000076-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000076-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000076-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000076-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000076-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000076-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000076-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000076-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "d36b68c9cd458787a57cc3f803de7d9c19d349fc",
+        "fork_repository": "PalomarArchive/truth-mines--dirichlet-eigenvalue-ratio-bounds--034ed021998d",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-12-000076-v1/d36b68c9cd458787a57cc3f803de7d9c19d349fc",
+        "source_repository": "truth-mines/dirichlet-eigenvalue-ratio-bounds"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "name": "Hong Cang Yang"
+          }
+        ],
+        "location": "International Centre for Theoretical Physics Preprint IC/91/60 (1991), revised 1995",
+        "relationship": "formalizes",
+        "title": "Estimates of the difference between consecutive eigenvalues",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Mark S. Ashbaugh"
+          },
+          {
+            "name": "Rafael D. Benguria"
+          }
+        ],
+        "identifier": "doi:10.2307/2946578",
+        "location": "Annals of Mathematics 135(3) (1992), 601-628",
+        "relationship": "background",
+        "title": "A Sharp Bound for the Ratio of the First Two Eigenvalues of Dirichlet Laplacians and Extensions",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Mark S. Ashbaugh"
+          },
+          {
+            "name": "Rafael D. Benguria"
+          }
+        ],
+        "location": "Nonlinear Problems in Applied Mathematics: In Honor of Ivar Stakgold on his Seventieth Birthday, SIAM (1996), 30-42",
+        "relationship": "background",
+        "title": "Bounds for ratios of the first, second, and third membrane eigenvalues",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Daguang Chen"
+          },
+          {
+            "name": "Tao Zheng"
+          }
+        ],
+        "identifier": "doi:10.1016/j.jde.2010.10.009",
+        "location": "Journal of Differential Equations 250(3) (2011), 1575-1590",
+        "relationship": "background",
+        "title": "Bounds for ratios of the membrane eigenvalues",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Mark S. Ashbaugh"
+          }
+        ],
+        "identifier": "doi:10.1017/CBO9780511566165.007",
+        "location": "Spectral Theory and Geometry (Edinburgh, 1998), LMS Lecture Note Series 273, Cambridge University Press (1999), 95-139, eq. (3.31); arXiv:math/0008087",
+        "relationship": "background",
+        "title": "Isoperimetric and universal inequalities for eigenvalues",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "L. E. Payne"
+          },
+          {
+            "name": "G. Pólya"
+          },
+          {
+            "name": "H. F. Weinberger"
+          }
+        ],
+        "identifier": "doi:10.1002/sapm1956351289",
+        "location": "Journal of Mathematics and Physics 35(1-4) (1956), 289-298",
+        "relationship": "background",
+        "title": "On the Ratio of Consecutive Eigenvalues",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "J. J. A. M. Brands"
+          }
+        ],
+        "identifier": "doi:10.1007/BF00276187",
+        "location": "Archive for Rational Mechanics and Analysis 16 (1964), 265-268",
+        "relationship": "background",
+        "title": "Bounds for the ratios of the first three membrane eigenvalues",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Paolo Marcellini"
+          }
+        ],
+        "location": "Journal of Differential Equations 37(3) (1980), 438-443",
+        "relationship": "background",
+        "title": "Bounds for the third membrane eigenvalue",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Michael Levitin"
+          },
+          {
+            "name": "Rustem Yagudin"
+          }
+        ],
+        "identifier": "doi:10.1112/S1461157000000346",
+        "location": "LMS Journal of Computation and Mathematics 6 (2003), 1-17; arXiv:math/0203231",
+        "relationship": "background",
+        "title": "Range of the First Three Eigenvalues of the Planar Dirichlet Laplacian",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "E. B. Davies"
+          }
+        ],
+        "identifier": "doi:10.1017/CBO9780511566158",
+        "location": "Cambridge Tracts in Mathematics 92, Cambridge University Press (1989), Chapter 2",
+        "relationship": "background",
+        "title": "Heat Kernels and Spectral Theory",
+        "type": "book"
+      },
+      {
+        "authors": [
+          {
+            "name": "Antoine Henrot"
+          }
+        ],
+        "identifier": "doi:10.1007/3-7643-7706-2",
+        "location": "Frontiers in Mathematics, Birkhäuser Basel (2006)",
+        "relationship": "background",
+        "title": "Extremum Problems for Eigenvalues of Elliptic Operators",
+        "type": "book"
+      },
+      {
+        "authors": [
+          {
+            "name": "Yanyang Li"
+          },
+          {
+            "name": "Quanyu Tang"
+          },
+          {
+            "name": "Haiqi Zhang"
+          }
+        ],
+        "identifier": "arxiv:2607.01135",
+        "location": "arXiv:2607.01135 (2026-07-01, unrefereed preprint)",
+        "relationship": "background",
+        "title": "The Ashbaugh--Benguria reciprocal-gap conjecture for Dirichlet eigenvalues",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Toru Tanaka"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-12T22:21:53Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "948d98a183daabdf3936c9524d3900ebe896d790",
+    "report": {
+      "sha256": "d21585e8a95d1aec59c5d9c86d60c41e070f70506f9058dd28ea2c5685f7cb53"
+    },
+    "reviewed_at": "2026-12-11T19:53:12Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "d36b68c9cd458787a57cc3f803de7d9c19d349fc",
+    "license": {
+      "declared_identifier": "MIT",
+      "detected_identifier": "MIT",
+      "path": "LICENSE",
+      "sha256": "fb33acb3d563cbe4ceaff79b78f7ee45f184a3ca64fcd52c2f9ec61e6c310169"
+    },
+    "repository": "truth-mines/dirichlet-eigenvalue-ratio-bounds",
+    "repository_url": "https://github.com/truth-mines/dirichlet-eigenvalue-ratio-bounds",
+    "tree_url": "https://github.com/truth-mines/dirichlet-eigenvalue-ratio-bounds/tree/d36b68c9cd458787a57cc3f803de7d9c19d349fc"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "9dgxihjwgv4z"
+  },
+  "title": "Improved Upper Bounds for Planar Dirichlet Laplacian Eigenvalue Ratios",
+  "trust": {
+    "challenge_bytes": 15200,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Analysis.InnerProductSpace.Laplacian",
+      "Mathlib.Analysis.InnerProductSpace.PiL2",
+      "Mathlib.Analysis.SpecialFunctions.Bessel",
+      "Mathlib.MeasureTheory.Integral.Bochner.Basic",
+      "Mathlib.Topology.Algebra.Support"
+    ],
+    "challenge_lines": 285,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "440febd477c3a5ec038a022bf3b8d1d7429a127fc7387994d9ed0fa0ff6bd11f",
+    "evidence_path": "evidence/PALOMAR-2026-12-12-000076-v1/3c50ef249c969316f9af2a4f9991cb56d7adfccffd6a225a9d62953705862eb8/",
+    "evidence_tree_sha256": "3c50ef249c969316f9af2a4f9991cb56d7adfccffd6a225a9d62953705862eb8",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "11dd7a3009fe335571ccb8bb9cfff6a318eace37038e17096a1ec34c6d4daf1f",
+    "protected_config_sha256": "f351165f016be99eaa27251960c6b2505fd08971ca578ce6776dc149c27a9872",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 48813059011,
+    "solution_sha256": "e309dc59de55c109cdf7db03e967ce04be6fd0c25583699c3725d7f7775047b0",
+    "tool_digests": {
+      "bwrap": "71eba0d03e815de9ecdc24bbb9b79d374947c9b908c8e0a22e7a1b2b3a180abc",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-11T15:46:35Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/48813059011"
+  },
+  "version": 1
+}
