@@ -1,0 +1,367 @@
+{
+  "abstract": "Standalone original theory and Lean 4.36.0 + Mathlib4 formalization of Fault-Tolerant Scalable Oversight (FT-OVERSIGHT), extending Doubly-Efficient Debate (Brown-Cohen et al., ICML 2024, arXiv:2311.14125v1), Debate Query Complexity (Brown-Cohen et al., arXiv:2602.08630v1), and Sensitive Debate (Li et al., arXiv:2610.02557v1) with persistent blind-spot subsets |S| <= k and per-query gold-oracle escalation gamma in [0, 1]. The 11 purely original declarations selected in comparator.json (isolated in Mathlib-only Challenge.lean, 245 lines) establish two focused result families: (1) generalized 1-query PVG fbs_k weak and strong Farkas duality and exact O(|B_fam| n) lifted LP linearization over arbitrary nonempty block families B_fam; and (2) judge-aware Expert-Override Majority (EOM, q_eff = min(q, |D|)) sycophancy analysis via unconditional dominance and two-sided Sym(S) orbit reductions across three EOM regimes (Regime I: gamma = 0 zero-loss full sycophancy; Regime II: 1 <= q <= 2k, gamma in (0, 1) universal Braess paradox; Regime III: q >= 2k + 1, gamma in (0, 1) discontinuous snap-back where pure honesty j = 0 has 0 loss against every t and every bluff j >= 1 has explicit positive loss against column t = 0, lower-bounding worst-case loss; full escalation gamma = 1 is not formalized as a separate EOM theorem), together with the universal q = 1 extremal floor L_ext(d, k, gamma) (strictly exceeded by every interior bluff 1 <= j < k against the (1 - qCov, qCov) mixture of columns 0 and k, and maximized over gamma by gamma_W in (1/2, 1), which coincides with the exact q = 1 equilibrium maximizer at k = 1), exact k = 1 Bang-Bang saddle, universal k >= 2 Anti-Bang-Bang reversal for the {0, k} mixture with honesty probability pH = gamma d / (gamma d + (1 - gamma)(d + k)), and complete exact k = 2 (d >= 5) 3-subregime rational Nash equilibrium with mandatory honesty extinction and interior extinction. Outside comparator.json, the accompanying 11-module repository (FaultTolerantOversight/Statement.lean and Master.lean) additionally contains the k = 0 finite-game calibration baseline fbs_k0_recovery (matching 1 / fbs_z(f) on nonempty families of nonempty sensitive blocks), adaptive OracleTree/DebateProtocol minimax and Hub separations, Hypergeometric Condorcet laws and adaptive breadth optimality, 2-round deterministic FT-DQC circuit bounds, monotone 2-CNF vertex-cover / König equivalences, and concrete non-vacuity witnesses.",
+  "authors": [
+    {
+      "name": "Yoon-Jong Lee"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-14-000002-v1/b3adee34779edba68075fe00272af8be5624eddcbb65c7605932c6e8c3bb8774/",
+    "artifact_tree_sha256": "b3adee34779edba68075fe00272af8be5624eddcbb65c7605932c6e8c3bb8774",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-12T05:17:33Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "classification": {
+    "arxiv": [
+      "cs.CC",
+      "cs.GT",
+      "cs.AI"
+    ],
+    "msc2020": [
+      "68Q15",
+      "91A05",
+      "91A27",
+      "90C05"
+    ]
+  },
+  "first_registered_on": "2026-12-14",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "FaultTolerantOversight.fbs_weak_duality",
+      "FaultTolerantOversight.fbs_strong_duality",
+      "FaultTolerantOversight.lifted_fbs_lp_equiv",
+      "FaultTolerantOversight.eom_dominance_reductions",
+      "FaultTolerantOversight.eom_sym_reduction_both",
+      "FaultTolerantOversight.eom_region1_zero",
+      "FaultTolerantOversight.eom_region2_braess",
+      "FaultTolerantOversight.eom_region3_snapback",
+      "FaultTolerantOversight.eom_q1_braess_floor_and_gammaW",
+      "FaultTolerantOversight.eom_k1_exact_saddle",
+      "FaultTolerantOversight.main_thm_2c_sycophancy_k2"
+    ]
+  },
+  "id": "PALOMAR-2026-12-14-000002",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-14T00:09:04Z",
+    "receipt_sha256": "2ab3478ad8ebaeafc86196f45b9c44176416d4279cba8dab1d689193bad4743b",
+    "repositories": [
+      {
+        "commit": "4b3ddb3efb3a99e9f4b4b45a660c3950db96c5e1",
+        "fork_repository": "PalomarArchive/kpcpark--fault-tolerant-oversight--0da900de2d74",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000002-v1/4b3ddb3efb3a99e9f4b4b45a660c3950db96c5e1",
+        "source_repository": "kpcpark/fault-tolerant-oversight"
+      },
+      {
+        "commit": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000002-v1/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000002-v1/b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000002-v1/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000002-v1/4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000002-v1/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000002-v1/054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000002-v1/2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000002-v1/ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "50810f72af7618bee62fe9800dc26e806c188703",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000002-v1/50810f72af7618bee62fe9800dc26e806c188703",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "name": "Yoon-Jong Lee"
+          }
+        ],
+        "identifier": "doi:10.5281/zenodo.25069275",
+        "license": "MIT",
+        "relationship": "other",
+        "title": "Fault-Tolerant Scalable Oversight: Exact Minimax Thresholds, Sycophancy Phase Transitions, and Complexity Boundaries in Prover-Verifier and Debate Games",
+        "type": "original-proof"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Jonah Brown-Cohen"
+          },
+          {
+            "name": "Geoffrey Irving"
+          },
+          {
+            "name": "Georgios Piliouras"
+          }
+        ],
+        "identifier": "arXiv:2311.14125v1",
+        "location": "ICML 2024, Sections 4.2, 5-6, and Section 8 open problem ('errors on an arbitrary subset of limited size')",
+        "relationship": "background",
+        "title": "Scalable AI Safety via Doubly-Efficient Debate",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Jonah Brown-Cohen"
+          },
+          {
+            "name": "Geoffrey Irving"
+          },
+          {
+            "name": "Simon C. Marshall"
+          },
+          {
+            "name": "Ilan Newman"
+          },
+          {
+            "name": "Georgios Piliouras"
+          },
+          {
+            "name": "Mario Szegedy"
+          }
+        ],
+        "identifier": "arXiv:2602.08630v1",
+        "location": "Sections 2-6 (Definition 1, Theorems 6, 9, 13-14, and Section 6 human-value oracle budget open problem)",
+        "relationship": "background",
+        "title": "Debate is efficient with your time",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Jiawei Li"
+          },
+          {
+            "name": "Zhiyang Xun"
+          },
+          {
+            "name": "Lijie Chen"
+          },
+          {
+            "name": "Jonah Brown-Cohen"
+          }
+        ],
+        "identifier": "arXiv:2610.02557v1",
+        "location": "Sections 3-6 (Definitions 3.3-3.4, Theorems 4.2, 5.1, 5.3, and Section 6 perfect-oracle open problem)",
+        "relationship": "background",
+        "title": "How to Have a Sensitive Debate: An Instance-Optimal Protocol for AI Debate",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Yoon-Jong Lee"
+      }
+    ],
+    "result_origin": "original"
+  },
+  "registered_at": "2026-12-14T00:08:42Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "948d98a183daabdf3936c9524d3900ebe896d790",
+    "report": {
+      "sha256": "d7e050cb4e86e5b64b954be9e4baa4e1f93ca461283ba4ebf2dd8e5d45a0befb"
+    },
+    "reviewed_at": "2026-12-12T06:28:13Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": [
+      "The selected k = 2 theorem gives a piecewise-rational game value and proves that equilibrium strategies exist with the stated support properties. The probabilities for the two players are existential witnesses, so the comparison does not certify particular formulas for their weights as part of the statement. Describe the compared result as an exact piecewise-rational value with equilibrium existence and support guarantees. The explicit strategy formulas can still be described as constructions used in the proof."
+    ]
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "4b3ddb3efb3a99e9f4b4b45a660c3950db96c5e1",
+    "license": {
+      "declared_identifier": "MIT",
+      "detected_identifier": "MIT",
+      "path": "LICENSE",
+      "sha256": "7234215341b00ecc5f55bb61adf4669f92bed9b53e8664f8e99708c7671c7d1f"
+    },
+    "repository": "kpcpark/fault-tolerant-oversight",
+    "repository_url": "https://github.com/kpcpark/fault-tolerant-oversight",
+    "tree_url": "https://github.com/kpcpark/fault-tolerant-oversight/tree/4b3ddb3efb3a99e9f4b4b45a660c3950db96c5e1"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "78g0npxk7x7u"
+  },
+  "title": "Fault-Tolerant Scalable Oversight: Minimax Duality and Judge-Aware Sycophancy Phase Transitions",
+  "trust": {
+    "challenge_bytes": 19281,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+      "Mathlib.Analysis.Real.Sqrt",
+      "Mathlib.Data.Finset.Card",
+      "Mathlib.Data.Finset.Powerset",
+      "Mathlib.Data.Fintype.BigOperators",
+      "Mathlib.Data.Nat.Choose.Basic",
+      "Mathlib.Order.Interval.Finset.Nat"
+    ],
+    "challenge_lines": 245,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "ac4a13693d31a8cc483390e207101297f6b0ab70311718945529ea24ec5a9955",
+    "evidence_path": "evidence/PALOMAR-2026-12-14-000002-v1/0ac9e4d436db766dd17368dc2327a20f92df1451b31614e4fcf0018d782d470d/",
+    "evidence_tree_sha256": "0ac9e4d436db766dd17368dc2327a20f92df1451b31614e4fcf0018d782d470d",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "2b6cedd83fab73ffb26364731cc71dce2b6022dc7c21bdadf452a355e093858d",
+    "protected_config_sha256": "e72b6b43459ac6bcae1661ca94ca5f2997db16828c8f3d110d01f77af9f35b10",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 48925271143,
+    "solution_sha256": "1f5446ab7201706033b1dfa995eaa29ed0c2e7ea499303f4137e4641217fcb77",
+    "tool_digests": {
+      "bwrap": "f3d85468370888d2b5457286fbcac6e6343b43ed0b9820e4a0402238051135bf",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2",
+      "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "verified_at": "2026-12-12T03:31:50Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/48925271143"
+  },
+  "version": 1
+}

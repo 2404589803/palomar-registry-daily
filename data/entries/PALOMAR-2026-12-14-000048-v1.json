@@ -1,0 +1,507 @@
+{
+  "abstract": "A Lean 4 formalisation of the failure of the Connes embedding property, as follows.\n(1) There is a tracial state on a unital C*-algebra containing finitely many elements whose moments cannot be approximated by normalised matrix traces along an ultrafilter.\n(2) There is a separable II₁ factor that has no trace-preserving embedding into R^ω, the tracial ultrapower of the hyperfinite II₁ factor, for any nonprincipal ultrafilter ω on the natural numbers.",
+  "authors": [
+    {
+      "name": "Rupert Levene"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-14-000048-v1/7faa8fc3c3921df263deec7c8e1a3133ecdb5087a477089113609f4f28293722/",
+    "artifact_tree_sha256": "7faa8fc3c3921df263deec7c8e1a3133ecdb5087a477089113609f4f28293722",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-12T15:08:37Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "8fc7a297f14d5adc1a551b5b4ecf283c08bd691f"
+  },
+  "classification": {
+    "arxiv": [
+      "math.OA",
+      "quant-ph"
+    ],
+    "msc2020": [
+      "46L10",
+      "46L06",
+      "81P45"
+    ]
+  },
+  "first_registered_on": "2026-12-14",
+  "formalization": {
+    "challenge_path": "NonmatricialTrace/ConnesChallenge.lean",
+    "comparator_config_path": "comparator-connes.json",
+    "definition_names": [
+      "NonmatricialTrace.ConnesChallenge.ntr",
+      "NonmatricialTrace.ConnesChallenge.Mat",
+      "NonmatricialTrace.ConnesChallenge.splitEquiv",
+      "NonmatricialTrace.ConnesChallenge.step",
+      "NonmatricialTrace.ConnesChallenge.UHF0",
+      "NonmatricialTrace.ConnesChallenge.UHF0.tr",
+      "NonmatricialTrace.ConnesChallenge.stepHom",
+      "NonmatricialTrace.ConnesChallenge.L2",
+      "NonmatricialTrace.ConnesChallenge.L2.instAddCommGroup",
+      "NonmatricialTrace.ConnesChallenge.L2.instModuleComplex",
+      "NonmatricialTrace.ConnesChallenge.L2.toL2",
+      "NonmatricialTrace.ConnesChallenge.L2.ofL2",
+      "NonmatricialTrace.ConnesChallenge.L2.core",
+      "NonmatricialTrace.ConnesChallenge.L2.instSeminormedAddCommGroup",
+      "NonmatricialTrace.ConnesChallenge.L2.instInnerProductSpaceComplex",
+      "NonmatricialTrace.ConnesChallenge.L2.bound",
+      "NonmatricialTrace.ConnesChallenge.L2.leftMul",
+      "NonmatricialTrace.ConnesChallenge.HR",
+      "NonmatricialTrace.ConnesChallenge.rep",
+      "NonmatricialTrace.ConnesChallenge.bicommutant",
+      "NonmatricialTrace.ConnesChallenge.R",
+      "NonmatricialTrace.ConnesChallenge.Ω",
+      "NonmatricialTrace.ConnesChallenge.τR",
+      "NonmatricialTrace.ConnesChallenge.L2.rightMul",
+      "NonmatricialTrace.ConnesChallenge.ρ",
+      "NonmatricialTrace.ConnesChallenge.norm2",
+      "NonmatricialTrace.ConnesChallenge.Ell",
+      "NonmatricialTrace.ConnesChallenge.nullIdeal",
+      "NonmatricialTrace.ConnesChallenge.Rω",
+      "NonmatricialTrace.ConnesChallenge.instStarRω",
+      "NonmatricialTrace.ConnesChallenge.TracialEmbedding"
+    ],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0-rc3",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "MIPRE",
+        "repository": "vidick/MIPRE-formalization",
+        "revision": "5926bdff5db621f44682a101007ef2fe3ae8d970"
+      },
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "c55e6e786f49471c72fbddbec5415808896aec1e"
+      },
+      {
+        "name": "MIPStarRE",
+        "repository": "LionSR/MIPStarRE",
+        "revision": "5fc363bc8b77b1a6bbdaaeea634f1b0f3ff0ad79"
+      },
+      {
+        "name": "doc-gen4",
+        "repository": "leanprover/doc-gen4",
+        "revision": "20b0edcaf3d2882fe2c906158e79f2f5dbebe57c"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "fb13df72ecefd8ddbf9291021d7f33a8673eb57b"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "29ff470276c725ae01505d55b17148c18fc7dfd3"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "7e81a29bda33a6b257bd37557a6aa6aebe175d96"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "c643bbb3c24f8a25f9c14e3a6b1ceb13d01f3de1"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "a90fbf7b02ff06a0deebf74088dff9e5fe02c9ea"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "37b0ba0b26109cf9f9c541f0f9557e50cfa1a3b9"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "3b7c8101932390d60e92a3f3d917901d5b5a773b"
+      },
+      {
+        "name": "leansqlite",
+        "repository": "leanprover/leansqlite",
+        "revision": "b4714b301b682bb7aecb4eefe255fb49b02d11d8"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "843844fa601dd56767b1eb22b7ada5b64d5e567a"
+      },
+      {
+        "name": "UnicodeBasic",
+        "repository": "fgdorais/lean4-unicode-basic",
+        "revision": "a0470ae2c2b2c2dabd42f87b8880c9e81ad8172b"
+      },
+      {
+        "name": "BibtexQuery",
+        "repository": "dupuisf/BibtexQuery",
+        "revision": "fdcc88de7c4c5a11e3239c9416615f34c226d47d"
+      },
+      {
+        "name": "MD4Lean",
+        "repository": "acmepjz/md4lean",
+        "revision": "31907cc18f48a95384f99cee5582c00fb39e0f67"
+      }
+    ],
+    "solution_path": "NonmatricialTrace/ConnesSolution.lean",
+    "theorem_names": [
+      "NonmatricialTrace.ConnesChallenge.exists_II1_factor_not_embeddable"
+    ]
+  },
+  "id": "PALOMAR-2026-12-14-000048",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-14T12:54:47Z",
+    "receipt_sha256": "cb067f0e83734da4b9c0f2b8fd1e0fa7b1e1ffad1b86a25dc5df93be01603a74",
+    "repositories": [
+      {
+        "commit": "31907cc18f48a95384f99cee5582c00fb39e0f67",
+        "fork_repository": "PalomarArchive/acmepjz--md4lean--55aa88c0f734",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000048-v1/31907cc18f48a95384f99cee5582c00fb39e0f67",
+        "source_repository": "acmepjz/md4lean"
+      },
+      {
+        "commit": "fdcc88de7c4c5a11e3239c9416615f34c226d47d",
+        "fork_repository": "PalomarArchive/dupuisf--BibtexQuery--26e8997164dc",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000048-v1/fdcc88de7c4c5a11e3239c9416615f34c226d47d",
+        "source_repository": "dupuisf/BibtexQuery"
+      },
+      {
+        "commit": "a0470ae2c2b2c2dabd42f87b8880c9e81ad8172b",
+        "fork_repository": "PalomarArchive/fgdorais--lean4-unicode-basic--5fa9fe6e0d9d",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000048-v1/a0470ae2c2b2c2dabd42f87b8880c9e81ad8172b",
+        "source_repository": "fgdorais/lean4-unicode-basic"
+      },
+      {
+        "commit": "a90fbf7b02ff06a0deebf74088dff9e5fe02c9ea",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000048-v1/a90fbf7b02ff06a0deebf74088dff9e5fe02c9ea",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "3b7c8101932390d60e92a3f3d917901d5b5a773b",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000048-v1/3b7c8101932390d60e92a3f3d917901d5b5a773b",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "7e81a29bda33a6b257bd37557a6aa6aebe175d96",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000048-v1/7e81a29bda33a6b257bd37557a6aa6aebe175d96",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "29ff470276c725ae01505d55b17148c18fc7dfd3",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000048-v1/29ff470276c725ae01505d55b17148c18fc7dfd3",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "c55e6e786f49471c72fbddbec5415808896aec1e",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000048-v1/c55e6e786f49471c72fbddbec5415808896aec1e",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "fb13df72ecefd8ddbf9291021d7f33a8673eb57b",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000048-v1/fb13df72ecefd8ddbf9291021d7f33a8673eb57b",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "c643bbb3c24f8a25f9c14e3a6b1ceb13d01f3de1",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000048-v1/c643bbb3c24f8a25f9c14e3a6b1ceb13d01f3de1",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "37b0ba0b26109cf9f9c541f0f9557e50cfa1a3b9",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000048-v1/37b0ba0b26109cf9f9c541f0f9557e50cfa1a3b9",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "20b0edcaf3d2882fe2c906158e79f2f5dbebe57c",
+        "fork_repository": "PalomarArchive/leanprover--doc-gen4--49431be13511",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000048-v1/20b0edcaf3d2882fe2c906158e79f2f5dbebe57c",
+        "source_repository": "leanprover/doc-gen4"
+      },
+      {
+        "commit": "843844fa601dd56767b1eb22b7ada5b64d5e567a",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000048-v1/843844fa601dd56767b1eb22b7ada5b64d5e567a",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "b4714b301b682bb7aecb4eefe255fb49b02d11d8",
+        "fork_repository": "PalomarArchive/leanprover--leansqlite--0063e0967e68",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000048-v1/b4714b301b682bb7aecb4eefe255fb49b02d11d8",
+        "source_repository": "leanprover/leansqlite"
+      },
+      {
+        "commit": "9e66315078ef5d0b47177e1213f0e155e3b5d38b",
+        "fork_repository": "PalomarArchive/levene-math--connes-embedding-lean--e49c0aa1377b",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000048-v1/9e66315078ef5d0b47177e1213f0e155e3b5d38b",
+        "source_repository": "levene-math/connes-embedding-lean"
+      },
+      {
+        "commit": "5fc363bc8b77b1a6bbdaaeea634f1b0f3ff0ad79",
+        "fork_repository": "PalomarArchive/LionSR--MIPStarRE--795dd6dc2a77",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000048-v1/5fc363bc8b77b1a6bbdaaeea634f1b0f3ff0ad79",
+        "source_repository": "LionSR/MIPStarRE"
+      },
+      {
+        "commit": "5926bdff5db621f44682a101007ef2fe3ae8d970",
+        "fork_repository": "PalomarArchive/vidick--MIPRE-formalization--0d44c812c686",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000048-v1/5926bdff5db621f44682a101007ef2fe3ae8d970",
+        "source_repository": "vidick/MIPRE-formalization"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "name": "Zhengfeng Ji"
+          },
+          {
+            "name": "Anand Natarajan"
+          },
+          {
+            "name": "Thomas Vidick"
+          },
+          {
+            "name": "John Wright"
+          },
+          {
+            "name": "Henry Yuen"
+          }
+        ],
+        "identifier": "arXiv:2001.04383v4",
+        "location": "https://arxiv.org/abs/2001.04383v4",
+        "relationship": "adapts",
+        "title": "MIP* = RE",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Alexander Frei"
+          }
+        ],
+        "identifier": "arXiv:2209.07940v1",
+        "location": "https://arxiv.org/abs/2209.07940v1",
+        "relationship": "adapts",
+        "title": "Connes implies Tsirelson: a simple proof",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Se-Jin Kim"
+          },
+          {
+            "name": "Vern Paulsen"
+          },
+          {
+            "name": "Christopher Schafhauser"
+          }
+        ],
+        "identifier": "doi:10.1063/1.4996867",
+        "location": "https://doi.org/10.1063/1.4996867",
+        "relationship": "adapts",
+        "title": "A synchronous game for binary constraint systems",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Vern I. Paulsen"
+          },
+          {
+            "name": "Simone Severini"
+          },
+          {
+            "name": "Daniel Stahlke"
+          },
+          {
+            "name": "Ivan G. Todorov"
+          },
+          {
+            "name": "Andreas Winter"
+          }
+        ],
+        "identifier": "doi:10.1016/j.jfa.2016.01.010",
+        "location": "https://doi.org/10.1016/j.jfa.2016.01.010",
+        "relationship": "background",
+        "title": "Estimating quantum chromatic numbers",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Ken J. Dykema"
+          },
+          {
+            "name": "Vern I. Paulsen"
+          }
+        ],
+        "identifier": "doi:10.1063/1.4936751",
+        "location": "https://doi.org/10.1063/1.4936751",
+        "relationship": "adapts",
+        "title": "Synchronous correlation matrices and Connes' embedding conjecture",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Gerard J. Murphy"
+          }
+        ],
+        "identifier": "doi:10.1016/C2009-0-22289-6",
+        "location": "https://doi.org/10.1016/C2009-0-22289-6",
+        "relationship": "adapts",
+        "title": "C*-algebras and operator theory",
+        "type": "book"
+      },
+      {
+        "authors": [
+          {
+            "name": "Alain Connes"
+          }
+        ],
+        "identifier": "doi:10.2307/1971057",
+        "location": "https://doi.org/10.2307/1971057",
+        "relationship": "background",
+        "title": "Classification of injective factors. Cases II₁, II∞, IIIλ, λ ≠ 1",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/vidick/MIPRE-formalization",
+        "note": "Palomar entry PALOMAR-2026-10-09-000012, pinned at 5926bdff5db621f44682a101007ef2fe3ae8d970. It supplies the cone/GNS construction, Tsirelson separation, halting reduction and coded certificate machinery. The tracial adaptations and universal-PVM/Connes assembly are work here; see Blueprint Section 2.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/TauCetiProject/TauCeti",
+        "note": "Guide only, not a dependency. Its current toolchain (v4.37.0-rc1) differs from the pinned MIPRE toolchain (v4.35.0-rc3).",
+        "relationship": "other"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Rupert Levene"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-14T12:54:08Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "948d98a183daabdf3936c9524d3900ebe896d790",
+    "report": {
+      "sha256": "b7c088c0e260ea4e1c1521439aec6c6523f360408fc581d8a13c1a17ad6c8d1a"
+    },
+    "reviewed_at": "2026-12-12T15:39:06Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": [
+      "The reviewers list says 'none', while the review notes say that read-only AI reviews covered the statements and proofs. A reader relying on the structured list could miss those reviews. Identify the reviewing systems if known, or omit the optional list and retain the notes documenting the automated review and the absence of independent human review."
+    ]
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "9e66315078ef5d0b47177e1213f0e155e3b5d38b",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "repository": "levene-math/connes-embedding-lean",
+    "repository_url": "https://github.com/levene-math/connes-embedding-lean",
+    "tree_url": "https://github.com/levene-math/connes-embedding-lean/tree/9e66315078ef5d0b47177e1213f0e155e3b5d38b"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "bjz26syh5lea"
+  },
+  "title": "NonmatricialTrace",
+  "trust": {
+    "challenge_bytes": 30928,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib"
+    ],
+    "challenge_lines": 727,
+    "level": "high",
+    "reasons": [
+      "Challenge exceeds the preferred audit surface"
+    ]
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "7f0fa0fb2d460b514f294e6992db8a14713b843a2d88c7f8b7b04312e3f6f6e8",
+    "evidence_path": "evidence/PALOMAR-2026-12-14-000048-v1/7865f60ad32f77ebd6758075b605d33deb06c4a407412489f13c08886e9aef5b/",
+    "evidence_tree_sha256": "7865f60ad32f77ebd6758075b605d33deb06c4a407412489f13c08886e9aef5b",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0-rc3/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "65ed6ff1488824727708a2e47504f4a0af866d46e92a4651b831faff29691563",
+    "protected_config_sha256": "370d95d69215b89f544e862ad8ad1a9defc38fbbda89c4b6e2c49b8b6e1eea83",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 48977336139,
+    "solution_sha256": "21737b8bff60525d6e589a9740fca14f36eabfda37ca4855c7146ea6598ef6c9",
+    "tool_digests": {
+      "bwrap": "8245b2f410c37cb62266482ca99a92bd2309e723c18043912220725e4d35deb3",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "9e36e955a251b1313c8eb5b7fa101282d51df109d34d8bb7c1cfdf51985aba29",
+      "leanexport": "c5bc1a10a21e22cbb3671d65987cdef2076833b14182d823ccb2153adf2fa954",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "470d5ce1400764999581fd26d5d72b00d990b0f4",
+    "verified_at": "2026-12-12T13:31:38Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/48977336139"
+  },
+  "version": 1
+}

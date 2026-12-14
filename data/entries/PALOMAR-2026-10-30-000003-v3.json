@@ -1,0 +1,310 @@
+{
+  "abstract": "Lean 4 / Mathlib statements of the theorem M(n,k) = sum_{i=1}^{n-1} ceil(i/k) for k = 1 or n <= k+3 (Lipin-Volkov k-game on automata with a sink), rendered as an upper and a lower bound, with the case M(5,2) = 6, proved in Solution.lean from the development SinkReset.Plan. Attribution. Lipin and Volkov (arXiv:2601.18362) prove M(n,n-1) = n-1, recall Rystsov's tight bound M(n,1) = n(n-1)/2, and exhibit automata L^k_m with reset threshold sum_{i=1}^{n-1} ceil(i/k), which already give the lower bound in the intermediate cases n = k+2 and n = k+3, including (5,2). The statements of record prove these known results independently (the lower bounds by other witnesses, docs/PROOF.md Lemmas 12 to 14). The remaining content is the upper bounds M(k+2,k) <= k+2 and M(k+3,k) <= k+4 for k >= 2 (docs/PROOF.md Proposition 10), which with the known lower bounds give equality; this includes the non-divisible pairs (4,2) and (5,3), which the Lipin-Volkov conjecture (stated for k | n-1 only) does not cover. Priority is unknown. The only source inspected in full is arXiv:2601.18362v1 (sections 2.1 and 3.4), in which no proof of these upper bounds was located; the later conference chapter (CiE 2026, doi:10.1007/978-3-032-31348-5_24) was not inspected in full text, and no wider literature search is documented. Arithmetically, (5,2) is the first pair with k | n-1 that is neither endpoint, and (4,2) is the first non-endpoint pair of all. Production. The development was written in the conductor formalize run 2026-10-25_formalize-sinkresetthresholds (GPT-6 Astra planner and reviewer, Claude Opus prover) and rewritten on 2026-12-11 by Claude Fable 5.2 in a Claude Code session outside that run (SinkReset/Plan.lean, 2149 to 1074 lines; the statements, Solution.lean and SinkReset/Basic.lean unchanged). The October judgment and model reviews cover the October development only; the rewrite was checked mechanically (build, axiom sweep, leanchecker, statement fidelity, comparator; CORRESPONDENCE.md section 8) and has had no model or external review.",
+  "authors": [
+    {
+      "name": "Ben Keene"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-10-30-000003-v3/b9ec64906c74b930f8b8a37a7759e342f817b33695ed69eabdc2b39648dbfd9b/",
+    "artifact_tree_sha256": "b9ec64906c74b930f8b8a37a7759e342f817b33695ed69eabdc2b39648dbfd9b",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-12T13:34:40Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "8fc7a297f14d5adc1a551b5b4ecf283c08bd691f"
+  },
+  "classification": {
+    "arxiv": [
+      "cs.FL",
+      "math.CO"
+    ],
+    "msc2020": [
+      "68Q45",
+      "68Q70"
+    ]
+  },
+  "first_registered_on": "2026-10-30",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0-rc3",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "c55e6e786f49471c72fbddbec5415808896aec1e"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "fb13df72ecefd8ddbf9291021d7f33a8673eb57b"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "29ff470276c725ae01505d55b17148c18fc7dfd3"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "7e81a29bda33a6b257bd37557a6aa6aebe175d96"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "c643bbb3c24f8a25f9c14e3a6b1ceb13d01f3de1"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "a90fbf7b02ff06a0deebf74088dff9e5fe02c9ea"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "37b0ba0b26109cf9f9c541f0f9557e50cfa1a3b9"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "3b7c8101932390d60e92a3f3d917901d5b5a773b"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "843844fa601dd56767b1eb22b7ada5b64d5e567a"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "SinkReset.reset_word_le_of_isAk",
+      "SinkReset.exists_isAk_reset_ge",
+      "SinkReset.five_two_reset_word_le",
+      "SinkReset.five_two_exists_isAk_reset_ge"
+    ]
+  },
+  "id": "PALOMAR-2026-10-30-000003",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-14T11:59:51Z",
+    "receipt_sha256": "15d46e9f8c06fb6c6d3356580dd874eb820fe6c2a2f7d49beb5cb76b7cfe88fb",
+    "repositories": [
+      {
+        "commit": "b09ffa52d602e441b1e0f9877fbd5811839c63b6",
+        "fork_repository": "PalomarArchive/benkeene--sink-reset-thresholds--5ab2cff24b71",
+        "ref": "refs/tags/palomar/PALOMAR-2026-10-30-000003-v3/b09ffa52d602e441b1e0f9877fbd5811839c63b6",
+        "source_repository": "benkeene/sink-reset-thresholds"
+      },
+      {
+        "commit": "a90fbf7b02ff06a0deebf74088dff9e5fe02c9ea",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-10-30-000003-v3/a90fbf7b02ff06a0deebf74088dff9e5fe02c9ea",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "3b7c8101932390d60e92a3f3d917901d5b5a773b",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-10-30-000003-v3/3b7c8101932390d60e92a3f3d917901d5b5a773b",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "7e81a29bda33a6b257bd37557a6aa6aebe175d96",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-10-30-000003-v3/7e81a29bda33a6b257bd37557a6aa6aebe175d96",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "29ff470276c725ae01505d55b17148c18fc7dfd3",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-10-30-000003-v3/29ff470276c725ae01505d55b17148c18fc7dfd3",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "c55e6e786f49471c72fbddbec5415808896aec1e",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-10-30-000003-v3/c55e6e786f49471c72fbddbec5415808896aec1e",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "fb13df72ecefd8ddbf9291021d7f33a8673eb57b",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-10-30-000003-v3/fb13df72ecefd8ddbf9291021d7f33a8673eb57b",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "c643bbb3c24f8a25f9c14e3a6b1ceb13d01f3de1",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-10-30-000003-v3/c643bbb3c24f8a25f9c14e3a6b1ceb13d01f3de1",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "37b0ba0b26109cf9f9c541f0f9557e50cfa1a3b9",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-10-30-000003-v3/37b0ba0b26109cf9f9c541f0f9557e50cfa1a3b9",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "843844fa601dd56767b1eb22b7ada5b64d5e567a",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-10-30-000003-v3/843844fa601dd56767b1eb22b7ada5b64d5e567a",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Anton E. Lipin"
+          },
+          {
+            "name": "Mikhail V. Volkov"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2601.18362",
+        "location": "v1; section 2.1 (k-game, A_k automata), section 3.4 (automata L^k_m, conjecture)",
+        "relationship": "independently-proves",
+        "title": "Adversarial Synchronization",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Ben Keene"
+          }
+        ],
+        "identifier": "docs/PROOF.md",
+        "relationship": "other",
+        "title": "Sharp reset thresholds for bounded-response synchronization games with a sink (the project's proof account, unpublished; docs/PROOF.md)",
+        "type": "other"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Anton E. Lipin"
+          },
+          {
+            "name": "Mikhail V. Volkov"
+          }
+        ],
+        "identifier": "https://doi.org/10.1007/978-3-032-31348-5_24",
+        "relationship": "background",
+        "title": "Adversarial Synchronization and Reset Length (CiE 2026)",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Ben Keene"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-14T11:59:24Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "948d98a183daabdf3936c9524d3900ebe896d790",
+    "report": {
+      "sha256": "339e557d23ee4934954c2cfd203136cde6b0daecf4556cf0b402c3d765a3ef55"
+    },
+    "reviewed_at": "2026-12-12T14:49:07Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "b09ffa52d602e441b1e0f9877fbd5811839c63b6",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "8e1cfec4fd0b77e0fa0f7f9b185a630e26afcf9d85ad949b0c6ef8ddc378254c"
+    },
+    "repository": "benkeene/sink-reset-thresholds",
+    "repository_url": "https://github.com/benkeene/sink-reset-thresholds",
+    "tree_url": "https://github.com/benkeene/sink-reset-thresholds/tree/b09ffa52d602e441b1e0f9877fbd5811839c63b6"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "ey3o81q7sr1f"
+  },
+  "title": "Sharp reset thresholds for bounded-response synchronization games with a sink",
+  "trust": {
+    "challenge_bytes": 8189,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib"
+    ],
+    "challenge_lines": 123,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "949af0677048f745329f55ce00c77e86f8b1894d017428179c246cfe7c8ee3ac",
+    "evidence_path": "evidence/PALOMAR-2026-10-30-000003-v3/9b04b2672e1f84d4fee8ed040e4889d44dd0be666830c7592a5b926492fb7129/",
+    "evidence_tree_sha256": "9b04b2672e1f84d4fee8ed040e4889d44dd0be666830c7592a5b926492fb7129",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0-rc3/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "d2c501c931575b1ca81ed2701bcc73e56012e31f540b3f2f2537323c6b9f21b6",
+    "protected_config_sha256": "52b4fc3cfb571b32e0de9b6d9db6ffe9f5316f4d3d4b0c813c79e2871b3bba20",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 48973414241,
+    "solution_sha256": "41f75ba14acef9b0fb385ae0a3ce4865b72024fecd7d689b6191a9f4bb7c1ee5",
+    "tool_digests": {
+      "bwrap": "5e586ac972060a34cc59033f6f24755fa36fd1802ccded1b0dd27d56dd416938",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "9e36e955a251b1313c8eb5b7fa101282d51df109d34d8bb7c1cfdf51985aba29",
+      "leanexport": "c5bc1a10a21e22cbb3671d65987cdef2076833b14182d823ccb2153adf2fa954",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "470d5ce1400764999581fd26d5d72b00d990b0f4",
+    "verified_at": "2026-12-12T12:22:26Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/48973414241"
+  },
+  "version": 3
+}

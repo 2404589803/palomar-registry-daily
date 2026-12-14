@@ -1,0 +1,364 @@
+{
+  "abstract": "Lean 4.36.0 + Mathlib4 formalization of Audited Multitask Contracts under Verification Bottlenecks (AMC-VB), developed in the accompanying study extending combinatorial contracts (Dütting et al., FOCS 2021 / SICOMP, arXiv:2109.14260v2), costly single-task adaptive AI delegation (Saig et al., ICML 2026, arXiv:2603.17212v2), and free full-observation multitask bundling (Saig, Talgam-Cohen, and Tolkowsky, arXiv:2612.06008v1) with downward-closed audit families F, additive verification costs v_i >= 0, and finite per-outcome transfer caps B. The 11 selected declarations in comparator.json (isolated in Mathlib-only Challenge.lean, 277 lines, 9 explicit Mathlib imports; classical baselines in FoundationSpec are excluded) establish two focused result families (novelty relative to the wider literature outside the three cited anchors is unknown): (1) adaptive vs. non-adaptive contracts under verification bottlenecks — universal B = infinity Min-Pay collapse from valid nonnegative full-effort-IC randomized adaptive trees (AuditTree) to LP_MinPay(F) and AoN non-adaptive contracts (mainTheorem1a), strict finite-B adaptivity separation on a 3-task k = 2 family I(delta) with adaptive upper bound B_ad <= 3/(3 - 4 delta) vs. non-adaptive lower bound B_na >= 3/(2(1 + delta)) whose quotient tends to 3/2 as delta -> 0+ as a lower bound on the limiting adaptivity gap (mainTheorem1c_adaptivity_gap), universal Budget-Verification Uncertainty Principle sum_i v_i c_i / (p_i - q_i) <= B * E_K[auditCost] over all valid, B-bounded, full-effort-IC adaptive trees (uncertainty_principle), attainment of the minimum expected transfer plus verification cost among valid, B-bounded randomized adaptive trees making full effort a weak best response under any feasible finite cap B > 0 (finite_budget_equilibrium_attainment; equilibrium interpretation restricted to the full-effort problem under standard indifference tie-breaking), and the 3-regime anti-bundling phase bounds for identical valid tasks with p < 1, v > 0, p + q >= 1, and lambda = v/B (lower bounds adaptive_k1_optimal_of_bellman and regime2_nonAdapt_lower holding for all B > 0 and giving k = 1 optimality whenever B >= mc/(p - q), paired with strict k = 2 witnesses regime2_adaptive_strict_witness—realized by a fail-fast tree in the proof—and regime3_nonAdapt_strict_witness for m >= 2 and B >= mc/(p - q)); and (2) arbitrary-k Hypergeometric-Binomial distribution theory — division-free Hypergeometric-Binomial TP_2 / MLRP (hyperBinomPMF_tp2), universal randomized k-audit threshold (s, alpha) optimality for Min-Budget and Budgeted Min-Pay including p = 1 (threshold_optimality_3a), and exact 2-constraint IC reduction to full shirk S = empty and single-task shirk S = K \\ {i} for all 1 <= k <= m (two_constraint_reduction_3b). Outside comparator.json, the full 12-module repository (AuditedMultitask/Statement.lean and Master.lean) additionally contains classical baselines (FoundationSpec: k = m A3 / Laux 2001 recovery, general separable optima, Mitten 1960 / Simon-Kadane 1975), PoSep(m, k) = k, Stirling-free binomial peak and Russo-Abel/TV barriers, bounded AoN batch cap and low-reliability reversal witnesses, IC-slack submodularity, k = 2 s-t Min-Cut, m = 5 non-prefix witness, Partition NP-hardness equivalence, and non-vacuity witnesses NV1-NV5.",
+  "authors": [
+    {
+      "name": "Yoon-Jong Lee"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-14-000052-v1/a1c50177051666e4710e1c97b391960ce41861fc7f828aa7c36fcf5212448d3b/",
+    "artifact_tree_sha256": "a1c50177051666e4710e1c97b391960ce41861fc7f828aa7c36fcf5212448d3b",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-12T15:28:27Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "classification": {
+    "arxiv": [
+      "cs.GT",
+      "econ.TH",
+      "cs.DS"
+    ],
+    "msc2020": [
+      "91A27",
+      "91B41",
+      "68Q17",
+      "90C27"
+    ]
+  },
+  "first_registered_on": "2026-12-14",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "AuditedMultitask.mainTheorem1a",
+      "AuditedMultitask.mainTheorem1c_adaptivity_gap",
+      "AuditedMultitask.uncertainty_principle",
+      "AuditedMultitask.finite_budget_equilibrium_attainment",
+      "AuditedMultitask.adaptive_k1_optimal_of_bellman",
+      "AuditedMultitask.regime2_nonAdapt_lower",
+      "AuditedMultitask.regime2_adaptive_strict_witness",
+      "AuditedMultitask.regime3_nonAdapt_strict_witness",
+      "AuditedMultitask.hyperBinomPMF_tp2",
+      "AuditedMultitask.threshold_optimality_3a",
+      "AuditedMultitask.two_constraint_reduction_3b"
+    ]
+  },
+  "id": "PALOMAR-2026-12-14-000052",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-14T13:55:10Z",
+    "receipt_sha256": "7dd25ff0a25b6167f0b5d4debf804fff00910daf399c0ab46e8ef450b899a24e",
+    "repositories": [
+      {
+        "commit": "bb84128979deb74a7eebad6e18699a9574d715d6",
+        "fork_repository": "PalomarArchive/kpcpark--audited-multitask-contracts--ec1e70d55a5e",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000052-v1/bb84128979deb74a7eebad6e18699a9574d715d6",
+        "source_repository": "kpcpark/audited-multitask-contracts"
+      },
+      {
+        "commit": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000052-v1/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000052-v1/b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000052-v1/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000052-v1/4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000052-v1/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000052-v1/054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000052-v1/2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000052-v1/ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "50810f72af7618bee62fe9800dc26e806c188703",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000052-v1/50810f72af7618bee62fe9800dc26e806c188703",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "name": "Yoon-Jong Lee"
+          }
+        ],
+        "identifier": "doi:10.5281/zenodo.25028337",
+        "license": "MIT",
+        "relationship": "other",
+        "title": "Audited Multitask Contracts under Verification Bottlenecks: Phase Transitions, Adaptivity Separations, and Complexity Dichotomies",
+        "type": "original-proof"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Paul Dütting"
+          },
+          {
+            "name": "Tomer Ezra"
+          },
+          {
+            "name": "Michal Feldman"
+          },
+          {
+            "name": "Thomas Kesselheim"
+          }
+        ],
+        "identifier": "arXiv:2109.14260v2",
+        "location": "FOCS 2021 / SIAM J. Comput., Sections 1-2 (combinatorial action space, additive costs, limited liability)",
+        "relationship": "background",
+        "title": "Combinatorial Contracts",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Eden Saig"
+          },
+          {
+            "name": "Tamar Garbuz"
+          },
+          {
+            "name": "Ariel D. Procaccia"
+          },
+          {
+            "name": "Inbal Talgam-Cohen"
+          },
+          {
+            "name": "Jamie Tucker-Foltz"
+          }
+        ],
+        "identifier": "arXiv:2603.17212v2",
+        "location": "ICML 2026, Sections 2, 5, and 7 (Theorem 5.1 CoMI non-existence; Section 7 multi-round/budgeted inspection open questions)",
+        "relationship": "background",
+        "title": "Adaptive Contracts for Cost-Effective AI Delegation",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Eden Saig"
+          },
+          {
+            "name": "Inbal Talgam-Cohen"
+          },
+          {
+            "name": "Yael Tolkowsky"
+          }
+        ],
+        "identifier": "arXiv:2612.06008v1",
+        "location": "Sections 1-2 and 4-5 (Definitions 1, 7; Theorems 1, 2, 7; Lemma 6; Propositions 1, 12, 13; Section 1.1 sequential adaptive multitask direction)",
+        "relationship": "background",
+        "title": "Multitask Contracts: Realizing the Value of Bundling",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Yoon-Jong Lee"
+      }
+    ],
+    "result_origin": "original"
+  },
+  "registered_at": "2026-12-14T13:54:46Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "948d98a183daabdf3936c9524d3900ebe896d790",
+    "report": {
+      "sha256": "6686ac22c9e1fbff0d4ac6682313650e133957614a2d38827c69c4fb62e662e9"
+    },
+    "reviewed_at": "2026-12-12T16:35:39Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "bb84128979deb74a7eebad6e18699a9574d715d6",
+    "license": {
+      "declared_identifier": "MIT",
+      "detected_identifier": "MIT",
+      "path": "LICENSE",
+      "sha256": "7234215341b00ecc5f55bb61adf4669f92bed9b53e8664f8e99708c7671c7d1f"
+    },
+    "repository": "kpcpark/audited-multitask-contracts",
+    "repository_url": "https://github.com/kpcpark/audited-multitask-contracts",
+    "tree_url": "https://github.com/kpcpark/audited-multitask-contracts/tree/bb84128979deb74a7eebad6e18699a9574d715d6"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "pygzwl45c3cj"
+  },
+  "title": "Audited Multitask Contracts under Verification Bottlenecks: Phase Transitions, Adaptivity Separations, and TP2 Threshold Reductions",
+  "trust": {
+    "challenge_bytes": 19336,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+      "Mathlib.Basic.Real.Basic",
+      "Mathlib.Data.Finset.Card",
+      "Mathlib.Data.Finset.Powerset",
+      "Mathlib.Data.Fintype.BigOperators",
+      "Mathlib.Data.Fintype.Powerset",
+      "Mathlib.Data.Nat.Choose.Basic",
+      "Mathlib.Data.W.Basic",
+      "Mathlib.Order.Interval.Finset.Nat"
+    ],
+    "challenge_lines": 277,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "1ec4eeddc2425da3574a69275155e30ddc8b3da790f48050106f3c87bc60c64a",
+    "evidence_path": "evidence/PALOMAR-2026-12-14-000052-v1/f8b7e08266427cdb7a727272f3301875186320f775694fd3c9ce57f5b5270131/",
+    "evidence_tree_sha256": "f8b7e08266427cdb7a727272f3301875186320f775694fd3c9ce57f5b5270131",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "c7bee2a705c7869f1d0a8bb17c22f03a8bd1863cf2606e4b77ff6c80728dabd1",
+    "protected_config_sha256": "7af416d1c0e60fcf16a8aaa849e7f7ed9615d79c898fc2820dffbb4f6508846d",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 48985341017,
+    "solution_sha256": "136a8efc4eb9c96fe9d21b2c93a79aa26bf994af71acd9e00af457c240d96d15",
+    "tool_digests": {
+      "bwrap": "c239eb7edc18b4b17261aa6847068804ad991c8fed0a83846ea6bff4e6ebe42f",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2",
+      "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "verified_at": "2026-12-12T14:28:45Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/48985341017"
+  },
+  "version": 1
+}

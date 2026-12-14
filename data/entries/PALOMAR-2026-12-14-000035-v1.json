@@ -1,0 +1,312 @@
+{
+  "abstract": "A Lean 4 / Mathlib proof of Ohba's conjecture as proved by Noel, Reed and Wu (A proof of a conjecture of Ohba, J. Graph Theory 79(1) (2015) 86–102, doi:10.1002/jgt.21819; arXiv:1211.1999): every finite graph G with |V(G)| <= 2 chi(G) + 1 satisfies ch(G) = chi(G). List colourings use the definitions ListColourable and ChoosableWith of PALOMAR-2026-10-15-000005 v2 (imported, not copied): ListColourable G L means there is a proper colouring c : G.Coloring C with c v in L v for every v; ChoosableWith G C k means every assignment of lists L v : Finset C with at least k elements is ListColourable. (1) OhbaNRW.ohba: for every finite vertex type V, every graph G on V, every k with G.Colorable k and card V <= 2k + 1, and every colour type C (in any universe, possibly empty), ChoosableWith G C k. (2) OhbaNRW.ohba_chromatic_choosable: if card V <= 2 chi + 1 with chi = G.chromaticNumber.toNat (finite for finite V), then G is ChoosableWith over every colour type with chi colours, and ChoosableWith G (Fin k) k implies chi <= k; together ch(G) = chi(G). (3) OhbaNRW.ohba_core, the complete multipartite form used in the proof: a complete multipartite graph is encoded by a part map p : V -> ℕ and a vertex set S : Finset V (u, v adjacent iff p u != p v); if S meets at most k parts (numParts p S = #(S.image p) <= k), #S <= 2k + 1 and every list L v (v in S) has at least k colours of a nonempty type C with decidable equality, then there is f : V -> C with f v in L v for v in S and f u != f v whenever u, v are both in S and p u != p v (Colourable p S L). (4) Sanity checks: K_{3,3} (6 > 2·2 + 1 vertices) is not 2-choosable over ℕ (K33_not_two_choosable, lists {1,2}, {1,3}, {2,3} on both sides); the complete k-partite graph K_{2,...,2} (cocktailParty k on Fin k × Fin 2, adjacency by different first coordinates) is k-choosable over every colour type (cocktailParty_choosable, the Erdős–Rubin–Taylor theorem, a corollary of (1)); K_{2,2,2} is 3-choosable over ℕ (K222_three_choosable).",
+  "authors": [
+    {
+      "name": "Juan Pablo Traverso Gianini"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-14-000035-v1/8c60e4f5bb1f0de2f2181ec43faf8f9c65acece7049e10bacd074b727a3d0c47/",
+    "artifact_tree_sha256": "8c60e4f5bb1f0de2f2181ec43faf8f9c65acece7049e10bacd074b727a3d0c47",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-12T11:06:35Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "8fc7a297f14d5adc1a551b5b4ecf283c08bd691f"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO"
+    ],
+    "msc2020": [
+      "05C15"
+    ]
+  },
+  "first_registered_on": "2026-12-14",
+  "formalization": {
+    "challenge_path": "OhbaChallenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [
+      "LeanPool.K5MinorFreeChoosability.ListColourable",
+      "LeanPool.K5MinorFreeChoosability.ChoosableWith",
+      "OhbaNRW.IsAcceptable",
+      "OhbaNRW.Colourable",
+      "OhbaNRW.numParts",
+      "OhbaNRW.cocktailParty"
+    ],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0-rc3",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "c55e6e786f49471c72fbddbec5415808896aec1e"
+      },
+      {
+        "name": "planar_choosability",
+        "repository": "jtraverso/planar-list-colouring",
+        "revision": "5b262124ae6c99661cf1e75bd0351cc7faab80c5"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "fb13df72ecefd8ddbf9291021d7f33a8673eb57b"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "29ff470276c725ae01505d55b17148c18fc7dfd3"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "7e81a29bda33a6b257bd37557a6aa6aebe175d96"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "c643bbb3c24f8a25f9c14e3a6b1ceb13d01f3de1"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "a90fbf7b02ff06a0deebf74088dff9e5fe02c9ea"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "37b0ba0b26109cf9f9c541f0f9557e50cfa1a3b9"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "3b7c8101932390d60e92a3f3d917901d5b5a773b"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "843844fa601dd56767b1eb22b7ada5b64d5e567a"
+      }
+    ],
+    "solution_path": "OhbaSolution.lean",
+    "theorem_names": [
+      "OhbaNRW.ohba",
+      "OhbaNRW.ohba_chromatic_choosable",
+      "OhbaNRW.ohba_core",
+      "OhbaNRW.K33_not_two_choosable",
+      "OhbaNRW.cocktailParty_choosable",
+      "OhbaNRW.K222_three_choosable"
+    ]
+  },
+  "id": "PALOMAR-2026-12-14-000035",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-14T08:28:50Z",
+    "receipt_sha256": "4afd6ac1541b66b1192b30fba952bb53a76fb55cea0257039860fe9274ed4dfe",
+    "repositories": [
+      {
+        "commit": "98dcae82a3cb294cfcf131118dbba1af7701e6de",
+        "fork_repository": "PalomarArchive/jtraverso--ohba-conjecture-noel-reed-wu--f6fe42b9ea51",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000035-v1/98dcae82a3cb294cfcf131118dbba1af7701e6de",
+        "source_repository": "jtraverso/ohba-conjecture-noel-reed-wu"
+      },
+      {
+        "commit": "5b262124ae6c99661cf1e75bd0351cc7faab80c5",
+        "fork_repository": "PalomarArchive/jtraverso--planar-list-colouring--03a15f1929ab",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000035-v1/5b262124ae6c99661cf1e75bd0351cc7faab80c5",
+        "source_repository": "jtraverso/planar-list-colouring"
+      },
+      {
+        "commit": "a90fbf7b02ff06a0deebf74088dff9e5fe02c9ea",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000035-v1/a90fbf7b02ff06a0deebf74088dff9e5fe02c9ea",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "3b7c8101932390d60e92a3f3d917901d5b5a773b",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000035-v1/3b7c8101932390d60e92a3f3d917901d5b5a773b",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "7e81a29bda33a6b257bd37557a6aa6aebe175d96",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000035-v1/7e81a29bda33a6b257bd37557a6aa6aebe175d96",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "29ff470276c725ae01505d55b17148c18fc7dfd3",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000035-v1/29ff470276c725ae01505d55b17148c18fc7dfd3",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "c55e6e786f49471c72fbddbec5415808896aec1e",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000035-v1/c55e6e786f49471c72fbddbec5415808896aec1e",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "fb13df72ecefd8ddbf9291021d7f33a8673eb57b",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000035-v1/fb13df72ecefd8ddbf9291021d7f33a8673eb57b",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "c643bbb3c24f8a25f9c14e3a6b1ceb13d01f3de1",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000035-v1/c643bbb3c24f8a25f9c14e3a6b1ceb13d01f3de1",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "37b0ba0b26109cf9f9c541f0f9557e50cfa1a3b9",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000035-v1/37b0ba0b26109cf9f9c541f0f9557e50cfa1a3b9",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "843844fa601dd56767b1eb22b7ada5b64d5e567a",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000035-v1/843844fa601dd56767b1eb22b7ada5b64d5e567a",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Jonathan A. Noel"
+          },
+          {
+            "name": "Bruce A. Reed"
+          },
+          {
+            "name": "Hehui Wu"
+          }
+        ],
+        "identifier": "doi:10.1002/jgt.21819",
+        "license": "all rights reserved",
+        "location": "Main theorem (Ohba's conjecture), with Sections 1.1 (Lemma 1.5, Proposition 1.7, Corollaries 1.8 to 1.12, Proposition 1.13), 2 (Lemma 2.3, Claim 2.4), 3 (Lemma 3.1, Claim 3.2) and 4 (Lemma 4.1, Proposition 4.3, Corollaries 4.4 to 4.8, inequality (4.2), Propositions 4.9, 4.12 and 4.13). J. Graph Theory 79(1) (2015) 86–102; arXiv:1211.1999 (the formalization follows arXiv version 2, 4 February 2014).",
+        "relationship": "formalizes",
+        "title": "A proof of a conjecture of Ohba",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "PALOMAR-2026-10-15-000005 v2 (jtraverso/planar-list-colouring @ 5b26212)",
+        "note": "Pinned dependency. Its module LeanPool.K5MinorFreeChoosability.Basic (Mathlib only) is imported for the definitions ListColourable and ChoosableWith, which the Challenge states verbatim. No code is copied; no theorem of the entry is used.",
+        "relationship": "builds-on"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Juan Pablo Traverso Gianini"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-14T08:28:23Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "948d98a183daabdf3936c9524d3900ebe896d790",
+    "report": {
+      "sha256": "2b6a17c7fde45b1ba7e4349ac5054513017348b070e74299a336c7536fb95a55"
+    },
+    "reviewed_at": "2026-12-12T12:54:59Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "98dcae82a3cb294cfcf131118dbba1af7701e6de",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "repository": "jtraverso/ohba-conjecture-noel-reed-wu",
+    "repository_url": "https://github.com/jtraverso/ohba-conjecture-noel-reed-wu",
+    "tree_url": "https://github.com/jtraverso/ohba-conjecture-noel-reed-wu/tree/98dcae82a3cb294cfcf131118dbba1af7701e6de"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "xg6btm4c2vap"
+  },
+  "title": "Ohba's conjecture: chromatic-choosability of graphs on at most 2χ(G)+1 vertices (Noel–Reed–Wu)",
+  "trust": {
+    "challenge_bytes": 5282,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib"
+    ],
+    "challenge_lines": 132,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "d4ff91315654d2e3855819cd42ba0141101852a3b2cdfd4066c6f7d200f2b19c",
+    "evidence_path": "evidence/PALOMAR-2026-12-14-000035-v1/a343ef027defce7249022607480be0a95e67599092696cde915e03a86a2d8d2d/",
+    "evidence_tree_sha256": "a343ef027defce7249022607480be0a95e67599092696cde915e03a86a2d8d2d",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0-rc3/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "e8d31196c05d5980fb9ad2d2f4094db62644a191d620a1bfd0230ab929d24ca9",
+    "protected_config_sha256": "b9515eba9c08b35a7df6602e778abf139369c78958c1851dfe6e28f3f9ea28ea",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 48959262553,
+    "solution_sha256": "43a8c65397bfdc9a3d798eb4b6d29988298f03c492263a4770ecb2f83c734637",
+    "tool_digests": {
+      "bwrap": "f80d16b4d3e6c0fd34ee58995bbf17ed311d45a914c8a8d59c4fd72607140f8d",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "9e36e955a251b1313c8eb5b7fa101282d51df109d34d8bb7c1cfdf51985aba29",
+      "leanexport": "c5bc1a10a21e22cbb3671d65987cdef2076833b14182d823ccb2153adf2fa954",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "470d5ce1400764999581fd26d5d72b00d990b0f4",
+    "verified_at": "2026-12-12T09:46:44Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/48959262553"
+  },
+  "version": 1
+}
