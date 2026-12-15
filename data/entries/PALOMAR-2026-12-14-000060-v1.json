@@ -1,0 +1,499 @@
+{
+  "abstract": "A self-contained, elementary Lean 4 and Mathlib formalization of fourteen partial theorems toward Erdős Problem #291 Part (i) (Erdős–Graham 1980, p. 36), which asks whether writing the n-th harmonic number H_n = sum_{k=1}^n 1/k as a_n / L_n with L_n = lcm(1, ..., n) yields g_n = gcd(a_n, L_n) = 1 for infinitely many n. Using only standard Mathlib primitives (zero custom definitions in Challenge.lean), this project proves: (1) power-saving dyadic mean bounds showing that, over the dyadic block 2^j <= n < 2^{j+1}, the mean of the prime-factor support omega(g_n) is at most 800 * 2^{2 floor(j/5)} for all j >= 30 and the mean of the squareful support omega_2(g_n) is at most 8192 * 2^{2 floor(j/9)} for all j >= 36, together with an exact two-digit base-p characterization of p^2 | a_n (p >= 3 prime, n >= p^2) and unbounded omega_2(g_n) for arbitrary finite sets of primes p >= 5 via Wolstenholme's theorem; (2) quantitative support total variation V(X)^6 <= 906^6 * 1024 * X^5 and squareful-support total variation V_2(X)^33 <= (2^82)^33 * X^26, yielding infinitely many frozen-support plateaus of length H >> n^{1/6} (with omega(g_{n+k})^5 <= 3200^5 (n+k)^2) and frozen-S_2 plateaus of length H >> n^{7/33} (with omega_2(g_{n+k})^9 <= 32768^9 (n+k)^2); (3) for every finite set F of primes, infinitely many n^{1/6}-long frozen-support plateaus simultaneously avoiding every p in F, avoiding all-exponent crown primes, and keeping omega(g_{n+k})^5 <= 25600^5 (n+k)^2; and (4) exact universal p-adic carry rigidity: the r-Lipschitz law #(S_r(n) symmDiff S_r(n+1)) <= r (n >= 1, r >= 1), exact p-adic valuation jump rigidity v_p(g_n) != v_p(g_{n+1}) => p | n+1 and floor(log_p(n+1)) <= min(v_p(g_n), v_p(g_{n+1})) + v_p(n+1), the global multiplicative interval Lipschitz law lcm(g_a, g_b) / gcd(g_a, g_b) | prod_{m in (a, b]} m (1 <= a <= b), exact prime-power gcd stripping g_{p^e} = g_{p^e - 1} / p^{v_p(g_{p^e - 1})}, and coprime-boundary odd prime-power pinning p | n+1 and p^{floor(log_p(n+1))} | n+1. This formalization does not resolve Erdős Problem #291 Part (i).",
+  "authors": [
+    {
+      "name": "Edwin Jongsma"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-14-000060-v1/d804d9b8dcaba7faa31fad15eaf758ad9dc4e974171a53457286ac700257f306/",
+    "artifact_tree_sha256": "d804d9b8dcaba7faa31fad15eaf758ad9dc4e974171a53457286ac700257f306",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-12T17:38:31Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "9f8096e40b31715b1d8d5997f15a0bd832f7e37d"
+  },
+  "classification": {
+    "arxiv": [
+      "math.NT"
+    ],
+    "msc2020": [
+      "11A05",
+      "11B83",
+      "11N37",
+      "68V20"
+    ]
+  },
+  "first_registered_on": "2026-12-14",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0-rc2",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "065356127b1dc0016f66b7283ce0ce2c4055aa55"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "e50948299c4dc4a4c21b1c34b6a6a4fddc19f912"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "95e037bfdc31d3916ac615446847fb01960e2719"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "10930f8138f0462dbd744a91fc03a16fae0e046f"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "4c70ac059693669e5756e32a7a94b57ee1e99dc5"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "75d936c7af167cc93fac0d31237682fc2204591d"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "ed9b316aabe389fec1ef43c3326ab48c7e59be42"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "2842b9871b04862f944c032e34052cb9448ccb71"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "Erdos291.dyadic_sum_omega_gcd_two_fifths_le",
+      "Erdos291.support_total_variation_five_sixths",
+      "Erdos291.infinitely_many_rigid_low_omega_plateaus",
+      "Erdos291.prime_sq_dvd_harmA_iff_two_digits",
+      "Erdos291.dyadic_sum_omega_sq_gcd_two_ninths_le",
+      "Erdos291.infinitely_many_sq_primes_ge_five_dvd_gcd",
+      "Erdos291.sq_support_total_variation_le",
+      "Erdos291.infinitely_many_frozen_sq_support_plateaus",
+      "Erdos291.simultaneous_finite_and_crown_avoidance_plateaus",
+      "Erdos291.card_symmDiff_rpow_support_le",
+      "Erdos291.padicValNat_gcd_jump_rigidity",
+      "Erdos291.lcm_div_gcd_Ioc_dvd",
+      "Erdos291.gcd_prime_pow_eq_div",
+      "Erdos291.coprime_boundary_dominant_prime_pow"
+    ]
+  },
+  "id": "PALOMAR-2026-12-14-000060",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-14T17:26:42Z",
+    "receipt_sha256": "65d25e50e2b85d4cb3e5f4fb2206b1a1aaf134edcb60e6d447b496b37cabe61b",
+    "repositories": [
+      {
+        "commit": "1472cdde8e553945c6cdcdfa25aa9406db055ccc",
+        "fork_repository": "PalomarArchive/dionyziuz--erdos291-palomar--16358be98179",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000060-v1/1472cdde8e553945c6cdcdfa25aa9406db055ccc",
+        "source_repository": "dionyziuz/erdos291-palomar"
+      },
+      {
+        "commit": "75d936c7af167cc93fac0d31237682fc2204591d",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000060-v1/75d936c7af167cc93fac0d31237682fc2204591d",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "ed9b316aabe389fec1ef43c3326ab48c7e59be42",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000060-v1/ed9b316aabe389fec1ef43c3326ab48c7e59be42",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "10930f8138f0462dbd744a91fc03a16fae0e046f",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000060-v1/10930f8138f0462dbd744a91fc03a16fae0e046f",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "95e037bfdc31d3916ac615446847fb01960e2719",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000060-v1/95e037bfdc31d3916ac615446847fb01960e2719",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "065356127b1dc0016f66b7283ce0ce2c4055aa55",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000060-v1/065356127b1dc0016f66b7283ce0ce2c4055aa55",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "e50948299c4dc4a4c21b1c34b6a6a4fddc19f912",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000060-v1/e50948299c4dc4a4c21b1c34b6a6a4fddc19f912",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "4c70ac059693669e5756e32a7a94b57ee1e99dc5",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000060-v1/4c70ac059693669e5756e32a7a94b57ee1e99dc5",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000060-v1/786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "2842b9871b04862f944c032e34052cb9448ccb71",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000060-v1/2842b9871b04862f944c032e34052cb9448ccb71",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "name": "Edwin Jongsma"
+          }
+        ],
+        "identifier": "https://github.com/dionyziuz/erdos291-palomar",
+        "relationship": "formalizes",
+        "title": "Power-Saving Support Bounds, Total Variation, Frozen Plateaus, and Exact p-Adic Rigidity for Erdős Problem #291",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Paul Erdős"
+          },
+          {
+            "name": "Ronald L. Graham"
+          }
+        ],
+        "identifier": "Monographies de L'Enseignement Mathématique, Vol. 28, Université de Genève, 1980",
+        "location": "p. 36",
+        "relationship": "background",
+        "title": "Old and New Problems and Results in Combinatorial Number Theory",
+        "type": "book"
+      },
+      {
+        "authors": [
+          {
+            "name": "Joseph Wolstenholme"
+          }
+        ],
+        "identifier": "Quarterly Journal of Pure and Applied Mathematics 5 (1862), 35–39",
+        "relationship": "background",
+        "title": "On certain properties of prime numbers",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Arulappah Eswarathasan"
+          },
+          {
+            "name": "Eugene Levine"
+          }
+        ],
+        "identifier": "Discrete Mathematics 91 (1991), no. 3, 249–257",
+        "relationship": "independently-proves",
+        "title": "p-integral harmonic sums",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "David W. Boyd"
+          }
+        ],
+        "identifier": "Experiment. Math. 3 (1994), no. 4, 287–302",
+        "relationship": "independently-proves",
+        "title": "A p-adic study of the partial sums of the harmonic series",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Peter Shiu"
+          }
+        ],
+        "identifier": "arXiv:1607.02863",
+        "relationship": "background",
+        "title": "The denominators of harmonic numbers",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Carlo Sanna"
+          }
+        ],
+        "identifier": "J. Number Theory 166 (2016), 41–46",
+        "relationship": "background",
+        "title": "On the p-adic valuation of harmonic numbers",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Bing-Ling Wu"
+          },
+          {
+            "name": "Yong-Gao Chen"
+          }
+        ],
+        "identifier": "C. R. Math. Acad. Sci. Paris 356 (2018), no. 2, 129–132",
+        "relationship": "background",
+        "title": "On the denominators of harmonic numbers",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Bing-Ling Wu"
+          },
+          {
+            "name": "Yong-Gao Chen"
+          }
+        ],
+        "identifier": "J. Number Theory 175 (2017), 66–86",
+        "relationship": "background",
+        "title": "On certain properties of harmonic numbers",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Bing-Ling Wu"
+          },
+          {
+            "name": "Yong-Gao Chen"
+          }
+        ],
+        "identifier": "J. Number Theory 200 (2019), 397–406",
+        "relationship": "background",
+        "title": "On the denominators of harmonic numbers, II",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Bing-Ling Wu"
+          },
+          {
+            "name": "Xiao-Hui Yan"
+          }
+        ],
+        "identifier": "C. R. Math. Acad. Sci. Paris 360 (2022), 53–57",
+        "relationship": "background",
+        "title": "On the denominators of harmonic numbers. IV",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Xiao-Hui Yan"
+          },
+          {
+            "name": "Bing-Ling Wu"
+          }
+        ],
+        "identifier": "Period. Math. Hungar. 87 (2023), 498–507",
+        "relationship": "background",
+        "title": "On the denominators of harmonic numbers, III",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Leonardo Carofiglio"
+          },
+          {
+            "name": "Giacomo Cherubini"
+          },
+          {
+            "name": "Alessandro Gambini"
+          }
+        ],
+        "identifier": "https://doi.org/10.1017/S0004972725100154",
+        "relationship": "background",
+        "title": "On Eswarathasan–Levine and Boyd's conjectures for harmonic numbers",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Alexander Wilms"
+          }
+        ],
+        "identifier": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000053",
+        "relationship": "background",
+        "title": "Erdős Problem 291: Steinerberger's criterion for p | (a_n, L_n)",
+        "type": "other"
+      },
+      {
+        "authors": [],
+        "contributors": [
+          {
+            "name": "Thomas F. Bloom",
+            "role": "problem-list maintainer"
+          }
+        ],
+        "identifier": "https://www.erdosproblems.com/291",
+        "relationship": "background",
+        "title": "Erdős Problem #291",
+        "type": "web discussion"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000053",
+        "note": "Alexander Wilms's Apache-2.0 Lean 4 formalization of Steinerberger's single-prime criterion for Erdős Problem #291.",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "https://github.com/dionyziuz/erdos243-palomar",
+        "note": "Author's companion Palomar Registry formalization on Erdős Problem #243.",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "https://github.com/dionyziuz/erdos263-palomar",
+        "note": "Author's companion Palomar Registry formalization on Erdős Problem #263.",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "https://github.com/dionyziuz/proof_harness",
+        "note": "Author's human-in-the-loop Lean 4 proving-harness repository preserving the exploratory development archive; this repository hosts the minimal self-contained transitive closure (139 private helpers + 14 public Challenge/Solution theorems) and accompanying manuscript (paper/).",
+        "relationship": "adapts"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Edwin Jongsma"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-14T17:26:18Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "948d98a183daabdf3936c9524d3900ebe896d790",
+    "report": {
+      "sha256": "10c64dc43306cc26716a8174a58dcc64ff774c8484c7f124917c94cbebf2ebb8"
+    },
+    "reviewed_at": "2026-12-12T18:06:59Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": [
+      "The README and manuscript say that resolving Part (i) requires sparse or sieve constructions. The stated limsup shows that the bad set can occupy an arbitrarily large fraction of the slice along some scales. This leaves open whether a different subsequence of scales has a positive fraction of coprime indices. Limit the conclusion to the uniform bound ruled out by the limsup and present sparse or sieve constructions as possible approaches.",
+      "The review notes group Challenge.lean and Solution.lean together when describing the zero-warning and forbidden-token checks. All fourteen Challenge declarations have deliberate `sorry` bodies, so the wording leaves readers unclear about which file passed those checks. State which checks applied to the Challenge statements and which applied to the completed Solution proofs.",
+      "The README and status metadata describe the remaining obstacle to coprimality in terms of mid-bulk primes below √n. The crown-avoidance theorem can also leave primes in (√n, n] in the support. For example, with F empty, g₆ = g₇ = 3 and the interval [6, 7] satisfies the stated plateau conditions, with 3 > √6 and the crown inequality at the starting index reading 0 < 2. Revise the scope prose to say that coprimality requires excluding every prime still allowed by the crown bound, including primes above √n, or identify a separate result that excludes those primes at the relevant indices."
+    ]
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "1472cdde8e553945c6cdcdfa25aa9406db055ccc",
+    "license": {
+      "declared_identifier": "MIT",
+      "detected_identifier": "MIT",
+      "path": "LICENSE",
+      "sha256": "1b2e46da91fd33de0b9d8d512f9dfdfae7365c3fc02d18ec950306edb5f18322"
+    },
+    "repository": "dionyziuz/erdos291-palomar",
+    "repository_url": "https://github.com/dionyziuz/erdos291-palomar",
+    "tree_url": "https://github.com/dionyziuz/erdos291-palomar/tree/1472cdde8e553945c6cdcdfa25aa9406db055ccc"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "9yhl6cmg7q84"
+  },
+  "title": "Power-Saving Support Bounds, Total Variation, Frozen Plateaus, and Exact p-Adic Rigidity for Erdős Problem #291",
+  "trust": {
+    "challenge_bytes": 18144,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib"
+    ],
+    "challenge_lines": 273,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "4d79b994fc66a0c54411a65e630b614dc4c2d222f6e406b0b812dad9515346aa",
+    "evidence_path": "evidence/PALOMAR-2026-12-14-000060-v1/46220cf8999e14cd15292ce6b8962548ab405e31dd6f791352b1889c49fc2b63/",
+    "evidence_tree_sha256": "46220cf8999e14cd15292ce6b8962548ab405e31dd6f791352b1889c49fc2b63",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0-rc2/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "097431a3c031326de0ce41ee06aba5c7a60ce9b55291e7fd1ace0395db53eeff",
+    "protected_config_sha256": "35a9a22bec45c3e2a8f13a87fb0333d9cceac71c5346c589a537f005db6b1316",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 48989557666,
+    "solution_sha256": "9e24089858d30ea8c29855be1edff2d35d6035cf055dd1dcf5355aa1ea992fae",
+    "tool_digests": {
+      "bwrap": "d86ae71c9f7f440dabe0cdd66f05093971d9fd5c47095e88385865ab18acdf18",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "9e36e955a251b1313c8eb5b7fa101282d51df109d34d8bb7c1cfdf51985aba29",
+      "leanexport": "c5bc1a10a21e22cbb3671d65987cdef2076833b14182d823ccb2153adf2fa954",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "11acb17ec6b07a8f9e9173e6845197929540936b",
+    "verified_at": "2026-12-12T15:12:09Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/48989557666"
+  },
+  "version": 1
+}

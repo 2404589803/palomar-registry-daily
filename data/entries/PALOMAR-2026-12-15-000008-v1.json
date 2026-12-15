@@ -1,0 +1,786 @@
+{
+  "abstract": "Sorry-free Lean 4.35.0 / Mathlib formalization consolidating 32 checked statements from `google-deepmind/formal-conjectures` across 4 sub-bundles (AdditiveAndSidonNT, AnalysisAndDiscreteGeometryII, ConsecutiveTripleLcmAndDistinctInducedSubgraphs, HarmonicLcmSunflowersAndNonIntersectingAPs). `Palomar.AdditiveSidonLcmAndRamseyI.Challenge` states all 32 theorems directly; `Solution` re-exports the 4 sub-bundle solutions using only Mathlib and standard axioms (`propext`, `Classical.choice`, `Quot.sound`). Summaries: [AdditiveAndSidonNT (11 theorems, @ `5df6107b116f0228108cccd7ef0a8158c8aa7234`)] (1) Erdős #12: Erdős–Sárközy (1970) results on infinite `A ⊆ ℕ` avoiding distinct `a, b, c ∈ A` with `a ∣ b + c` and `b, c > a` — density zero (`erdos_sarkozy_density_0`), sets exceeding `N / f(N)` infinitely often for `f → ∞` (`erdos_sarkozy`), and `{p² : p ≡ 3 (mod 4)}` giving positive `liminf |A ∩ {1,...,N}| · log N / √N` (`example`); (2) Erdős #158: Erdős–Sárközy–Sós (1994) `liminf |A ∩ [0, N)| · √(log N / N) < ∞` for infinite Sidon sets (`isSidon'`, proving `liminf ≤ 30`); (3) Erdős #41: Erdős's `liminf |A ∩ {1,...,N}| / √N = 0` for infinite `B_2` sets (`pairwise`); (4) Erdős #481: Klarner's (1982) affine-map repetition theorem (`∑ 1/a_i > 1`, `erdos_481`, via K. Barreto's harmonic-weight proof on `erdosproblems.com/481`); (5) Erdős #123: Erdős–Lewin's (1996) `d`-completeness of `{3^a 5^b 7^c}` (`erdos_lewin_3_5_7`), proving independently in Lean that every sufficiently large integer (explicitly `n ≥ 1728`) is a sum of distinct numbers `3^a 5^b 7^c` with no two summands comparable by divisibility (neither divides the other); and (6) Erdős #535: independently proved bounds on `f_r(N)` (max subset of `{1,...,N}` avoiding `r`-subsets with constant pairwise GCD) — Abbott–Hanson (1970) `f_r(N) ≤ N^(1/2+ε)` (`abbott_hanson`), Erdős (1964) `f_r(N) ≤ N^(3/4+ε)` (`erdos_upper_bound`, derived in Lean from `abbott_hanson`), Erdős (1964) `f_3(N) ≥ N^(c / log log N)` (`lower_bound`), and the auxiliary Erdős–Rado sunflower bound (`sunflower_erdos_rado`, Erdős 1973): for `r ≥ 3`, `∃ c_r > 0` such that any finite family with `Ω(a) = k` avoiding `r`-subsets of common pairwise GCD `d` with `a/d` coprime to `d` has `|A| ≤ c_r^k · k!`. [AnalysisAndDiscreteGeometryII (10 theorems, @ `5df6107b116f0228108cccd7ef0a8158c8aa7234`)] (1) Erdős #995 (`erdos_lower_bound`): Erdős (1949) constructing one lacunary sequence `(n_k)` and one mean-zero `f ∈ L²([0, 1])` such that for every `ε > 0` and a.e. `α ∈ [0, 1]`, `limsup S_N(α) / (N (log log N)^(1/2 - ε)) = ∞`, where `S_N(α) = ∑_{0 ≤ k < N} f({α n_k})` sums `f` at the fractional parts of `α n_k`; (2) Green #85 (`green_85_loose`): Carbery–Christ–Wright's bound showing `∃ c > 0` such that for small `α > 0`, every nonempty open `A ⊆ [0, 1]^2` of measure `α` contains the 4 vertices of an axis-parallel rectangle of area `≥ c α² / log(1/α)`; (3) Erdős #214: for unit-distance-free blue sets `S ⊆ ℝ²`, `HasRedCopies n` holds when every `n`-point configuration has a congruent copy in the red complement `Sᶜ` — Csizmadia–Tóth (1994, `csizmadia_toth`) and Juhász (1979, `juhasz_twelve_points`) each give a unit-distance-free blue set and an 8-point (resp. 12-point) configuration with no congruent red copy, and EGMRSS (1975, `egmrss`) proves `3 ≤ k ≤ 10^12` for `k`, the largest configuration size guaranteed a congruent red copy under every such colouring; (4) Erdős #1086: Erdős–Purdy's (1971) `n² log log n ≪ g(n)` unit-area triangles bound; and (5) Erdős #1047: four lemniscate constructions where at least one connected component is itself nonconvex — Goodman (1966) strict `{|f| < c}` with 3 components (`goodman`), Goodman referee strict `{|z(z^5 - 1)| < 5·6^(-6/5)}` with 6 components (`referee`), Goodman's (1966) existence of a monic simple-root quartic whose closed `{|f| ≤ c}` has 4 components with a nonconvex component (`goodman_simple_roots`, checked in Lean with K. Kita's quartic, level, and witness points from `KitaKen1/erdos-1047-max-nonconvex-components`), and Pommerenke's (1961) family `z^k(z - a)` whose closed `{|f| ≤ 1}` has 2 components with the connected component containing `0` itself nonconvex (`pommerenke`). [ConsecutiveTripleLcmAndDistinctInducedSubgraphs (4 theorems, @ `3c015386985e74819d9e30929dda3ed181f2d08e`)] (1) Erdős #873: Erdős (1992) bounds on `F(A, X, 3)` (consecutive triples with `lcm < X`) — eventual `≤ C X^(1/3) log X` for every strictly increasing positive `A` (`triple_upper_bound`) and `≥ c X^(1/3) log X` at arbitrarily large `X` for some `A` (`triple_lower_bound_infinitely_often`); (2) Erdős #636: Erdős–Faudree–Sós historical `Ω(n^(3/2))` lower bound on distinct vertex/edge-count induced subgraphs in Ramsey graphs (`erdos_faudree_sos`) and the `O(n^(5/2))` upper-bound example (`best_possible`; Kwan–Sudakov 2019 later proved the matching universal `Ω(n^(5/2))` lower bound, not among the selected declarations). [HarmonicLcmSunflowersAndNonIntersectingAPs (7 theorems, @ `3c015386985e74819d9e30929dda3ed181f2d08e`)] (1) Erdős #856: bounds on `f_k(N)`, the maximum of `∑_{n∈A} 1/n` over subsets `A ⊆ {1,…,N}` avoiding `k` distinct elements with a common pairwise LCM — Erdős (1970) `O(log N / log log N)` (`erdos_upper`) and Tang–Zhang (2025) `(log N)^(c_k - ε)` for `k ≥ 3` (`tang_zhang_lower`) plus `k = 3` bounds `(log N)^(log 1.551 - ε) ≤ f_3(N) ≤ (log N)^(3/2^(2/3) - 1 + ε)` (`tang_zhang_three_lower`, `tang_zhang_three_upper`); and (2) Erdős #1190: de la Bretèche–Ford–Vandehey (2013) proving `eps(m) → 0` and, for every `ε > 0` and all sufficiently large `m`, `scaleL(m)^(-1 - ε) < eps(m) < scaleL(m)^(-√3/2 + ε)`, where `scaleL(m) = exp(√(log m · log log m))` and `eps(m)` is the supremum of `∑ 1/n_i` over finite families of pairwise disjoint congruence classes with distinct moduli `n_i > m`.",
+  "authors": [
+    {
+      "name": "Skyler Niedzielski"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-15-000008-v1/a40315efbe7a0e57aa7e9a42cb39777c628e9005fd9d4edb42d2a87db9ba23f2/",
+    "artifact_tree_sha256": "a40315efbe7a0e57aa7e9a42cb39777c628e9005fd9d4edb42d2a87db9ba23f2",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-12T20:45:48Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.NT",
+      "math.CO",
+      "math.CA",
+      "math.MG",
+      "math.CV"
+    ],
+    "msc2020": [
+      "11B83",
+      "11B75",
+      "11B34",
+      "05D05",
+      "42A55",
+      "28A75",
+      "52C10",
+      "30C10"
+    ]
+  },
+  "first_registered_on": "2026-12-15",
+  "formalization": {
+    "challenge_path": "Palomar/AdditiveSidonLcmAndRamseyI/Challenge.lean",
+    "comparator_config_path": "Palomar/AdditiveSidonLcmAndRamseyI/comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "Palomar/AdditiveSidonLcmAndRamseyI/formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "Palomar/AdditiveSidonLcmAndRamseyI/Solution.lean",
+    "theorem_names": [
+      "Erdos12.erdos_12.variants.erdos_sarkozy_density_0",
+      "Erdos12.erdos_12.variants.erdos_sarkozy",
+      "Erdos12.erdos_12.variants.example",
+      "Erdos158.erdos_158.variants.isSidon'",
+      "Erdos41.erdos_41.variants.pairwise",
+      "Erdos481.erdos_481",
+      "Erdos123.erdos_123.variants.erdos_lewin_3_5_7",
+      "Erdos535.erdos_535.variants.sunflower_erdos_rado",
+      "Erdos535.erdos_535.variants.erdos_upper_bound",
+      "Erdos535.erdos_535.variants.abbott_hanson",
+      "Erdos535.erdos_535.variants.lower_bound",
+      "Erdos995.erdos_995.variants.erdos_lower_bound",
+      "Green85.green_85_loose",
+      "Erdos214.erdos_214.variants.csizmadia_toth",
+      "Erdos214.erdos_214.variants.juhasz_twelve_points",
+      "Erdos214.erdos_214.variants.egmrss",
+      "Erdos1086.erdos_1086.variants.erdos_purdy_lower",
+      "Erdos1047.erdos_1047.variants.goodman",
+      "Erdos1047.erdos_1047.variants.goodman_simple_roots",
+      "Erdos1047.erdos_1047.variants.referee",
+      "Erdos1047.erdos_1047.variants.pommerenke",
+      "Erdos873.erdos_873.variants.triple_upper_bound",
+      "Erdos873.erdos_873.variants.triple_lower_bound_infinitely_often",
+      "Erdos636.erdos_636.variants.erdos_faudree_sos",
+      "Erdos636.erdos_636.variants.best_possible",
+      "Erdos856.erdos_856.variants.erdos_upper",
+      "Erdos856.erdos_856.variants.tang_zhang_lower",
+      "Erdos856.erdos_856.variants.tang_zhang_three_lower",
+      "Erdos856.erdos_856.variants.tang_zhang_three_upper",
+      "Erdos1190.erdos_1190.variants.tendsto_zero",
+      "Erdos1190.erdos_1190.variants.lower_bound",
+      "Erdos1190.erdos_1190.variants.upper_bound"
+    ]
+  },
+  "id": "PALOMAR-2026-12-15-000008",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-15T02:06:37Z",
+    "receipt_sha256": "2a31e8d7981316915afd6861e6c32ea493bfaf348a1b22e5659947b216148718",
+    "repositories": [
+      {
+        "commit": "d249dffca478a9758eee6a971f782f584edb9794",
+        "fork_repository": "PalomarArchive/ChironTheCentaur--formal-conjectures-proofs--63f2d980366f",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000008-v1/d249dffca478a9758eee6a971f782f584edb9794",
+        "source_repository": "ChironTheCentaur/formal-conjectures-proofs"
+      },
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000008-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000008-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000008-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000008-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000008-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000008-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000008-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000008-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000008-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Paul Erdős"
+          },
+          {
+            "name": "András Sárközy"
+          }
+        ],
+        "location": "Proc. London Math. Soc. (3) 21 (1970), 97-101",
+        "relationship": "formalizes",
+        "title": "On the divisibility properties of sequences of integers",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Paul Erdős"
+          },
+          {
+            "name": "András Sárközy"
+          },
+          {
+            "name": "Vera T. Sós"
+          }
+        ],
+        "location": "J. Number Theory 47 (1994), 329-347",
+        "relationship": "formalizes",
+        "title": "On sum sets of Sidon sets, I",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "David A. Klarner"
+          }
+        ],
+        "location": "J. Algebra 74 (1982), 140-148",
+        "relationship": "formalizes",
+        "title": "A sufficient condition for certain semigroups to be free",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "K. Barreto"
+          }
+        ],
+        "location": "https://www.erdosproblems.com/481",
+        "relationship": "formalizes",
+        "title": "Erdős Problem 481 (harmonic-weight proof argument)",
+        "type": "website"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Alexander Kolpakov"
+          },
+          {
+            "name": "Alexey Talambutsa"
+          }
+        ],
+        "location": "Proc. Amer. Math. Soc. 150 (2022), no. 6, 2301-2307 (arXiv:2105.09387)",
+        "relationship": "background",
+        "title": "On free semigroups of affine maps on the real line",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Paul Erdős"
+          },
+          {
+            "name": "Mordechai Lewin"
+          }
+        ],
+        "location": "Math. Comp. 65 (1996), 837-840",
+        "relationship": "independently-proves",
+        "title": "d-complete sequences of integers",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Paul Erdős"
+          }
+        ],
+        "location": "Math. Comp. 18 (1964), 644-646",
+        "relationship": "independently-proves",
+        "title": "On a problem in elementary number theory and a combinatorial problem",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Paul Erdős"
+          }
+        ],
+        "location": "A Survey of Combinatorial Theory, North-Holland (1973), 117-138",
+        "relationship": "independently-proves",
+        "title": "Problems and results on combinatorial number theory",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "H. L. Abbott"
+          },
+          {
+            "name": "D. Hanson"
+          }
+        ],
+        "location": "Bull. London Math. Soc. 2 (1970), 324-326",
+        "relationship": "independently-proves",
+        "title": "An extremal problem in number theory",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Paul Erdős"
+          }
+        ],
+        "location": "Trans. Amer. Math. Soc. 67 (1949), 51-56",
+        "relationship": "formalizes",
+        "title": "On the strong law of large numbers",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Anthony Carbery"
+          },
+          {
+            "name": "Michael Christ"
+          },
+          {
+            "name": "James Wright"
+          }
+        ],
+        "location": "J. Amer. Math. Soc. 12 (1999), 981-1015 (Section 6)",
+        "relationship": "formalizes",
+        "title": "Multidimensional van der Corput and sublevel set estimates",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Ben Green"
+          }
+        ],
+        "location": "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.85",
+        "relationship": "background",
+        "title": "100 open problems (Problem 85)",
+        "type": "preprint"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "György Csizmadia"
+          },
+          {
+            "name": "Géza Tóth"
+          }
+        ],
+        "location": "J. Combin. Theory Ser. A 65 (1994), 302-306",
+        "relationship": "formalizes",
+        "title": "Note on a Ramsey-type problem in geometry",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Rozália Juhász"
+          }
+        ],
+        "location": "J. Combin. Theory Ser. A 27 (1979), 152-160",
+        "relationship": "formalizes",
+        "title": "Ramsey type theorems in the plane",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Paul Erdős"
+          },
+          {
+            "name": "Ronald L. Graham"
+          },
+          {
+            "name": "Peter Montgomery"
+          },
+          {
+            "name": "Bruce L. Rothschild"
+          },
+          {
+            "name": "Joel Spencer"
+          },
+          {
+            "name": "Ernst G. Straus"
+          }
+        ],
+        "location": "Colloq. Math. Soc. János Bolyai 10 (1975), 529-557",
+        "relationship": "formalizes",
+        "title": "Euclidean Ramsey theorems. II",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Paul Erdős"
+          },
+          {
+            "name": "George Purdy"
+          }
+        ],
+        "location": "J. Combin. Theory Ser. A 10 (1971), 246-252",
+        "relationship": "formalizes",
+        "title": "Some extremal problems in geometry",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Christian Pommerenke"
+          }
+        ],
+        "location": "Michigan Math. J. 8 (1961), 97-115",
+        "relationship": "formalizes",
+        "title": "On metric properties of complex polynomials",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "A. W. Goodman"
+          }
+        ],
+        "location": "Proc. Amer. Math. Soc. 17 (1966), 358-361",
+        "relationship": "formalizes",
+        "title": "On the convexity of the level curves of a polynomial",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Paul Erdős"
+          },
+          {
+            "name": "Fritz Herzog"
+          },
+          {
+            "name": "George Piranian"
+          }
+        ],
+        "location": "J. Analyse Math. 6 (1958), 125-148",
+        "relationship": "background",
+        "title": "Metric properties of polynomials",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Paul Erdős"
+          }
+        ],
+        "location": "Hardy-Ramanujan J. 15 (1992), 34-50; Erdős Problem 873",
+        "relationship": "formalizes",
+        "title": "Some of my forgotten problems in number theory",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Paul Erdős"
+          }
+        ],
+        "location": "Quaestiones Math. 16 (1993), 333-350",
+        "relationship": "formalizes",
+        "title": "Some of my favorite solved and unsolved problems in graph theory",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Matthew Kwan"
+          },
+          {
+            "name": "Benny Sudakov"
+          }
+        ],
+        "location": "Trans. Amer. Math. Soc. 372 (2019), 5571-5594",
+        "relationship": "background",
+        "title": "Proof of a conjecture on induced subgraphs of Ramsey graphs",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Paul Erdős"
+          }
+        ],
+        "location": "Mathematical Essays Dedicated to A. J. Macintyre, Ohio Univ. Press (1970), 123-133",
+        "relationship": "formalizes",
+        "title": "Some extremal problems in combinatorial number theory",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Quanyu Tang"
+          },
+          {
+            "name": "Shengtong Zhang"
+          }
+        ],
+        "location": "arXiv:2512.20055 (2025)",
+        "relationship": "formalizes",
+        "title": "Harmonic LCM patterns and sunflower-free capacity",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Régis de la Bretèche"
+          },
+          {
+            "name": "Kevin Ford"
+          },
+          {
+            "name": "Joseph Vandehey"
+          }
+        ],
+        "location": "Acta Arithmetica 157 (2013), 381-392; Erdős Problem 1190",
+        "relationship": "formalizes",
+        "title": "On non-intersecting arithmetic progressions",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/12.lean",
+        "note": "Reproduces `Erdos12.IsGood`, `Set.partialDensity`, `Set.HasDensity`, and all three variants verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/Jaaaayden/erdos-lean-proofs",
+        "note": "The arithmetic-progression halving induction route for `erdos_12.variants.erdos_sarkozy_density_0` follows the Apache-2.0 proof in `Jaaaayden/erdos-lean-proofs` (an earlier proof of the same declaration appeared in `lefttosolve2/open-math-agents` PR #2761); the Lean implementation here is our own write-up.",
+        "relationship": "adapts"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/158.lean",
+        "note": "Reproduces `IsSidon` and `Erdos158.erdos_158.variants.isSidon'` verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/41.lean",
+        "note": "Reproduces `Erdos41.NtupleCondition` and `Erdos41.erdos_41.variants.pairwise` verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/481.lean",
+        "note": "Reproduces `Erdos481.T` and `Erdos481.erdos_481` verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/123.lean",
+        "note": "Reproduces `Erdos123.IsDComplete` and `Erdos123.erdos_123.variants.erdos_lewin_3_5_7` verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/plby/lean-proofs/blob/main/src/latest/ErdosProblems/Erdos123.lean",
+        "note": "Prior Lean formalization by Boris Alexeev proving the more general pairwise-coprime case `erdos_123` (which specializes to bases 3, 5, 7); that repository carries no license, so no code from it is used here, and our fixed-base `{3^a 5^b 7^c}` proof (`erdos_lewin_3_5_7`) was developed independently.",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/535.lean",
+        "note": "Reproduces `Erdos535.{NoConstantPairwiseGcdCoprimeSubsets, AllBigOmega, f}` and all four solved variants verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/995.lean",
+        "note": "Reproduces `Erdos995.partialSum` and `erdos_995.variants.erdos_lower_bound` verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/GreensOpenProblems/85.lean",
+        "note": "Reproduces `Green85.green_85_loose` verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/214.lean",
+        "note": "Reproduces `Erdos214.UnitDistanceAvoiding`, `HasRedCopies`, `k`, `csizmadia_toth`, `juhasz_twelve_points`, and `egmrss` verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/1086.lean",
+        "note": "Reproduces `Erdos1086.triangleAreaCount`, `g`, and `erdos_purdy_lower` verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/1047.lean",
+        "note": "Reproduces `Erdos1047.sublevelSet`, `strictSublevelSet`, `componentsIn`, `goodman`, `goodman_simple_roots`, `referee`, and `pommerenke` verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjecturesForMathlib/NumberTheory/Lacunary.lean",
+        "note": "Reproduces the reused helper definition `IsLacunary` verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjecturesForMathlib/Geometry/2d.lean",
+        "note": "Reproduces `EuclideanGeometry.triangle_area` and the 2D orientation instances verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/plby/lean-proofs/blob/main/src/v4.29.1/ErdosProblems/Erdos214.lean",
+        "note": "Independent Lean formalization of the unit-square case `Erdos214.erdos_214`; this entry proves `csizmadia_toth`, `juhasz_twelve_points`, and `egmrss`.",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "https://github.com/plby/lean-proofs/blob/main/src/latest/ErdosProblems/Erdos1047.lean",
+        "note": "Independent Lean formalization of the main disproof `Erdos1047.erdos_1047`; this entry formalizes the four unlinked `goodman`, `goodman_simple_roots`, `referee`, and `pommerenke` variants.",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "https://github.com/KitaKen1/erdos-1047-max-nonconvex-components/blob/87cc8666968b8228778fae5c5e54465128a864f6/lean/Erdos1047MaxNonConvexFC.lean",
+        "note": "Reuses K. Kita's Apache-2.0 degree-4 polynomial, level, and two witness points in `Erdos1047LemniscateFC.SimpleRoots` (as noted in the file header).",
+        "relationship": "adapts"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/873.lean",
+        "note": "Reproduces `Erdos873.F`, `triple_upper_bound`, and `triple_lower_bound_infinitely_often` verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/636.lean",
+        "note": "Reproduces `Erdos636.HasManyDistinctInducedSubgraphs`, `erdos_faudree_sos`, and `best_possible` verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/856.lean",
+        "note": "Reproduces `HasEqualLcmTuple`, `f`, `tangZhangExponent`, and all four solved variants verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/1190.lean",
+        "note": "Reproduces `scaleL`, `Erdos1190.eps`, and all three solved BFV13 variants verbatim.",
+        "relationship": "builds-on"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Skyler Niedzielski"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-15T02:06:13Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "948d98a183daabdf3936c9524d3900ebe896d790",
+    "report": {
+      "sha256": "8df468935629d65db7afd7ac5ff02ed5be23ef5484ac74012d956800dfdf51c2"
+    },
+    "reviewed_at": "2026-12-12T22:39:21Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": [
+      "The descriptions of Pommerenke’s family omit the restrictions on both k and a. The two-component conclusion can fail outside the proved range. For example, a = 0 gives the closed unit disk. State that for every sufficiently large k there is a positive-width interval immediately above (1 + 1/k)k^(1/(k+1)) on which the conclusion holds for every real a.",
+      "The cited sub-bundle combines two papers under a single author list and assigns both selected declarations to the combined citation. This obscures which work records the historical lower bound, which discusses the upper-bound example, and which proves the later matching universal lower bound. Split the sub-bundle citation into its separate works and identify their individual roles. The later universal lower bound is outside the selected comparison.",
+      "The account of Klarner’s theorem leaves the coefficient domain unspecified and describes the conclusion only as repetition. For the real affine maps x ↦ x/2 and x ↦ x/2 + 1, the reciprocal slope sum is 4 and all values at each fixed depth from 1 are distinct. State in the prose that the maps have positive integer slopes and nonnegative integer offsets, and that two distinct words of the same length give the same value when applied to 1.",
+      "The linked sub-bundle describes a maximum over disjoint progressions with moduli above m, leaving out the distinct-modulus requirement. Allowing repeated moduli gives a reciprocal sum of 1 by taking all residue classes modulo one integer above m, contradicting the stated convergence to zero. For sufficiently large m, even with distinct moduli, every eligible finite family leaves an unused residue class modulo the least common multiple of its moduli and can be extended to increase its sum. Use the umbrella description’s formulation in the sub-bundle as well: the supremum over finite families of pairwise disjoint congruence classes with distinct moduli greater than m."
+    ]
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "d249dffca478a9758eee6a971f782f584edb9794",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "repository": "ChironTheCentaur/formal-conjectures-proofs",
+    "repository_url": "https://github.com/ChironTheCentaur/formal-conjectures-proofs",
+    "tree_url": "https://github.com/ChironTheCentaur/formal-conjectures-proofs/tree/d249dffca478a9758eee6a971f782f584edb9794"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "e5dwiydahfoz"
+  },
+  "title": "Sidon Sets, Locally Ramsey Graphs, Sunflowers, and Harmonic LCM Bounds",
+  "trust": {
+    "challenge_bytes": 17504,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib"
+    ],
+    "challenge_lines": 491,
+    "level": "high",
+    "reasons": [
+      "Challenge exceeds the preferred audit surface"
+    ]
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "a569ca17db6ae12986f4a8473e526bbd99ae64a78d6883b3df94122336f0bbf1",
+    "evidence_path": "evidence/PALOMAR-2026-12-15-000008-v1/ab17ec6df2a3b852007add0ec5fbac72d6b8eb5333ecc8af97368b7413137447/",
+    "evidence_tree_sha256": "ab17ec6df2a3b852007add0ec5fbac72d6b8eb5333ecc8af97368b7413137447",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "b37a905d96eab39a3e800ab6e3abd19a73ffb170af9ab7287613bdc5cace6d8f",
+    "protected_config_sha256": "ff01c02f1e83447c978cc8b025b41e40560a4a8296e4c662e357729723afc58e",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 49014403905,
+    "solution_sha256": "8732a8c9114acf1c94b9ff927da3ff2041631bd33585e036116eb757287c275c",
+    "tool_digests": {
+      "bwrap": "7f0658a2525721bb2887fd3250596270fdf7dd4d4ba7fc7788feee326f244f55",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-12T19:20:48Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49014403905"
+  },
+  "version": 1
+}

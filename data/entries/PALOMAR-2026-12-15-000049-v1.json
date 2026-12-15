@@ -1,0 +1,363 @@
+{
+  "abstract": "For n ≥ 0, OEIS A278847 defines a(n) = per [i² + j²]_{1 ≤ i, j ≤ n} (with a(0) = 1). In a comment dated 19 August 2021 on OEIS A278847, Zhi-Wei Sun reported that a(n) ≡ (-1)^(n-1) · 2 · n! (mod 2n + 1) whenever 2n + 1 is prime (proved at half-order in arXiv:2108.07723v7, 6 June 2022, Corollary 1.1, eq. (1.12)) and conjectured that (2n + 1) divides a(n) whenever 2n + 1 is composite (Conjecture 1). Unlike full-order (q - 1) × (q - 1) integer additive matrices, whose permanents are divisible by every composite q ≠ 4 via uniform factorial divisibility q ∣ k!(q - 1 - k)! (Ma and Zhang, November 2026), half-order n = (q - 1)/2 matrices fail uniform termwise factorial divisibility when 2n + 1 = 3p (prime p ≥ 5) and fail composite divisibility at n = 4 for odd exponent 1 with weight d = 1 (per [i + j]_{1 ≤ i, j ≤ 4} = 12052 ≡ 1 (mod 9)). This Lean 4 (v4.36.0, Mathlib v4.36.0) package proves Sun's composite-modulus Conjecture 1 ((2n + 1) ∣ a(n) whenever 2n + 1 is composite, OeisA278847.conjecture_1), the all-n primality criterion (2n + 1) ∣ a(n) ↔ ¬ Prime(2n + 1) (OeisA278847.dvd_iff_not_prime), and the two-parameter generalization (2n + 1) ∣ per [i^(2r) + d·j^(2r)]_{1 ≤ i, j ≤ n} for all integers r ≥ 1, d ∈ ℤ, and composite 2n + 1 (OeisA278847.evenPowMatrix_permanent_dvd_of_composite).",
+  "authors": [
+    {
+      "name": "Lucas Daniel Flowers"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-15-000049-v1/5a84f513cfbaf4b348b34672e3ae56187dfcdc508af5c1cc512b7ef5cc613549/",
+    "artifact_tree_sha256": "5a84f513cfbaf4b348b34672e3ae56187dfcdc508af5c1cc512b7ef5cc613549",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-13T04:07:17Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "classification": {
+    "arxiv": [
+      "math.NT",
+      "math.CO"
+    ],
+    "msc2020": [
+      "11C20",
+      "15A15",
+      "05A19",
+      "11A07"
+    ]
+  },
+  "first_registered_on": "2026-12-15",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "OeisA278847.conjecture_1",
+      "OeisA278847.dvd_iff_not_prime",
+      "OeisA278847.evenPowMatrix_permanent_dvd_of_composite"
+    ]
+  },
+  "id": "PALOMAR-2026-12-15-000049",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-15T16:37:06Z",
+    "receipt_sha256": "a2f324a7fca6276808d688487c6b8c42d64adb1b91281960d4ce28990b8ee3a8",
+    "repositories": [
+      {
+        "commit": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000049-v1/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000049-v1/b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000049-v1/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000049-v1/4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000049-v1/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000049-v1/054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000049-v1/2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000049-v1/ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "50810f72af7618bee62fe9800dc26e806c188703",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000049-v1/50810f72af7618bee62fe9800dc26e806c188703",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "6951658a72039727ca5f383a3024914ee3663bb9",
+        "fork_repository": "PalomarArchive/lflowers01--oeis-a278847--fd91b512d9c2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000049-v1/6951658a72039727ca5f383a3024914ee3663bb9",
+        "source_repository": "lflowers01/oeis-a278847"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Lucas Daniel Flowers"
+          }
+        ],
+        "identifier": "paper/oeis-a278847.pdf",
+        "location": "paper/oeis-a278847.pdf (LaTeX source paper/oeis-a278847.tex): Theorem 1.1 (evenPowMatrix_permanent_dvd_of_composite) and Corollary 1.2 (conjecture_1 and dvd_iff_not_prime)",
+        "relationship": "formalizes",
+        "title": "Composite-Modulus Divisibility of Half-Order Even-Power Additive Permanents and Zhi-Wei Sun's Conjecture on OEIS A278847",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Zhi-Wei Sun"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2108.07723v7",
+        "location": "Version v7 (6 June 2022; cited specifically because v1 of 17 August 2021 printed a different matrix order in the statement while proving the half-order case): Lemma 2.2, eq. (2.5); Theorem 1.2(ii), eq. (1.9), and proof on p. 11; and Corollary 1.1, eq. (1.12)",
+        "relationship": "adapts",
+        "title": "Arithmetic properties of some permanents",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Adam W. Marcus"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2108.02528v1",
+        "location": "Lemma 4, pp. 5-6 (5 August 2021)",
+        "relationship": "adapts",
+        "title": "A determinantal identity for the permanent of a rank 2 matrix",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Haobo Ma"
+          },
+          {
+            "name": "Wenlin Zhang"
+          }
+        ],
+        "identifier": "https://doi.org/10.5281/zenodo.24484829",
+        "location": "Version v2 (23 November 2026; v1 dated 17 November 2026; concept DOI https://doi.org/10.5281/zenodo.24484828; pinned TeX source mirror https://github.com/mathesis-papers/10.5281-zenodo.24484828-alternative-proofs-for-sun-s-difference-permanent-conjectures-and-kunisky/blob/1ba68514aa06e085e3f0f716032e7506b424150d/versions/v2/manuscript/note.tex, SHA-256 64e8ac377fa98ad4ddb0dc92888bbd02890243606a1958386e3700bc3178b43a): Lemma 1, Theorem 2, Corollary 4, Corollary 8, and Section 5 table (p. 6)",
+        "relationship": "adapts",
+        "title": "Alternative proofs for Sun's difference-permanent conjectures and Kunisky-Spielman-Yu's sign identity",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [],
+        "identifier": "https://principia-math.com/api/ws/files/717c8b15313acf843e72f1d4de42b264",
+        "location": "Theorem 1, eq. (4) (MathDB problem 351647, 29 September 2026)",
+        "relationship": "background",
+        "title": "Restricted reciprocal-permutation sums and hollow Cauchy matrices",
+        "type": "web discussion"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Vaclav Kotesovec"
+          }
+        ],
+        "contributors": [
+          {
+            "name": "Zhi-Wei Sun",
+            "role": "problem-proposer"
+          },
+          {
+            "name": "Vladeta Jovovic",
+            "role": "formula contributor"
+          }
+        ],
+        "identifier": "https://oeis.org/A278847",
+        "location": "COMMENTS (Zhi-Wei Sun, comment dated 19 August 2021, Conjecture 1) and FORMULA (Vladeta Jovovic, 25 October 2026); JSON endpoint https://oeis.org/search?q=id:A278847&fmt=json retrieved 12 December 2026 (revision 47, timestamp 2026-10-26T06:48:15-04:00, 2,425 bytes, SHA-256 6ab057d70ad7b168324e4f56b07a494d9d1c93e0d61fb2028fbeb9b5b7d2f38a)",
+        "relationship": "other",
+        "title": "Sequence A278847 in The On-Line Encyclopedia of Integer Sequences",
+        "type": "web discussion"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/the-omega-institute/trureturing/blob/becbb1dba03707a7b7a5de903db7cb31c686b45f/D5/S3/Combinatorics/Permanental/SunA346934CompositeModulus.lean",
+        "note": "Pinned Lean 4 module (at verified commit becbb1dba03707a7b7a5de903db7cb31c686b45f, blob 6c33e63a4d7fbd29c43f710a372cd82348708f12) accompanying Ma and Zhang (2026) whose declaration `result` proves odd-composite divisibility (2n + 1) ∣ per [i - j]_{1 ≤ i,j ≤ 2n} for full-order OEIS A346934 Conjecture 1 via `factorial_split` (whereas the universal order-(q - 1) classification, its converse, and the even-modulus extension for q ≠ 4 are proved in the Ma-Zhang manuscript rather than in this Lean file). The present repository neither depends on nor adapts code from trureturing; Solution/AdditivePermanent.lean proves subset-image permutation counting independently by direct restriction to Perm {x // x ∈ s} × Perm {x // x ∈ sᶜ}.",
+        "relationship": "independent"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Lucas Daniel Flowers"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-15T16:36:35Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "948d98a183daabdf3936c9524d3900ebe896d790",
+    "report": {
+      "sha256": "90480a2fa17883bb5e03d5c43691a3cd7fbb9f35ea107df2a9db8d3ae1317376"
+    },
+    "reviewed_at": "2026-12-13T05:16:34Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "6951658a72039727ca5f383a3024914ee3663bb9",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "60d396e4c30c73df5663fe852acf7dde720ce84b6c1d977a1fe422b7d1656350"
+    },
+    "repository": "lflowers01/oeis-a278847",
+    "repository_url": "https://github.com/lflowers01/oeis-a278847",
+    "tree_url": "https://github.com/lflowers01/oeis-a278847/tree/6951658a72039727ca5f383a3024914ee3663bb9"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "5xkv4tpfqfog"
+  },
+  "title": "Composite-modulus divisibility of half-order even-power additive permanents (OEIS A278847)",
+  "trust": {
+    "challenge_bytes": 3496,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Data.Nat.Prime.Basic",
+      "Mathlib.LinearAlgebra.Matrix.Permanent"
+    ],
+    "challenge_lines": 75,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "0251554122e661bca78b90a5ccb584e9d15979e350362d2c741742bd0268d79f",
+    "evidence_path": "evidence/PALOMAR-2026-12-15-000049-v1/aa322bd175a7ebff217a58151b0798142d573f93510f10c0e8a1974149a1557f/",
+    "evidence_tree_sha256": "aa322bd175a7ebff217a58151b0798142d573f93510f10c0e8a1974149a1557f",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "3bc69c13b907c8bbb0d7df5b282edd3978a209e5316c09a6739de41e21571cc1",
+    "protected_config_sha256": "428a1a73bb5667f33e3f294351e189c0c1e1621d0dec9e6ea75909b4e68e11fe",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 49051125452,
+    "solution_sha256": "bbf3a5fed051d907e782be51db1cc2e63cd8ff13ef68b01b9d11cc283d3a2032",
+    "tool_digests": {
+      "bwrap": "3d947f546ca593468f4d7bd5c457a94bd4677b70d53104c43de73de0b23bc355",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2",
+      "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "verified_at": "2026-12-13T01:29:51Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49051125452"
+  },
+  "version": 1
+}

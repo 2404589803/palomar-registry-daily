@@ -1,0 +1,740 @@
+{
+  "abstract": "Sorry-free Lean 4.35.0 / Mathlib formalization consolidating 27 checked statements from `google-deepmind/formal-conjectures` across 3 thematic sub-bundles (AnalyticAndSieveNT, FarEdgesDominationQuadraticDivisorsAndRichDistances, EgyptianFractionsSeparatedDistancesEquidistributionAndLpRogersShephard). The umbrella module `Palomar.AnalyticSieveDominationAndGeometryI.Challenge` imports Mathlib and states all 27 compared theorems directly, while `Palomar.AnalyticSieveDominationAndGeometryI.Solution` re-exports the 3 sub-bundle Solution modules. All compared theorems are proved using only Mathlib and standard axioms (`propext`, `Classical.choice`, `Quot.sound`), with their exact hypotheses fixed in `Challenge.lean` and summarized in the README and alignment entries. Per-sub-bundle plain-language summaries: [AnalyticAndSieveNT — Analytic Number Theory, Transcendence, and Sieve Bounds (Erdős Problems #121, #244, #247, #267, #418, #1204) (7 theorems)] Standalone Lean 4 / Mathlib formalizations of seven solved theorems in analytic number theory, transcendence, and sieve theory from the Erdős problem collection, matching `google-deepmind/formal-conjectures` at commit `5df6107b116f0228108cccd7ef0a8158c8aa7234` verbatim: (1) Erdős #247: Erdős's (1957) transcendence theorem showing that for any strictly increasing sequence `n : ℕ → ℕ` satisfying `limsup n_k / (k + 1)^t = ∞` for all real `t ≥ 1`, the binary series `∑_{k=0}^∞ 1 / 2^{n_k}` is transcendental over `ℚ` (`Erdos247.erdos_247.variants.strong_condition`, reconstructed independently from the structural outline in `plasma-ai/erdos` with zero code reused); (2) Erdős #418: Browkin and Schinzel's (1995) theorem that every integer of the form `2^{k+1} · 509203` (`k ∈ ℕ`) is a non-cototient (`Erdos418.erdos_418.variants.soln`, proved without `native_decide` via Riesel covering and kernel-checked `decide +kernel`), together with Erdős's (1973) theorem that the set of untouchable (nonaliquot) integers has strictly positive lower asymptotic density (`Erdos418.erdos_418.variants.sigma`, with `≥ 1/560` established as an explicit bound inside the Lean proof); (3) Erdős #267: André-Jeannin's (1989) theorem that the reciprocal Fibonacci sum `∑_{k=0}^∞ 1 / F_k` (with Lean's convention `1/0 = 0` for `k = 0`) is irrational (`Erdos267.erdos_267.variants.fibonacci_inverse_sum`, proved independently via a Padé-type linear-form construction in `ℤ[φ]`); (4) Erdős #121: Erdős, Sós, and Sárközy's (1995) asymptotic `F_2(N) ~ (6/π²) N` (`Erdos121.erdos_121.variants.two`) for the largest subset of `{1, ..., N}` containing no two distinct elements whose product is a square; (5) Erdős #244: Romanoff's (1934) theorem proving that for every integer `C > 1`, the set `{p + C^k : p prime, k ≥ 0}` has strictly positive lower asymptotic density (`Erdos244.erdos_244.variants.Romanoff`, reconstructed independently from the classical second-moment argument using Selberg `Λ²` sieve code adapted from `google-deepmind/formal-papers`); and (6) Erdős #1204: Elliott's (1965) / Polymath's (2014) Selberg-sieve lower bound `(1/2 - ε) k log k ≤ A(k)` (`Erdos1204.erdos_1204.variants.A_lower`) on the minimum largest element `A(k)` of an admissible `k`-element subset of `ℕ`. [FarEdgesDominationQuadraticDivisorsAndRichDistances — Far Edges in Bounded-Degree Graphs, Independent Domination, Quadratic Divisor Sums, and Planar Rich Distances (12 theorems)] Standalone Lean 4 / Mathlib clean-room formalizations of twelve solved theorems across extremal graph theory, domination theory, analytic number theory, and discrete geometry, matching `google-deepmind/formal-conjectures` at commit `3c015386985e74819d9e30929dda3ed181f2d08e` verbatim: (1) Erdős #934 (`Erdos934.erdos_934.variants.h_one`, `upper`, `ccjk_conjecture_false`, `kmp_liminf`, `lower_liminf`, `lower_large_t`): bounds on the far-edges threshold `h_t(d)`, defined as the least edge count `m` forcing every finite simple graph of maximum degree at most `d` with at least `m` edges to contain two edges `uv, wx` such that every endpoint in `{u, v}` is at graph distance at least `t` from every endpoint in `{w, x}` — namely the star-graph exact value `h_1(d) = d + 1` for all `d ≠ 2` (`h_one`), Cambie–Cames van Batenburg–de Joannis de Verclos–Kang's (2022, Thm. 6) upper bound `2 h_t(d) ≤ 3 d^t + 2` for all `t ≥ 1` and all `d : ℕ` (`upper`), Kumar–Mohar–Pragada's (2026, Lem. 3.1) odd-graph `KG(7,3)` refutation of the CCJK conjecture inequality `∀ d : ℕ, h_3(d) + d² ≤ d³ + d + 2` (`ccjk_conjecture_false`), Kumar–Mohar–Pragada's (2026, Thm. 1.11) cubic lower bound showing `h_3(d) ≥ (253/225 - ε) d³` for every `ε > 0` and all sufficiently large `d` (`kmp_liminf`, via the extended binary Golay code `G_24`, Steiner system `S(5,8,24)`, 506-vertex Witt octad graph, and polarity graphs), Cames van Batenburg–Korsky's (2026, Cor. 1.2) asymptotic Moore-bound lower bound showing `h_t(d) ≥ (1 - ε) d^t` for every `t ≥ 2`, every `ε > 0`, and all sufficiently large `d` (`lower_liminf`, via bipartite flag tensor products and Bruhat odd-even transposition sorting), and Cambie–Cames van Batenburg–de Joannis de Verclos–Kang's (2022, Prop. 5) large-`t` lower bound showing there exists `t₀` such that for all `t ≥ t₀`, `h_t(d) ≥ (629/1000)^t d^t` for infinitely many `d` (`lower_large_t`, derived in Lean directly from `lower_liminf`); (2) Independent domination (`Arxiv2107_00295.independentDominationEven`, `independentDominationOdd`): Cho–Kim–Kim–Oum's (2023, Corollary 1.3; resolving Conjecture 1.6 of Cho–Choi–Park, `arXiv:2107.00295`) sharp max-degree bounds for isolate-free graphs via leaf-pruning reduction and weighted Caro–Wei; (3) Erdős #975 (`Erdos975.erdos_975.variants.n2_plus_1_strong`, `n2_plus_1`): asymptotic `∑_(n ≤ x) τ(n^2 + 1) = (3/π) x log x + O(x)` via exact hyperbola splitting, Dirichlet convolution `ρ = μ^2 * (χ_4 * 1)`, Abel summation, and `ζ(2) = π^2 / 6`; and (4) Erdős #756 (`Erdos756.erdos_756`, `erdos_756.variants.bhowmick_general`): Bhowmick's (2024) chained regular `k`-gon construction showing that for every fixed positive integer `m ≥ 1` and all sufficiently large `n`, some `n`-point planar set determines at least `⌊n / (2(m + 1))⌋` distances each of multiplicity `≥ n + m`, yielding `n = O(maxRichDistances n)`. [EgyptianFractionsSeparatedDistancesEquidistributionAndLpRogersShephard — Short Egyptian Fractions, Separated Distances, Equidistribution of (3/2)^n, and Planar L_p Rogers-Shephard (8 theorems)] Standalone Lean 4 / Mathlib clean-room formalizations of eight solved theorems across elementary number theory, discrete geometry, uniform distribution modulo one, and planar convex geometry, matching `google-deepmind/formal-conjectures` at commit `3c015386985e74819d9e30929dda3ed181f2d08e` verbatim: (1) Erdős #304 (`Erdos304.erdos_304.variants.upper_1985`, `upper_1950`): uniform Egyptian-fraction length bounds on `N(b)` (`smallestCollectionTo b`), defined as the maximum over all numerators `1 ≤ a < b` of the minimum number of distinct unit fractions `1/n` with integer denominators `n > 1` whose sum equals `a/b` — Vose's (1985) bound `N(b) ≪ √(log b)` and Erdős's (1950) corollary `N(b) ≪ log b / log log b`, both holding for all sufficiently large denominators `b` uniformly across all `1 ≤ a < b` (proved via explicit dyadic practical numbers `2^(s^2 + s + 3) ∏_(j=1)^s (2^j + 1)` and two-phase greedy divisor representation); (2) Erdős #670 (`Erdos670.erdos_670.variants.dim_one`, `uniform_in_dim`): diameter bounds for finite sets `A ⊆ ℝ^d` whose pairwise distances are 1-separated (`HasSeparatedDistances A`: for any two different unordered pairs `{a, b} ≠ {c, e}` of distinct points in `A`, `|dist a b - dist c e| ≥ 1`, so no distance may repeat across distinct pairs) — Erdős's (1997) 1D bound proving that for every `ε > 0` and all sufficiently large `n`, every such `n`-point set in `ℝ¹` has diameter `≥ (1 - ε) n²` (via integer sliding-window Cauchy–Schwarz), and Ho's (2026) refutation (`uniform_in_dim`) showing that no size cutoff `n₀(ε)` guarantees diameter `≥ (1 - ε) n²` simultaneously across all dimensions `d` (proved using Ruzsa's cyclic Sidon set in `ZMod (p(p-1))` with Fourier-projected half-circle indicator vectors achieving pairwise-separated diameter `< 0.97 n²`); (3) Fractional parts and equidistribution of `(3/2)^n` (`Equidistribution.isEquidistributedModuloOne_transcendental_three_halves_pow`, `isAccumulationPoint_three_halves_pow_infinite`): Pollington (1979) / de Mathan (1980) existence of a transcendental real `x` for which `x · (3/2)^n` is not equidistributed modulo one (proved directly via a nested-interval Cantor set and short-interval visit frequency contradiction), and Vijayaraghavan's (1940) theorem that the fractional parts `{(3/2)^n}` have infinitely many accumulation points; and (4) Planar `L_p` Rogers–Shephard (`Arxiv2607_03582.volume_lpSum_le`, `volume_lpSum_eq_of_isParallelogramAtOrigin`): Fradelizi–Manui–Meyer–Ndiaye (2026, Corollary 29) proving that for every `p > 1` with conjugate exponent `q` (`1/p + 1/q = 1`) and every compact centrally symmetric planar convex body `K` with nonempty interior containing the origin, the area of the `L_p` sum of `K` with its reflection `-K` satisfies `vol(K +_p (-K)) ≤ (2 Γ(1 + 1/q)² / Γ(1 + 2/q) + 2) vol(K)`, with equality attained for every nondegenerate parallelogram with a vertex at the origin (proved via exact quarter `ℓ_q`-ball Beta-integral evaluation, planar zonotope angular cone covering, and radial boundary approximation).",
+  "authors": [
+    {
+      "name": "Skyler Niedzielski"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-15-000013-v1/b01cdd7b7b7917340fdee67523f77f62c206b54f5ceaafe4bb9604b407f31285/",
+    "artifact_tree_sha256": "b01cdd7b7b7917340fdee67523f77f62c206b54f5ceaafe4bb9604b407f31285",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-12T20:47:08Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.NT",
+      "math.CO",
+      "math.MG"
+    ],
+    "msc2020": [
+      "11N36",
+      "11J81",
+      "11J72",
+      "11A25",
+      "05C35",
+      "05C69",
+      "11N37",
+      "52C10"
+    ]
+  },
+  "first_registered_on": "2026-12-15",
+  "formalization": {
+    "challenge_path": "Palomar/AnalyticSieveDominationAndGeometryI/Challenge.lean",
+    "comparator_config_path": "Palomar/AnalyticSieveDominationAndGeometryI/comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "Palomar/AnalyticSieveDominationAndGeometryI/formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "Palomar/AnalyticSieveDominationAndGeometryI/Solution.lean",
+    "theorem_names": [
+      "Erdos247.erdos_247.variants.strong_condition",
+      "Erdos418.erdos_418.variants.soln",
+      "Erdos418.erdos_418.variants.sigma",
+      "Erdos267.erdos_267.variants.fibonacci_inverse_sum",
+      "Erdos121.erdos_121.variants.two",
+      "Erdos244.erdos_244.variants.Romanoff",
+      "Erdos1204.erdos_1204.variants.A_lower",
+      "Erdos934.erdos_934.variants.h_one",
+      "Erdos934.erdos_934.variants.upper",
+      "Erdos934.erdos_934.variants.ccjk_conjecture_false",
+      "Erdos934.erdos_934.variants.kmp_liminf",
+      "Erdos934.erdos_934.variants.lower_liminf",
+      "Erdos934.erdos_934.variants.lower_large_t",
+      "Arxiv2107_00295.independentDominationEven",
+      "Arxiv2107_00295.independentDominationOdd",
+      "Erdos975.erdos_975.variants.n2_plus_1_strong",
+      "Erdos975.erdos_975.variants.n2_plus_1",
+      "Erdos756.erdos_756.variants.bhowmick_general",
+      "Erdos756.erdos_756",
+      "Erdos304.erdos_304.variants.upper_1950",
+      "Erdos304.erdos_304.variants.upper_1985",
+      "Erdos670.erdos_670.variants.dim_one",
+      "Erdos670.erdos_670.variants.uniform_in_dim",
+      "Equidistribution.isEquidistributedModuloOne_transcendental_three_halves_pow",
+      "Equidistribution.isAccumulationPoint_three_halves_pow_infinite",
+      "Arxiv2607_03582.volume_lpSum_le",
+      "Arxiv2607_03582.volume_lpSum_eq_of_isParallelogramAtOrigin"
+    ]
+  },
+  "id": "PALOMAR-2026-12-15-000013",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-15T04:08:30Z",
+    "receipt_sha256": "e1715983e50c8290e79ed4c78b31ab1586d7ca16d359342f25ed5abd41c68346",
+    "repositories": [
+      {
+        "commit": "7d4eaab86231d7713825c2097e1280beb2075930",
+        "fork_repository": "PalomarArchive/ChironTheCentaur--formal-conjectures-proofs--63f2d980366f",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000013-v1/7d4eaab86231d7713825c2097e1280beb2075930",
+        "source_repository": "ChironTheCentaur/formal-conjectures-proofs"
+      },
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000013-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000013-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000013-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000013-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000013-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000013-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000013-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000013-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000013-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Paul Erdős"
+          }
+        ],
+        "location": "Nederl. Akad. Wetensch. Proc. Ser. A 60 = Indag. Math. 19 (1957), 212-219",
+        "relationship": "independently-proves",
+        "title": "On the irrationality of certain series",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Jerzy Browkin"
+          },
+          {
+            "name": "Andrzej Schinzel"
+          }
+        ],
+        "location": "Colloquium Mathematicum 68 (1995), 55-58",
+        "relationship": "formalizes",
+        "title": "On integers not of the form n - φ(n)",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Paul Erdős"
+          }
+        ],
+        "location": "Elemente der Mathematik 28 (1973), 83-86",
+        "relationship": "formalizes",
+        "title": "Über die Zahlen der Form σ(n) - n und n - φ(n)",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Richard André-Jeannin"
+          }
+        ],
+        "location": "Comptes Rendus de l'Académie des Sciences, Série I 308 (1989), 539-541",
+        "relationship": "independently-proves",
+        "title": "Irrationalité de la somme des inverses de certaines suites récurrentes",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Paul Erdős"
+          },
+          {
+            "name": "András Sárközy"
+          },
+          {
+            "name": "Vera T. Sós"
+          }
+        ],
+        "location": "European Journal of Combinatorics 16 (1995), 567-588",
+        "relationship": "formalizes",
+        "title": "On product representations of powers. I",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Nikolai P. Romanoff"
+          }
+        ],
+        "location": "Mathematische Annalen 109 (1934), 668-678",
+        "relationship": "independently-proves",
+        "title": "Über einige Sätze der additiven Zahlentheorie",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "P. D. T. A. Elliott"
+          }
+        ],
+        "location": "Quart. J. Math. Oxford Ser. (2) 16 (1965), 35-45",
+        "relationship": "formalizes",
+        "title": "On sequences of integers",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "D. H. J. Polymath"
+          }
+        ],
+        "location": "Res. Math. Sci. 1 (2014), Art. 12 (arXiv:1407.4897)",
+        "relationship": "background",
+        "title": "Variants of the Selberg sieve, and bounded intervals containing many primes",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Stijn Cambie"
+          },
+          {
+            "name": "Wouter Cames van Batenburg"
+          },
+          {
+            "name": "Rémi de Joannis de Verclos"
+          },
+          {
+            "name": "Ross J. Kang"
+          }
+        ],
+        "location": "SIAM J. Discrete Math. 36 (2022), 939-950",
+        "relationship": "formalizes",
+        "title": "Maximising line subgraphs of diameter at most t",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Hitesh Kumar"
+          },
+          {
+            "name": "Bojan Mohar"
+          },
+          {
+            "name": "Shivaramakrishna Pragada"
+          }
+        ],
+        "location": "arXiv:2607.02698 (2026)",
+        "relationship": "formalizes",
+        "title": "An improved bound for the strong clique index of graphs",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Wouter Cames van Batenburg"
+          },
+          {
+            "name": "Sam Korsky"
+          }
+        ],
+        "location": "arXiv:2608.03965 (2026)",
+        "relationship": "formalizes",
+        "title": "Asymptotically attaining the Moore bound",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Eun-Kyung Cho"
+          },
+          {
+            "name": "Ilkyoo Choi"
+          },
+          {
+            "name": "Boram Park"
+          }
+        ],
+        "identifier": "arXiv:2107.00295",
+        "location": "arXiv:2107.00295 (2021), Conjecture 1.6",
+        "relationship": "background",
+        "title": "On independent domination of regular graphs",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Eun-Kyung Cho"
+          },
+          {
+            "name": "Jinha Kim"
+          },
+          {
+            "name": "Minki Kim"
+          },
+          {
+            "name": "Sang-il Oum"
+          }
+        ],
+        "identifier": "arXiv:2202.09594",
+        "location": "J. Combin. Theory Ser. B 158 (2023), 341-352 (arXiv:2202.09594), Corollary 1.3",
+        "relationship": "formalizes",
+        "title": "Independent domination of graphs with bounded maximum degree",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Paul Erdős"
+          }
+        ],
+        "location": "J. London Math. Soc. 27 (1952), 7-15",
+        "relationship": "formalizes",
+        "title": "On the sum ∑_{k=1}^x d(f(k))",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Christopher Hooley"
+          }
+        ],
+        "location": "Acta Math. 110 (1963), 97-114",
+        "relationship": "formalizes",
+        "title": "On the number of divisors of quadratic polynomials",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "P. Bhowmick"
+          }
+        ],
+        "location": "arXiv:2407.01174 (2024); Erdős Problem 756",
+        "relationship": "formalizes",
+        "title": "A note on rich distances in the plane (Erdős Problem 756)",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Paul Erdős"
+          }
+        ],
+        "location": "Mat. Lapok 1 (1950), 192-210",
+        "relationship": "formalizes",
+        "title": "Az 1/x_1 + ... + 1/x_n = A/B egyenlet egész számú megoldásairól",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Michael D. Vose"
+          }
+        ],
+        "location": "Bull. London Math. Soc. 17 (1985), 21-24",
+        "relationship": "formalizes",
+        "title": "Egyptian fractions",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Paul Erdős"
+          }
+        ],
+        "location": "Combinatorics, Geometry and Probability, Cambridge Univ. Press (1997), 1-10",
+        "relationship": "formalizes",
+        "title": "Some unsolved problems",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "B. S. Ho"
+          }
+        ],
+        "location": "arXiv:2604.15305 (2026)",
+        "relationship": "formalizes",
+        "title": "Erdős's diameter conjecture for separated distances fails in high dimensions",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Lauwerens Kuipers"
+          },
+          {
+            "name": "Harald Niederreiter"
+          }
+        ],
+        "location": "Wiley-Interscience, New York (1974)",
+        "relationship": "background",
+        "title": "Uniform Distribution of Sequences",
+        "type": "book"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Andrew Douglas Pollington"
+          }
+        ],
+        "location": "Illinois J. Math. 23 (1979), no. 4, 511-515",
+        "relationship": "formalizes",
+        "title": "On the density of sequence {n_k ξ}",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Bernard de Mathan"
+          }
+        ],
+        "location": "Acta Math. Acad. Sci. Hungar. 36 (1980), no. 3-4, 237-241",
+        "relationship": "formalizes",
+        "title": "Numbers contravening a condition in density modulo 1",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Tirukkannapuram Vijayaraghavan"
+          }
+        ],
+        "location": "J. London Math. Soc. s1-15 (1940), no. 2, 159-160; doi:10.1112/jlms/s1-15.2.159",
+        "relationship": "formalizes",
+        "title": "On the fractional parts of the powers of a number (I)",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Matthieu Fradelizi"
+          },
+          {
+            "name": "Auttawich Manui"
+          },
+          {
+            "name": "Mark Meyer"
+          },
+          {
+            "name": "Cheikh Saliou Ndiaye"
+          }
+        ],
+        "location": "arXiv:2607.03582 (2026), Corollary 29",
+        "relationship": "formalizes",
+        "title": "L_p-Rogers-Shephard type inequalities for L_p-zonoids and symmetric bodies",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/247.lean",
+        "note": "Reproduces `Erdos247.erdos_247.variants.strong_condition` verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/418.lean",
+        "note": "Reproduces `Nat.IsUntouchable`, `Set.partialDensity`, `Set.lowerDensity`, `soln`, and `sigma` verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/267.lean",
+        "note": "Reproduces `Erdos267.erdos_267.variants.fibonacci_inverse_sum` verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/121.lean",
+        "note": "Reproduces `Erdos121.F` and `erdos_121.variants.two` verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/244.lean",
+        "note": "Reproduces `Erdos244.erdos_244.variants.Romanoff` verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-papers/tree/642cfe61/PaperLib/NumberTheory/Sieve",
+        "note": "Part A of `Erdos244RomanoffFC` (~880 lines of generic Selberg Λ² upper-bound sieve lemmas on top of Mathlib's `BoundingSieve`) is adapted under Apache-2.0 from `google-deepmind/formal-papers` @ `642cfe61` (`PaperLib/NumberTheory/Sieve/{Defs,Basic,LinearFormSieve}.lean`); the second-moment Romanoff argument, order-sum convergence, and density lower bound are our own.",
+        "relationship": "adapts"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/5df6107b116f0228108cccd7ef0a8158c8aa7234/FormalConjectures/ErdosProblems/1204.lean",
+        "note": "Reproduces `Erdos1204.IsAdmissible`, `A`, and `erdos_1204.variants.A_lower` verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/934.lean",
+        "note": "Reproduces `Erdos934.HasFarEdges`, `Erdos934.h`, and six solved variants verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/Arxiv/2107.00295/IndependentDomination.lean",
+        "note": "Reproduces `SimpleGraph.IsDominating`, `IsNIndepDominatingSet`, `indepDominationNumber`, and both max-degree bounds verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/975.lean",
+        "note": "Reproduces `Erdos975.Erdos975Sum` and both `X^2 + 1` asymptotic theorems verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/756.lean",
+        "note": "Reproduces `distanceSet`, `distanceMultiplicity`, `richDistances`, `maxRichDistances`, and both solved theorems verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/304.lean",
+        "note": "Reproduces `unitFractionExpressible`, `smallestCollection`, `smallestCollectionTo`, and both unlinked upper bounds verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/670.lean",
+        "note": "Reproduces `HasSeparatedDistances`, `dim_one`, and `uniform_in_dim` verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/Books/UniformDistributionOfSequences/Equidistribution.lean",
+        "note": "Reproduces `IsEquidistributed`, `IsEquidistributedModuloOne`, `IsAccumulationPoint`, and both solved `(3/2)^n` theorems verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/Arxiv/2607.03582/LpRogersShephard.lean",
+        "note": "Reproduces `supportFunction`, `lpSum`, `HasCentreOfSymmetry`, `rsConstant`, `IsParallelogramAtOrigin`, and both Corollary 29 theorems verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/laughingbear/erdos-1204-lean",
+        "note": "Prior Apache-2.0 Lean formalization proving `A_upper` and `B_upper` from `PrimeNumberTheoremAnd`; not used here (this bundle proves `Erdos1204.erdos_1204.variants.A_lower` unconditionally from Mathlib).",
+        "relationship": "independent"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Skyler Niedzielski"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-15T04:08:05Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "948d98a183daabdf3936c9524d3900ebe896d790",
+    "report": {
+      "sha256": "b394987e27d987367cdf431cffd2b2530114b41145012e7fd6acec3535b21de1"
+    },
+    "reviewed_at": "2026-12-12T23:17:56Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": [
+      "The Erdős (1952) entry describes order-of-magnitude bounds but marks the paper as a source formalized by `n2_plus_1`. That declaration proves convergence of the normalized divisor sum to a positive constant, a conclusion that order-of-magnitude bounds alone do not establish. Record Erdős's bounds as background to this declaration and identify Hooley's asymptotic as the source of the positive-limit result.",
+      "The source entry credits the 2022 paper with `h_one` without explaining the correction documented in the Lean proof file. That file records that page 1 states \\(h_1(d)=d+1\\) without restriction. A triangle has three pairwise intersecting edges, so \\(h_1(2)=4\\), and the compared theorem excludes \\(d=2\\). Update the source entry to identify the formalized formula as the corrected version and explain the triangle exception."
+    ]
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "7d4eaab86231d7713825c2097e1280beb2075930",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "repository": "ChironTheCentaur/formal-conjectures-proofs",
+    "repository_url": "https://github.com/ChironTheCentaur/formal-conjectures-proofs",
+    "tree_url": "https://github.com/ChironTheCentaur/formal-conjectures-proofs/tree/7d4eaab86231d7713825c2097e1280beb2075930"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "jj2digjzld2p"
+  },
+  "title": "Analytic Number Theory, Domination, Equidistribution, and Lp Rogers-Shephard",
+  "trust": {
+    "challenge_bytes": 15372,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib"
+    ],
+    "challenge_lines": 437,
+    "level": "high",
+    "reasons": [
+      "Challenge exceeds the preferred audit surface"
+    ]
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "c62028daf29937276176da24a82c67175d09680aaffcf31bc6a253b0395dde9b",
+    "evidence_path": "evidence/PALOMAR-2026-12-15-000013-v1/ee12051f3b88da33cc3e66e5d4130d6fe3173b4148166fcb29163b3dc864a628/",
+    "evidence_tree_sha256": "ee12051f3b88da33cc3e66e5d4130d6fe3173b4148166fcb29163b3dc864a628",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "7da7b0066024fbdf3441f62c814a61a6faf59d32647a3a9608e2f4a7f96e933d",
+    "protected_config_sha256": "ceeadaf610d6023a3f9cfd79bd3a8f2be3bc0ec09054192312a6f464d6f175ae",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 49016167429,
+    "solution_sha256": "546d018cc35f05066104f306fdac63c64ad332f56f4c6fa5b6a801de454021ae",
+    "tool_digests": {
+      "bwrap": "b117a8131e6b0e8f6945ddbb0e86b030c3f749c4ef335b5334a697bb8061ef9e",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-12T19:33:58Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49016167429"
+  },
+  "version": 1
+}

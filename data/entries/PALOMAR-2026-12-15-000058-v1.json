@@ -1,0 +1,407 @@
+{
+  "abstract": "A Lean 4 formalization, against Mathlib, of the main theorems of the preprint \"Polylogarithmic toughness, Hamilton-connectedness, and spanning linkages\" (D. Torcivia, 2026). Write L(n) = 2 + ceil(log2 n), A(n) = 1 + ceil(log2 L(n)) and T(n) = 2^520 L(n)^6 A(n)^8, so that T(n) = Theta((log n)^6 (log log n)^8). The headline theorem says that every graph on n >= 3 vertices whose toughness is at least T(n)/2^40 is Hamilton-connected, and hence Hamiltonian. It is stated both with the project's own definitions and with Mathlib's SimpleGraph.Walk.IsHamiltonian and SimpleGraph.IsHamiltonian. This bears on Chvatal's 1973 conjecture that some constant toughness forces Hamiltonicity. It does not resolve that conjecture: the threshold proved here grows polylogarithmically in n, and the conjecture asks for a constant. The previous general thresholds known to the author are Chvatal-Erdos-type bounds of order sqrt(n) and an earlier preprint by the same author at n^(2/9+o(1)). For graphs on n >= 3 vertices, the formalization also proves the following: deletion resilience (deleting any b vertices with n - b >= 3 from a (b/2 + T(n-b)/2^40)-tough graph leaves it Hamilton-connected); for noncomplete graphs on n >= 3 vertices with tau >= T(n), spanning k-linkages for every 1 <= k <= tau/2^16; and at toughness T(n), Hamilton cycles span the binary cycle space Z(G) when n is odd, or its even-size subspace Z_0(G) when n is even. It further proves an almost-spanning theorem: at toughness 2^160 L(n) A(n) on n >= 3 vertices, any two distinct vertices are joined by a path missing at most 12(256 L(n) + 2) alpha(G) vertices (O(n / log log n) for noncomplete graphs via alpha(G) <= n/tau(G), while complete graphs admit a spanning path). Non-vacuity theorems show that K_n minus an edge, which is noncomplete, meets the toughness hypotheses once n >= 2^570 (Theorem 1.1) and n >= 2^180 (Theorem 1.3(1)). The constants are explicit and very large. To the author's knowledge no polylogarithmic toughness threshold for Hamiltonicity was previously known, but novelty has not been independently established. The repository also formalizes results that this record does not compare: prescribed path and cycle lengths, a local switch-list theorem, and a girth-entropy and block-ring barrier explaining why the proof uses correlated rather than independent random layers. The proof and most of the Lean code were produced with substantial AI assistance; see automation and review.",
+  "authors": [
+    {
+      "name": "David Torcivia"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-15-000058-v1/a1bb773595aed868116b925443b0c98bc55788b6cc1cc54726c9f76baa889363/",
+    "artifact_tree_sha256": "a1bb773595aed868116b925443b0c98bc55788b6cc1cc54726c9f76baa889363",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-13T06:25:40Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO"
+    ],
+    "msc2020": [
+      "05C45",
+      "05C42",
+      "05C38",
+      "05C40",
+      "05D40",
+      "03B35"
+    ]
+  },
+  "first_registered_on": "2026-12-15",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "PolylogToughness.theorem_1_1",
+      "PolylogToughness.theorem_1_1_mathlib_hamiltonian_path",
+      "PolylogToughness.theorem_1_1_mathlib_hamiltonian",
+      "PolylogToughness.isHamiltonPath_iff_mathlib",
+      "PolylogToughness.Tparam_eq",
+      "PolylogToughness.nonvacuous_theorem_1_1",
+      "PolylogToughness.nonvacuous_theorem_1_3",
+      "PolylogToughness.theorem_1_2_deletion_resilience",
+      "PolylogToughness.theorem_1_2_binary_span_odd",
+      "PolylogToughness.theorem_1_2_binary_span_even",
+      "PolylogToughness.theorem_1_2_spanning_linkages",
+      "PolylogToughness.theorem_1_3_almost_spanning"
+    ]
+  },
+  "id": "PALOMAR-2026-12-15-000058",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-15T19:27:06Z",
+    "receipt_sha256": "9ebc85ab40c2a66595079e2191849ad57f2fbb14dea62f1d9f89bb4f97acab7f",
+    "repositories": [
+      {
+        "commit": "2b2a2473dc264c5c94321f8c43f4ae204789ffb5",
+        "fork_repository": "PalomarArchive/davidtorcivia--polylog-toughness--2628bf18d5d7",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000058-v1/2b2a2473dc264c5c94321f8c43f4ae204789ffb5",
+        "source_repository": "davidtorcivia/polylog-toughness"
+      },
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000058-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000058-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000058-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000058-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000058-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000058-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000058-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000058-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000058-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "David Torcivia"
+          }
+        ],
+        "identifier": "doi:10.5281/zenodo.25112868",
+        "license": "MIT",
+        "location": "https://doi.org/10.5281/zenodo.25112868",
+        "relationship": "formalizes",
+        "title": "Polylogarithmic toughness, Hamilton-connectedness, and spanning linkages",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Micha Christoph"
+          },
+          {
+            "name": "Zach Hunter"
+          },
+          {
+            "name": "Benny Sudakov"
+          }
+        ],
+        "identifier": "arXiv:2609.30165",
+        "location": "https://arxiv.org/abs/2609.30165",
+        "relationship": "adapts",
+        "title": "Thinning and sprinkling: from robust sampling to almost Hamiltonicity",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Ron Aharoni"
+          },
+          {
+            "name": "Eli Berger"
+          }
+        ],
+        "identifier": "Trans. Amer. Math. Soc. (2006)",
+        "relationship": "adapts",
+        "title": "The intersection of a matroid and a simplicial complex",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Vaclav Chvatal"
+          }
+        ],
+        "identifier": "Discrete Math. (1973)",
+        "relationship": "background",
+        "title": "Tough graphs and Hamiltonian circuits",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Vaclav Chvatal"
+          },
+          {
+            "name": "Paul Erdos"
+          }
+        ],
+        "identifier": "Discrete Math. (1972)",
+        "relationship": "background",
+        "title": "A note on Hamiltonian circuits",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Douglas Bauer"
+          },
+          {
+            "name": "Hajo J. Broersma"
+          },
+          {
+            "name": "Henk J. Veldman"
+          }
+        ],
+        "identifier": "Discrete Appl. Math. (2000)",
+        "relationship": "background",
+        "title": "Not every 2-tough graph is Hamiltonian",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Robin Thomas"
+          },
+          {
+            "name": "Paul Wollan"
+          }
+        ],
+        "identifier": "European J. Combin. (2005)",
+        "relationship": "background",
+        "title": "An improved linear edge bound for graph linkages",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "David Torcivia"
+          }
+        ],
+        "identifier": "doi:10.5281/zenodo.25072245",
+        "location": "https://doi.org/10.5281/zenodo.25072245",
+        "relationship": "background",
+        "title": "Toughness n^(2/9+o(1)) implies Hamilton-connectedness",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "David Torcivia"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-15T19:26:41Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "948d98a183daabdf3936c9524d3900ebe896d790",
+    "report": {
+      "sha256": "28e27abdf565c6d6a5cc32abfe792e8600c614c924090d569ea9facc6280d85d"
+    },
+    "reviewed_at": "2026-12-13T07:01:36Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "2b2a2473dc264c5c94321f8c43f4ae204789ffb5",
+    "license": {
+      "declared_identifier": "MIT",
+      "detected_identifier": "MIT",
+      "path": "LICENSE",
+      "sha256": "26e5fe488774610cd415d2009b7e3a5cc961ea68cbcf161cd0e018d397959d6c"
+    },
+    "repository": "davidtorcivia/polylog-toughness",
+    "repository_url": "https://github.com/davidtorcivia/polylog-toughness",
+    "tree_url": "https://github.com/davidtorcivia/polylog-toughness/tree/2b2a2473dc264c5c94321f8c43f4ae204789ffb5"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "rmvgmvkib3fx"
+  },
+  "title": "Polylogarithmic toughness, Hamilton-connectedness, and spanning linkages",
+  "trust": {
+    "challenge_bytes": 12986,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+      "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+      "Mathlib.Combinatorics.SimpleGraph.Basic",
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected",
+      "Mathlib.Combinatorics.SimpleGraph.Finite",
+      "Mathlib.Combinatorics.SimpleGraph.Hamiltonian",
+      "Mathlib.Data.Fintype.Card",
+      "Mathlib.Data.Nat.Log",
+      "Mathlib.Data.Real.Basic",
+      "Mathlib.Data.ZMod.Basic",
+      "Mathlib.LinearAlgebra.Span.Basic",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring"
+    ],
+    "challenge_lines": 299,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "a51fb641177d87c1ad8e01bd28600afc58b9f6eb6d000127fd43182edfa9d498",
+    "evidence_path": "evidence/PALOMAR-2026-12-15-000058-v1/b668c7728ada51128080dc326a1c1e17e5f97f31e131065516de91e56bbe481c/",
+    "evidence_tree_sha256": "b668c7728ada51128080dc326a1c1e17e5f97f31e131065516de91e56bbe481c",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "7e4d073767a916787f5d8419a77eb95aff58a1322da531dd38fad00169420448",
+    "protected_config_sha256": "427665ff9e920e3e70e6b013c2f69b696752884059cfe126e1909d995609964d",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 49066676690,
+    "solution_sha256": "53741d39b56adf7f4e4fcb3b3dd3fc31fc64b388d1f74eaad003b974b338fa70",
+    "tool_digests": {
+      "bwrap": "2f567acf725674e0f1dbc22186049260e8b0b518ca9883148ed0072558f6052a",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-13T04:31:37Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49066676690"
+  },
+  "version": 1
+}

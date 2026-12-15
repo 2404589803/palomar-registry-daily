@@ -1,0 +1,339 @@
+{
+  "abstract": "Lean 4 / Mathlib formalization of arXiv:2609.20436v1 (L. L. Ivanov and N. V. Glushkova), proving new upper bounds for the chromatic numbers of Euclidean spaces with forbidden distance segments [1, ℓ]. The development formalizes the general lattice-coloring width criterion (`prop_width_criterion`) and midpoint lemma (`lem_midpoint`); the explicit rational-certificate bounds χ(ℝ⁴, [1, ℓ]) ≤ 43 for 1 ≤ ℓ ≤ 1.00411 (`thm_dim4_43`) and χ(ℝ⁵, [1, ℓ]) ≤ 132 for 1 ≤ ℓ ≤ 101/100 (`thm_dim5_132`), refuting the lattice-coloring optimality conjectures of Arman, Bondarenko, Prymak, and Radchenko in dimensions 4 and 5 via kernel-checked 1-skeleton normal-cone closure and supporting-vector certificates; the Eisenstein identity (`thm_eisenstein_identity`, `prop_planar_lower`, `prop_eisenstein_upper`), exact covering ratio ρ = √2 and width √(7/6) for D₄, E₆*, and E₈ (`cor_exact_widths_D4_E6Dual_E8`), the orthogonal product rule (`prop_product_rule`), and the analytic upper bounds χ(ℝ¹⁰, [1, ℓ]) ≤ 45619 for 1 ≤ ℓ < √(217/214) (`thm_dim10_45619`, reported by the paper as the first bound in ℝ¹⁰ below 3¹⁰) and χ(ℝ⁹, [1, ℓ]) ≤ 9604 for 1 ≤ ℓ < √(63/61) (`cor_dim9_9604`); and the inradius bound (`lem_inradius`), shell floor (`prop_shell_floor`, parameterized by a Hermite bound), radial witness (`lem_radial_witness`), and the index floor [E₈ : Γ] ≥ 2401 for every full-rank sublattice Γ ≤ E₈ of width at least 1, attained at index 2401 (`thm_e8_floor`), conditional on Blichfeldt's theorem γ₈ ≤ 2 as an explicit hypothesis. Omitted from this formalization are the 7- and 9-dimensional lamination certificates (χ(ℝ⁷) ≤ 1029 and χ(ℝ⁹) ≤ 7203, left out for size: their Voronoi cells have 30,368 and 1,654,230 vertices) and the Leech lattice Λ₂₄ and Coxeter–Todd lattice K₁₂ instantiations.",
+  "authors": [
+    {
+      "name": "David I. Goldstick"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-14-000075-v1/4d132ec2d174f36585423cddcf87879b9594155a5f5ae2f60158ea3daa54d9c9/",
+    "artifact_tree_sha256": "4d132ec2d174f36585423cddcf87879b9594155a5f5ae2f60158ea3daa54d9c9",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-12T17:58:23Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "9f8096e40b31715b1d8d5997f15a0bd832f7e37d"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO"
+    ],
+    "msc2020": [
+      "52C10",
+      "05C15",
+      "52C07",
+      "11H31"
+    ]
+  },
+  "first_registered_on": "2026-12-14",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0-rc2",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "065356127b1dc0016f66b7283ce0ce2c4055aa55"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "e50948299c4dc4a4c21b1c34b6a6a4fddc19f912"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "95e037bfdc31d3916ac615446847fb01960e2719"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "10930f8138f0462dbd744a91fc03a16fae0e046f"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "4c70ac059693669e5756e32a7a94b57ee1e99dc5"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "75d936c7af167cc93fac0d31237682fc2204591d"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "ed9b316aabe389fec1ef43c3326ab48c7e59be42"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "2842b9871b04862f944c032e34052cb9448ccb71"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "UpperBoundsChromaticNumbers.prop_width_criterion",
+      "UpperBoundsChromaticNumbers.lem_midpoint",
+      "UpperBoundsChromaticNumbers.thm_dim4_43",
+      "UpperBoundsChromaticNumbers.thm_dim5_132",
+      "UpperBoundsChromaticNumbers.prop_planar_lower",
+      "UpperBoundsChromaticNumbers.prop_eisenstein_upper",
+      "UpperBoundsChromaticNumbers.thm_eisenstein_identity",
+      "UpperBoundsChromaticNumbers.cor_exact_widths_D4_E6Dual_E8",
+      "UpperBoundsChromaticNumbers.prop_product_rule",
+      "UpperBoundsChromaticNumbers.thm_dim10_45619",
+      "UpperBoundsChromaticNumbers.cor_dim9_9604",
+      "UpperBoundsChromaticNumbers.lem_inradius",
+      "UpperBoundsChromaticNumbers.prop_shell_floor",
+      "UpperBoundsChromaticNumbers.lem_radial_witness",
+      "UpperBoundsChromaticNumbers.thm_e8_floor"
+    ]
+  },
+  "id": "PALOMAR-2026-12-14-000075",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-14T21:52:35Z",
+    "receipt_sha256": "cfb08e217d9d4d01d066071f971fc9b39bd7c12c94a54e37ef9535cfe6ab05cc",
+    "repositories": [
+      {
+        "commit": "6cf2a5823162a5c642973e63c991357221ea2816",
+        "fork_repository": "PalomarArchive/innov8ion--upper-bounds-chromatic-numbers--0f2eb642c37b",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000075-v1/6cf2a5823162a5c642973e63c991357221ea2816",
+        "source_repository": "innov8ion/upper-bounds-chromatic-numbers"
+      },
+      {
+        "commit": "75d936c7af167cc93fac0d31237682fc2204591d",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000075-v1/75d936c7af167cc93fac0d31237682fc2204591d",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "ed9b316aabe389fec1ef43c3326ab48c7e59be42",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000075-v1/ed9b316aabe389fec1ef43c3326ab48c7e59be42",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "10930f8138f0462dbd744a91fc03a16fae0e046f",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000075-v1/10930f8138f0462dbd744a91fc03a16fae0e046f",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "95e037bfdc31d3916ac615446847fb01960e2719",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000075-v1/95e037bfdc31d3916ac615446847fb01960e2719",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "065356127b1dc0016f66b7283ce0ce2c4055aa55",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000075-v1/065356127b1dc0016f66b7283ce0ce2c4055aa55",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "e50948299c4dc4a4c21b1c34b6a6a4fddc19f912",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000075-v1/e50948299c4dc4a4c21b1c34b6a6a4fddc19f912",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "4c70ac059693669e5756e32a7a94b57ee1e99dc5",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000075-v1/4c70ac059693669e5756e32a7a94b57ee1e99dc5",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000075-v1/786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "2842b9871b04862f944c032e34052cb9448ccb71",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000075-v1/2842b9871b04862f944c032e34052cb9448ccb71",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Leonid L. Ivanov"
+          },
+          {
+            "name": "Nadezhda V. Glushkova"
+          }
+        ],
+        "identifier": "arXiv:2609.20436v1",
+        "license": "unknown",
+        "location": "https://arxiv.org/abs/2609.20436v1",
+        "relationship": "formalizes",
+        "title": "New upper bounds for the chromatic numbers of Euclidean spaces",
+        "type": "article"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Andrii Arman"
+          },
+          {
+            "name": "Andriy Bondarenko"
+          },
+          {
+            "name": "Andriy Prymak"
+          },
+          {
+            "name": "Danylo Radchenko"
+          }
+        ],
+        "identifier": "arXiv:2112.13438",
+        "license": "unknown",
+        "location": "Electronic Journal of Combinatorics 31 (2024), no. 2, #P2.35; https://arxiv.org/abs/2112.13438",
+        "relationship": "background",
+        "title": "Upper bounds on chromatic number of E^n in low dimensions",
+        "type": "article"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Hans Frederik Blichfeldt"
+          }
+        ],
+        "identifier": "doi:10.1007/BF01201341",
+        "license": "unknown",
+        "location": "Mathematische Zeitschrift 39 (1935), 1–15",
+        "relationship": "background",
+        "title": "The minimum values of positive quadratic forms in six, seven and eight variables",
+        "type": "article"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "David I. Goldstick"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-14T21:52:11Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "948d98a183daabdf3936c9524d3900ebe896d790",
+    "report": {
+      "sha256": "f74e75a136b77c818907abcdd328195e8df9a9775cb99cad9a3acb0e62cb2384"
+    },
+    "reviewed_at": "2026-12-12T20:03:17Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "6cf2a5823162a5c642973e63c991357221ea2816",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "repository": "innov8ion/upper-bounds-chromatic-numbers",
+    "repository_url": "https://github.com/innov8ion/upper-bounds-chromatic-numbers",
+    "tree_url": "https://github.com/innov8ion/upper-bounds-chromatic-numbers/tree/6cf2a5823162a5c642973e63c991357221ea2816"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "z6hod86hpfwi"
+  },
+  "title": "New upper bounds for the chromatic numbers of Euclidean spaces",
+  "trust": {
+    "challenge_bytes": 18527,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Algebra.Module.ZLattice.Covolume",
+      "Mathlib.Analysis.InnerProductSpace.PiL2",
+      "Mathlib.Basic.Complex.Basic",
+      "Mathlib.GroupTheory.Index",
+      "Mathlib.Logic.Equiv.Fin.Basic",
+      "Mathlib.Topology.MetricSpace.HausdorffDistance"
+    ],
+    "challenge_lines": 298,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "879dfc70c051f5644f7fc0a84429c13f996ac5b691900499999021f3fbc5baea",
+    "evidence_path": "evidence/PALOMAR-2026-12-14-000075-v1/34318303da2f9725334a6b6a3b706fbf506c53534726f5e512678dd9159d4708/",
+    "evidence_tree_sha256": "34318303da2f9725334a6b6a3b706fbf506c53534726f5e512678dd9159d4708",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0-rc2/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "25d4c1df918e052572e3272907265ec533240a270195328a4ae09aedbdba9203",
+    "protected_config_sha256": "b5e12c0af9286cfab61759c80c7e01ec7ee7a9f4bd447d2d60fc295fcac2f7ed",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 48999942534,
+    "solution_sha256": "bce865daa53c15feab863b4c793ff53dbacb20e2041540ea3db3607cbb672f80",
+    "tool_digests": {
+      "bwrap": "07ad7e74880375318d3bbdd79d0bb3efc90951b6506c47e81e97c5ef9cea45a6",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "9e36e955a251b1313c8eb5b7fa101282d51df109d34d8bb7c1cfdf51985aba29",
+      "leanexport": "c5bc1a10a21e22cbb3671d65987cdef2076833b14182d823ccb2153adf2fa954",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "11acb17ec6b07a8f9e9173e6845197929540936b",
+    "verified_at": "2026-12-12T16:55:04Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/48999942534"
+  },
+  "version": 1
+}

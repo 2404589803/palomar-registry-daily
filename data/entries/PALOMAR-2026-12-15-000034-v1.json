@@ -1,0 +1,329 @@
+{
+  "abstract": "Can quadratic observations of a deterministic arithmetic signal recover its coefficients and the complete nontrivial zero spectrum of the Riemann zeta function? Eight Lean-verified statements establish two complementary inverse routes: arbitrary-reference covariance inversion and reconstruction from diagonal variance alone. Ideal means exact information recovery and spectral completeness, not localization of infinitely many zeros from finitely many observations.\n\nObservations. For nonnegative integers B and m, and real coefficients a(d) at positive integers d, define Eₐ(B,m)=Σ a(d)(m mod d)/d, summed over 1≤d≤B. Here m mod d is the nonnegative remainder; an empty sum is zero. For cutoffs B,R take any positive common period T divisible by 1,…,max(B,R). Subtract each signal's mean over m=0,…,T−1; the covariance is the mean product of the centered signals. Its diagonal Vₐ(B) is their mean squared deviation at B. The complete-period covariance kernel for denominators i,j is K(i,j)=(gcd(i,j)²−1)/(12ij), where gcd is greatest common divisor. Consequently the covariance equals Σ a(i)a(j)K(i,j) over 1≤i≤B, 1≤j≤R, independently of T. Let μ be the Möbius function: μ(1)=1, μ(n)=0 when a prime square divides n, otherwise μ(n) is −1 to the power of the number of distinct prime factors. Write Q(B,R) for covariance with a=μ.\n\nCovariance route.\n\n1. Universal inversion. For positive integer n and reference cutoff R≥2 let W(n,R)=Σ μ(d)(gcd(n,d)²−1)/d over 1≤d≤R. Then 12n[Q(n,R)−Q(n−1,R)]=μ(n)W(n,R). The arithmetic theorem proves W(2k,R)≠0 and |W(2k,R)|≥1/L(R) for every positive integer k and every R≥2, where L(R) is the least common multiple of 1,…,R. The proof uses small-reference cases and isolation of a prime denominator via Bertrand's postulate to exclude modular cancellation. Thus\n       c(k)=−24k[Q(2k,R)−Q(2k−1,R)]/W(2k,R)=−μ(2k).\n   References may be chosen independently at each k, even when k shares primes with the reference.\n\n2. Finite noisy recovery. For every 1≤k≤N, with N a positive integer, allow individual absolute errors strictly below 1/(96kL(R)) in the two covariance values, retaining exact W(2k,R). The measured quotient lies strictly within 1/2 of −μ(2k), the unique integer at distance less than 1/2. Hence all coefficients through N are recovered exactly by rounding.\n\n3. Calibrated spectral correspondence. Let z be complex, Re z its real part, and ζ the Riemann zeta function; complex powers of positive integers use the real natural logarithm. The series H_C(z)=Σ c(k)k^(−2z), over k≥1, converges absolutely for Re z>1/2 and equals 1/[(1−2^(−2z))ζ(2z)] for arbitrary choices of references. At fixed R≥2, Q(2,R)≠0 supplies a single exact calibration: let P_R be the product of primes p≤R. For gcd(k,P_R)=1 set b_R(k)=k[Q(2k,R)−Q(2k−1,R)]/Q(2,R), and otherwise set b_R(k)=0. The coefficient is μ(k) on coprime indices. Its series H_R(z)=Σ b_R(k)k^(−2z) equals 1/[F_R(z)ζ(2z)] for Re z>1/2, where F_R(z)=∏(1−p^(−2z)) over primes p≤R. Each factor is nonzero for Re z>0. The entire normalization Z_R(z) extends (2z−1)F_R(z)ζ(2z), with Z_R(1/2)=∏(1−1/p)≠0. The quotient (2z−1)/Z_R(z) is a global meromorphic continuation of H_R. In Re z>0, the zeros of Z_R and poles of H_R are precisely ρ/2 for nontrivial zeta zeros ρ, with identical multiplicities. Nontrivial means 0<Re ρ<1; multiplicity is the order of local analytic vanishing.\n\nDiagonal route.\n\n4. First observable cutoff. Consider an unknown-sign model with a(1)=1, a(2)=−1, a(uv)=a(u)a(v) for coprime positive integers u,v, a(p)∈{−1,+1} at every prime p, and a(n)=0 for nonsquarefree n (integers divisible by a prime square). Odd-prime signs are not supplied to the inverse. For each odd prime p define Mₐ(p)=Σ a(j)/j over positive odd j<p. Two admissible models agreeing on earlier prime signs have identical variances at all B<2p, even if later signs differ. At 2p,\n       16p²[Vₐ(2p)−Vₐ(2p−1)]=1+2p a(p)Mₐ(p).\n   The response Mₐ(p) never vanishes: at p=3 it is 1, and for larger p a prime in (p/2,p) isolates a nonzero signed numerator. The two possible variance values differ by |Mₐ(p)|/(4p). Thus 2p is the first cutoff that distinguishes the sign, given agreement at earlier primes.\n\n5. Sparse exact identification. The values Vₐ(2p) for odd primes p≤N alone uniquely determine every a(n) with 1≤n≤N. Induction over primes recovers each sign from statement 4, and multiplicativity recovers the other coefficients. No off-diagonal observations are needed.\n\n6. Sparse noisy identification. If two admissible models a,b have a common real observation x(p) with |x(p)−Vₐ(2p)|<|Mₐ(p)|/(8p) and |x(p)−V_b(2p)|<|M_b(p)|/(8p) for every odd prime p≤N, they agree at every positive n≤N. These strict half-gaps are positive and depend only on earlier signs. This is deterministic uniqueness, not a statistical noise assumption.\n\n7. Explicit rational decoder. Initialize the sign at two to −1 and all other prime signs to +1. Process odd primes p≤N in increasing order. Complete the current assignment to f by taking products of prime signs on squarefree integers and zero elsewhere. Compute base A=V_f(2p−1)+1/(16p²) and response C=M_f(p)/(8p). Predict +1 or −1 by choosing whichever of A+C,A−C is nearest to x(p), breaking ties in favor of +1; update the sign at p. The variance computation uses the exact finite kernel sum Σ f(i)f(j)K(i,j) over 1≤i,j≤B. For rational x all operations are executable rational arithmetic. The decoder D(x,N,n) returns the completed coefficient at n. The theorem proves D(x,N,n)=a(n) for 1≤n≤N whenever x meets the strict half-gap conditions for a. Earlier recovered signs are exact, not continuously perturbed values. The proof connects the computational kernel to actual complete-period variance.\n\n8. Ideal arithmetic spectrometer. Exact rational observations of the Möbius signal exist. The same decoder works for every compatible unknown-sign model on every finite range. For any infinite rational sequence x compatible with μ at every cutoff, D(x,n,n)=μ(n) for all positive n. Thus the series H_D(z)=Σ D(x,n,n)n^(−2z) converges absolutely for Re z>1/2 and equals 1/ζ(2z). It has a global meromorphic continuation H_D=(2z−1)/Z, with Z entire and Z(1/2)=1, agreeing with the reciprocal away from 2z=1 as meromorphic functions. In Re z>0, Z vanishes exactly at ρ/2 for nontrivial zeta zeros ρ, preserving their multiplicities; H_D has a pole of order r there exactly when ρ has multiplicity r, for each positive integer r. There are no missing zeros or spurious poles in this half-plane. The analytic function is tied to actual decoder output, not defined by prescribing the unknown coefficients.\n\nLogical structure (mathematical progression, not a claim of direct Lean declaration dependencies):\n\n    Complete-period covariance kernel\n      ├─ (1) Universal reference inversion\n      │    ├→ (2) Stable integer recovery\n      │    └→ (3) Calibrated spectrum\n      └─ (4) First observable diagonal cutoff\n           ├→ (5) Exact sparse identification\n           ├→ (6) Noisy sparse identification\n           └→ (7) Rational decoder\n                 → (8) Spectrum from decoded Möbius data\n\n    Covariance spectrum ─────┐\n                             ├→ All nontrivial zeros with multiplicities\n    Decoded diagonal spectrum┘\n\nConclusion. Both routes give complete spectral information independently. The covariance inverse permits any admissible reference; its c(k) also determine the full Möbius sequence since μ(n)=c(n) for odd n and μ(n)=−c(n/2) for even n. The diagonal inverse identifies unknown odd-prime signs from quadratic observations alone. The functions differ but H_D=(1−2^(−2z))H_C and H_D=F_R H_R as meromorphic functions. The multiplying factors are nonzero on Re z>0, preserving pole orders. Statement 3 establishes the covariance correspondence, statement 8 the diagonal data-to-spectrum theorem; their common outcome is a synthesis, not a ninth selected theorem.\n\nScientific scope. The known covariance kernel and classical reciprocal-zeta identity are inputs; the contribution is the arithmetic noncancellation, visibility and stable constructive inverse between them. No Riemann hypothesis is assumed. The eight statements passed strict independent comparison with the three standard Lean foundational axioms. The full spectrum requires infinitely many compatible observations, although each coefficient requires finite data. No certified finite-data zero count, unconditional uniform polynomial diagonal precision, absence of cancellation in the raw variance spectrum, or complexity advantage is claimed. Originality, priority and independent specialist assessment remain open.\n\nEarlier registered research: the [positive linear variance law](https://palomar-registry.org/entry?id=PALOMAR-2026-12-07-000028&version=1) supplies the covariance foundation; the [two-sided quarter-power oscillation theorem](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000034&version=1) concerns the averaged remainder and surviving poles. Their asymptotic conclusions are not hypotheses of the present inverse.",
+  "authors": [
+    {
+      "name": "Alessandro Odasso"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-15-000034-v1/29e80da928b5da4b09d14ef75a955a7953e43366a8b3b3d38a2786878f10b8f7/",
+    "artifact_tree_sha256": "29e80da928b5da4b09d14ef75a955a7953e43366a8b3b3d38a2786878f10b8f7",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-13T00:29:41Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "9f8096e40b31715b1d8d5997f15a0bd832f7e37d"
+  },
+  "classification": {
+    "arxiv": [
+      "math.NT",
+      "math.LO"
+    ],
+    "msc2020": [
+      "11M06",
+      "11M26",
+      "11N37",
+      "03B35"
+    ]
+  },
+  "first_registered_on": "2026-12-15",
+  "formalization": {
+    "challenge_path": "palomar/theorem-04/GeneralSpectrographChallenge.lean",
+    "comparator_config_path": "palomar/theorem-04/comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "palomar/theorem-04/formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0-rc2",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "065356127b1dc0016f66b7283ce0ce2c4055aa55"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "e50948299c4dc4a4c21b1c34b6a6a4fddc19f912"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "95e037bfdc31d3916ac615446847fb01960e2719"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "10930f8138f0462dbd744a91fc03a16fae0e046f"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "4c70ac059693669e5756e32a7a94b57ee1e99dc5"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "75d936c7af167cc93fac0d31237682fc2204591d"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "ed9b316aabe389fec1ef43c3326ab48c7e59be42"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "2842b9871b04862f944c032e34052cb9448ccb71"
+      }
+    ],
+    "solution_path": "palomar/theorem-04/GeneralSpectrographSolution.lean",
+    "theorem_names": [
+      "TruncatedSieveFluxGeneralSpectrographComparator.universal_covariance_inversion",
+      "TruncatedSieveFluxGeneralSpectrographComparator.finite_noisy_covariance_recovery",
+      "TruncatedSieveFluxGeneralSpectrographComparator.calibrated_exact_spectral_correspondence",
+      "TruncatedSieveFluxGeneralSpectrographComparator.diagonal_first_observable_cutoff",
+      "TruncatedSieveFluxGeneralSpectrographComparator.diagonal_sparse_exact_identifiability",
+      "TruncatedSieveFluxGeneralSpectrographComparator.diagonal_sparse_noisy_identifiability",
+      "TruncatedSieveFluxGeneralSpectrographComparator.rational_diagonal_decoder_correct",
+      "TruncatedSieveFluxGeneralSpectrographComparator.ideal_zeta_spectrometer"
+    ]
+  },
+  "id": "PALOMAR-2026-12-15-000034",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-15T11:28:16Z",
+    "receipt_sha256": "9f95a51b33efa00cb750d4eb8824cbcedbd229adac1b4b10cd2018cff09cc98f",
+    "repositories": [
+      {
+        "commit": "6ec5faeb74beff154b37697b89f002b81fa2eb19",
+        "fork_repository": "PalomarArchive/alexodas--TruncatedSieveFlux--9954b7c05720",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000034-v1/6ec5faeb74beff154b37697b89f002b81fa2eb19",
+        "source_repository": "alexodas/TruncatedSieveFlux"
+      },
+      {
+        "commit": "75d936c7af167cc93fac0d31237682fc2204591d",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000034-v1/75d936c7af167cc93fac0d31237682fc2204591d",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "ed9b316aabe389fec1ef43c3326ab48c7e59be42",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000034-v1/ed9b316aabe389fec1ef43c3326ab48c7e59be42",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "10930f8138f0462dbd744a91fc03a16fae0e046f",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000034-v1/10930f8138f0462dbd744a91fc03a16fae0e046f",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "95e037bfdc31d3916ac615446847fb01960e2719",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000034-v1/95e037bfdc31d3916ac615446847fb01960e2719",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "065356127b1dc0016f66b7283ce0ce2c4055aa55",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000034-v1/065356127b1dc0016f66b7283ce0ce2c4055aa55",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "e50948299c4dc4a4c21b1c34b6a6a4fddc19f912",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000034-v1/e50948299c4dc4a4c21b1c34b6a6a4fddc19f912",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "4c70ac059693669e5756e32a7a94b57ee1e99dc5",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000034-v1/4c70ac059693669e5756e32a7a94b57ee1e99dc5",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000034-v1/786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "2842b9871b04862f944c032e34052cb9448ccb71",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000034-v1/2842b9871b04862f944c032e34052cb9448ccb71",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [],
+        "identifier": "https://github.com/alexodas/TruncatedSieveFlux/blob/8f17d65fd476b4213e683f6824e4b28604ee054f/GeneralSpectrographResearch.lean",
+        "relationship": "other",
+        "title": "General-reference covariance inversion and exact spectral correspondence",
+        "type": "original-proof"
+      },
+      {
+        "authors": [],
+        "identifier": "https://github.com/alexodas/TruncatedSieveFlux/blob/21f4ddedb28188111666cb64319c7a35f2bd667a/GeneralSpectrographResearch.lean",
+        "relationship": "other",
+        "title": "Unknown-sign diagonal identifiability",
+        "type": "original-proof"
+      },
+      {
+        "authors": [],
+        "identifier": "https://github.com/alexodas/TruncatedSieveFlux/blob/20853c9a973b3b2e5c189180992a8fe213198311/palomar/theorem-04/GeneralSpectrographSolution.lean",
+        "relationship": "other",
+        "title": "Explicit rational inverse and ideal arithmetic spectrometer",
+        "type": "original-proof"
+      },
+      {
+        "authors": [
+          {
+            "name": "Robert Israel"
+          }
+        ],
+        "identifier": "https://math.stackexchange.com/questions/140499/a-sum-of-fractional-parts",
+        "relationship": "background",
+        "title": "A sum of fractional parts",
+        "type": "web discussion"
+      },
+      {
+        "authors": [],
+        "identifier": "https://dlmf.nist.gov/27.4",
+        "relationship": "background",
+        "title": "NIST DLMF, Euler Products and Dirichlet Series"
+      },
+      {
+        "authors": [],
+        "identifier": "https://dlmf.nist.gov/25.15",
+        "relationship": "background",
+        "title": "NIST DLMF, Dirichlet L-functions"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-07-000028&version=1",
+        "note": "Uses the modular covariance identity supporting the registered variance theorem, not its asymptotic conclusion.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000034&version=1",
+        "note": "Registered two-sided quarter-power oscillations of the averaged variance remainder. Related scientific context for surviving poles and spectral cancellation; the oscillation conclusion is not a hypothesis of the present inverse theorem.",
+        "relationship": "other"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Alessandro Odasso"
+      }
+    ],
+    "result_origin": "original"
+  },
+  "registered_at": "2026-12-15T11:27:55Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "948d98a183daabdf3936c9524d3900ebe896d790",
+    "report": {
+      "sha256": "589f44ab961ac3bb699506a974e7c5e7abee8d03078663e51052a506d0e075d5"
+    },
+    "reviewed_at": "2026-12-13T02:23:19Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "6ec5faeb74beff154b37697b89f002b81fa2eb19",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "repository": "alexodas/TruncatedSieveFlux",
+    "repository_url": "https://github.com/alexodas/TruncatedSieveFlux",
+    "tree_url": "https://github.com/alexodas/TruncatedSieveFlux/tree/6ec5faeb74beff154b37697b89f002b81fa2eb19"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "47ln08uu5vy1"
+  },
+  "title": "An Ideal Arithmetic Spectrometer for the Riemann Zeta Function: Exact Inversion, Stable Reconstruction and Spectral Completeness",
+  "trust": {
+    "challenge_bytes": 11667,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib"
+    ],
+    "challenge_lines": 249,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "b175cd9d883354ca93d4f870456c41c49e3a104d71ab830e3f69a6e50c9309fd",
+    "evidence_path": "evidence/PALOMAR-2026-12-15-000034-v1/be24cd37632abeeeb9b0cdfbe73d54f49bf003b9428568bbf9ecacefb6a0396f/",
+    "evidence_tree_sha256": "be24cd37632abeeeb9b0cdfbe73d54f49bf003b9428568bbf9ecacefb6a0396f",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0-rc2/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "5e559463c67ff3f4049452c9f23fe95e3007e7781347761d13458bf13fa9c3b8",
+    "protected_config_sha256": "7472ea8a683d6cf5f15f579ec852ab0e553c351eca3881508afc0251901ed5a5",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 49033623453,
+    "solution_sha256": "a6f47d2d413f87981f73140a6fa7985a9433dc98ab75c2f7b282e1e164122e4b",
+    "tool_digests": {
+      "bwrap": "ce2bbd3ec5922dbc606d3a38ccaf693a979ff7666759d59b940ca91b987c0b2e",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "9e36e955a251b1313c8eb5b7fa101282d51df109d34d8bb7c1cfdf51985aba29",
+      "leanexport": "c5bc1a10a21e22cbb3671d65987cdef2076833b14182d823ccb2153adf2fa954",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "11acb17ec6b07a8f9e9173e6845197929540936b",
+    "verified_at": "2026-12-12T22:24:54Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49033623453"
+  },
+  "version": 1
+}

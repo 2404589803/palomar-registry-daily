@@ -1,0 +1,413 @@
+{
+  "abstract": "The Curling Number Conjecture (Chaffin and Sloane, arXiv:0912.2382) asserts every nonempty integer seed's curling sequence eventually appends 1; it remains open and is not proved here. This Lean 4 + Mathlib package proves 14 compared theorems (14 of 14 claims; 212 Verify.lean declarations; zero sorry, zero native_decide in proof modules; standard axioms only): 5 independent theorems absent from cited prior work and 2026-12-10 search log (T3 seeds omitting 2,3,2,2,2,3 reach 1, without step bounds; T8, T9 equivalent contrapositives: never-1 orbits have arbitrarily late states without terminal squares of root length <= 13 and, for every P, arbitrarily late curling-number-3 stages with every terminal cube root longer than P; T13, T14 record-cube reductions), 1 conditional recurrence engine (T2 suffix 2,2,2,3,2,2,2,3,2, vacuous if the conjecture holds), 4 internal corollaries (T1, T4-T6), and 4 theorems derivable from arXiv:math/0602498, not claimed as new (T7; T10 bounding fourth-power roots, T11 forcing a cube to cross the start of a run of 2s and 3s, T12 proving high excursions agree). Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/curling-number-conjecture-partial",
+  "authors": [
+    {
+      "name": "Tyler B. Hughes"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-15-000004-v1/093c9dca1591f6732de043e46408aecf245498e58121fe2af5492a4194a02f2f/",
+    "artifact_tree_sha256": "093c9dca1591f6732de043e46408aecf245498e58121fe2af5492a4194a02f2f",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-12T20:38:31Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO",
+      "math.NT"
+    ],
+    "msc2020": [
+      "11B83",
+      "05A05",
+      "11B85"
+    ]
+  },
+  "first_registered_on": "2026-12-15",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "CurlingNumberPartial.recurrent_2223222",
+      "CurlingNumberPartial.recurrent_222322232",
+      "CurlingNumberPartial.reaches_one_of_missing_232223_int",
+      "CurlingNumberPartial.reaches_one_of_missing_32223",
+      "CurlingNumberPartial.reaches_one_of_missing_three_twos_then_three",
+      "CurlingNumberPartial.reaches_one_of_no_adjacent_two_three",
+      "CurlingNumberPartial.curling_number_conjecture_of_no_consecutive_large_values",
+      "CurlingNumberPartial.reaches_one_of_eventual_squares_thirteen",
+      "CurlingNumberPartial.reaches_one_of_bounded_exact_three_periods",
+      "CurlingNumberPartial.fourth_power_root_le_eighty_five",
+      "CurlingNumberPartial.binary_run_has_crossing_cube",
+      "CurlingNumberPartial.high_excursions_agree",
+      "CurlingNumberPartial.reaches_one_from_record_root",
+      "CurlingNumberPartial.reaches_one_after_cube_record_iff"
+    ]
+  },
+  "id": "PALOMAR-2026-12-15-000004",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-15T01:03:40Z",
+    "receipt_sha256": "080f1d7a7beb31300814b50dc83e83f3f46ec558e5e0d48d3a4c39f45c0b8718",
+    "repositories": [
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000004-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000004-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000004-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000004-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000004-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000004-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000004-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000004-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000004-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "327b36a409ae7ab49e290b8d24e1aab7981241a5",
+        "fork_repository": "PalomarArchive/mathdiscoveries--curling-number-conjecture-partial--c1fe50650b0a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000004-v1/327b36a409ae7ab49e290b8d24e1aab7981241a5",
+        "source_repository": "mathdiscoveries/curling-number-conjecture-partial"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Tyler B. Hughes"
+          }
+        ],
+        "identifier": "https://doi.org/10.5281/zenodo.25109016",
+        "location": "https://doi.org/10.5281/zenodo.25109016",
+        "relationship": "formalizes",
+        "title": "Curling Number Conjecture: Partial Results on Seed Families, Recurrent Words and Power Bounds",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "F. J. van de Bult"
+          },
+          {
+            "name": "D. C. Gijswijt"
+          },
+          {
+            "name": "J. P. Linderman"
+          },
+          {
+            "name": "N. J. A. Sloane"
+          },
+          {
+            "name": "A. R. Wilks"
+          }
+        ],
+        "identifier": "arXiv:math/0602498",
+        "location": "J. Integer Sequences 10 (2007), Article 07.1.2; arXiv:math/0602498",
+        "relationship": "adapts",
+        "title": "A slow-growing sequence defined by an unusual recurrence",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "N. J. A. Sloane"
+          }
+        ],
+        "identifier": "arXiv:0805.2128",
+        "location": "arXiv:0805.2128 (v1, 14 May 2008)",
+        "relationship": "background",
+        "title": "Eight hateful sequences",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "B. Chaffin"
+          },
+          {
+            "name": "N. J. A. Sloane"
+          }
+        ],
+        "identifier": "arXiv:0912.2382",
+        "location": "arXiv:0912.2382",
+        "relationship": "background",
+        "title": "The curling number conjecture",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "B. Chaffin"
+          },
+          {
+            "name": "J. P. Linderman"
+          },
+          {
+            "name": "N. J. A. Sloane"
+          },
+          {
+            "name": "A. R. Wilks"
+          }
+        ],
+        "identifier": "arXiv:1212.6102",
+        "location": "J. Integer Sequences 16 (2013), Article 13.4.3; arXiv:1212.6102",
+        "relationship": "background",
+        "title": "On curling numbers of integer sequences",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Yi Yu"
+          }
+        ],
+        "identifier": "doi:10.5281/zenodo.24703427",
+        "location": "Zenodo preprint (2026-11-30), doi:10.5281/zenodo.24703427",
+        "relationship": "background",
+        "title": "The Curling Number Conjecture (Chaffin--Sloane; OEIS A094004) for Seeds with at Most One Adjacent Pair 22: Termination within N/2+18 Steps",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Yi Yu"
+          }
+        ],
+        "identifier": "doi:10.5281/zenodo.24711952",
+        "location": "Zenodo preprint (2026-12-01), doi:10.5281/zenodo.24711952",
+        "relationship": "background",
+        "title": "The Curling Number Conjecture (arXiv:0912.2382): A Logarithmic Termination Bound for Seeds with at Most One 22",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Yi Yu"
+          }
+        ],
+        "identifier": "doi:10.5281/zenodo.24711964",
+        "location": "Zenodo preprint (2026-12-01), doi:10.5281/zenodo.24711964",
+        "relationship": "background",
+        "title": "The Curling Number Conjecture (arXiv:0912.2382): A Uniform Bound Under an Arithmetic-Progression Condition",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Arxiv/0912.2382/CurlingNumberConjecture.lean",
+        "note": "Lean 4 statement of the Curling Number Conjecture in google-deepmind/formal-conjectures. The definitions k and S in Challenge.lean and CurlingNumberPartial/Defs.lean are copied verbatim from it, with 0 imports of that repository; the conjecture is stated here as CurlingNumberConjecture and never assumed. The 14 compared theorems are partial results that file does not contain.",
+        "relationship": "adapts"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Tyler B. Hughes"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-15T01:03:11Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "948d98a183daabdf3936c9524d3900ebe896d790",
+    "report": {
+      "sha256": "5bac281d3c1ed7746bea98b51f94a982c1723bcaeea9aa33750ee3b102c6f019"
+    },
+    "reviewed_at": "2026-12-12T22:00:04Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "327b36a409ae7ab49e290b8d24e1aab7981241a5",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "repository": "mathdiscoveries/curling-number-conjecture-partial",
+    "repository_url": "https://github.com/mathdiscoveries/curling-number-conjecture-partial",
+    "tree_url": "https://github.com/mathdiscoveries/curling-number-conjecture-partial/tree/327b36a409ae7ab49e290b8d24e1aab7981241a5"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "2d8cozoxalf5"
+  },
+  "title": "Curling Number Conjecture: Partial Results on Seed Families, Recurrent Words and Power Bounds",
+  "trust": {
+    "challenge_bytes": 10934,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib"
+    ],
+    "challenge_lines": 220,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "ff529e594c8190866dd722a36051b3ccba441342e9fba1b5646ee7e9dc77e75c",
+    "evidence_path": "evidence/PALOMAR-2026-12-15-000004-v1/b740636007b0cd05f77232e6aeb8fdb9de865a0b77295d144faca351da3753cd/",
+    "evidence_tree_sha256": "b740636007b0cd05f77232e6aeb8fdb9de865a0b77295d144faca351da3753cd",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "b8b74ecd2e7d8b839989c1bcfb6587b2090d184b541d928fbf4da96227623116",
+    "protected_config_sha256": "ca6aacec4c5091a609b8ad95015fa7c8856d129207fa32a0086c625ef2afab12",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 49010964380,
+    "solution_sha256": "3b2bcd4c590d7d10121e833b808760f8c7172ca8ab8ef13f53a9e1094d31ad9c",
+    "tool_digests": {
+      "bwrap": "dc0dd0175be0f96a1cd266ea61fd8812037d4c71151f98635261afb2cbae8448",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-12T18:41:50Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49010964380"
+  },
+  "version": 1
+}

@@ -1,0 +1,726 @@
+{
+  "abstract": "Sorry-free Lean 4.35.0 / Mathlib formalization consolidating 28 checked statements from `google-deepmind/formal-conjectures` across 3 thematic sub-bundles (SidonSubsetsSmallBasesTotientsAndPowerResidues, MinimallyToughGraphsCameronErdosAndChungGraham, NumberTheoryZeroSumsAndGroups). The umbrella module `Palomar.ZeroSumsSidonBasesAndGraphToughnessI.Challenge` imports Mathlib and states all 28 compared theorems directly, while `Palomar.ZeroSumsSidonBasesAndGraphToughnessI.Solution` re-exports the 3 sub-bundle Solution modules. All compared theorems are proved using only Mathlib and standard axioms (`propext`, `Classical.choice`, `Quot.sound`), with their exact hypotheses (including the largest-prime-factor assumptions in `Erdos373`) fixed in `Challenge.lean` and summarized in the README and alignment entries. Per-sub-bundle plain-language summaries: [SidonSubsetsSmallBasesTotientsAndPowerResidues — Sidon Subsets, Small Additive Bases, Euler Totient Inequalities, and Consecutive Power Residues (11 theorems)] Standalone Lean 4 / Mathlib clean-room formalizations of eleven solved theorems across additive combinatorics, arithmetic functions, and algebraic number theory, matching `google-deepmind/formal-conjectures` at commit `3c015386985e74819d9e30929dda3ed181f2d08e` verbatim: (1) Erdős #772 (`Erdos772.erdos_772.variants.alon_erdos`, `upper_bound`): bounds on `H_k(n)`, the largest Sidon-subset size guaranteed in every `n`-element set `A ⊆ ℕ` whose every sum has at most `k` ordered representations `(a, b) ∈ A × A` (capped at `n`) — Alon–Erdős's (1985) `H_k(n) ≫_k n^(2/3)` for all `k ≥ 1` (via the 3-uniform hypergraph / independent-set method) and Erdős's (1984) `H_k(n) ≪ n^(2/3)` for all `k ≥ 4`; (2) Erdős #806 (`Erdos806.erdos_806.variants.alon_bukh_sudakov`, `erdos_newman`): for sufficiently large `n` and subsets `A ⊆ {1, …, n}` with `|A| ≤ √n`, Alon–Bukh–Sudakov's (2009) upper bound showing every such `A` admits a finite integer basis `B ⊆ ℤ` with `A ⊆ B + B` and `|B| ≤ C (log log n / log n) √n`, matched by Erdős–Newman's (1977) worst-case lower bound supplying some `A ⊆ {1, …, n}` (`c √n ≤ |A| ≤ √n`) for which every finite integer set `B ⊆ ℤ` with `A ⊆ B + B` satisfies `|B| ≥ c (log log n / log n) √n`; (3) Erdős #1064 (`Erdos1064.erdos_1064`, `erdos_1064.variants.general_function`): Luca–Pomerance's (2002) density-1 proof that `φ(n) > φ(n - φ(n)) + f(n)` for every `f(n) = o(n)`; and (4) Erdős #436 (`Erdos436.erdos_436.parts.i`, `two_two`, `three_two`, `even_three`, `ge_four`): bounds on `Λ(k, m)`, defined as the `limsup` over primes `p` of the least positive start `r ≥ 1` of a run of `m` consecutive nonzero `k`-th power residues modulo `p` (with `∞` assigned when a prime has no such run) — Hildebrand's (1991) finiteness `Λ(k, 2) < ∞` for all `k ≥ 2`, Lehmer–Lehmer's (1962) `Λ(2, 2) = 9` and `Λ(k, 3) = ∞` for even `k ≥ 2`, Dunton's (1965) `Λ(3, 2) = 77`, and Graham's (1964) `Λ(k, l) = ∞` for `k ≥ 2, l ≥ 4`, proved via Bauer's theorem (Dedekind zeta residue) and Kummer–Bauer power residue characters. [MinimallyToughGraphsCameronErdosAndChungGraham — Minimally Tough Graphs, the Cameron-Erdős Conjecture, and Chung-Graham Sequence Irregularities (6 theorems)] Standalone Lean 4 / Mathlib clean-room formalizations of six solved theorems across graph toughness, additive combinatorics, and irregularities of distribution of real sequences, matching `google-deepmind/formal-conjectures` at commit `3c015386985e74819d9e30929dda3ed181f2d08e` verbatim: (1) MathOverflow #210811 (`Mathoverflow210811.kriesell_conjecture.variants.katona_soltesz_varga`, `generalized_kriesell_conjecture_false`): Katona–Soltész–Varga (2018, Thm. 1.7) showing every finite minimally 1-tough graph has a vertex of degree `≤ n/3 + 1` (including a clean-room proof of Ore's Hamiltonian-connectedness theorem), and Zheng–Sun's (2024) refutation of the generalized Kriesell conjecture (which asserts every finite minimally `t`-tough graph for `t > 0` has a vertex of degree `⌈2t⌉`) via the 10-vertex 4-regular minimally `4/3`-tough blow-up `C_5[bar K_2]`, for which `⌈2 · 4/3⌉ = 3` would require a vertex of degree 3; (2) Erdős #748 (`Erdos748.erdos_748.variants.green_sapozhenko`, `asymptotic`): complete elementary proof of the Cameron–Erdős conjecture `f(n) ≪ 2^(n/2)` and the stronger parity asymptotics `f(2m)/2^m → c_0 > 0`, `f(2m+1)/2^((2m+1)/2) → c_1 > 0` via Freiman difference-set diameter bounds, Schur arithmetic removal (from Mathlib's triangle removal lemma), 1-round hypergraph containers, geometric near-half tail decay, and exact profile bijections; and (3) Erdős #480 (`Erdos480.erdos_480.variants.chung_graham`, `chung_graham_best_possible`): Chung–Graham's (1981/1984) sharp constant `1 / (1 + ∑_(k ≥ 1) 1 / F_(2k))` for `inf_n liminf_m n |x_(m+n) - x_m|` over sequences `x : ℕ → ℝ` taking values in `[0, 1]` (both the universal upper bound for all `[0, 1]`-valued sequences and its optimality), proved via Cassini-identity Fibonacci-block span induction and the even-Fibonacci digit expansion with Galois norm / Pell descent in `ℤ[φ]`. [NumberTheoryZeroSumsAndGroups — Quasirandom SL2(Fp), Convex Primes, Squarefree Gaps, Graham Zero-Sums, Unique Sums, Factorial Products, and Irrationality Sequences (11 theorems)] Standalone Lean 4 / Mathlib formalizations of eleven solved theorems across quasirandom finite groups, elementary and additive number theory, zero-sum combinatorics, and irrationality sequences, matching `google-deepmind/formal-conjectures` at commit `3c015386985e74819d9e30929dda3ed181f2d08e` verbatim: (1) Green #5: Gowers's (2008) product-free subset upper bound `|S| ≤ C · |SL₂(𝔽_p)|^(8/9)` with explicit uniform constant `C = 2` across all primes `p` (`Green5.green_5.variants.gowers_sl_two`), proved via the Frobenius quasirandomness inequality on Cayley bipartite graphs and Schur-lemma character bounds on `SL₂(𝔽_p)`; (2) Erdős #455: Richter's (1976) convex-prime-sequence bound `liminf q_n / n² > 0.352` (`Erdos455.erdos_455.variants.liminf`), proved via explicit 2/3/5/7-residue block counting yielding `liminf q_n / n² ≥ 43/100`; (3) Erdős #489 & #145: Erdős's (1951) existence of the `α`-th moment limit `lim (1/x) ∑_{s_n ≤ x} (s_{n+1} - s_n)^α` for all `α ∈ [0, 2]` (`Erdos145.erdos_145.variants.le_two`) and the squared-gap limit for squarefree numbers (`Erdos489.erdos_489.variants.squarefree`), proved via CRT pattern densities, tail-prime sieve bounds, and dominated convergence; (4) Erdős #541 (Graham's zero-sum conjecture): if all nonempty zero-sum subsequences of a length-`p` sequence in `ℤ/pℤ` have the same length, then the sequence takes at most two distinct values — proved unconditionally for all moduli `p : ℕ` (including all positive moduli; Gao–Hamidoune–Wang 2010, `Erdos541.erdos_541.variants.general_moduli`) and for all sufficiently large prime moduli `p` (Erdős–Szemerédi 1976, `Erdos541.erdos_541.variants.large_primes`); (5) Green #27: Straus's (1976) Hadamard-determinant lower bound `log p ≪ m(p)` (`Green27.green_27.variants.previous_lower`, with explicit constant `log 3`) and Bedert's (2023) 3-representation grid upper bound `m(p) ≪ √p` (`Green27.green_27.variants.previous_upper`, with explicit constant 6); (6) Erdős #373: Erdős's (1976) conditional finiteness of nontrivial factorial-product solutions `n! = a₁! ⋯ a_k!` with `n - 1 > a₁ ≥ a₂ ≥ ⋯ ≥ a_k ≥ 2` assuming `P(n(n-1)) > 4 log n` eventually (`Erdos373.erdos_373.variants.of_lower_bound`) or `P(n(n+1))/log n → ∞` (`Erdos373.erdos_373.variants.of_limit`), proved via Legendre's formula, Stirling/factorial bounds, and Bertrand's postulate; and (7) Erdős #263 (part ii): refutation of the conjecture of Erdős–Graham (1980) that every strictly increasing irrationality sequence satisfies `a_n^(1/n) → ∞` (`Erdos263.erdos_263.parts.ii`); Liam Price gave a counterexample with `liminf a_n^(1/n) = 1`, while the submitted Lean proof (`Erdos263IrrationalitySeqFC`) constructs a simpler blockwise dyadic sequence `a_n = 2^{E_k} + (n - N_k)` (whose `n`-th roots remain eventually bounded away from `1` yet satisfy `a_n^(1/n) ≤ 2` at the ends of arbitrarily late blocks, directly refuting divergence to `∞`).",
+  "authors": [
+    {
+      "name": "Skyler Niedzielski"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-15-000015-v1/9e5e77cba4edd9e809722878b21480326080868834f7b6ba845e282b86f7af28/",
+    "artifact_tree_sha256": "9e5e77cba4edd9e809722878b21480326080868834f7b6ba845e282b86f7af28",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-12T20:47:51Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.NT",
+      "math.CO",
+      "math.GR"
+    ],
+    "msc2020": [
+      "11B34",
+      "11A15",
+      "11A25",
+      "11B13",
+      "05C42",
+      "11B75",
+      "11K38",
+      "11N36"
+    ]
+  },
+  "first_registered_on": "2026-12-15",
+  "formalization": {
+    "challenge_path": "Palomar/ZeroSumsSidonBasesAndGraphToughnessI/Challenge.lean",
+    "comparator_config_path": "Palomar/ZeroSumsSidonBasesAndGraphToughnessI/comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "Palomar/ZeroSumsSidonBasesAndGraphToughnessI/formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "Palomar/ZeroSumsSidonBasesAndGraphToughnessI/Solution.lean",
+    "theorem_names": [
+      "Erdos772.erdos_772.variants.alon_erdos",
+      "Erdos772.erdos_772.variants.upper_bound",
+      "Erdos806.erdos_806.variants.alon_bukh_sudakov",
+      "Erdos806.erdos_806.variants.erdos_newman",
+      "Erdos1064.erdos_1064",
+      "Erdos1064.erdos_1064.variants.general_function",
+      "Erdos436.erdos_436.parts.i",
+      "Erdos436.erdos_436.variants.two_two",
+      "Erdos436.erdos_436.variants.three_two",
+      "Erdos436.erdos_436.variants.even_three",
+      "Erdos436.erdos_436.variants.ge_four",
+      "Mathoverflow210811.kriesell_conjecture.variants.katona_soltesz_varga",
+      "Mathoverflow210811.generalized_kriesell_conjecture_false",
+      "Erdos748.erdos_748.variants.green_sapozhenko",
+      "Erdos748.erdos_748.variants.asymptotic",
+      "Erdos480.erdos_480.variants.chung_graham",
+      "Erdos480.erdos_480.variants.chung_graham_best_possible",
+      "Green5.green_5.variants.gowers_sl_two",
+      "Erdos455.erdos_455.variants.liminf",
+      "Erdos489.erdos_489.variants.squarefree",
+      "Erdos145.erdos_145.variants.le_two",
+      "Erdos541.erdos_541.variants.general_moduli",
+      "Erdos541.erdos_541.variants.large_primes",
+      "Green27.green_27.variants.previous_lower",
+      "Green27.green_27.variants.previous_upper",
+      "Erdos373.erdos_373.variants.of_lower_bound",
+      "Erdos373.erdos_373.variants.of_limit",
+      "Erdos263.erdos_263.parts.ii"
+    ]
+  },
+  "id": "PALOMAR-2026-12-15-000015",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-15T05:12:06Z",
+    "receipt_sha256": "ba7c545d04cccee27e2adc9df695c3f1d49b8358675b9f38332418553028a439",
+    "repositories": [
+      {
+        "commit": "7d4eaab86231d7713825c2097e1280beb2075930",
+        "fork_repository": "PalomarArchive/ChironTheCentaur--formal-conjectures-proofs--63f2d980366f",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000015-v1/7d4eaab86231d7713825c2097e1280beb2075930",
+        "source_repository": "ChironTheCentaur/formal-conjectures-proofs"
+      },
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000015-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000015-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000015-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000015-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000015-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000015-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000015-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000015-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000015-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Noga Alon"
+          },
+          {
+            "name": "Paul Erdős"
+          }
+        ],
+        "location": "European J. Combin. 6 (1985), 201-203",
+        "relationship": "formalizes",
+        "title": "An application of graph theory to additive number theory",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Paul Erdős"
+          }
+        ],
+        "location": "Proc. ICM Warsaw 1983 (1984), Vol. 1, 51-70",
+        "relationship": "formalizes",
+        "title": "Extremal problems in number theory, combinatorics and geometry",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Noga Alon"
+          },
+          {
+            "name": "Boris Bukh"
+          },
+          {
+            "name": "Benny Sudakov"
+          }
+        ],
+        "location": "Israel J. Math. 174 (2009), 285-301",
+        "relationship": "formalizes",
+        "title": "Discrete Kakeya-type problems and small bases",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Paul Erdős"
+          },
+          {
+            "name": "Donald J. Newman"
+          }
+        ],
+        "location": "J. Number Theory 9 (1977), 420-425",
+        "relationship": "formalizes",
+        "title": "Bases for sets of integers",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Florian Luca"
+          },
+          {
+            "name": "Carl Pomerance"
+          }
+        ],
+        "location": "Colloq. Math. 92 (2002), 111-130; Erdős Problem 1064",
+        "relationship": "formalizes",
+        "title": "On some problems of Mąkowski–Schinzel and Erdős concerning the arithmetical functions φ and σ",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "D. H. Lehmer"
+          },
+          {
+            "name": "Emma Lehmer"
+          }
+        ],
+        "location": "Proc. Amer. Math. Soc. 13 (1962), 102-106",
+        "relationship": "formalizes",
+        "title": "On runs of residues",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Ronald L. Graham"
+          }
+        ],
+        "location": "Proc. Amer. Math. Soc. 15 (1964), 196-197",
+        "relationship": "formalizes",
+        "title": "On quadruples of consecutive kth power residues",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "M. Dunton"
+          }
+        ],
+        "location": "Proc. Amer. Math. Soc. 16 (1965), 330-332",
+        "relationship": "formalizes",
+        "title": "Bounds for pairs of cubic residues",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Adolf Hildebrand"
+          }
+        ],
+        "location": "Michigan Math. J. 38 (1991), 241-253",
+        "relationship": "formalizes",
+        "title": "On consecutive kth power residues, II",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Gyula Y. Katona"
+          },
+          {
+            "name": "Dániel Soltész"
+          },
+          {
+            "name": "Kitti Varga"
+          }
+        ],
+        "location": "Discrete Math. 341 (2018), 221-231",
+        "relationship": "formalizes",
+        "title": "Properties of minimally t-tough graphs",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Wei Zheng"
+          },
+          {
+            "name": "Lei Sun"
+          }
+        ],
+        "location": "Discrete Math. 347 (2024), 113982",
+        "relationship": "formalizes",
+        "title": "Disproof of a conjecture on minimally t-tough graphs",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Ben Green"
+          }
+        ],
+        "location": "Bull. London Math. Soc. 36 (2004), 769-778",
+        "relationship": "formalizes",
+        "title": "The Cameron–Erdős conjecture",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "A. A. Sapozhenko"
+          }
+        ],
+        "location": "Dokl. Akad. Nauk 393 (2003), no. 6, 749-752",
+        "relationship": "formalizes",
+        "title": "The Cameron–Erdős conjecture",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "F. R. K. Chung"
+          },
+          {
+            "name": "R. L. Graham"
+          }
+        ],
+        "location": "Proc. Natl. Acad. Sci. USA 78 (1981), no. 7, 4001",
+        "relationship": "formalizes",
+        "title": "On irregularities of distribution of real sequences",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "F. R. K. Chung"
+          },
+          {
+            "name": "R. L. Graham"
+          }
+        ],
+        "location": "Finite and Infinite Sets (Eger, 1981), Colloq. Math. Soc. János Bolyai 37, North-Holland (1984), 181-222",
+        "relationship": "formalizes",
+        "title": "On irregularities of distribution",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "William Timothy Gowers"
+          }
+        ],
+        "location": "Combin. Probab. Comput. 17 (2008), no. 3, 363-387; also B. Green, 100 Open Problems (2024), Problem 5",
+        "relationship": "formalizes",
+        "title": "Quasirandom groups",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Bernd Richter"
+          }
+        ],
+        "location": "Acta Arith. 30 (1976), 225-227; also Erdős Problem 455",
+        "relationship": "formalizes",
+        "title": "Über die Monotonie von Differenzenfolgen",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Paul Erdős"
+          }
+        ],
+        "location": "Publ. Math. Debrecen 2 (1951), 103-109; also Erdős Problems 145 and 489",
+        "relationship": "formalizes",
+        "title": "Some problems and results in elementary number theory",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Weidong Gao"
+          },
+          {
+            "name": "Yahya Ould Hamidoune"
+          },
+          {
+            "name": "Guoqing Wang"
+          }
+        ],
+        "location": "J. Number Theory 130 (2010), 1425-1431",
+        "relationship": "formalizes",
+        "title": "Distinct length modular zero-sum subsequences: a proof of Graham's conjecture",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Paul Erdős"
+          },
+          {
+            "name": "Endre Szemerédi"
+          }
+        ],
+        "location": "Publ. Math. Debrecen 23 (1976), 123-127",
+        "relationship": "formalizes",
+        "title": "On a problem of Graham",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Ernst G. Straus"
+          }
+        ],
+        "location": "J. Number Theory 8 (1976), 40-42",
+        "relationship": "formalizes",
+        "title": "Differences of residues (mod p)",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Benjamin Bedert"
+          }
+        ],
+        "location": "Combinatorica 44 (2024), 269-298",
+        "relationship": "formalizes",
+        "title": "On unique sums in Abelian groups",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Paul Erdős"
+          }
+        ],
+        "location": "Proc. Fifth Manitoba Conf. Numer. Math. (1976), 25-44; also Erdős Problem 373",
+        "relationship": "formalizes",
+        "title": "Problems and results on number theoretic properties of consecutive integers and related questions",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Paul Erdős"
+          },
+          {
+            "name": "Ronald L. Graham"
+          }
+        ],
+        "location": "Monographies de L'Enseignement Mathématique 28 (1980), p. 62",
+        "relationship": "background",
+        "title": "Old and New Problems and Results in Combinatorial Number Theory",
+        "type": "book"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Liam Price"
+          }
+        ],
+        "location": "https://www.erdosproblems.com/forum/thread/263#post-6338",
+        "relationship": "independently-proves",
+        "title": "Counterexample construction for Erdős Problem 263(ii)",
+        "type": "website"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/772.lean",
+        "note": "Reproduces `Erdos772.H`, `AdditiveCombinatorics.sumRep`, `IsSidon`, and two solved variants verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/806.lean",
+        "note": "Reproduces both unlinked solved variants of Erdős #806 verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/1064.lean",
+        "note": "Reproduces `Set.HasDensity` and both unlinked solved theorems of Erdős #1064 verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/436.lean",
+        "note": "Reproduces `IsPowerResidue`, `r`, `runLimsup`, and five solved theorems of Erdős #436 verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/Mathoverflow/210811.lean",
+        "note": "Reproduces `numComponents`, `IsTough`, `HasToughness`, `IsMinimallyTough`, and both solved theorems verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/748.lean",
+        "note": "Reproduces `IsSumFree`, `Erdos748.f`, and both Green–Sapozhenko theorems verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/480.lean",
+        "note": "Reproduces both Chung–Graham theorems verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/GreensOpenProblems/5.lean",
+        "note": "Reproduces `IsProductFree` and `Green5.green_5.variants.gowers_sl_two` verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/455.lean",
+        "note": "Reproduces `Erdos455.erdos_455.variants.liminf` verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/489.lean",
+        "note": "Reproduces `Erdos489.sievedSet`, `Erdos489.GapSumSq`, and `Erdos489.erdos_489.variants.squarefree` verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/145.lean",
+        "note": "Reproduces `Nat.squarefree_infinite`, `Erdos145.s`, `Erdos145.A`, and `Erdos145.erdos_145.variants.le_two` verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/541.lean",
+        "note": "Reproduces `Erdos541.erdos_541.variants.general_moduli` and `large_primes` verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/GreensOpenProblems/27.lean",
+        "note": "Reproduces `allUniqueSums`, `HasNoUniqueRepresentation`, `Green27.m`, `Green27.primesAtTop`, and both previous bounds verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/373.lean",
+        "note": "Reproduces `Erdos373.S` and both conditional finiteness variants verbatim (using `Nat.maxPrimeFac` from Mathlib).",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/3c015386985e74819d9e30929dda3ed181f2d08e/FormalConjectures/ErdosProblems/263.lean",
+        "note": "Reproduces `Erdos263.IsIrrationalitySequence` and `Erdos263.erdos_263.parts.ii` verbatim.",
+        "relationship": "builds-on"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Skyler Niedzielski"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-15T05:11:45Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "948d98a183daabdf3936c9524d3900ebe896d790",
+    "report": {
+      "sha256": "457d2390428df1b8a5ef19857573135477ef1398c90251811b400bab5239be05"
+    },
+    "reviewed_at": "2026-12-12T23:48:43Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": [
+      "The abstract and bundle README describe the Sidon lower bound as a 3-uniform hypergraph argument. The Lean proof samples a subset and deletes vertices to eliminate both three-element and four-element collisions. Update both accounts to describe the sampling and deletion argument with both types of collision.",
+      "The abstract and bundle README advertise the uniform product-free bound with C = 2. The selected theorem exposes only the existence of a positive uniform C, so a reader citing that declaration cannot use it to obtain the bound with 2 directly. The proof supplies 2 as its witness. Describe 2 explicitly as a witness used in the proof, or select a theorem whose statement fixes the constant at 2.",
+      "The abstract and bundle README advertise the Green #27 bounds with explicit constants log 3 and 6. The two selected big-O declarations hide their constants existentially, so their statements cannot be cited directly for log p ≤ (log 3) m(p) and m(p) ≤ 6√p for sufficiently large primes. Identify the two constants as witnesses used in the proofs, or select declarations that state the explicit inequalities."
+    ]
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "7d4eaab86231d7713825c2097e1280beb2075930",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "repository": "ChironTheCentaur/formal-conjectures-proofs",
+    "repository_url": "https://github.com/ChironTheCentaur/formal-conjectures-proofs",
+    "tree_url": "https://github.com/ChironTheCentaur/formal-conjectures-proofs/tree/7d4eaab86231d7713825c2097e1280beb2075930"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "jdxnpbbdduld"
+  },
+  "title": "Zero-Sum Sequences, Sidon Bases, Power Residues, and Minimally Tough Graphs",
+  "trust": {
+    "challenge_bytes": 19095,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib"
+    ],
+    "challenge_lines": 556,
+    "level": "high",
+    "reasons": [
+      "Challenge exceeds the preferred audit surface"
+    ]
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "a2315789dcafe60d6aa2ea40d2644fd42efe7c0f030d80de854632b34f35c50b",
+    "evidence_path": "evidence/PALOMAR-2026-12-15-000015-v1/32aa4be7bca2f64581b7996340e7b1ccec28fcb8a3badc9d1b56d24f9ab9ba4f/",
+    "evidence_tree_sha256": "32aa4be7bca2f64581b7996340e7b1ccec28fcb8a3badc9d1b56d24f9ab9ba4f",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "b1e2a0bd6806c51fb5bf9874ba3f25b76f17ccbf5c3211a229b2df246100956b",
+    "protected_config_sha256": "93798e09ce929b6b13a6b619c3927163ac8c906a90c4d6124078374ee1cb765e",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 49017886405,
+    "solution_sha256": "a8f7eb57d9564073de4ea3b81eafed9b819a96ce0a01a3c2aefd553c606ed7bf",
+    "tool_digests": {
+      "bwrap": "1b853f7e8a7d294ee9bfdc5d0563514aace1ca8e66ec4c0c25dff3217fde7419",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-12T19:51:14Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49017886405"
+  },
+  "version": 1
+}
