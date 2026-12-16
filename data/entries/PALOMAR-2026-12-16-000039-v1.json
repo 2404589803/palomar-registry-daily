@@ -1,0 +1,589 @@
+{
+  "abstract": "A self-contained Lean 4 and Mathlib formalization of seven theorems (three hypothesis-free results and four conditional implications with explicit theorem parameters and zero custom axioms) on the multiplicative order l_2(n) = ord_n(2) modulo odd positive integers n, the odd-integer reciprocal order sum S_2(x) = sum_{1 <= n <= x, n odd} 1/l_2(n) (including n = 1 and all odd primes), the prime reciprocal order sum F_2(x) = sum_{3 <= p <= x, p prime} 1/l_2(p), base-2 pseudoprimes P_2(x), and Carmichael numbers C(x). Using only standard Mathlib primitives (zero custom definitions in the public theorem statements), this repository establishes: (1) Theorem 1.1 (pseudoprime_transfer_from_reciprocal_order): a hypothesis-free exponent-lossless transfer inequality (preserving the leading L(x) exponent, transferring S_2(t) <= t L(t)^(-a + o(1)) to P_2(x) << x L(x)^(-a + o(1)); formalizing J. Perrenet's Sept. 2026 sharpening of Pomerance 1981) bounding P_2(x) <= (3 + log x)(x/Y) + (1 + 2 log Y) x * sup_{x/Y^3 <= t <= x/Y} (S_2(t)/t) for all x > 1, Y > 1 with Y^3 <= x; (2) Theorem 1.2 (prime_reciprocal_order_sum_lt_five_sqrt_div_log): a hypothesis-free explicit global constant on the classical O(sqrt(x)/log x) scale, proving F_2(x) < 5 sqrt(x) / log x for every real x >= 2; (3) Theorem 1.3 (balanced_corridor_semiprime_barrier): a hypothesis-free balanced-corridor shifted-semiprime relativization barrier proving that for every x >= e^16 there exist nonempty finite prime sets R_0 subset ((1/2)x^(1/2), (7/10)x^(1/2)] and S_0 subset ((7/10)x^(1/2), x^(1/2)] whose pairwise disjoint shifted-semiprime integer fibers F_r = {r*s + 1 : s in S_0} (even integers in N, with union U = bigcup_{r in R_0} F_r) simultaneously satisfy corridor bounds x^(1/2) < q <= x, the cyclotomic log-sum inequality sum_{q in F_r} log q < r log 2 for all r in R_0, Montgomery-Vaughan Brun-Titchmarsh bounds on F_r for every r in R_0 and z > r and on U in 1 (mod s) for every s in S_0 and z > s, and global count #U < x/log x, yet force sum_{r in R_0} #F_r / r > x^(1/2) / (120 (log x)^2); (4) Theorem 1.4 (reciprocal_order_and_pseudoprime_upper_of_KS): for 0 < eps < 1/2, conditionally on Hypothesis KS(eps) (exists d_KS, forall d >= d_KS, forall I >= d^eps, pi_2^*(d; I) := #{3 <= q <= I*d + 1 : q prime, l_2(q) = d} <= I^(1 - eps)), both S_2(x) <= x L(x)^(-(1 - eps)) and P_2(x) <= x L(x)^(-(1 - eps)) for all sufficiently large x, where L(x) = exp(log x * log_3 x / log_2 x); (5) Theorem 1.5 (reciprocal_order_sum_lower_of_SP): conditionally on Hypothesis SP (forall 0 < delta < 1/4, forall eta > 0, exists X_0, forall X >= X_0, #{p in (floor(2X), floor(5X)] : p prime, P^+(p - 1) <= floor(X^delta)} >= X^(1 - eta), announced as Theorem 1.2 of OpenAI's Sept. 24, 2026 preprint and taken explicitly as a theorem parameter), for every eps > 0 we have S_2(x) >= x^(1 - eps) for all sufficiently large x; (6) Theorem 1.6 (carmichael_lower_of_SP_and_AGP): formalizing and adapting Alford, Granville and Pomerance (1994, Theorem 4.1) via Olson's (1969) p-group Davenport theorem: for any 0 < B_0 <= 1/2, conditionally on Hypothesis SP (relaxing AGP's positive-density count gamma_1(E) pi(y) to X^(1 - eta) on (floor(2X), floor(5X)]) and the AGP (1994, Thm. 3.1) Prachar prime-divisor bound (with strict sum_{q | M} 1/q < (1 - B)/32) for all 0 < B < B_0 (instantiated by B_0 = 5/12 via AGP 1994 Thm. 2.1 without GRH, and B_0 = 1/2 under Dirichlet GRH), for every eps > 0 we have C(x) >= x^(B_0 - eps) for all sufficiently large x; and (7) Theorem 1.7 (prime_reciprocal_order_closure_of_fiber_sparsity): conditionally on averaged polynomial fiber sparsity FS(theta) (for 0 < theta <= 1/3 and C_theta > 0, sum_{1 <= d <= floor(Y)} omega_2^*(d) <= C_theta Y^(1 + theta) for all Y >= 2), there exists C > 0 such that F_2(x) <= C x^(1/4) for all x >= 2 (implying Artin's primitive root conjecture for base 2 via Murty-Srinivasan 1987, Thm. 4(ii)); and conditionally on Erdos's 1976 order-fiber conjecture (for every eps' > 0 there exists C_{eps'} > 0 such that omega_2^*(d) <= C_{eps'} d^{eps'} for all d >= 1), for every eps > 0 there exists B > 0 such that F_2(x) <= B x^eps for all x >= 2. This formalization does not resolve Artin's conjecture for base 2, Pomerance's P_2(x) conjecture, or Erdos's 1976 order-fiber conjecture without unproved hypotheses.",
+  "authors": [
+    {
+      "name": "Joris Perrenet"
+    },
+    {
+      "name": "Edwin Jongsma"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-16-000039-v1/13f1d159fe7c672fd9190dbfb8970e8251192d157ba34f9e6da6baa63162f293/",
+    "artifact_tree_sha256": "13f1d159fe7c672fd9190dbfb8970e8251192d157ba34f9e6da6baa63162f293",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-13T17:01:47Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "9f8096e40b31715b1d8d5997f15a0bd832f7e37d"
+  },
+  "classification": {
+    "arxiv": [
+      "math.NT"
+    ],
+    "msc2020": [
+      "11N36",
+      "11A07",
+      "11Y11",
+      "68V20"
+    ]
+  },
+  "first_registered_on": "2026-12-16",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0-rc2",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "065356127b1dc0016f66b7283ce0ce2c4055aa55"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "e50948299c4dc4a4c21b1c34b6a6a4fddc19f912"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "95e037bfdc31d3916ac615446847fb01960e2719"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "10930f8138f0462dbd744a91fc03a16fae0e046f"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "4c70ac059693669e5756e32a7a94b57ee1e99dc5"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "75d936c7af167cc93fac0d31237682fc2204591d"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "ed9b316aabe389fec1ef43c3326ab48c7e59be42"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "2842b9871b04862f944c032e34052cb9448ccb71"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "PseudoprimesOrder2.pseudoprime_transfer_from_reciprocal_order",
+      "PseudoprimesOrder2.prime_reciprocal_order_sum_lt_five_sqrt_div_log",
+      "PseudoprimesOrder2.balanced_corridor_semiprime_barrier",
+      "PseudoprimesOrder2.reciprocal_order_and_pseudoprime_upper_of_KS",
+      "PseudoprimesOrder2.reciprocal_order_sum_lower_of_SP",
+      "PseudoprimesOrder2.carmichael_lower_of_SP_and_AGP",
+      "PseudoprimesOrder2.prime_reciprocal_order_closure_of_fiber_sparsity"
+    ]
+  },
+  "id": "PALOMAR-2026-12-16-000039",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-16T12:28:03Z",
+    "receipt_sha256": "c4fda153314b54614a4b4d418a090351c9101d24c58fda0ec98e5ff30f8fd073",
+    "repositories": [
+      {
+        "commit": "973bd790ade92a39efc4ff14f0a68dd122d567e0",
+        "fork_repository": "PalomarArchive/dionyziuz--pseudoprimes-order2-palomar--1b3ad51c3fff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-16-000039-v1/973bd790ade92a39efc4ff14f0a68dd122d567e0",
+        "source_repository": "dionyziuz/pseudoprimes-order2-palomar"
+      },
+      {
+        "commit": "75d936c7af167cc93fac0d31237682fc2204591d",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-16-000039-v1/75d936c7af167cc93fac0d31237682fc2204591d",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "ed9b316aabe389fec1ef43c3326ab48c7e59be42",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-16-000039-v1/ed9b316aabe389fec1ef43c3326ab48c7e59be42",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "10930f8138f0462dbd744a91fc03a16fae0e046f",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-16-000039-v1/10930f8138f0462dbd744a91fc03a16fae0e046f",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "95e037bfdc31d3916ac615446847fb01960e2719",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-16-000039-v1/95e037bfdc31d3916ac615446847fb01960e2719",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "065356127b1dc0016f66b7283ce0ce2c4055aa55",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-16-000039-v1/065356127b1dc0016f66b7283ce0ce2c4055aa55",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "e50948299c4dc4a4c21b1c34b6a6a4fddc19f912",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-16-000039-v1/e50948299c4dc4a4c21b1c34b6a6a4fddc19f912",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "4c70ac059693669e5756e32a7a94b57ee1e99dc5",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-16-000039-v1/4c70ac059693669e5756e32a7a94b57ee1e99dc5",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-16-000039-v1/786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "2842b9871b04862f944c032e34052cb9448ccb71",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-16-000039-v1/2842b9871b04862f944c032e34052cb9448ccb71",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "name": "Joris Perrenet"
+          },
+          {
+            "name": "Edwin Jongsma"
+          }
+        ],
+        "identifier": "https://github.com/dionyziuz/pseudoprimes-order2-palomar",
+        "relationship": "formalizes",
+        "title": "Reciprocal Orders of 2, Base-2 Pseudoprimes, and Carmichael Numbers: Transfer Laws, Relativization Barriers, and Conditional Closure",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Joris Perrenet"
+          }
+        ],
+        "identifier": "unpublished-preprint-Per26-2026-09",
+        "relationship": "formalizes",
+        "title": "The reciprocal sum of the multiplicative order",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "W. R. Alford"
+          },
+          {
+            "name": "Andrew Granville"
+          },
+          {
+            "name": "Carl Pomerance"
+          }
+        ],
+        "identifier": "https://doi.org/10.2307/2118576",
+        "relationship": "formalizes",
+        "title": "There are infinitely many Carmichael numbers",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "John E. Olson"
+          }
+        ],
+        "identifier": "https://doi.org/10.1016/0022-314X(69)90021-3",
+        "relationship": "formalizes",
+        "title": "A combinatorial problem on finite Abelian groups, I",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "OpenAI"
+          }
+        ],
+        "identifier": "https://github.com/openai/math",
+        "relationship": "background",
+        "title": "Weighted dilation graphs, smooth shifted primes and totient fibers",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Carl Pomerance"
+          }
+        ],
+        "identifier": "https://doi.org/10.1090/S0025-5718-1981-0628717-0",
+        "relationship": "background",
+        "title": "On the distribution of pseudoprimes",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "M. Ram Murty"
+          },
+          {
+            "name": "S. Srinivasan"
+          }
+        ],
+        "identifier": "https://doi.org/10.4153/CMB-1987-012-5",
+        "relationship": "background",
+        "title": "Some remarks on Artin's conjecture",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Paul Erdos"
+          }
+        ],
+        "identifier": "https://doi.org/10.1007/BF01224655",
+        "relationship": "background",
+        "title": "Bemerkungen zu einer Aufgabe in den Elementen",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Jared Duker Lichtman"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2211.09641",
+        "relationship": "background",
+        "title": "Primes in arithmetic progressions to large moduli, and shifted primes without large prime factors",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Glyn Harman"
+          }
+        ],
+        "identifier": "https://doi.org/10.1142/S1793042108001316",
+        "relationship": "background",
+        "title": "Watt's mean value theorem and Carmichael numbers",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Sungjin Kim"
+          }
+        ],
+        "identifier": "https://doi.org/10.1016/j.jnt.2016.02.009",
+        "relationship": "background",
+        "title": "Average reciprocals of the order of a modulo n",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Shuguang Li"
+          },
+          {
+            "name": "Carl Pomerance"
+          }
+        ],
+        "identifier": "https://doi.org/10.4064/aa250411-9-10",
+        "relationship": "background",
+        "title": "Fermat pseudoprimes",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Paul Pollack"
+          }
+        ],
+        "identifier": "https://doi.org/10.1093/imrn/rnag224",
+        "relationship": "background",
+        "title": "Small values of Carmichael's lambda-function",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Christopher Hooley"
+          }
+        ],
+        "identifier": "https://doi.org/10.1515/crll.1967.225.209",
+        "relationship": "background",
+        "title": "On Artin's conjecture",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Paul Erdos"
+          },
+          {
+            "name": "Carl Pomerance"
+          }
+        ],
+        "identifier": "https://doi.org/10.1216/RMJ-1985-15-2-343",
+        "relationship": "background",
+        "title": "On the normal number of prime factors of phi(n)",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Francesco Pappalardi"
+          }
+        ],
+        "identifier": "https://doi.org/10.1090/S0025-5718-1995-1284673-6",
+        "relationship": "background",
+        "title": "On the r-th power residue symbol and Artin's conjecture",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Pieter Moree"
+          }
+        ],
+        "identifier": "https://doi.org/10.1515/integers-2012-0043",
+        "relationship": "background",
+        "title": "Artin's primitive root conjecture -- a survey",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Par Kurlberg"
+          },
+          {
+            "name": "Carl Pomerance"
+          }
+        ],
+        "identifier": "https://doi.org/10.2140/ant.2013.7.981",
+        "relationship": "background",
+        "title": "On a problem of Arnold: the average multiplicative order of a given integer",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Robert A. Rankin"
+          }
+        ],
+        "identifier": "https://doi.org/10.1112/jlms/s1-13.4.242",
+        "relationship": "background",
+        "title": "The difference between consecutive prime numbers",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "H. L. Montgomery"
+          },
+          {
+            "name": "R. C. Vaughan"
+          }
+        ],
+        "identifier": "https://doi.org/10.1112/S0025579300004708",
+        "relationship": "background",
+        "title": "The large sieve",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Hugh L. Montgomery"
+          },
+          {
+            "name": "Robert C. Vaughan"
+          }
+        ],
+        "identifier": "ISBN:978-0-521-84903-6",
+        "relationship": "background",
+        "title": "Multiplicative Number Theory I: Classical Theory",
+        "type": "book"
+      },
+      {
+        "authors": [
+          {
+            "name": "J. Barkley Rosser"
+          },
+          {
+            "name": "Lowell Schoenfeld"
+          }
+        ],
+        "identifier": "https://doi.org/10.1215/ijm/1255631807",
+        "relationship": "background",
+        "title": "Approximate formulas for some functions of prime numbers",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Roy Meshulam"
+          }
+        ],
+        "identifier": "https://doi.org/10.1016/0012-365X(90)90375-R",
+        "relationship": "background",
+        "title": "An uncertainty inequality and zero subsums",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "P. van Emde Boas"
+          },
+          {
+            "name": "D. Kruyswijk"
+          }
+        ],
+        "identifier": "Math. Centrum Amsterdam ZW-1969-008 (1969), 1-32",
+        "relationship": "background",
+        "title": "A combinatorial problem on finite Abelian groups. III",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Alwin Korselt"
+          }
+        ],
+        "identifier": "L'Intermediaire des Mathematiciens 6 (1899), 142-143",
+        "relationship": "background",
+        "title": "Probleme chinois",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/dionyziuz/proof_harness",
+        "note": "Author's MIT-licensed human-in-the-loop Lean 4 proving-harness codebase (pinned at commit 63f5c8b2267248aeac0740c058eb69026b60efe8) used during exploratory proof engineering; this standalone repository hosts the exact minimal transitive closure (203 private helpers + 7 public Challenge/Solution theorems) and accompanying manuscript (paper/).",
+        "relationship": "adapts"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Edwin Jongsma"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-16T12:27:38Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "948d98a183daabdf3936c9524d3900ebe896d790",
+    "report": {
+      "sha256": "18d8514b259668217a24d88af249a457387c46f4cbad18e764bc602194194006"
+    },
+    "reviewed_at": "2026-12-13T17:31:35Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "973bd790ade92a39efc4ff14f0a68dd122d567e0",
+    "license": {
+      "declared_identifier": "MIT",
+      "detected_identifier": "MIT",
+      "path": "LICENSE",
+      "sha256": "1b2e46da91fd33de0b9d8d512f9dfdfae7365c3fc02d18ec950306edb5f18322"
+    },
+    "repository": "dionyziuz/pseudoprimes-order2-palomar",
+    "repository_url": "https://github.com/dionyziuz/pseudoprimes-order2-palomar",
+    "tree_url": "https://github.com/dionyziuz/pseudoprimes-order2-palomar/tree/973bd790ade92a39efc4ff14f0a68dd122d567e0"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "xpvm0bbnld2l"
+  },
+  "title": "Reciprocal Orders of 2, Base-2 Pseudoprimes, and Carmichael Numbers: Transfer Laws, Relativization Barriers, and Conditional Closure",
+  "trust": {
+    "challenge_bytes": 16013,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib"
+    ],
+    "challenge_lines": 220,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "c354f7f76200902b9c1fe4de4a6f25d2a90273ab8e3b759fc40a375a03da648b",
+    "evidence_path": "evidence/PALOMAR-2026-12-16-000039-v1/3b1eb78aa7ffabab9947baaa3434c4feaf68778172f6b20bfc1e7c0fbd564412/",
+    "evidence_tree_sha256": "3b1eb78aa7ffabab9947baaa3434c4feaf68778172f6b20bfc1e7c0fbd564412",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0-rc2/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "d4250f628a601df979669670d47addf5ef1282560da95c580c819b999615d70c",
+    "protected_config_sha256": "4dcfd63f8d22fa7b4dc332cd1f3c41da98b33842b27fd458ceaa097c7172ead7",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 49135176217,
+    "solution_sha256": "c537cd9b979c797bda9d5910941de902e0ddd4a6127cddb0ad6b1e2f7f8e075b",
+    "tool_digests": {
+      "bwrap": "dadf9d83c18a11ad7cfb10ed5b14231c15cf7379264a8a58f3d5ac35c66277da",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "9e36e955a251b1313c8eb5b7fa101282d51df109d34d8bb7c1cfdf51985aba29",
+      "leanexport": "c5bc1a10a21e22cbb3671d65987cdef2076833b14182d823ccb2153adf2fa954",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "11acb17ec6b07a8f9e9173e6845197929540936b",
+    "verified_at": "2026-12-13T16:41:08Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49135176217"
+  },
+  "version": 1
+}

@@ -1,0 +1,482 @@
+{
+  "abstract": "A self-contained, completely elementary Lean 4 and Mathlib formalization of fifteen partial theorems (three elementary irrationality engines plus twelve applications and corollaries across four theorem groups) toward Erdős Problem #257 (Erdős 1948, 1968, 1988; Bloom erdosproblems.com/257), which asks whether the Lambert subseries sum_{n in A} 1 / (2^n - 1) is irrational for every infinite subset A of the positive integers. Using only standard Mathlib primitives (zero custom definitions in Challenge.lean) and targeting divergent-reciprocal (sum_{n in A} 1/n = inf) families at base 2 together with a general-base (b >= 2) smooth divisible-gap criterion, this project proves: (1) a master Q_D-multiplicative invariance theorem via an elementary cyclotomic prime-window construction Phi_D(4Du) (requiring neither Dirichlet L-functions nor PNT in arithmetic progressions), yielding an independent elementary base-2 specialization of Luca & Tachiya (2014, Thm. 1.1) for all infinite eventually periodic supports (D >= 1, N_0 : N) and irrationality for the full set of positive squarefree integers in any fixed residue class n == r (mod D), provided that set is infinite (D >= 1, extending D = 1 of Duverney & Tachiya 2019); (2) irrationality of the base-2 Lambert subseries over zero-density, divergent-reciprocal binary quadratic norm forms: sums of two squares n = a^2 + b^2 (unweighted indicator, contrasting with Chowla 1947's weighted r(n) series), general forms x^2 + k y^2 (k : N, effective domain: Euler's idoneal numbers k >= 1, 65 known up to 1848 and <= 67 without GRH by Weinberger 1973 / Kani 2011; D >= 1) whenever every prime p == 1 (mod D) is represented, explicit closed-form cases x^2 + 2y^2, x^2 + 3y^2, and x^2 + 4y^2, restrictions to infinite arithmetic progressions n == r (mod D) with D >= 1 and D_0 | D, and stability under arbitrary finite symmetric-difference edits A subset N_{>= 1}; (3) irrationality for general local prime-exponent predicates P(q, v_q(n)) (with D >= 1, P(p, 0) <-> P(p, 1) for primes p == 1 (mod D), R subset N, and infinite support), the multiplicative monoids S(Q_D) = {n >= 1 : p | n => p == 1 (mod D)} (D >= 1; zero density for D >= 3), modular prime-exponent divisibility supports {n >= 1 : q mod D in Bad => k | v_q(n)} (for D >= 1, k : N, and Bad subset N with (1 mod D) notin Bad, recovering prime-avoidance sets at k = 0), and an orthogonal anti-multiplicative cofinite prime parity-flip engine (a in A <-> pa notin A for p >= N_0, p nmid a, immediately covering positive-density omega(n) and Liouville Omega(n) parity supports); and (4) a general-base (b >= 2) P-smooth divisible-gap criterion for infinite A subset N_{>= 1} contained in B union S(P) (where S(P) = {n >= 1 : p | n => p in P} for a finite prime set P, B subset N with effective domain 0 notin B, and for every K there exist M >= 3, m >= 2, W with (prod_{p in P} p)^m | M, (n in B, n <= M + W => n | M), and K*(M + min(W, 2^m - 1) + 2) < b^(min(W, 2^m - 1))). This formalization does not resolve Erdős Problem #257 in full generality.",
+  "authors": [
+    {
+      "name": "Edwin Jongsma"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-16-000035-v1/75ff393a65bc812120844c2ed5dfabb62ae089c7e98a83f32c7a5cf5b1de7cef/",
+    "artifact_tree_sha256": "75ff393a65bc812120844c2ed5dfabb62ae089c7e98a83f32c7a5cf5b1de7cef",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-13T16:27:40Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "9f8096e40b31715b1d8d5997f15a0bd832f7e37d"
+  },
+  "classification": {
+    "arxiv": [
+      "math.NT"
+    ],
+    "msc2020": [
+      "11J72",
+      "11A05",
+      "11E16",
+      "68V20"
+    ]
+  },
+  "first_registered_on": "2026-12-16",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0-rc2",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "065356127b1dc0016f66b7283ce0ce2c4055aa55"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "e50948299c4dc4a4c21b1c34b6a6a4fddc19f912"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "95e037bfdc31d3916ac615446847fb01960e2719"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "10930f8138f0462dbd744a91fc03a16fae0e046f"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "4c70ac059693669e5756e32a7a94b57ee1e99dc5"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "75d936c7af167cc93fac0d31237682fc2204591d"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "ed9b316aabe389fec1ef43c3326ab48c7e59be42"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "2842b9871b04862f944c032e34052cb9448ccb71"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "Erdos257.irrational_of_prime_mod_one_invariant",
+      "Erdos257.irrational_of_eventually_periodic",
+      "Erdos257.irrational_squarefree_mod_ap",
+      "Erdos257.irrational_sum_two_squares",
+      "Erdos257.irrational_norm_form_of_mod_one_rep",
+      "Erdos257.irrational_x2_add_2y2",
+      "Erdos257.irrational_x2_add_3y2",
+      "Erdos257.irrational_x2_add_4y2",
+      "Erdos257.irrational_norm_form_mod_ap",
+      "Erdos257.irrational_symmDiff_finite_norm_form",
+      "Erdos257.irrational_prime_exp_pred_mod",
+      "Erdos257.irrational_primes_mod_one_monoid",
+      "Erdos257.irrational_div_exp_mod_set",
+      "Erdos257.irrational_of_cofinite_prime_parity_flip",
+      "Erdos257.irrational_base_b_of_smooth_divisible_gaps"
+    ]
+  },
+  "id": "PALOMAR-2026-12-16-000035",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-16T11:15:36Z",
+    "receipt_sha256": "581222f825b025927344d35a58fea542d94f31f0eb1a3b0c06d406b584cd2dbf",
+    "repositories": [
+      {
+        "commit": "839508ef1ad98ab27bb695f3047f0c9c41d9d3b3",
+        "fork_repository": "PalomarArchive/dionyziuz--erdos257-palomar--5ef3bb265b71",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-16-000035-v1/839508ef1ad98ab27bb695f3047f0c9c41d9d3b3",
+        "source_repository": "dionyziuz/erdos257-palomar"
+      },
+      {
+        "commit": "75d936c7af167cc93fac0d31237682fc2204591d",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-16-000035-v1/75d936c7af167cc93fac0d31237682fc2204591d",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "ed9b316aabe389fec1ef43c3326ab48c7e59be42",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-16-000035-v1/ed9b316aabe389fec1ef43c3326ab48c7e59be42",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "10930f8138f0462dbd744a91fc03a16fae0e046f",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-16-000035-v1/10930f8138f0462dbd744a91fc03a16fae0e046f",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "95e037bfdc31d3916ac615446847fb01960e2719",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-16-000035-v1/95e037bfdc31d3916ac615446847fb01960e2719",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "065356127b1dc0016f66b7283ce0ce2c4055aa55",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-16-000035-v1/065356127b1dc0016f66b7283ce0ce2c4055aa55",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "e50948299c4dc4a4c21b1c34b6a6a4fddc19f912",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-16-000035-v1/e50948299c4dc4a4c21b1c34b6a6a4fddc19f912",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "4c70ac059693669e5756e32a7a94b57ee1e99dc5",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-16-000035-v1/4c70ac059693669e5756e32a7a94b57ee1e99dc5",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-16-000035-v1/786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "2842b9871b04862f944c032e34052cb9448ccb71",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-16-000035-v1/2842b9871b04862f944c032e34052cb9448ccb71",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "name": "Edwin Jongsma"
+          }
+        ],
+        "identifier": "https://github.com/dionyziuz/erdos257-palomar",
+        "relationship": "formalizes",
+        "title": "Divergent-Reciprocal Multiplicative Supports, Binary Quadratic Norm Forms, Parity-Flip Criteria, and General-Base Smooth Divisible Gaps for Erdős Problem #257",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Florian Luca"
+          },
+          {
+            "name": "Yohei Tachiya"
+          }
+        ],
+        "identifier": "https://doi.org/10.1142/S1793042113501121",
+        "relationship": "independently-proves",
+        "title": "Irrationality of Lambert series associated with a periodic sequence",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Daniel Duverney"
+          },
+          {
+            "name": "Yohei Tachiya"
+          }
+        ],
+        "identifier": "https://doi.org/10.1515/forum-2018-0299",
+        "relationship": "independently-proves",
+        "title": "Refinement of the Chowla–Erdős method and linear independence of certain Lambert series",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Sarvadaman Chowla"
+          }
+        ],
+        "identifier": "Proc. Nat. Inst. Sci. India 13 (1947), 171–173",
+        "relationship": "background",
+        "title": "On series of the Lambert type which assume irrational values for rational values of the argument",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Paul Erdős"
+          }
+        ],
+        "identifier": "J. Indian Math. Soc. (N.S.) 12 (1948), 63–66",
+        "relationship": "background",
+        "title": "On arithmetical properties of Lambert series",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Paul Erdős"
+          }
+        ],
+        "identifier": "Math. Student 36 (1968), 222–226",
+        "relationship": "background",
+        "title": "On the irrationality of certain series",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Paul Erdős"
+          }
+        ],
+        "identifier": "https://doi.org/10.1017/CBO9780511897184.009",
+        "relationship": "background",
+        "title": "On the irrationality of certain series: problems and results",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Peter B. Borwein"
+          }
+        ],
+        "identifier": "https://doi.org/10.1016/S0022-314X(05)80041-1",
+        "relationship": "background",
+        "title": "On the irrationality of sum 1/(q^n + r)",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Peter B. Borwein"
+          }
+        ],
+        "identifier": "https://doi.org/10.1017/S030500410007081X",
+        "relationship": "background",
+        "title": "On the irrationality of certain series",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Daniel Duverney"
+          }
+        ],
+        "identifier": "https://doi.org/10.5802/jtnb.163",
+        "relationship": "background",
+        "title": "À propos de la série sum_{n=1}^{+inf} x^n / (q^n - 1)",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Edmund Landau"
+          }
+        ],
+        "identifier": "Arch. Math. Phys. (3) 13 (1908), 305–312",
+        "relationship": "background",
+        "title": "Über die Einteilung der positiven ganzen Zahlen in vier Klassen nach der Mindestzahl der zu ihrer additiven Zusammensetzung erforderlichen Quadrate",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Terence Tao"
+          },
+          {
+            "name": "Joni Teräväinen"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2512.01739",
+        "relationship": "background",
+        "title": "Quantitative correlations and some problems on prime factors of consecutive integers",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Will Cook"
+          }
+        ],
+        "identifier": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-21-000018",
+        "relationship": "background",
+        "title": "Erdős #257: irrationality for every reciprocal-summable support and every integer base",
+        "type": "other"
+      },
+      {
+        "authors": [
+          {
+            "name": "Will Cook"
+          }
+        ],
+        "identifier": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-21-000020",
+        "relationship": "background",
+        "title": "Erdős problem #257: all base irrationality of the reciprocal Mersenne subseries for every infinite reciprocal summable support, with weighted mass and positive cover extensions, achievement set geometry, and exact greedy membership criteria",
+        "type": "other"
+      },
+      {
+        "authors": [],
+        "contributors": [
+          {
+            "name": "Thomas F. Bloom",
+            "role": "problem-list maintainer"
+          }
+        ],
+        "identifier": "https://www.erdosproblems.com/257",
+        "relationship": "background",
+        "title": "Erdős Problem #257",
+        "type": "web discussion"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-21-000018",
+        "note": "Will Cook's Apache-2.0 Lean 4 formalization of all-base irrationality for reciprocal-summable supports (technique inspiration only; zero copied code).",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-21-000020",
+        "note": "Will Cook's Apache-2.0 Lean 4 formalization extending reciprocal-summable irrationality with weighted mass, positive cover, and greedy criteria (technique inspiration only; zero copied code).",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "https://github.com/dionyziuz/erdos291-palomar",
+        "note": "Author's companion Palomar Registry formalization on Erdős Problem #291.",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "https://github.com/dionyziuz/erdos699-palomar",
+        "note": "Author's companion Palomar Registry formalization on Erdős Problem #699.",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "https://github.com/dionyziuz/proof_harness",
+        "note": "Author's human-in-the-loop Lean 4 proving-harness repository preserving the exploratory development archive; this repository hosts the minimal self-contained transitive closure (160 private helpers + 15 public Challenge/Solution theorems) and accompanying manuscript (paper/).",
+        "relationship": "adapts"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Edwin Jongsma"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-16T11:15:11Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "948d98a183daabdf3936c9524d3900ebe896d790",
+    "report": {
+      "sha256": "c14738378b024ed8a2b8da2f04d9aff3716fed9fa382b9e20f33a1b66af7ace2"
+    },
+    "reviewed_at": "2026-12-13T16:50:42Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "839508ef1ad98ab27bb695f3047f0c9c41d9d3b3",
+    "license": {
+      "declared_identifier": "MIT",
+      "detected_identifier": "MIT",
+      "path": "LICENSE",
+      "sha256": "1b2e46da91fd33de0b9d8d512f9dfdfae7365c3fc02d18ec950306edb5f18322"
+    },
+    "repository": "dionyziuz/erdos257-palomar",
+    "repository_url": "https://github.com/dionyziuz/erdos257-palomar",
+    "tree_url": "https://github.com/dionyziuz/erdos257-palomar/tree/839508ef1ad98ab27bb695f3047f0c9c41d9d3b3"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "aketb3k7y0kx"
+  },
+  "title": "Divergent-Reciprocal Multiplicative Supports, Binary Quadratic Norm Forms, Parity-Flip Criteria, and General-Base Smooth Divisible Gaps for Erdős Problem #257",
+  "trust": {
+    "challenge_bytes": 17289,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib"
+    ],
+    "challenge_lines": 257,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "0eb647d833e864c7fb747064e6b7473480ba87e00e8146d9975d87814d2d1d28",
+    "evidence_path": "evidence/PALOMAR-2026-12-16-000035-v1/9a400b52758d42401ef60eee1be0871bd3fc2215155b2f851c1708f372ce2e66/",
+    "evidence_tree_sha256": "9a400b52758d42401ef60eee1be0871bd3fc2215155b2f851c1708f372ce2e66",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0-rc2/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "c68ac70c946ac41feed9f086a41237ab7bad04f9794515015221c069a0a10523",
+    "protected_config_sha256": "269386eb06999e3f905c7f35258022de711afc8ecf641fc8f855ab313511ea9f",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 49132017546,
+    "solution_sha256": "4333bc14f8dbe15be2ddffef86285d2cf61019c05addc5a69829e766f2b9c51e",
+    "tool_digests": {
+      "bwrap": "e53315142389d38ad6a18115a12e07c6fb5ba07c498aa3e83ef103ae30e56b46",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "9e36e955a251b1313c8eb5b7fa101282d51df109d34d8bb7c1cfdf51985aba29",
+      "leanexport": "c5bc1a10a21e22cbb3671d65987cdef2076833b14182d823ccb2153adf2fa954",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "11acb17ec6b07a8f9e9173e6845197929540936b",
+    "verified_at": "2026-12-13T16:11:33Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49132017546"
+  },
+  "version": 1
+}
