@@ -1,0 +1,319 @@
+{
+  "abstract": "A Lean 4 / Mathlib formalization of Girão and Narayanan, Subgraphs of large connectivity and chromatic number (Bull. London Math. Soc. 2022), in the stronger form used by Delcourt and Postle (Theorem 5.1 of Reducing linear Hadwiger's conjecture to coloring small graphs). Setting: V is a type with [Fintype V] (finite graphs only), G : SimpleGraph V, subgraphs are induced subgraphs G[U] = G.induce (U : Set V) for U : Finset V; \"m-colourable\" is Mathlib's SimpleGraph.Colorable m and χ is Mathlib's SimpleGraph.chromaticNumber with values in ℕ∞. \"k-connected\" is Mader.IsKConnected, imported (not copied) from the registered entry PALOMAR-2026-10-23-000016 and reproduced verbatim in the Challenge: a graph on a finite type is k-connected iff it has more than k vertices and the subgraph induced on the complement of every vertex set S with S.ncard < k is connected (so a single vertex is not 1-connected). Five compared statements. (1) GiraoNarayanan.girao_narayanan: for natural numbers k, N with k ≥ 1 and 7k ≤ N + 1, if G is not N-colourable then there is U : Finset V such that G[U] is k-connected and G[U] is not (N − 6k)-colourable; N − 6k is natural subtraction, never truncated here because 7k ≤ N + 1 gives N ≥ 6k (for k = 1, N = 6 it is 0 and the conclusion \"not 0-colourable\" says that U is nonempty). (2) GiraoNarayanan.girao_narayanan_chromaticNumber: for k ≥ 1, if 7k ≤ χ(G) (in ℕ∞) then there is U such that G[U] is k-connected and χ(G) ≤ χ(G[U]) + 6k, i.e. χ(G[U]) ≥ χ(G) − 6k (Delcourt–Postle, Theorem 5.1). (3) GiraoNarayanan.connectivity_and_chromatic: for k ≥ 1, if 7k ≤ χ(G) then there is U such that G[U] is k-connected and k ≤ χ(G[U]); this is the conclusion of the paper's Theorem 1.1 under the weaker hypothesis χ(G) ≥ 7k (the paper assumes χ(G) ≥ 7k + 1). (4) GiraoNarayanan.complete_boundary (sanity check): for every k ≥ 1 the complete graph on Fin (7k) is not (7k − 1)-colourable, so the hypotheses of (1) hold at the boundary N = 7k − 1, and it has an induced subgraph that is k-connected and not (k − 1)-colourable. (5) GiraoNarayanan.isKConnected_top_iff (sanity check of the definition): for all natural numbers n, k, the complete graph on Fin n is k-connected iff k < n. The list-colouring result (Theorem 1.2 of the paper) is not formalized.",
+  "authors": [
+    {
+      "name": "Juan Pablo Traverso Gianini"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-16-000045-v1/94a150e05c69468bcb557425783bc183161a57293220b88f6a89cdaa9d55ab9a/",
+    "artifact_tree_sha256": "94a150e05c69468bcb557425783bc183161a57293220b88f6a89cdaa9d55ab9a",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-13T17:48:42Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "8fc7a297f14d5adc1a551b5b4ecf283c08bd691f"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO"
+    ],
+    "msc2020": [
+      "05C15",
+      "05C40"
+    ]
+  },
+  "first_registered_on": "2026-12-16",
+  "formalization": {
+    "challenge_path": "GiraoNarayananChallenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0-rc3",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "c55e6e786f49471c72fbddbec5415808896aec1e"
+      },
+      {
+        "name": "mader_connectivity",
+        "repository": "jtraverso/mader-connectivity",
+        "revision": "b471abcdfbb303aabc1af26f4531e080729bb469"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "fb13df72ecefd8ddbf9291021d7f33a8673eb57b"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "29ff470276c725ae01505d55b17148c18fc7dfd3"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "7e81a29bda33a6b257bd37557a6aa6aebe175d96"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "c643bbb3c24f8a25f9c14e3a6b1ceb13d01f3de1"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "a90fbf7b02ff06a0deebf74088dff9e5fe02c9ea"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "37b0ba0b26109cf9f9c541f0f9557e50cfa1a3b9"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "3b7c8101932390d60e92a3f3d917901d5b5a773b"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "843844fa601dd56767b1eb22b7ada5b64d5e567a"
+      }
+    ],
+    "solution_path": "GiraoNarayananSolution.lean",
+    "theorem_names": [
+      "GiraoNarayanan.girao_narayanan",
+      "GiraoNarayanan.girao_narayanan_chromaticNumber",
+      "GiraoNarayanan.connectivity_and_chromatic",
+      "GiraoNarayanan.complete_boundary",
+      "GiraoNarayanan.isKConnected_top_iff"
+    ]
+  },
+  "id": "PALOMAR-2026-12-16-000045",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-16T15:03:17Z",
+    "receipt_sha256": "8c5d0435a00767315a10436cf618266fadd25495f37a68eaa78f613abe09a3fb",
+    "repositories": [
+      {
+        "commit": "3588cf8971fe243db7d1ba80a0926834f9701b0c",
+        "fork_repository": "PalomarArchive/jtraverso--girao-narayanan-connectivity--d65307e891ed",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-16-000045-v1/3588cf8971fe243db7d1ba80a0926834f9701b0c",
+        "source_repository": "jtraverso/girao-narayanan-connectivity"
+      },
+      {
+        "commit": "b471abcdfbb303aabc1af26f4531e080729bb469",
+        "fork_repository": "PalomarArchive/jtraverso--mader-connectivity--54c8125a286e",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-16-000045-v1/b471abcdfbb303aabc1af26f4531e080729bb469",
+        "source_repository": "jtraverso/mader-connectivity"
+      },
+      {
+        "commit": "a90fbf7b02ff06a0deebf74088dff9e5fe02c9ea",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-16-000045-v1/a90fbf7b02ff06a0deebf74088dff9e5fe02c9ea",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "3b7c8101932390d60e92a3f3d917901d5b5a773b",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-16-000045-v1/3b7c8101932390d60e92a3f3d917901d5b5a773b",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "7e81a29bda33a6b257bd37557a6aa6aebe175d96",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-16-000045-v1/7e81a29bda33a6b257bd37557a6aa6aebe175d96",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "29ff470276c725ae01505d55b17148c18fc7dfd3",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-16-000045-v1/29ff470276c725ae01505d55b17148c18fc7dfd3",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "c55e6e786f49471c72fbddbec5415808896aec1e",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-16-000045-v1/c55e6e786f49471c72fbddbec5415808896aec1e",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "fb13df72ecefd8ddbf9291021d7f33a8673eb57b",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-16-000045-v1/fb13df72ecefd8ddbf9291021d7f33a8673eb57b",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "c643bbb3c24f8a25f9c14e3a6b1ceb13d01f3de1",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-16-000045-v1/c643bbb3c24f8a25f9c14e3a6b1ceb13d01f3de1",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "37b0ba0b26109cf9f9c541f0f9557e50cfa1a3b9",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-16-000045-v1/37b0ba0b26109cf9f9c541f0f9557e50cfa1a3b9",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "843844fa601dd56767b1eb22b7ada5b64d5e567a",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-16-000045-v1/843844fa601dd56767b1eb22b7ada5b64d5e567a",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "António Girão"
+          },
+          {
+            "name": "Bhargav Narayanan"
+          }
+        ],
+        "identifier": "doi:10.1112/blms.12569",
+        "license": "all rights reserved",
+        "location": "Bulletin of the London Mathematical Society 54 (2022), no. 3, 868–875; arXiv:2004.00533v2 (followed): Theorem 1.1, Lemmas 2.1 and 2.2, Claims 3.1 and 3.2 (Section 3).",
+        "relationship": "formalizes",
+        "title": "Subgraphs of large connectivity and chromatic number",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Michelle Delcourt"
+          },
+          {
+            "name": "Luke Postle"
+          }
+        ],
+        "identifier": "arXiv:2108.01633",
+        "license": "unknown",
+        "location": "arXiv:2108.01633v5, Theorem 5.1 (statement only).",
+        "relationship": "background",
+        "title": "Reducing linear Hadwiger's conjecture to coloring small graphs",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "PALOMAR-2026-10-23-000016",
+        "note": "PALOMAR-2026-10-23-000016 v1 (jtraverso/mader-connectivity @ b471abcdfbb303aabc1af26f4531e080729bb469), required as a Lake dependency at that commit: the definition Mader.IsKConnected (module MaderLib.Mader) is imported, not copied, in the library and the Solution; the Challenge reproduces it verbatim so that it imports only Mathlib. Mader's theorem itself is not used.",
+        "relationship": "builds-on"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Juan Pablo Traverso Gianini"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-16T15:02:47Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "948d98a183daabdf3936c9524d3900ebe896d790",
+    "report": {
+      "sha256": "bc238635f7a7c2b1afa04c9a948c9a32e489922a0b5a8bf68753b0b6e9c6caf5"
+    },
+    "reviewed_at": "2026-12-13T18:19:14Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "3588cf8971fe243db7d1ba80a0926834f9701b0c",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "repository": "jtraverso/girao-narayanan-connectivity",
+    "repository_url": "https://github.com/jtraverso/girao-narayanan-connectivity",
+    "tree_url": "https://github.com/jtraverso/girao-narayanan-connectivity/tree/3588cf8971fe243db7d1ba80a0926834f9701b0c"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "eu0x8ekzvnzo"
+  },
+  "title": "Girão–Narayanan: subgraphs of large connectivity and chromatic number",
+  "trust": {
+    "challenge_bytes": 4654,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib"
+    ],
+    "challenge_lines": 100,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "700d5184c04f8c2d06b66ab1fd2fcde10aa4518c0afdcae91409a4bb9a60f3bc",
+    "evidence_path": "evidence/PALOMAR-2026-12-16-000045-v1/57e0463fced2e59e405066392d5d744ed7e422647c08c869f8164d4be91d078b/",
+    "evidence_tree_sha256": "57e0463fced2e59e405066392d5d744ed7e422647c08c869f8164d4be91d078b",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0-rc3/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "42dbe16ceed9d285d675662cb96a0feb2e1d6a8a7c8d1a46dcd0df9edb598d9b",
+    "protected_config_sha256": "069b5c532e669e0602f1c92c869ae1af1c579713349a2c91e68c642388202faf",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 49141377101,
+    "solution_sha256": "2dd599885e1acad2633ec20a911fcbc749104d5a6c82e1f0a539182ed51aebe5",
+    "tool_digests": {
+      "bwrap": "b332f8c20aa3a29a994c2d80a6f874a85e7e56964478b447b74f430c8960a830",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "9e36e955a251b1313c8eb5b7fa101282d51df109d34d8bb7c1cfdf51985aba29",
+      "leanexport": "c5bc1a10a21e22cbb3671d65987cdef2076833b14182d823ccb2153adf2fa954",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "470d5ce1400764999581fd26d5d72b00d990b0f4",
+    "verified_at": "2026-12-13T17:38:35Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49141377101"
+  },
+  "version": 1
+}

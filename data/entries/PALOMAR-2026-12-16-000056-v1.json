@@ -1,0 +1,381 @@
+{
+  "abstract": "Hopcroft and Kerr (1971) gave bilinear algorithms for multiplying a 3 x 2 matrix by a 2 x m matrix using 5m products, for every m >= 3. The catalogues and searches we surveyed list no smaller count for this format. We prove that fewer than 5m products suffice for every m >= 16 over every field, and for every m >= 13 over every field with at least three elements. We are not aware of any earlier exact bilinear algorithm for this format with fewer than 5m products. Write R(m) for the rank of this format over the field in question, that is, the least number of products in such an algorithm. Together with the earlier lower bound 5R(m) >= 24m + 7 for m >= 12, our upper bounds determine the rank exactly in four cases: R(16) = 79 over every field, and R(13) = 64, R(14) = 69 and R(15) = 74 over every field with at least three elements. For every m >= 3 and every field, R(m) <= 5m - floor(m/16). Over fields with at least three elements, R(m) <= 5m - floor(2m/25) for every m >= 3; over the same fields, 122 <= R(25) <= 123 and 481 <= R(99) <= 486, where the lower bounds 122 and 481 hold over every field. In the other direction, for every m, R(m) >= 165m/34 over every field and R(m) >= 1626m/335 in characteristic other than two. For each field K, the ratio R(m)/m converges as m -> infinity to a limit L_K satisfying 165/34 <= L_K <= 79/16; moreover, L_K >= 1626/335 if K has characteristic other than two, and L_K <= 54/11 if K has at least three elements. The upper bounds come from coefficient certificates for the widths m = 13, ..., 18 and m = 25 and, for m = 99, from a formalized construction theorem; placing column blocks side by side covers all other widths m >= 3. These results are stated as nine theorems (exact ranks, bounds and the limit), all proved in Lean 4 with Mathlib; the verification record is given in review.notes. The research and the formalization were carried out by AI systems, coordinated by Justus Jeserigk; no human wrote or reviewed the mathematical arguments or the Lean proofs. SETTING. For a field K, R_K(m) is the tensor rank of <3,2,m>: the least number r of products in a bilinear algorithm A*B = sum_{t<r} alpha_t(A) beta_t(B) C_t for a 3 x 2 matrix A and a 2 x m matrix B, with K-linear forms alpha_t, beta_t and fixed 3 x m matrices C_t. Each product multiplies one K-linear form in A by one K-linear form in B; linear operations are not counted, and no products of two entries of the same matrix are allowed. Border rank, symmetric rank and non-bilinear multiplication counts are not used. The registered statements concern <3,2,m>; comparisons with <2,3,m> and other orderings use the standard invariance of tensor rank under permuting the format, which is not registered here. H_K denotes the hypothesis that K has an element other than 0 and 1, i.e. |K| >= 3. It holds for GF(3) and for fields of characteristic two other than GF(2). The condition 2 != 0 in K is used separately; it implies H_K but not conversely. In Lean the rank is MatMulRank.tensorRank K 3 2 m, defined as the infimum of the lengths of bilinear algorithms over [Field K]. The set of lengths is never empty (the schoolbook algorithm), and statement (5) forces positive rank for m >= 1, so neither upper nor lower bounds hold vacuously. Beyond the type-class assumption [Field K], every restriction on K in the nine registered statements is an explicit hypothesis (exists a : K, a != 0 and a != 1; or (2 : K) != 0). THE NINE REGISTERED STATEMENTS. (1) MatMulRank.rank_16: for every field, R_K(16) = 79. (2) MatMulRank.ranks_13_to_15: under H_K, R_K(13) = 64, R_K(14) = 69 and R_K(15) = 74. (3) MatMulRank.upper_floor16: for every field and every m >= 3, R_K(m) <= 5m - floor(m/16). In particular R_K(m) < 5m for m >= 16, also over GF(2). (4) MatMulRank.upper_floor25: under H_K and for every m >= 3, R_K(m) <= 5m - floor(2m/25). In particular R_K(m) < 5m for m >= 13. (5) MatMulRank.lower_all: for every field and every natural number m, 165m <= 34 R_K(m) (trivial at m = 0). (6) MatMulRank.lower_ne_two: if 2 != 0 in K, for every natural number m, 1626m <= 335 R_K(m). (7) MatMulRank.rank_25_bounds: under H_K, 122 <= R_K(25) <= 123. The lower endpoint holds over every field (statement (5)); H_K is needed for the upper endpoint. (8) MatMulRank.rank_99_bounds: under H_K, 481 <= R_K(99) <= 486. The lower endpoint holds over every field. (9) MatMulRank.limit_bounds: for every field there is a real L with R_K(m)/m -> L as m -> infinity, 165/34 <= L <= 79/16; moreover 1626/335 <= L if 2 != 0 in K, and L <= 54/11 under H_K. L may depend on K, and the conditional parts say nothing when their hypotheses fail. The bound L <= 54/11 does not give R_K(m) <= 54m/11 for individual m. METHODS. The lemmas named here are kernel-checked in the build but not registered. Small widths: according to the project's notes, the algorithms at widths 13 to 18 and 25 were found from projective incidence configurations (Pappus, Fano and, for width 13, a denser configuration); the formal proof does not depend on this account. The algorithms enter as coefficient certificates, verified by exact kernel-checked computations on pairs of matrix units (decide +kernel) in integer-scaled, polynomial or finite-field representations, and transferred to the target fields by soundness and specialization lemmas. Widths 13 to 15 need an element a != 0, 1; certificates over Q, F_2(t) and small prime fields cover every field satisfying H_K. Width 99: the imported theorem MatMulRank.Kernsatz.tensorRank_3_2_99_le establishes linear-algebraic conditions under which a core completes to a bilinear algorithm, and verifies them for a paired system on a net with nine points and nine lines (18 triangle atoms, 27 redirection pairs, a core of 108 terms). For every field satisfying H_K a realization with explicit coordinates exists. All widths: column subadditivity (MatMulRank.Pappus.rank_subadditive) combines the saving blocks with the Hopcroft-Kerr bound R_K(m) <= 5m, formalized for every field and all m >= 3 from integer certificates at widths 3, 4 and 5; the blocks of widths 17 and 18 cover the remainders 1 and 2 modulo 16. Lower bounds: the exact ranks at widths 14 to 16 use 5 R_K(m) >= 24m + 7 for m >= 12 from this repository's earlier entry; at width 13 statement (5) suffices. Statements (5) and (6) hold for arbitrary bilinear algorithms. They build on the normalization and lemmas of Yang's proof (arXiv:2609.14393) as formalized in the earlier entry and add inequalities derived from the Brent equations: statement (6) (YangBounds.lower_bound_slope_1626_335) uses 2 != 0, and statement (5) follows in characteristic two from a weighted combination of moving-frame inequalities and dimension identities, otherwise from statement (6). They improve on 24m + 7 <= 5 R_K(m) only for m >= 27. Limit: R_K(m)/m converges by subadditivity (Fekete's lemma); the bounds on the limit come from widths 16 and 99 and from statements (5) and (6). RELATION TO PREVIOUS WORK. As consulted on 13 December 2026, Sedoglavic's catalogue (3 <= m <= 32), Perminov's rank table (3 <= m <= 16) and meta flip graph search (arXiv:2606.02480), the flip graph results of Kauers and Moosbauer (arXiv:2212.01175) and of Arai, Ichikawa and Hukushima (arXiv:2312.16960), AlphaTensor and AlphaEvolve (arXiv:2506.13131) list 5m at every width of this family they cover. Our bounds are below these at widths 13 to 32 under H_K and 16 to 32 over every field, for example 64 instead of 65 at width 13 and 123 instead of 125 at width 25. Our final search on 13 December 2026 (these catalogues, arXiv to 11 December 2026, the Palomar registry, Zenodo, openai/math and a web search) found no earlier published exact bilinear algorithm for <3,2,m>, or any permutation of its dimensions, with fewer than 5m products, and no published lower bound by others with leading coefficient above 24/5 over every field. We would be glad to learn of earlier work. Approximate (Dumitriu et al., arXiv:2610.13905) and commutative non-bilinear counts (Rosowski, arXiv:1904.07683) do not by themselves give exact bilinear algorithms of the same length. Lower bounds: Yang (arXiv:2609.14393) proves R_K(m) >= ceil((24m + 2)/5) for m >= 3, Tsyganov, Parkina, Samsonov and Rakhuba (arXiv:2609.22054) also reach leading coefficient 24/5, and this repository's entry PALOMAR-2026-12-10-000009 proves 5 R_K(m) >= 24m + 7 for m >= 12 and 13 R_K(m) >= 63m. Eriksson's working paper (AIRR, 10 December 2026, not peer reviewed) treats an earlier moving-frame system of this repository (223/46; 606/125 under an extra hypothesis); none of its results is used here. AI PROVENANCE AND HUMAN INVOLVEMENT. Reported from the project's log and provenance table (erkundung/stufe16/herkunftstabelle-pappus.md), not verified by the proof; details under sources and automation. Claude Fable 5.2 (Anthropic) supplied the mathematical templates for the construction theorem. ChatGPT, Codex and GPT Astra (OpenAI) produced the coefficient certificates, most of the certificate and bound files in Lean and the inequalities behind statements (5) and (6). Claude Code (Claude Opus 5.5, Anthropic) wrote the Lean files of the construction theorem, of the lower bound 165/34 and this entry's Challenge and Solution; a Claude Opus 5.5 session drafted this text. Justus Jeserigk (ORCID 0000-0002-4796-075X) coordinated the project. No human wrote or reviewed the mathematical arguments or the Lean proofs. Independent examination is welcome. OPEN QUESTIONS. Over GF(2), statement (5) gives R_K(m) = 5m for 3 <= m <= 6, and earlier entries of this repository prove R_K(7) = 35 and R_K(8) = 40 over every field. It is open whether a saving occurs for some 9 <= m <= 15 over GF(2) or for some 9 <= m <= 12 under H_K, and whether the limit over GF(2) is below 79/16. For fields satisfying H_K, the bounds proved here do not determine the exact ranks at widths 25 and 99 or the exact limit.",
+  "authors": [
+    {
+      "github": "Justus42",
+      "name": "Justus Jeserigk",
+      "orcid": "0000-0002-4796-075X",
+      "orcid_record_checked_at": "2026-12-13T19:59:04Z"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-16-000056-v1/0f3edb13c74615fb6b7509fc8cad75b96d9c46b77ec0a813cc9762df28f3ccbf/",
+    "artifact_tree_sha256": "0f3edb13c74615fb6b7509fc8cad75b96d9c46b77ec0a813cc9762df28f3ccbf",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-13T20:21:06Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "classification": {
+    "arxiv": [
+      "cs.CC",
+      "math.RA"
+    ],
+    "msc2020": [
+      "68Q17",
+      "15A69",
+      "14N07"
+    ]
+  },
+  "first_registered_on": "2026-12-16",
+  "formalization": {
+    "challenge_path": "lean/MatMulRank/ChallengePappus.lean",
+    "comparator_config_path": "lean/comparatorPappus.json",
+    "definition_names": [],
+    "formalization_metadata_path": "lean/palomarPappus/formalization.yaml",
+    "lakefile_path": "lean/lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+      }
+    ],
+    "solution_path": "lean/MatMulRank/SolutionPappus.lean",
+    "theorem_names": [
+      "MatMulRank.rank_16",
+      "MatMulRank.ranks_13_to_15",
+      "MatMulRank.upper_floor16",
+      "MatMulRank.upper_floor25",
+      "MatMulRank.lower_all",
+      "MatMulRank.lower_ne_two",
+      "MatMulRank.rank_25_bounds",
+      "MatMulRank.rank_99_bounds",
+      "MatMulRank.limit_bounds"
+    ]
+  },
+  "id": "PALOMAR-2026-12-16-000056",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-16T18:38:15Z",
+    "receipt_sha256": "854bdccd61140551cef478d33dbf0e83a106746f3c45eba31e4372ed35507b52",
+    "repositories": [
+      {
+        "commit": "0599b77ac64d9c50a2ed6e82860221038c405ffc",
+        "fork_repository": "PalomarArchive/Justus42--matmul-rank-n2m--2ed839fcfc64",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-16-000056-v1/0599b77ac64d9c50a2ed6e82860221038c405ffc",
+        "source_repository": "Justus42/matmul-rank-n2m"
+      },
+      {
+        "commit": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-16-000056-v1/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-16-000056-v1/b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-16-000056-v1/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-16-000056-v1/4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-16-000056-v1/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-16-000056-v1/054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-16-000056-v1/2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-16-000056-v1/ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "50810f72af7618bee62fe9800dc26e806c188703",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-16-000056-v1/50810f72af7618bee62fe9800dc26e806c188703",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [],
+        "contributors": [
+          {
+            "name": "Claude Fable 5.2 (Anthropic, claude-fable-5-2)",
+            "role": "Mathematical templates for the core-to-algorithm construction and the paired-system net theorem; red-team reading of the entry (see review)."
+          },
+          {
+            "name": "ChatGPT (OpenAI)",
+            "role": "Coefficient certificates for width 13, the binary certificates for widths 16 and 18 and the three for width 25; coordinates used in the formalized net realization; cross-reading of the entry text."
+          },
+          {
+            "name": "GPT Astra (OpenAI, used through Codex; model version not recorded)",
+            "role": "Derivation of the two Brent-equation inequalities behind statement (6), and the linear combination behind the characteristic-two case of statement (5)."
+          },
+          {
+            "name": "Codex (OpenAI)",
+            "role": "The other coefficient certificates at widths 14 to 17, and most of the certificate and bound files in Lean, including the file behind statement (6)."
+          },
+          {
+            "name": "Claude Code (Claude Opus 5.5, Anthropic, claude-opus-5-5)",
+            "role": "The Lean files of the construction theorem, SlopePairSpacePlus, Slope165, and this entry's Challenge and Solution files."
+          },
+          {
+            "name": "Claude Opus 5.5 companion session (Anthropic, claude-opus-5-5)",
+            "role": "Drafting of the entry text and coordination of the stage-16 tasks."
+          },
+          {
+            "name": "Justus Jeserigk",
+            "role": "Coordination of the project and merging of changes."
+          }
+        ],
+        "relationship": "other",
+        "title": "Bilinear algorithms below 5m products and tensor-rank bounds for <3,2,m>",
+        "type": "original-proof"
+      },
+      {
+        "authors": [
+          {
+            "name": "Jason Yang"
+          }
+        ],
+        "identifier": "arXiv:2609.14393",
+        "location": "version 3 of 12 October 2026; Theorem 1 and its proof for n = 3",
+        "relationship": "background",
+        "title": "New lower bounds on tensor rank of (n,2,m) matrix multiplication with GPT-6",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "J. E. Hopcroft"
+          },
+          {
+            "name": "L. R. Kerr"
+          }
+        ],
+        "identifier": "doi:10.1137/0120004",
+        "location": "SIAM J. Appl. Math. 20(1) (1971), 30-36; read in the form of Cornell University, Department of Computer Science, Technical Report 69-44 (September 1969), hdl:1813/5902, Theorem 1 (p. 8)",
+        "relationship": "background",
+        "title": "On minimizing the number of multiplications necessary for matrix multiplication",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "PALOMAR-2026-12-10-000009",
+        "note": "Entry of the same repository: 24m + 7 <= 5 R(<3,2,m>) for m >= 12 and 63m <= 13 R(<3,2,m>) over every field. Same definitions and shared library. The exact ranks at widths 13 to 16 of this entry use the first of these bounds.",
+        "relationship": "other"
+      },
+      {
+        "identifier": "PALOMAR-2026-11-26-000064",
+        "note": "Entry of the same repository: the tensor rank of <4,2,4> is 26 over every field. Same definitions MatMulRank.BilinearAlgorithm and MatMulRank.tensorRank. The Solution of this entry uses the bridge MatMulRank.tensorRank_eq_yangBounds from MatMulRank/Solution.lean, the Solution of that entry. The block of shared definitions of MatMulRank/ChallengePappus.lean is character-for-character identical to that of the other statement files (checked in every build).",
+        "relationship": "other"
+      },
+      {
+        "identifier": "PALOMAR-2026-11-30-000043",
+        "note": "Entry of the same repository: 24k+11 <= R(<3,2,5k+2>) for k >= 1. Same definitions and shared library.",
+        "relationship": "other"
+      },
+      {
+        "identifier": "PALOMAR-2026-12-03-000060",
+        "note": "Entry of the same repository: 24k+16 <= R(<3,2,5k+3>) for k >= 2. Same definitions and shared library.",
+        "relationship": "other"
+      },
+      {
+        "identifier": "PALOMAR-2026-11-29-000120",
+        "note": "Entry of the same repository: the tensor rank of <3,2,7> is 35. Same definitions and shared library.",
+        "relationship": "other"
+      },
+      {
+        "identifier": "PALOMAR-2026-12-03-000032",
+        "note": "Entry of the same repository: the tensor rank of <3,2,8> is 40. Same definitions and shared library.",
+        "relationship": "other"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "github": "Justus42",
+        "name": "Justus Jeserigk",
+        "orcid": "0000-0002-4796-075X",
+        "orcid_record_checked_at": "2026-12-13T19:59:04Z"
+      }
+    ],
+    "result_origin": "original"
+  },
+  "registered_at": "2026-12-16T18:37:49Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "948d98a183daabdf3936c9524d3900ebe896d790",
+    "report": {
+      "sha256": "6e7e93d8586ac68154a8a9c64d08990bc43c874bc1d2f7d427cccbf8edba32b0"
+    },
+    "reviewed_at": "2026-12-13T20:46:07Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": [
+      "The review notes say that the four repository workflows were rerun on the submission commit. The linked report records those runs at bebced2bd2744fd7eef3a6438c330f8ff56bf6c1, while the submitted revision is 0599b77ac64d9c50a2ed6e82860221038c405ffc. This misstates which revision the repository workflows checked. Give the tested commit explicitly, describe the subsequent metadata and prose changes, and identify Palomar’s separate mechanical verification of the submitted revision."
+    ]
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "0599b77ac64d9c50a2ed6e82860221038c405ffc",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "project_path": "lean",
+    "repository": "Justus42/matmul-rank-n2m",
+    "repository_url": "https://github.com/Justus42/matmul-rank-n2m",
+    "tree_url": "https://github.com/Justus42/matmul-rank-n2m/tree/0599b77ac64d9c50a2ed6e82860221038c405ffc/lean"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "3qlckmwl9qh6"
+  },
+  "title": "Bilinear algorithms below 5m products and tensor-rank bounds for 3x2 by 2xm matrix multiplication",
+  "trust": {
+    "challenge_bytes": 7943,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Algebra.Field.Defs",
+      "Mathlib.Algebra.Module.LinearMap.Defs",
+      "Mathlib.Analysis.Subadditive",
+      "Mathlib.Data.Matrix.Mul",
+      "Mathlib.Order.Lattice.Nat"
+    ],
+    "challenge_lines": 163,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "d4e7ece30c3afd5ee46348b7af9115152e5a39e401fd008f8e03546e68251bd8",
+    "evidence_path": "evidence/PALOMAR-2026-12-16-000056-v1/607499626e6521797405d21708d372e13ffe6ceb1ef3b2c8968c1916ac886810/",
+    "evidence_tree_sha256": "607499626e6521797405d21708d372e13ffe6ceb1ef3b2c8968c1916ac886810",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "6e3610347b010a9ae1a507cfcf98c2a329914837b3fe86cfc5dd6e16455d7ac5",
+    "protected_config_sha256": "4b7f5a3b06f8ee9a7684ba3a1bdf52609ddd4f9c433cc733da3563e763524004",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 49156565738,
+    "solution_sha256": "78f3856a9e739d7b1ed3113a644fbcc46755333d1d9f091399271d566cad112f",
+    "tool_digests": {
+      "bwrap": "e78338ee09e091e8edb73c5d597b037ce1051b977c4dd945239f525b95adc1dd",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2",
+      "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "verified_at": "2026-12-13T20:10:53Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49156565738"
+  },
+  "version": 1
+}

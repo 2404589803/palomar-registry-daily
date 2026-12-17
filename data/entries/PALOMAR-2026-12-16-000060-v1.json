@@ -1,0 +1,348 @@
+{
+  "abstract": "Complete, unconditional, sorry-free Lean 4.35.0 / Mathlib formalization of 5 classical theorems in group theory and matroid theory from `google-deepmind/formal-conjectures` @ `81d5b5b`, with zero unproved hypotheses and zero `native_decide`.\nPlain-language summary of definitions and all 5 compared theorems: (1) `NonInnerAutomorphism.gaschutz_non_inner_p_power_automorphism` (Gaschütz 1966): Every non-abelian finite `p`-group `G` admits an automorphism `φ : MulAut G` outside `Inn(G)` (`(MulAut.conj (G := G)).range`) whose order in `MulAut G` is a prime power `p ^ k`. Proved via Schmid's strengthened induction fixing `Z(G)` pointwise, splitting into `C_G(M) ≰ M`, `C_G(M) ≤ M` with `M` non-abelian via `H¹(G/M, Z(M))` / Herbrand quotient / Sylow lifting on `Out(M)`, and minimal non-abelian `p`-groups via explicit central/hyperbolic automorphisms. (2) `NonInnerAutomorphism.gaschutz_hasNonInnerAut_of_card_gt_prime` (Gaschütz Corollary 1966): Defining `HasNonInnerAut G` as `∃ φ : MulAut G, φ ∉ (MulAut.conj (G := G)).range`, every finite `p`-group of cardinality `> p` satisfies `HasNonInnerAut G`. Combines Gaschütz's non-abelian theorem with inversion on abelian `p`-groups of exponent `> 2` and an explicit transvection on elementary abelian `2`-groups of order `> 2`. (3) `NonInnerAutomorphism.abdollahi_class_two_non_inner_order_p` (Abdollahi 2007): Every non-abelian finite `p`-group `G` of nilpotency class `2` (`commutator G ≤ Subgroup.center G`) admits a non-inner automorphism of exact order `p`. Proved by counting central homomorphisms `Hom((G/Z)/(G/Z)^p, Ω₁(Z))` when `|Ω₁(Z)| > p`, and explicit hyperbolic / index-2 extensions when `Z(G)` is cyclic. (4) `ArtinTitsGroup.right_angled_torsion_free` (Charney 2007): Defining `Monoid.IsTorsionFree G` as `∀ g : G, g ≠ 1 → ¬IsOfFinOrder g` and `ArtinTitsGroup.ofMatrix M` as the `PresentedGroup` of `FreeGroup B` modulo homogeneous alternating braid relators `alternatingBraidWord i j (M i j) * (alternatingBraidWord j i (M i j))⁻¹` for `2 ≤ M i j`, proves that whenever `B` is finite and `M` is right-angled (`i ≠ j → M i j = 2 ∨ M i j = 0`), `ofMatrix M` is torsion-free. Proved by induction on `|B|` via van der Waerden's HNN normal forms over the link subgroup of a vertex and strong induction on normal-form length to rule out cyclic pinching. (5) `RotaBasisConjecture.rota_basis_conjecture.variants.rank_le_three` (Chan 1995): For any matroid `M` of rank `n ≤ 3` and `n` pairwise disjoint bases `B : Fin n → Set α`, there exist `n` pairwise disjoint transversal bases `C : Fin n → Set α` with `(C i ∩ B j).ncard = 1` for all `i, j`. Proved directly for `n ≤ 2` and for `n = 3` via 3×3 Hall matchings avoiding parallels, two-from-each-basis lines, and triple-line concurrences.",
+  "authors": [
+    {
+      "name": "Skyler Niedzielski"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-16-000060-v1/6183380cdaf0ed085830836975d0fbf76f09c8dcf6a67e167708daf79f3bfd32/",
+    "artifact_tree_sha256": "6183380cdaf0ed085830836975d0fbf76f09c8dcf6a67e167708daf79f3bfd32",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-13T21:05:50Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.GR",
+      "math.CO"
+    ],
+    "msc2020": [
+      "20D15",
+      "20D45",
+      "20F36",
+      "05B35"
+    ]
+  },
+  "first_registered_on": "2026-12-16",
+  "formalization": {
+    "challenge_path": "Palomar/PGroupAutomorphismsArtinGroupsAndRotaBasisI/Challenge.lean",
+    "comparator_config_path": "Palomar/PGroupAutomorphismsArtinGroupsAndRotaBasisI/comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "Palomar/PGroupAutomorphismsArtinGroupsAndRotaBasisI/formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "Palomar/PGroupAutomorphismsArtinGroupsAndRotaBasisI/Solution.lean",
+    "theorem_names": [
+      "NonInnerAutomorphism.gaschutz_non_inner_p_power_automorphism",
+      "NonInnerAutomorphism.gaschutz_hasNonInnerAut_of_card_gt_prime",
+      "NonInnerAutomorphism.abdollahi_class_two_non_inner_order_p",
+      "ArtinTitsGroup.right_angled_torsion_free",
+      "RotaBasisConjecture.rota_basis_conjecture.variants.rank_le_three"
+    ]
+  },
+  "id": "PALOMAR-2026-12-16-000060",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-16T20:02:01Z",
+    "receipt_sha256": "7e5ddbf95c9d1e62e91c4244503fa2d8a7b17cbee6b73dd56654e0a718f01d50",
+    "repositories": [
+      {
+        "commit": "0a05510a2af4bb922d918b1728d384d5e44fc2ce",
+        "fork_repository": "PalomarArchive/ChironTheCentaur--formal-conjectures-proofs--63f2d980366f",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-16-000060-v1/0a05510a2af4bb922d918b1728d384d5e44fc2ce",
+        "source_repository": "ChironTheCentaur/formal-conjectures-proofs"
+      },
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-16-000060-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-16-000060-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-16-000060-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-16-000060-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-16-000060-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-16-000060-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-16-000060-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-16-000060-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-16-000060-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Wolfgang Gaschütz"
+          }
+        ],
+        "location": "J. Algebra 4 (1966), 1–2",
+        "relationship": "formalizes",
+        "title": "Nichtabelsche p-Gruppen besitzen äussere p-Automorphismen",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Alireza Abdollahi"
+          }
+        ],
+        "location": "J. Algebra 312 (2007), 876–879",
+        "relationship": "formalizes",
+        "title": "Finite p-groups of class 2 have noninner automorphisms of order p",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Ruth Charney"
+          }
+        ],
+        "location": "Geom. Dedicata 125 (2007), 141–158",
+        "relationship": "formalizes",
+        "title": "An introduction to right-angled Artin groups",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Wendy Chan"
+          }
+        ],
+        "location": "Discrete Math. 146 (1995), 299–302",
+        "relationship": "formalizes",
+        "title": "An exchange property of matroid",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Wikipedia/NonInnerAutomorphism.lean",
+        "note": "Reproduces all three `NonInnerAutomorphism` theorems verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Wikipedia/ArtinTitsGroup.lean",
+        "note": "Reproduces `ArtinTitsGroup.right_angled_torsion_free` verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjecturesForMathlib/GroupTheory/Torsion.lean",
+        "note": "Reproduces `Monoid.IsTorsionFree` verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Wikipedia/RotaBasisConjecture.lean",
+        "note": "Reproduces `RotaBasisConjecture.rota_basis_conjecture.variants.rank_le_three` verbatim.",
+        "relationship": "builds-on"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Skyler Niedzielski"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-16T20:01:40Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "948d98a183daabdf3936c9524d3900ebe896d790",
+    "report": {
+      "sha256": "c60eeb9aec3d031ff9bd5f6f616349a04ffca51a5a4338f402172398924bacca"
+    },
+    "reviewed_at": "2026-12-13T21:28:24Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "0a05510a2af4bb922d918b1728d384d5e44fc2ce",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "repository": "ChironTheCentaur/formal-conjectures-proofs",
+    "repository_url": "https://github.com/ChironTheCentaur/formal-conjectures-proofs",
+    "tree_url": "https://github.com/ChironTheCentaur/formal-conjectures-proofs/tree/0a05510a2af4bb922d918b1728d384d5e44fc2ce"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "pq6f1vj35tt1"
+  },
+  "title": "Finite p-Group Outer Automorphisms, Right-Angled Artin–Tits Groups, and Rota's Basis (Rank ≤ 3)",
+  "trust": {
+    "challenge_bytes": 4854,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Combinatorics.Matroid.Rank.ENat",
+      "Mathlib.Data.Fintype.Card",
+      "Mathlib.Data.Set.Card",
+      "Mathlib.GroupTheory.Commutator.Basic",
+      "Mathlib.GroupTheory.Coxeter.Matrix",
+      "Mathlib.GroupTheory.OrderOfElement",
+      "Mathlib.GroupTheory.PGroup",
+      "Mathlib.GroupTheory.PresentedGroup",
+      "Mathlib.Logic.Pairwise"
+    ],
+    "challenge_lines": 117,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "6b47b4abe46dd0bbdb82fdfb9be21f64980b73117ec28b725a814a6ee4aaa493",
+    "evidence_path": "evidence/PALOMAR-2026-12-16-000060-v1/b0502623c6349605ed1a082f5dd799c51ef8a280df019e596e18c33fbfe85756/",
+    "evidence_tree_sha256": "b0502623c6349605ed1a082f5dd799c51ef8a280df019e596e18c33fbfe85756",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "a528cb56b1078a25e9478c0ac07eb9c96e054b75dc1afe980f3945f0299dce1c",
+    "protected_config_sha256": "b9b5d82ca5714127b46e239883a30908e60873487fd054889d61add45870a9ff",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 49162524262,
+    "solution_sha256": "c8b45d1c593f2614eba79948054a5c07726e02db48fdda8b112ca8d305168b17",
+    "tool_digests": {
+      "bwrap": "61bb2f9433260490aedc5083bbb7c160a12d311682414e81ea0b557000dc51a2",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-13T20:56:53Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49162524262"
+  },
+  "version": 1
+}
