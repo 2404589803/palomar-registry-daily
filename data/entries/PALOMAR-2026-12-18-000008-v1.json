@@ -1,0 +1,481 @@
+{
+  "abstract": "In arXiv:2612.15764v1 (9 December 2026, Section 11, p. 18), Alexander Karpov and Daniel Karabekyan settled the Kelly-Qi conjecture on the fixed-voter weak-order range of Borda's rule and asked three open questions for positional scoring rules other than Borda's: which weak orders occur for a fixed number n of linear ballots on m alternatives, whether the range is again determined by a parity condition on n, and how many voters are needed. This Lean 4 (v4.36.0, Mathlib v4.36.0) package resolves all three Section 11 questions for k-approval (1 <= k < m), plurality (k = 1), veto (k = m - 1), and two-valued integer positional rules with a top-k cutoff (IsTwoValuedWeight m k w), establishes exact range and strict-order threshold theorems for the balanced three-valued rule (0, 1, ..., 1, 2) (best-worst voting / plurality-with-veto), and proves general strict-order voter lower bounds: (1) exact fixed-n weak-order range characterization for k-approval (kApproval_attainable_iff), top-k-cutoff two-valued positive-affine invariance (twoValued_attainable_iff), and (m - k)-approval reversal duality (kApproval_duality_iff); (2) refutation of parity-only dependence for k-approval across even n >= 2 and odd n >= 3 for all m >= 3 and 1 <= k < m (kApproval_parity_refutation_even, kApproval_parity_refutation_odd), plus the exact [1, m - 1] criterion (kApproval_twoLevel_one_pred_iff); (3) exact k-approval voter thresholds for strict orders (kApproval_strictOrder_iff), universal electorates realizing all 2^(m - 1) ordered class-size patterns up to alternative relabeling (kApproval_universal_electorate_iff), and asymptotic gcd(L) | nk completeness (kApproval_gcd_complete_eventually); and (4) for (0, 1, ..., 1, 2), comparator-selected exact n = 1 and n >= 2 weak-order ranges (pluralityWithVeto_attainable_one_iff, pluralityWithVeto_attainable_iff) and strict-order voter threshold (pluralityWithVeto_strictOrder_iff, from which failure of parity-only dependence on n >= 2 for m >= 4 follows as a derived consequence), unselected Solution.lean companions for universal sufficiency n >= floor(m^2 / 4) and the matching odd-m lower bound (leaving a general even-m universal formula unanswered by this work beyond the computed cases m = 4, 6, 8), and comparator-selected integer-span and bounded-support strict-order voter lower bounds (positional_strictOrder_int_lower_bound, positional_strictOrder_support_lower_bound).",
+  "authors": [
+    {
+      "name": "Lucas Daniel Flowers"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-18-000008-v1/6ea9fdf2a0d6415d9baf80ce91e6450bc4888e6bffead54d7c30d0738c1190ff/",
+    "artifact_tree_sha256": "6ea9fdf2a0d6415d9baf80ce91e6450bc4888e6bffead54d7c30d0738c1190ff",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-13T22:33:56Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO",
+      "cs.GT",
+      "econ.TH"
+    ],
+    "msc2020": [
+      "91B12",
+      "91B14",
+      "05A05",
+      "05A17",
+      "11D04"
+    ]
+  },
+  "first_registered_on": "2026-12-18",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "ScoringRange.kApproval_attainable_iff",
+      "ScoringRange.twoValued_attainable_iff",
+      "ScoringRange.kApproval_duality_iff",
+      "ScoringRange.kApproval_parity_refutation_even",
+      "ScoringRange.kApproval_parity_refutation_odd",
+      "ScoringRange.kApproval_strictOrder_iff",
+      "ScoringRange.kApproval_twoLevel_one_pred_iff",
+      "ScoringRange.kApproval_universal_electorate_iff",
+      "ScoringRange.kApproval_gcd_complete_eventually",
+      "ScoringRange.pluralityWithVeto_attainable_one_iff",
+      "ScoringRange.pluralityWithVeto_attainable_iff",
+      "ScoringRange.pluralityWithVeto_strictOrder_iff",
+      "ScoringRange.positional_strictOrder_int_lower_bound",
+      "ScoringRange.positional_strictOrder_support_lower_bound"
+    ]
+  },
+  "id": "PALOMAR-2026-12-18-000008",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-18T05:54:27Z",
+    "receipt_sha256": "6b4a4d2409c532f594b3ab43f6b8956a4885a6426456095194a8eb1359ab5896",
+    "repositories": [
+      {
+        "commit": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000008-v1/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000008-v1/b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000008-v1/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000008-v1/4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000008-v1/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000008-v1/054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000008-v1/2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000008-v1/ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "50810f72af7618bee62fe9800dc26e806c188703",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000008-v1/50810f72af7618bee62fe9800dc26e806c188703",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "b2da118a11f066bcb5aa8b9713b403ce5cd3b7a1",
+        "fork_repository": "PalomarArchive/lflowers01--karpov-karabekyan-scoring-range--445fd3a1dcb7",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000008-v1/b2da118a11f066bcb5aa8b9713b403ce5cd3b7a1",
+        "source_repository": "lflowers01/karpov-karabekyan-scoring-range"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Lucas Daniel Flowers"
+          }
+        ],
+        "identifier": "paper/karpov-karabekyan-scoring-range.pdf",
+        "location": "Companion manuscript paper/karpov-karabekyan-scoring-range.pdf (LaTeX source paper/karpov-karabekyan-scoring-range.tex, Sections 3-5, Theorems 3.1-5.5) co-released in this repository snapshot",
+        "relationship": "other",
+        "title": "Fixed-Electorate Weak-Order Ranges and Voter Thresholds for k-Approval, Plurality, Veto, and Positional Scoring Rules",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Alexander Karpov"
+          },
+          {
+            "name": "Daniel Karabekyan"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2612.15764v1",
+        "location": "Section 1.2 (definitions), Corollary 1 (Borda weak-order range for n >= 2), and Section 11, Concluding remarks, p. 18 (9 December 2026; doi:10.48550/arXiv.2612.15764)",
+        "relationship": "adapts",
+        "title": "A Proof of the Kelly-Qi Conjecture on the Range of Borda's Rule",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Jerry S. Kelly"
+          },
+          {
+            "name": "Shaofang Qi"
+          }
+        ],
+        "identifier": "https://doi.org/10.1007/s00355-015-0948-6",
+        "location": "Social Choice and Welfare 47(1), pp. 113-125, Theorems 1 and 2 (2016); see also arXiv:1507.03520v1 (2015)",
+        "relationship": "adapts",
+        "title": "A conjecture on the construction of orderings by Borda's rule",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Jerry S. Kelly"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/1712.09629v1",
+        "location": "Sections 2 and 5 (December 2017; doi:10.48550/arXiv.1712.09629)",
+        "relationship": "adapts",
+        "title": "Range results for some social choice correspondences",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Emilio De Santis"
+          },
+          {
+            "name": "Fabio Spizzichino"
+          }
+        ],
+        "identifier": "https://doi.org/10.1007/s10203-023-00393-2",
+        "location": "Decisions in Economics and Finance 46(1), pp. 129-156, Section 4 (2023)",
+        "relationship": "background",
+        "title": "Construction of voting situations concordant with ranking patterns",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Jose Luis Garcia-Lapresta"
+          },
+          {
+            "name": "A. A. J. Marley"
+          },
+          {
+            "name": "Miguel Martinez-Panero"
+          }
+        ],
+        "identifier": "https://doi.org/10.1007/s00355-009-0417-1",
+        "location": "Social Choice and Welfare 34(3), pp. 487-496 (2010; online September 2009)",
+        "relationship": "background",
+        "title": "Characterizing best-worst voting systems in the scoring context",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Zoi Terzopoulou"
+          },
+          {
+            "name": "Jerome Lang"
+          },
+          {
+            "name": "William S. Zwicker"
+          }
+        ],
+        "identifier": "https://doi.org/10.1007/s00355-025-01588-9",
+        "location": "Social Choice and Welfare 66, pp. 1-26 (2026)",
+        "relationship": "background",
+        "title": "Approval compatible voting rules",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Anonymous"
+          }
+        ],
+        "identifier": "https://doi.org/10.5281/zenodo.24547593",
+        "location": "Zenodo preprint version 0.1.0 (26 November 2026; https://zenodo.org/records/24547593)",
+        "relationship": "background",
+        "title": "Recovering approval winners from ranked ballots: best-worst voting and the approval-compatibility questions of Terzopoulou, Lang and Zwicker",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "David Gale"
+          }
+        ],
+        "identifier": "https://doi.org/10.2140/pjm.1957.7.1073",
+        "location": "Pacific Journal of Mathematics 7(2), pp. 1073-1082 (1957)",
+        "relationship": "background",
+        "title": "A theorem on flows in networks",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "H. J. Ryser"
+          }
+        ],
+        "identifier": "https://doi.org/10.4153/cjm-1957-044-3",
+        "location": "Canadian Journal of Mathematics 9, pp. 371-377 (1957)",
+        "relationship": "background",
+        "title": "Combinatorial properties of matrices of zeros and ones",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Jorge L. Ramirez Alfonsin"
+          }
+        ],
+        "identifier": "https://doi.org/10.1093/acprof:oso/9780198568209.001.0001",
+        "location": "Oxford Lecture Series in Mathematics and Its Applications 30, Oxford University Press (2005)",
+        "relationship": "background",
+        "title": "The Diophantine Frobenius Problem",
+        "type": "book"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Dhruv Mubayi"
+          },
+          {
+            "name": "Todd G. Will"
+          },
+          {
+            "name": "Douglas B. West"
+          }
+        ],
+        "identifier": "https://doi.org/10.1016/S0012-365X(01)00048-6",
+        "location": "Discrete Mathematics 239(1-3), pp. 147-153 (2001); arXiv:math/9807043v1, p. 1",
+        "relationship": "background",
+        "title": "Realizing degree imbalances in directed graphs",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "PALOMAR-2026-11-06-000015",
+        "note": "Pinned to version 1 (https://data.palomar-registry.org/entries/PALOMAR-2026-11-06-000015-v1.json, jtraverso/gale-hoffman-feasibility at commit fa52c29c24edf7e9afdb487df3764affd43c51c7), which formalizes network flows, Gale's feasibility theorem, and general Gale-Ryser (0, 1)-matrix majorization. The present repository neither depends on nor adapts code from that package and constructs linear-ballot profiles directly by cyclic modular Finset.Ico intervals and directed-arc padding.",
+        "relationship": "independent"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Lucas Daniel Flowers"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-18T05:53:59Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "948d98a183daabdf3936c9524d3900ebe896d790",
+    "report": {
+      "sha256": "a3b8092362e2479b49bcb25e6f7b18773c36ed030cc2f9ed858d14e4406a2bf7"
+    },
+    "reviewed_at": "2026-12-13T23:17:14Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "b2da118a11f066bcb5aa8b9713b403ce5cd3b7a1",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "60d396e4c30c73df5663fe852acf7dde720ce84b6c1d977a1fe422b7d1656350"
+    },
+    "repository": "lflowers01/karpov-karabekyan-scoring-range",
+    "repository_url": "https://github.com/lflowers01/karpov-karabekyan-scoring-range",
+    "tree_url": "https://github.com/lflowers01/karpov-karabekyan-scoring-range/tree/b2da118a11f066bcb5aa8b9713b403ce5cd3b7a1"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "14c14e6fa4f2"
+  },
+  "title": "Fixed-Electorate Weak-Order Ranges and Voter Thresholds for Positional Scoring Rules",
+  "trust": {
+    "challenge_bytes": 14765,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+      "Mathlib.Algebra.BigOperators.Group.List.Basic",
+      "Mathlib.Algebra.Order.Ring.Defs",
+      "Mathlib.Algebra.Ring.Parity",
+      "Mathlib.Data.Finset.Basic",
+      "Mathlib.Data.Finset.Card",
+      "Mathlib.Data.Fintype.BigOperators",
+      "Mathlib.Data.Fintype.Fin",
+      "Mathlib.Data.Int.Order.Basic",
+      "Mathlib.Logic.Equiv.Defs",
+      "Mathlib.Order.Monotone.Basic"
+    ],
+    "challenge_lines": 286,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "8c8aa2f5daa2b0dc657a16bb2745b563d3c82dd7d742b3f8846ff8e909a93dac",
+    "evidence_path": "evidence/PALOMAR-2026-12-18-000008-v1/54f986b0cbaa9c622fe1d9b6b577462b7a95352f7702ad1e4b1412708ede1d0d/",
+    "evidence_tree_sha256": "54f986b0cbaa9c622fe1d9b6b577462b7a95352f7702ad1e4b1412708ede1d0d",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "a56e97b4bd9eecd5f084e5f08a88a61d7e4c883df15835ddc3892da13983eef1",
+    "protected_config_sha256": "a09b074f6c4e14d0678c9c3361bf34d96b3eefc53226222295a074a9635ea4b9",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 49171875609,
+    "solution_sha256": "7d6ccaa4f8c08e255757cfcf9a11bc852d7ddaec8f0d7ab8bb8ba51c1a5e95b8",
+    "tool_digests": {
+      "bwrap": "18f8d93f01a353826a97890778bf6affb19e58f20852a5cd8096fabdcfd7202c",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2",
+      "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "verified_at": "2026-12-13T22:24:12Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49171875609"
+  },
+  "version": 1
+}

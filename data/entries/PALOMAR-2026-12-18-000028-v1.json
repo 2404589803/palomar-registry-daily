@@ -1,0 +1,306 @@
+{
+  "abstract": "A Lean 4 / Mathlib formalization of the main results of R. Thomas and P. Wollan, \"An improved linear edge bound for graph linkages\", in the version with the constant 8 that the paper derives from its Theorem 1.5. All graphs are Mathlib SimpleGraphs on a finite vertex type V (Fintype V, DecidableEq V). Definitions (ThomasWollan.Spec): IsLinkedSet G X (\"(G, X) is linked\": for every l and all distinct s₁..s_l, t₁..t_l in X there are pairwise vertex-disjoint paths from sᵢ to tᵢ whose only vertices in X are their ends); IsKLinked G k (G has at least 2k vertices and every 2k distinct vertices s₁..s_k, t₁..t_k are joined by pairwise vertex-disjoint paths from sᵢ to tᵢ); IsLinkedPairs G ℓ (the Delcourt–Postle variant: any ℓ pairs with the sᵢ distinct, the tᵢ distinct and sᵢ = tⱼ only for i = j are joined by pairwise vertex-disjoint paths); rho G Y (the number of edges with at least one end in Y); IsMassed G X λ for a natural number λ ((1) λ·|V − X| < ρ(V − X), and (2) every pair of vertex sets A, B with A ∪ B = V, every edge inside A or inside B, X ⊆ A and |A ∩ B| < |X| satisfies ρ(B − A) ≤ λ·|B − A|). k-connectivity is Hamiltonicity.IsKConnected G k of the registered entry PALOMAR-2026-10-15-000020: k < |V| and G stays connected after deleting any set of fewer than k vertices. Compared statements, all for every natural number k (k = 0 is allowed; the statements are then trivial): (1) isLinkedSet_of_isMassed: if |X| ≤ 2k and (G, X) is 8k-massed, then (G, X) is linked (Theorem 1.1 with 5k replaced by 8k). (2) isLinkedSet_of_connected: if G is 2k-connected and 8k·|V| ≤ |E(G)|, then (G, Z) is linked for every set Z of at most 2k vertices. (3) isKLinked_of_connected_of_edges: under the same hypotheses G is k-linked (Corollary 1.2 with 5k|V| replaced by 8k|V|). (4) isKLinked_of_connected: every 16k-connected graph is k-linked (Corollary 1.3 with 10k replaced by 16k). (5) isLinkedPairs_of_connected: every 16k-connected graph satisfies IsLinkedPairs G k. (6) isKLinked_of_minDegree (Lemma 3.1): if 2k ≤ |V| and every vertex v satisfies |V| + 3k ≤ 2·deg(v) + 4 (the paper's 2δ(J) ≥ |J| + 3k − 4 without natural subtraction), then G is k-linked. (7) exists_isKLinked_induce (Theorem 1.5): if V is nonempty, every vertex has degree at least 8k and |V| ≤ 16k, then there is a finset U of vertices such that the induced subgraph H.induce U is k-linked. (8) isKLinked_top: a complete graph on at least 2k vertices is k-linked (sanity check). Not formalized: the paper's Theorem 1.6 and the constants 5k, 5k|V| and 10k of Theorem 1.1 and Corollaries 1.2–1.3, which depend on it and on an external theorem of Egawa, Faudree, Győri, Ishigami, Schelp and Wang (the paper's Theorem 4.1).",
+  "authors": [
+    {
+      "name": "Juan Pablo Traverso Gianini"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-18-000028-v1/6fb3953e54341c8f9653d23e134ec7780153aa21aa1617bea77f1b5f53389e46/",
+    "artifact_tree_sha256": "6fb3953e54341c8f9653d23e134ec7780153aa21aa1617bea77f1b5f53389e46",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-14T04:13:34Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "8fc7a297f14d5adc1a551b5b4ecf283c08bd691f"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO"
+    ],
+    "msc2020": [
+      "05C40",
+      "05C38",
+      "05C35"
+    ]
+  },
+  "first_registered_on": "2026-12-18",
+  "formalization": {
+    "challenge_path": "ThomasWollanChallenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0-rc3",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "c55e6e786f49471c72fbddbec5415808896aec1e"
+      },
+      {
+        "name": "menger_hamilton",
+        "repository": "jtraverso/menger-hamiltonian",
+        "revision": "35c5f684f9bfbd244bd0999ce725623ab571adb6"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "fb13df72ecefd8ddbf9291021d7f33a8673eb57b"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "29ff470276c725ae01505d55b17148c18fc7dfd3"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "7e81a29bda33a6b257bd37557a6aa6aebe175d96"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "c643bbb3c24f8a25f9c14e3a6b1ceb13d01f3de1"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "a90fbf7b02ff06a0deebf74088dff9e5fe02c9ea"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "37b0ba0b26109cf9f9c541f0f9557e50cfa1a3b9"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "3b7c8101932390d60e92a3f3d917901d5b5a773b"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "843844fa601dd56767b1eb22b7ada5b64d5e567a"
+      }
+    ],
+    "solution_path": "ThomasWollanSolution.lean",
+    "theorem_names": [
+      "ThomasWollan.isLinkedSet_of_isMassed",
+      "ThomasWollan.isLinkedSet_of_connected",
+      "ThomasWollan.isKLinked_of_connected_of_edges",
+      "ThomasWollan.isKLinked_of_connected",
+      "ThomasWollan.isLinkedPairs_of_connected",
+      "ThomasWollan.isKLinked_of_minDegree",
+      "ThomasWollan.exists_isKLinked_induce",
+      "ThomasWollan.isKLinked_top"
+    ]
+  },
+  "id": "PALOMAR-2026-12-18-000028",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-18T07:18:06Z",
+    "receipt_sha256": "6428ef060118dda20d5e151236a2e82adf9e573788b85225af4f45a5d4019daf",
+    "repositories": [
+      {
+        "commit": "35c5f684f9bfbd244bd0999ce725623ab571adb6",
+        "fork_repository": "PalomarArchive/jtraverso--menger-hamiltonian--0fd5dfe41e84",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000028-v1/35c5f684f9bfbd244bd0999ce725623ab571adb6",
+        "source_repository": "jtraverso/menger-hamiltonian"
+      },
+      {
+        "commit": "30e3c67717427618e541b2e698dddf6d37aec2ab",
+        "fork_repository": "PalomarArchive/jtraverso--thomas-wollan-linkage--01206e080418",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000028-v1/30e3c67717427618e541b2e698dddf6d37aec2ab",
+        "source_repository": "jtraverso/thomas-wollan-linkage"
+      },
+      {
+        "commit": "a90fbf7b02ff06a0deebf74088dff9e5fe02c9ea",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000028-v1/a90fbf7b02ff06a0deebf74088dff9e5fe02c9ea",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "3b7c8101932390d60e92a3f3d917901d5b5a773b",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000028-v1/3b7c8101932390d60e92a3f3d917901d5b5a773b",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "7e81a29bda33a6b257bd37557a6aa6aebe175d96",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000028-v1/7e81a29bda33a6b257bd37557a6aa6aebe175d96",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "29ff470276c725ae01505d55b17148c18fc7dfd3",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000028-v1/29ff470276c725ae01505d55b17148c18fc7dfd3",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "c55e6e786f49471c72fbddbec5415808896aec1e",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000028-v1/c55e6e786f49471c72fbddbec5415808896aec1e",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "fb13df72ecefd8ddbf9291021d7f33a8673eb57b",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000028-v1/fb13df72ecefd8ddbf9291021d7f33a8673eb57b",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "c643bbb3c24f8a25f9c14e3a6b1ceb13d01f3de1",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000028-v1/c643bbb3c24f8a25f9c14e3a6b1ceb13d01f3de1",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "37b0ba0b26109cf9f9c541f0f9557e50cfa1a3b9",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000028-v1/37b0ba0b26109cf9f9c541f0f9557e50cfa1a3b9",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "843844fa601dd56767b1eb22b7ada5b64d5e567a",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000028-v1/843844fa601dd56767b1eb22b7ada5b64d5e567a",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Robin Thomas"
+          },
+          {
+            "name": "Paul Wollan"
+          }
+        ],
+        "identifier": "doi:10.1016/j.ejc.2004.02.013",
+        "license": "unknown",
+        "location": "European Journal of Combinatorics 26 (2005), 309–324; authors' preprint dated August 23, 2005: definitions of Section 1, Theorem 1.1, Corollaries 1.2–1.3 (constant 8 version), Theorem 1.4 with α = 8 (Section 2, Claims 2.1–2.4), Lemma 3.1 and Theorem 1.5 (Section 3).",
+        "relationship": "formalizes",
+        "title": "An improved linear edge bound for graph linkages",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "PALOMAR-2026-10-15-000020 v2 (jtraverso/menger-hamiltonian @ 35c5f68)",
+        "note": "Pinned dependency. Menger's theorem (Menger.exists_separator_and_paths) is used for the separations in the proofs of Theorem 1.1 and Claim 2.2; the definition Hamiltonicity.IsKConnected is imported by the solution and copied verbatim into the Challenge.",
+        "relationship": "builds-on"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Juan Pablo Traverso Gianini"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-18T07:17:41Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "948d98a183daabdf3936c9524d3900ebe896d790",
+    "report": {
+      "sha256": "f237ec18e2f1ef303722c4d380716d67aaaed01b9fd469a62abad7da8261ed51"
+    },
+    "reviewed_at": "2026-12-14T04:49:58Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "30e3c67717427618e541b2e698dddf6d37aec2ab",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "repository": "jtraverso/thomas-wollan-linkage",
+    "repository_url": "https://github.com/jtraverso/thomas-wollan-linkage",
+    "tree_url": "https://github.com/jtraverso/thomas-wollan-linkage/tree/30e3c67717427618e541b2e698dddf6d37aec2ab"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "pnoqspbauevu"
+  },
+  "title": "Linear edge bounds for graph linkages (Thomas–Wollan, constant 8)",
+  "trust": {
+    "challenge_bytes": 6852,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib"
+    ],
+    "challenge_lines": 145,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "f983ae050a82fdf5fc08b4180919ada452f1a76c078b1d4e4f887f8aa5abb905",
+    "evidence_path": "evidence/PALOMAR-2026-12-18-000028-v1/f79765280cecbe6f6cf7ac90924aa40a4ea6e32f2bed810c01bef818d249fcfd/",
+    "evidence_tree_sha256": "f79765280cecbe6f6cf7ac90924aa40a4ea6e32f2bed810c01bef818d249fcfd",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0-rc3/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "2859564721ba4b1a9b084f7c368047e6e8413f64106cfb77d5901fabe2d4e5ba",
+    "protected_config_sha256": "8fd927c1bf3c1bc1ead679f17b62d5f678132b496f04e8fa08a1777ac6a335fe",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 49204660823,
+    "solution_sha256": "203dbf8e3155db04483963cf23d1eb79a0a53d4432955e0ed68cbc58f4de084b",
+    "tool_digests": {
+      "bwrap": "0d887716e08750b0f44c82bbd120a1166bf3f99b4a2ad8470d71241cded13ffa",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "9e36e955a251b1313c8eb5b7fa101282d51df109d34d8bb7c1cfdf51985aba29",
+      "leanexport": "c5bc1a10a21e22cbb3671d65987cdef2076833b14182d823ccb2153adf2fa954",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "470d5ce1400764999581fd26d5d72b00d990b0f4",
+    "verified_at": "2026-12-14T03:23:59Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49204660823"
+  },
+  "version": 1
+}

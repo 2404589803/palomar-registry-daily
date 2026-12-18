@@ -1,0 +1,404 @@
+{
+  "abstract": "On 27 November 2012 (2012-11-27T10:25:29Z) on MathOverflow (#114646, rev. 14 on 28 November 2024), Gil Kalai (crediting Karen Meagher with raising the problem independently around the same time) asked whether every pairwise chord-intersecting family ℱ of triangulations of a convex n-gon has cardinality at most the Catalan number C_{n-3}. Robert Frost (MathOverflow answer #270134, 18 May 2017) recorded the single-chord Catalan star comparison C_d · C_{n-2-d} ≤ C_{n-3}; Olarte, Santos, Spreer, and Stump (J. Combin. Theory Ser. A 172 (2020), 105205; arXiv:1710.02518v2) proved the non-strict pure-EKR bound |ℱ| ≤ C_{n-3} mathematically for n ≤ 7, reported an uncertified computational check through n = 9 (pp. 2 and 5), and remarked (p. 5) that those computations suggested strictness without publishing a proof or certificate; Leader and Tan (arXiv:2610.39116v1, October 2026) proved restricted D-intersecting compression bounds; Toru Tanaka (PALOMAR-2026-12-06-000008 v1, December 2026) formalized the all-n ear-intersecting variant (IsEarIntersecting) in Lean 4; and lefttosolve2/open-math-agents formalized the open statement (statements/mo-114646.lean, PR #11636, @Dugongue), arbitrary-family Catalan upper bounds ≤ C_{n-2} (R1.H1 PR #220800, @Venkat-RJ and @damred; R2.H1 PR #211443, @julianibarz and @PhantasticUniverse), n = 4, 5 star equality and HM(6) ≤ 4 (reductions/mo-114646.R3.lean, PR #250422, @bigdegenenergy), and the common-diagonal star bound ≤ C_{n-3} (proofs/mo-114646.R3.H1.lean, PR #253397, @bigdegenenergy). This Lean 4 (v4.36.0, Mathlib v4.36.0) package states six target theorems in Challenge.lean (with six intentional sorry holes) and exports sorry-free proofs in Solution.lean: (1) specification equivalence, Catalan counts C_{n-2}, and existence of an attaining intersecting ear-star of size C_{n-3} for 4 ≤ n ≤ 10 (KalaiMeagher.ambientTriangulations_spec_and_card); (2–3) the Kalai–Meagher upper bound |ℱ| ≤ C_{n-3} and ear-star equality characterization |ℱ| = C_{n-3} ↔ ∃ e, IsEarStar n e ℱ for 4 ≤ n ≤ 10 (KalaiMeagher.kalai_triangulations_le_ten and KalaiMeagher.kalai_triangulations_eq_catalan_iff; orders n ≥ 11 are not certified or formalized in this repository); (4–5) Hilton–Milner non-star intersecting upper bounds and existential attainment HM(7) = 11 and HM(8) = 32 (KalaiMeagher.hilton_milner_seven and KalaiMeagher.hilton_milner_eight); and (6) rational fractional clique numbers ω_f(G_n) = 5/2, 6, 63/4, 133/3 on the triangulation intersection graphs G_n for 5 ≤ n ≤ 8 (KalaiMeagher.fractional_clique_five_to_eight, matching the pentagon fractional-packing value 5/2 discussed in Section I of Lovász (1979) on G_5 ≅ C_5; strict inequalities C_{n-3} < ω_f(G_n) are unselected Lean lemmas in KalaiMeagher/Companions.lean, with gap magnitudes 1/2, 1, 7/4, 7/3 as arithmetic consequences, and integer-rounding observations as informal corollaries).",
+  "authors": [
+    {
+      "name": "Lucas Daniel Flowers"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-18-000035-v1/9bbbb1f2232ef419ae1c8efef9d1fff6769f2ea5b89af05639295d929a2050ad/",
+    "artifact_tree_sha256": "9bbbb1f2232ef419ae1c8efef9d1fff6769f2ea5b89af05639295d929a2050ad",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-14T06:00:31Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO"
+    ],
+    "msc2020": [
+      "05D05",
+      "05E45",
+      "05A15",
+      "90C05"
+    ]
+  },
+  "first_registered_on": "2026-12-18",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "KalaiMeagher.ambientTriangulations_spec_and_card",
+      "KalaiMeagher.kalai_triangulations_le_ten",
+      "KalaiMeagher.kalai_triangulations_eq_catalan_iff",
+      "KalaiMeagher.hilton_milner_seven",
+      "KalaiMeagher.hilton_milner_eight",
+      "KalaiMeagher.fractional_clique_five_to_eight"
+    ]
+  },
+  "id": "PALOMAR-2026-12-18-000035",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-18T07:40:58Z",
+    "receipt_sha256": "11595cd5da15863ce5d9b26cb5b2cd46003bd59ecf9d09f65f9a068e4560a2df",
+    "repositories": [
+      {
+        "commit": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000035-v1/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000035-v1/b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000035-v1/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000035-v1/4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000035-v1/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000035-v1/054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000035-v1/2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000035-v1/ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "50810f72af7618bee62fe9800dc26e806c188703",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000035-v1/50810f72af7618bee62fe9800dc26e806c188703",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "def180418ff6c503c11754c00918f84e0d460180",
+        "fork_repository": "PalomarArchive/lflowers01--kalai-meagher-triangulations--f010ac1de6e9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000035-v1/def180418ff6c503c11754c00918f84e0d460180",
+        "source_repository": "lflowers01/kalai-meagher-triangulations"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Jorge Alberto Olarte"
+          },
+          {
+            "name": "Francisco Santos"
+          },
+          {
+            "name": "Jonathan Spreer"
+          },
+          {
+            "name": "Christian Stump"
+          }
+        ],
+        "identifier": "https://doi.org/10.1016/j.jcta.2019.105205",
+        "location": "Journal of Combinatorial Theory, Series A 172 (2020), 105205 (versioned preprint https://arxiv.org/abs/1710.02518v2): Theorem 1.7, Corollary 1.9, Counterexamples 1.20–1.21, and computational remarks on pp. 2 and 5",
+        "relationship": "adapts",
+        "title": "The EKR property for flag pure simplicial complexes without boundary",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Gil Kalai"
+          }
+        ],
+        "contributors": [
+          {
+            "name": "Karen Meagher",
+            "role": "raised the problem independently around the same time, as credited in the question"
+          }
+        ],
+        "identifier": "https://mathoverflow.net/questions/114646/intersecting-family-of-triangulations",
+        "location": "Question #114646 (posed 27 November 2012, 2012-11-27T10:25:29Z; rev. 14, 28 November 2024, https://mathoverflow.net/revisions/114646/8f5662e9-0b49-4e11-a447-aea11938bef2), retrieved 13 December 2026",
+        "relationship": "other",
+        "title": "Intersecting family of triangulations (MathOverflow question 114646)",
+        "type": "web discussion"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Robert Frost"
+          }
+        ],
+        "identifier": "https://mathoverflow.net/a/270134",
+        "location": "Answer #270134 (posted 18 May 2017, 2017-05-18T19:36:43Z; rev. 3, 24 October 2022, https://mathoverflow.net/revisions/270134/95f1de4a-1cc7-43cc-bb87-a5c8c0810b44), retrieved 13 December 2026",
+        "relationship": "background",
+        "title": "Answer #270134 to Intersecting family of triangulations (MathOverflow question 114646)",
+        "type": "web discussion"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "László Lovász"
+          }
+        ],
+        "identifier": "https://doi.org/10.1109/TIT.1979.1055985",
+        "location": "IEEE Transactions on Information Theory 25(1) (1979), 1–7: Section I and Theorem 2",
+        "relationship": "background",
+        "title": "On the Shannon capacity of a graph",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "J. W. Moon"
+          },
+          {
+            "name": "L. Moser"
+          }
+        ],
+        "identifier": "https://doi.org/10.4153/CMB-1963-016-1",
+        "location": "Canadian Mathematical Bulletin 6(2) (1963), 175–178",
+        "relationship": "background",
+        "title": "Triangular dissections of n-gons",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Imre Leader"
+          },
+          {
+            "name": "Ta Sheng Tan"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2610.39116v1",
+        "location": "Version v1 (29 October 2026): Theorems 1, 2, 3, and 5",
+        "relationship": "background",
+        "title": "Some results on intersecting families of triangulations",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Lucas Daniel Flowers"
+          }
+        ],
+        "identifier": "paper/kalai-meagher-triangulations.pdf",
+        "location": "paper/kalai-meagher-triangulations.pdf (LaTeX source paper/kalai-meagher-triangulations.tex): Theorems 1.1–1.4 and Sections 2–6",
+        "relationship": "other",
+        "title": "Intersecting Families of Convex Polygon Triangulations Through the Decagon, Hilton–Milner Bounds, and Fractional-Clique Obstructions",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/e8f2b2efc628568c1650183822a58f0c59f83124/FormalConjectures/Arxiv/2610.39116/IntersectingTriangulations.lean",
+        "note": "Open pull request #9817 in google-deepmind/formal-conjectures at commit e8f2b2efc628568c1650183822a58f0c59f83124 (unmerged to main as of 13 December 2026). Challenge.lean and KalaiMeagher/Defs.lean reuse the exact predicate bodies of IsChord, Crosses, and IsTriangulation with explicit Apache-2.0 Section 4(b) modification notices, while moving into namespace KalaiMeagher, renaming the bound theorem to kalai_triangulations_le_ten with family binder ℱ and finite restriction h10 : n ≤ 10, and adding eight auxiliary definitions and five companion target theorems.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/lefttosolve2/open-math-agents/tree/3a30e2cdc4a7c81b8956ecbd90bc90937dd77b01",
+        "note": "Tracked at https://lefttosolve.com/p/mo-114646 across pinned commits in lefttosolve2/open-math-agents: (i) statements/mo-114646.lean (PR #11636, merge commit 6eedfc913cdf545cdd48ba9e06d0f1d9e000ce79, 27 November 2026, @Dugongue) states the general conjecture with sorry; (ii) reductions/mo-114646.R1.lean (commit b3cc74f557d7c6c3b4f9af16df6299528156375b, 30 November 2026, @Venkat-RJ) and proofs/mo-114646.R1.H1.lean (PR #220800, merge commit 3e7880028c0579bfaaeecd0ec2a2a6ad13525a44, 7 December 2026, @damred), together with reductions/mo-114646.R2.lean (commit aa773e69134bbd4c9ffadd27b2e92a198895fb00, 30 November 2026, @julianibarz) and proofs/mo-114646.R2.H1.lean (PR #211443, merge commit 0281fef4f7e05d7174d6a5e12872b1117cc1d402, 6 December 2026, @PhantasticUniverse), prove Catalan upper bounds |ℱ| ≤ C_{n-2} for arbitrary triangulation families (overlapping the upper-bound direction of ambientTriangulations_spec_and_card on 4 ≤ n ≤ 10); and (iii) reductions/mo-114646.R3.lean (PR #250422, merge commit a6820183fdb83398fc3dab7bd4ec9ae16b3f6989, 11 December 2026, @bigdegenenergy) proves star equality at n = 4, 5 and HM(6) ≤ 4, while proofs/mo-114646.R3.H1.lean (PR #253397, merge commit 3a30e2cdc4a7c81b8956ecbd90bc90937dd77b01, 11 December 2026, @bigdegenenergy) proves |ℱ| ≤ C_{n-3} for families sharing a common diagonal across n ≥ 4 (leaving non-star H2 for n ≥ 7 open). The present repository imports no code from open-math-agents; KalaiMeagher/Companions.lean proves logical equivalence against locally restated predicate formulas.",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "https://data.palomar-registry.org/entries/PALOMAR-2026-12-06-000008-v1.json",
+        "note": "Versioned Palomar Registry record PALOMAR-2026-12-06-000008 v1 (6 December 2026, Toru Tanaka; pinned Challenge.lean https://github.com/truth-mines/ear-intersecting-triangulations/blob/5bae80a8218b2efc8a67aebf4c325e53d099900e/Challenge.lean; navigation page https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000008) proves |ℱ| ≤ C_{n-3} and ear-star equality in Lean 4 across all n ≥ 4 for ear-intersecting families (IsEarIntersecting, where every pair shares an ear chord). The present repository shares no code with Tanaka's formalization and addresses general interior-chord intersection ((T ∩ S).Nonempty) for 4 ≤ n ≤ 10 alongside HM(7), HM(8), and ω_f(G_5..G_8).",
+        "relationship": "independent"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Lucas Daniel Flowers"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-18T07:40:30Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "948d98a183daabdf3936c9524d3900ebe896d790",
+    "report": {
+      "sha256": "c566f800e1009e0ca44a6efd73ad4cb0efd0617d49fc876eb51cf5962f9f4a39"
+    },
+    "reviewed_at": "2026-12-14T06:35:19Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "def180418ff6c503c11754c00918f84e0d460180",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "b308c4368f7d215bdd92c463c8c914a65cd79343a336953251c845633cd54aab"
+    },
+    "repository": "lflowers01/kalai-meagher-triangulations",
+    "repository_url": "https://github.com/lflowers01/kalai-meagher-triangulations",
+    "tree_url": "https://github.com/lflowers01/kalai-meagher-triangulations/tree/def180418ff6c503c11754c00918f84e0d460180"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "mixzmovr3hsd"
+  },
+  "title": "Intersecting families of convex polygon triangulations through the decagon, Hilton–Milner bounds, and fractional-clique numbers (MathOverflow 114646)",
+  "trust": {
+    "challenge_bytes": 10343,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+      "Mathlib.Algebra.Order.Field.Rat",
+      "Mathlib.Combinatorics.Enumerative.Catalan.Basic",
+      "Mathlib.Data.Finset.Card",
+      "Mathlib.Data.Finset.Powerset",
+      "Mathlib.Data.Finset.Prod"
+    ],
+    "challenge_lines": 179,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "12ef65fa62a33f066ea99e3dcbb0a7f7820d8988c5a1db828b0691491c5ffa59",
+    "evidence_path": "evidence/PALOMAR-2026-12-18-000035-v1/e74acfd1f9df1fcddd0c46fc0aa1152a84a4cf4c67c71672273620141c3dd59f/",
+    "evidence_tree_sha256": "e74acfd1f9df1fcddd0c46fc0aa1152a84a4cf4c67c71672273620141c3dd59f",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "b17fe341215d552557a48adafc0426a26b22f8c8d783d610794697f3f13f196e",
+    "protected_config_sha256": "27fbedbf655edac80cfa0961c029e458fa7eafef832d26d2811858a752aca0a7",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 49212223270,
+    "solution_sha256": "c0fb1b5d811476d3540f1d5b0540d3b266c54d75e21c8e5c40d1dd2a5565df6e",
+    "tool_digests": {
+      "bwrap": "aca34647474b54daee8b7bf5e782ad32a74e2ced2f7975e9266a777691432a44",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2",
+      "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "verified_at": "2026-12-14T04:48:24Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49212223270"
+  },
+  "version": 1
+}

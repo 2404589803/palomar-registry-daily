@@ -1,0 +1,402 @@
+{
+  "abstract": "In 1984, Solomon W. Golomb and Herbert Taylor (Proc. IEEE 72(9):1143-1163, Section V, Problem 8) asked whether every singly periodic Costas permutation of positive order n (a permutation f of Fin n whose n cyclic position rotations all have pairwise distinct signed integer displacement vectors) arises from the exponential Welch construction modulo a prime p = n + 1 (restated as Problem 14 in Drakakis, arXiv:1102.5727v1, and Conjecture 3 in Torres and Rubio, Cryptogr. Commun. 15 (2023), 941-958 / arXiv:2210.16661v1). Prior classifications of circular Costas sequences (Golomb and Moreno, IEEE Trans. Inform. Theory 42(6):2252-2253, 1996; Muratovic-Ribic, Pott, Thomson, and Wang, Contemp. Math. 632 (2015), 317-325; Low and Schmidt, arXiv:2611.20974v1, November 2026) assume distinctness modulo n + 1, and empirical Costas databases cover n <= 29 (OEIS A008404; Beard et al. 2007; Drakakis et al. 2011), while the unrestricted integer-difference Golomb-Taylor conjecture remains open for general even n. This Lean 4 (v4.36.0, Mathlib v4.36.0) package proves seven theorems aligned with google-deepmind/formal-conjectures PeriodicCostas.lean: (1) Welch sufficiency for all n >= 1 (PeriodicCostas.isWelch_imp_isSinglyPeriodic, formalizing Golomb and Taylor 1984); (2) odd-order impossibility for all odd n >= 3 (PeriodicCostas.not_isSinglyPeriodic_of_odd, formalizing Golomb and Taylor 1984); (3) the even-order antipodal endpoint identity f^{-1}(n - 1) - f^{-1}(0) = n / 2 in ZMod n for all even n >= 2 (PeriodicCostas.singlyPeriodic_antipodal_sub); (4) an elementary character-sum proof in ZMod (n + 1) of IsCircularCostas f <-> IsWelch f at prime n + 1 (PeriodicCostas.isCircularCostas_iff_isWelch_of_prime); (5-6) the complementary-sign collision characterization of non-circular singly periodic Costas permutations and the even-order double-collision parity obstruction |C_d| != 1 (PeriodicCostas.isSinglyPeriodic_not_isCircularCostas_iff_complementarySignPair and PeriodicCostas.card_collided_residues_ne_one); and (7) bounded Golomb-Taylor equivalence IsSinglyPeriodic f <-> IsWelch f across 1 <= n <= 15 (PeriodicCostas.golomb_taylor_upto_fifteen), excluding composite n + 1 in {9, 15} via unboxed bit-parallel kernel certificates.",
+  "authors": [
+    {
+      "name": "Lucas Daniel Flowers"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-18-000015-v1/5d1488564d750223ce9fe46c612ecb933b031ea8575bac83ca96ba0e9aca6760/",
+    "artifact_tree_sha256": "5d1488564d750223ce9fe46c612ecb933b031ea8575bac83ca96ba0e9aca6760",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-13T23:25:47Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO",
+      "cs.IT",
+      "math.NT"
+    ],
+    "msc2020": [
+      "05B10",
+      "05A05",
+      "94A55",
+      "11T23"
+    ]
+  },
+  "first_registered_on": "2026-12-18",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "PeriodicCostas.isWelch_imp_isSinglyPeriodic",
+      "PeriodicCostas.not_isSinglyPeriodic_of_odd",
+      "PeriodicCostas.singlyPeriodic_antipodal_sub",
+      "PeriodicCostas.isCircularCostas_iff_isWelch_of_prime",
+      "PeriodicCostas.isSinglyPeriodic_not_isCircularCostas_iff_complementarySignPair",
+      "PeriodicCostas.card_collided_residues_ne_one",
+      "PeriodicCostas.golomb_taylor_upto_fifteen"
+    ]
+  },
+  "id": "PALOMAR-2026-12-18-000015",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-18T06:32:17Z",
+    "receipt_sha256": "b357e921c238fb0f761009e67a98c879ab659d36a49b87378c6f9790d6111b8e",
+    "repositories": [
+      {
+        "commit": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000015-v1/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000015-v1/b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000015-v1/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000015-v1/4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000015-v1/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000015-v1/054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000015-v1/2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000015-v1/ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "50810f72af7618bee62fe9800dc26e806c188703",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000015-v1/50810f72af7618bee62fe9800dc26e806c188703",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "b6df3beafaf3dfecae857ca45ede98182c10a948",
+        "fork_repository": "PalomarArchive/lflowers01--periodic-costas--e8c680f99dc3",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000015-v1/b6df3beafaf3dfecae857ca45ede98182c10a948",
+        "source_repository": "lflowers01/periodic-costas"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Lucas Daniel Flowers"
+          }
+        ],
+        "identifier": "paper/periodic-costas.pdf",
+        "location": "paper/periodic-costas.pdf (LaTeX source paper/periodic-costas.tex): Theorem 1.1 (isWelch_imp_isSinglyPeriodic), Theorem 1.2 (not_isSinglyPeriodic_of_odd and singlyPeriodic_antipodal_sub), Theorem 1.3 (isCircularCostas_iff_isWelch_of_prime), Theorem 1.4 (isSinglyPeriodic_not_isCircularCostas_iff_complementarySignPair and card_collided_residues_ne_one), and Theorem 1.5 (golomb_taylor_upto_fifteen)",
+        "relationship": "formalizes",
+        "title": "Algebraic Obstructions, Circular Equivalence, and Finite Classification through Order 15 for Singly Periodic Costas Permutations",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Solomon W. Golomb"
+          },
+          {
+            "name": "Herbert Taylor"
+          }
+        ],
+        "identifier": "https://doi.org/10.1109/PROC.1984.12994",
+        "location": "Proceedings of the IEEE 72(9) (1984), 1143-1163: Section III.A and Section V, Problem 8",
+        "relationship": "formalizes",
+        "title": "Constructions and properties of Costas arrays",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Amela Muratovic-Ribic"
+          },
+          {
+            "name": "Alexander Pott"
+          },
+          {
+            "name": "David Thomson"
+          },
+          {
+            "name": "Qiang Wang"
+          }
+        ],
+        "identifier": "https://doi.org/10.1090/conm/632/12635",
+        "location": "Topics in Finite Fields, Contemporary Mathematics 632, American Mathematical Society (2015), 317-325: Theorem 3.4",
+        "relationship": "independently-proves",
+        "title": "On the characterization of a semi-multiplicative analogue of planar functions over finite fields",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Solomon W. Golomb"
+          },
+          {
+            "name": "Oscar Moreno"
+          }
+        ],
+        "identifier": "https://doi.org/10.1109/18.556616",
+        "location": "IEEE Transactions on Information Theory 42(6) (1996), 2252-2253",
+        "relationship": "adapts",
+        "title": "On periodicity properties of Costas arrays and a conjecture on permutation polynomials",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Jaziel Torres"
+          },
+          {
+            "name": "Ivelisse Rubio"
+          }
+        ],
+        "identifier": "https://doi.org/10.1007/s12095-023-00654-2",
+        "location": "Cryptography and Communications 15(5) (2023), 941-958 (preprint by I. Rubio and J. Torres, https://arxiv.org/abs/2210.16661v1): Definition 1, Proposition 2, and Conjecture 3",
+        "relationship": "background",
+        "title": "Circular Costas maps: A multidimensional analog of circular Costas sequences",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Konstantinos Drakakis"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/1102.5727v1",
+        "location": "Version v1 (28 February 2011): Section 3.2 (Theorem 1) and Section 6.1 (Problem 14, p. 13)",
+        "relationship": "background",
+        "title": "Open problems in Costas arrays",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Jamie Jiaqi Low"
+          },
+          {
+            "name": "Bernhard Schmidt"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2611.20974v1",
+        "location": "Version v1 (16 November 2026)",
+        "relationship": "background",
+        "title": "Projective planes with abelian collineation groups of type (F) are Desarguesian",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/efec437a49762c6673b77af7f747d4c2b4a80b0d/FormalConjectures/Arxiv/2210.16661/PeriodicCostas.lean",
+        "note": "Merged pull request #10378 in google-deepmind/formal-conjectures at commit efec437a49762c6673b77af7f747d4c2b4a80b0d (13 December 2026), which defines IsSinglyPeriodic and IsWelch, proves IsSinglyPeriodic.isCostas and small test cases (n = 1, 3, 4), and states golomb_taylor_conjecture with sorry. Challenge.lean and PeriodicCostas/Defs.lean match IsSinglyPeriodic, IsWelch, and IsSinglyPeriodic.isCostas token-for-token under Apache-2.0 attribution.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/dc33c55e9f76fbd1eb446b952bb913f59f72d825/FormalConjectures/Arxiv/1102.5727/CostasArray32.lean",
+        "note": "Merged pull request #8144 in google-deepmind/formal-conjectures at commit dc33c55e9f76fbd1eb446b952bb913f59f72d825 (9 December 2026), imported by upstream PeriodicCostas.lean for displacement and IsCostas. Challenge.lean and PeriodicCostas/Defs.lean match displacement and IsCostas token-for-token under Apache-2.0 attribution.",
+        "relationship": "builds-on"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Lucas Daniel Flowers"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-18T06:31:42Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "948d98a183daabdf3936c9524d3900ebe896d790",
+    "report": {
+      "sha256": "7612daf6380cc7809375a8a3dbcbbeb182dbfb8aa53da0697bac295889ddfaca"
+    },
+    "reviewed_at": "2026-12-13T23:52:06Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "b6df3beafaf3dfecae857ca45ede98182c10a948",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "b88b36bcc45d666521f6b2bf66ee27af4bba79644566f62cbaf26fc9cbe87c02"
+    },
+    "repository": "lflowers01/periodic-costas",
+    "repository_url": "https://github.com/lflowers01/periodic-costas",
+    "tree_url": "https://github.com/lflowers01/periodic-costas/tree/b6df3beafaf3dfecae857ca45ede98182c10a948"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "tsusippv7ytm"
+  },
+  "title": "Algebraic obstructions, circular equivalence, and finite classification through order 15 for singly periodic Costas permutations (arXiv:2210.16661)",
+  "trust": {
+    "challenge_bytes": 9636,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Algebra.BigOperators.Intervals",
+      "Mathlib.Algebra.Ring.Parity",
+      "Mathlib.Data.Fintype.Basic",
+      "Mathlib.Data.Nat.Prime.Defs",
+      "Mathlib.Data.ZMod.Basic",
+      "Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots"
+    ],
+    "challenge_lines": 171,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "e01793bdbecda66effd5f134231a6d449cd21e3be7dcc4fdb33f03ffc398130e",
+    "evidence_path": "evidence/PALOMAR-2026-12-18-000015-v1/194a93ccd82054e5247fde3777c1ad866a155964fdd3dc3e89a5bea771395d88/",
+    "evidence_tree_sha256": "194a93ccd82054e5247fde3777c1ad866a155964fdd3dc3e89a5bea771395d88",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "cb287762a055090324863a79beeccb71a9bc81151b65fe85c451d54b2e8dae41",
+    "protected_config_sha256": "61c9911bddc90d1edaca87a0280a18db86179cb73cb0089abc8d84330b26f8a3",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 49174993978,
+    "solution_sha256": "1e589715c8f655086973445771f38f9399546b0a8662b33d933b2f81d519c5c9",
+    "tool_digests": {
+      "bwrap": "c967527283e3a089e859feefff1312c2149927b9e58bcab9a219eb66ad9b6e2a",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2",
+      "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "verified_at": "2026-12-13T23:15:10Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49174993978"
+  },
+  "version": 1
+}

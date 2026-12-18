@@ -1,0 +1,391 @@
+{
+  "abstract": "For the ordered complete graph on {1, ..., m}, two independent edges (i, j) (i < j) and (s, t) (s < t) are nested if i < s < t < j or s < i < j < t. Let R*(k, n) denote the least m such that every 2-colouring of the edges of the ordered complete graph on m vertices has a red non-nested k-matching or a blue non-nested n-matching, and let R_nn(n) = R*(n, n). Barát, Gyárfás, and Tóth (2024, doi:10.1002/jgt.23058, arXiv:2210.10135v2) proved R*(2, n) = 2n + 1 (n ≥ 2), R*(3, n) = 2n + 2 (n ≥ 3), and R_nn(n) ≤ 4n - 3 for n ≥ 2 (Theorem 2.18), noted the Cockayne–Lorimer (1975) lower bounds R*(k, n) ≥ 2n + k - 1 (1 ≤ k ≤ n) and R_nn(n) ≥ 3n - 1, and conjectured R_nn(n) = 3n - 1 (Conjecture 2.5; restated as Problem 1.1 by Barát in arXiv:2511.02892v1) and multicolour Conjecture 2.8 (whose 2-colour specialization is R*(k, n) = 2n + k - 1 for 1 ≤ k ≤ n); Barát, Freschi, and Tóth (2025, arXiv:2512.15461v2, Section 3.2, pp. 14-15) reported as secondary source an unpublished personal communication [12] of Frankl, Kovács, Ködmön, Szabó, and Zólomy improving the additive constant in 4n - 3 to 6. This Lean 4 (v4.36.0, Mathlib v4.36.0) package proves R_nn(n) = 3n - 1 for 1 ≤ n ≤ 5, resolves the 2-colour infinite off-diagonal rows R*(4, n) = 2n + 3 (n ≥ 4), R*(5, n) = 2n + 4 (n ≥ 5), and R*(k, n) = 2n + k - 1 (1 ≤ k ≤ 5, k ≤ n), independently proves R_nn(n) ≤ 4n - 6 for n ≥ 5 (giving 3n - 1 ≤ R_nn(n) ≤ max(3n - 1, 4n - 6) for all n ≥ 1) via off-diagonal row lifting, and exports a companion polarized colouring G_polar(n) (n ≥ 3) satisfying 2(|M_R| + |M_B|) ≤ |S| for colour-independent safe matchings on every |S| ≤ n - 2 (ruling out nonempty initial-step safe reductions obeying |S| ≤ min(2a + b, a + 2b) at fixed horizon H via n ≥ H + 2); n = 6, 7 are externally SAT/DRAT-checked by Kogaion (TRBF/kogaion, outside this Lean package's exact 1 ≤ n ≤ 5 diagonal range), and diagonal Conjecture 2.5 remains open for n ≥ 8.",
+  "authors": [
+    {
+      "name": "Lucas Flowers"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-18-000001-v1/4d77fe5e47d4b002c6bcbc985de0e292bdf599f470f1cb597573a71dff896d1d/",
+    "artifact_tree_sha256": "4d77fe5e47d4b002c6bcbc985de0e292bdf599f470f1cb597573a71dff896d1d",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-13T21:47:40Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO",
+      "cs.LO"
+    ],
+    "msc2020": [
+      "05C55",
+      "05C70",
+      "68V20"
+    ]
+  },
+  "first_registered_on": "2026-12-18",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "NonNestedMatching.ramsey_non_nested.variants.three_mul_sub_one_le_five",
+      "NonNestedMatching.ramsey_non_nested_offdiag_four",
+      "NonNestedMatching.ramsey_non_nested_offdiag_five",
+      "NonNestedMatching.ramsey_non_nested_offdiag_le_five",
+      "NonNestedMatching.hasMonoNonNestedMatching_four_mul_sub_six",
+      "NonNestedMatching.ramsey_non_nested_bounds"
+    ]
+  },
+  "id": "PALOMAR-2026-12-18-000001",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-18T02:28:40Z",
+    "receipt_sha256": "827129de075c2279928736eef27dc6701b8a3d7ad693ef6559ab095719fef602",
+    "repositories": [
+      {
+        "commit": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000001-v1/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000001-v1/b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000001-v1/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000001-v1/4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000001-v1/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000001-v1/054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000001-v1/2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000001-v1/ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "50810f72af7618bee62fe9800dc26e806c188703",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000001-v1/50810f72af7618bee62fe9800dc26e806c188703",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "396056f4fa277c73f3d45e2f1d2a0366bffa60a4",
+        "fork_repository": "PalomarArchive/lflowers01--non-nested-matching--770d9c711e1c",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000001-v1/396056f4fa277c73f3d45e2f1d2a0366bffa60a4",
+        "source_repository": "lflowers01/non-nested-matching"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Lucas Flowers"
+          }
+        ],
+        "identifier": "paper/paper.pdf",
+        "location": "paper/paper.pdf (LaTeX source paper/paper.tex): main theorems for the six comparator.json declarations and companion inequality polarized_safe_horizon_obstruction",
+        "relationship": "formalizes",
+        "title": "Off-Diagonal Ordered Ramsey Numbers, Improved General Upper Bounds, and Safe-Subset Horizon Obstructions for Non-Nested Matchings",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "János Barát"
+          }
+        ],
+        "contributors": [
+          {
+            "name": "Alfréd Onderko",
+            "role": "editor"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2511.02892v1",
+        "location": "Section 1, Problem 1.1 (proposed by János Barát; collection edited by Alfréd Onderko), p. 2",
+        "relationship": "adapts",
+        "title": "Non-nested matching (Problem 1.1 in Open problems of the 33rd Workshop on Cycles and Colourings)",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "János Barát"
+          },
+          {
+            "name": "András Gyárfás"
+          },
+          {
+            "name": "Géza Tóth"
+          }
+        ],
+        "identifier": "https://doi.org/10.1002/jgt.23058",
+        "location": "Journal of Graph Theory 105 (4) (2024), 523-541 (preprint https://arxiv.org/abs/2210.10135v2): Section 2.2, Conjecture 2.5 (p. 5), Conjecture 2.8 and Theorems 2.9-2.10 (p. 6), and Theorem 2.18 (p. 7)",
+        "relationship": "adapts",
+        "title": "Monochromatic spanning trees and matchings in ordered complete graphs",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "János Barát"
+          },
+          {
+            "name": "Andrea Freschi"
+          },
+          {
+            "name": "Géza Tóth"
+          }
+        ],
+        "contributors": [
+          {
+            "name": "Nóra Frankl",
+            "role": "cited personal communication [12]"
+          },
+          {
+            "name": "Benedek Kovács",
+            "role": "cited personal communication [12]"
+          },
+          {
+            "name": "Lili Ködmön",
+            "role": "cited personal communication [12]"
+          },
+          {
+            "name": "Barnabás Szabó",
+            "role": "cited personal communication [12]"
+          },
+          {
+            "name": "Kristóf Zólomy",
+            "role": "cited personal communication [12]"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2512.15461v2",
+        "location": "Section 3.2, pp. 14-15, and Reference [12], p. 18 (secondary source reporting unpublished personal communication)",
+        "relationship": "independently-proves",
+        "title": "Matchings avoiding ordered patterns",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "E. J. Cockayne"
+          },
+          {
+            "name": "P. J. Lorimer"
+          }
+        ],
+        "identifier": "https://doi.org/10.1017/S1446788700029554",
+        "location": "Journal of the Australian Mathematical Society 19 (2) (1975), 252-256",
+        "relationship": "adapts",
+        "title": "The Ramsey number for stripes",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/e9d6584f46a23a9b04d3a5ad09071b6b5cc9f322/FormalConjectures/Arxiv/2511.02892/NonNestedMatching.lean",
+        "note": "Core definitions (Nested, IsMatching, IsNonNestedMatching, HasMonoNonNestedMatching) and their Decidable instances (in upstream namespace Arxiv.«2511.02892», placed in canonical namespace NonNestedMatching here for lean4export/comparator compatibility) are copied verbatim at commit e9d6584f46a23a9b04d3a5ad09071b6b5cc9f322 (file commit a8dbfb69c8c69d5a7a776872f1b6d058790de5a6, PR #9433); upstream's five regression test theorems (including n = 1 exactness ramsey_non_nested.variants.three_mul_sub_one_one) are restated and proved in Audit.lean.",
+        "relationship": "builds-on"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Lucas Flowers"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-18T02:28:07Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "948d98a183daabdf3936c9524d3900ebe896d790",
+    "report": {
+      "sha256": "a70b327c2c74555147ff2ff232a0059ee99657f501a453a496768a53728d063c"
+    },
+    "reviewed_at": "2026-12-13T22:18:24Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "396056f4fa277c73f3d45e2f1d2a0366bffa60a4",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "1046601965c26a839f83bda15c892da3b236301eac74789db8609392ab1861b4"
+    },
+    "repository": "lflowers01/non-nested-matching",
+    "repository_url": "https://github.com/lflowers01/non-nested-matching",
+    "tree_url": "https://github.com/lflowers01/non-nested-matching/tree/396056f4fa277c73f3d45e2f1d2a0366bffa60a4"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "xaao1hn25cto"
+  },
+  "title": "Exact off-diagonal families and upper bounds for monochromatic non-nested matchings in ordered complete graphs",
+  "trust": {
+    "challenge_bytes": 7676,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Data.Finset.Card",
+      "Mathlib.Data.Fintype.Basic",
+      "Mathlib.Data.Fintype.Pi",
+      "Mathlib.Data.Fintype.Powerset",
+      "Mathlib.Data.Fintype.Prod",
+      "Mathlib.Order.Bounds.Defs",
+      "Mathlib.Order.Fin.Basic"
+    ],
+    "challenge_lines": 158,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "1cfc72cad59e1de4838a4a7a6d2786131daf015b80ae1ac40e34e4c579ac6474",
+    "evidence_path": "evidence/PALOMAR-2026-12-18-000001-v1/61077451f3dc7cc2402ce9077748ad4f44e66d42ae4a8e7da2c43c5658f66059/",
+    "evidence_tree_sha256": "61077451f3dc7cc2402ce9077748ad4f44e66d42ae4a8e7da2c43c5658f66059",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "ca186bd3734d292b1f432c0f862ebd78a1826f3636e42cef43b3541f1f167b59",
+    "protected_config_sha256": "108f4d97a9b9e1a071ee25c057175bed0e24624795b3be95f6bcf2b9a58f6c29",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 49166831703,
+    "solution_sha256": "cfc54a83d88d33afde9d8899231c026e907b0f6a16ca2d06ac6c3730677db756",
+    "tool_digests": {
+      "bwrap": "deb78398ba568e49a92a4dc149f240a78677c53486ff6b2346b576d997d09411",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2",
+      "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "verified_at": "2026-12-13T21:36:34Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49166831703"
+  },
+  "version": 1
+}

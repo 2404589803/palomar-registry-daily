@@ -1,0 +1,551 @@
+{
+  "abstract": "In July 2009, Paul D. Hanna introduced a cluster of formal exponential generating series weighted by p-adic valuations and signed divisor sums in OEIS A161800, OEIS A161803, and OEIS A161804. For A(q) = exp(∑_{n ≥ 1} A002129(n) · 2 · A006519(n) q^n / n) = ∑_{n ≥ 0} a(n) q^n (OEIS A161800, where 2 · A006519(n) = 2^(v₂(n)+1) is the scaled logarithmic derivative of the OEIS A000123 binary-partition generating function P(q)/(1 − q) with P(q) = ∏_{k ≥ 0} (1 − q^(2^k))⁻¹, and nonzero quadrasections Q₀ in OEIS A161801 and Q₁ in OEIS A161802 satisfy A(q) = Q₀(q⁴) + q Q₁(q⁴)), Hanna recorded two conjectures (with no earlier proof identified in our stated search): modulo-4 vanishing a(4n + 2) = a(4n + 3) = 0 and the elliptic theta ratio Q₁(X) / Q₀(X) = Θ₂(X) / θ₃(X) (OEIS A127392), where Θ₂(X) = X^(−1/4) θ₂(X) = ∑_{m ∈ ℤ} X^(m(m+1)) in conventional nome X; in OEIS A161804 (exp(∑_{n ≥ 1} A002129(n) · 3 · A038500(n) q^n / n), trisections T₀, T₁, T₂ in OEIS A161805-A161807), Hanna recorded three empirical eta-quotient conjectures (likewise with no earlier proof identified in our stated search) for T₁(−q)/T₀(−q), T₂(−q)/T₀(−q), and T₂(q)/T₁(q) via OEIS A132977, A132978, and A092848. This Lean 4 (v4.36.0, Mathlib v4.36.0) formalization proves 14 comparator-selected declarations: existence, single-valuedness, and integrality of A(q) in ℤ⟦q⟧, both OEIS A161800 conjectures, the 4-section factorization A(q) = F(q⁴) θ₃(q) with Q₀ = F · θ₃ and Q₁ = F · Θ₂, and closed HasProd Euler products for A(q) and F(X); for any c : ℕ → ℚ, equivalence of modulo-4 vanishing and Q_{1,c} · θ₃ = Q_{0,c} · Θ₂ with c(0) = 2 and c(1) = 4 (c(a) arbitrary for a ≥ 2) and the specialized Dold-congruence integrality criterion 2^a ∣ ((3 − 2^(a+1)) c(a) − (3 − 2^a) c(a − 1)) (a ≥ 1) for c : ℕ → ℤ; residue-2 vanishing a₁₆₁₈₀₃(4n + 2) = 0, a₁₆₁₈₀₃(3) = −2, and R₀, R₁, R₃ polynomial syzygies for OEIS A161803; the explicit dissection A₁₆₁₈₀₄(q) = M₃(q³) ψ(q)³ (with HasProd Euler product for M₃) and all three trisection conjectures for OEIS A161804; universal prime-p (H_p[f](q) = M_{p,f}(q^p) f(q)^p) and 2-adic (H₂[f](q) = G_f(q⁴) f(q)³ f(−q)) dissections in ℤ⟦q⟧ for every unit f(0) = 1; and 28 initial prefix values. Classical Jacobi, Rothe, Euler, Glaisher, Fine, Ramanujan/Berndt, big-Witt (Hesselholt), and Dold-congruence (Byszewski-Graff-Ward) precedents and external theta and Lambert-series formalizations are credited with no priority claimed.",
+  "authors": [
+    {
+      "name": "Lucas Daniel Flowers"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-18-000013-v1/e0b87588f178809986fe12a22e9c567652ff7df7f0d71176c7229aa998688d00/",
+    "artifact_tree_sha256": "e0b87588f178809986fe12a22e9c567652ff7df7f0d71176c7229aa998688d00",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-13T23:21:46Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "classification": {
+    "arxiv": [
+      "math.NT",
+      "math.CO"
+    ],
+    "msc2020": [
+      "11F27",
+      "05A30",
+      "11A25",
+      "11P84",
+      "13F25",
+      "68V20"
+    ]
+  },
+  "first_registered_on": "2026-12-18",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "OeisA161800.hanna_series_exists_unique",
+      "OeisA161800.theta_and_base_series_exists_unique",
+      "OeisA161800.hanna_conjecture_mod4_vanishing",
+      "OeisA161800.hanna_quadrasection_units",
+      "OeisA161800.hanna_conjecture_quadrasection_ratio",
+      "OeisA161800.hanna_four_section_and_euler_products",
+      "OeisA161800.hanna_parametric_2adic_iff",
+      "OeisA161800.hanna_parametric_2adic_integrality_iff",
+      "OeisA161800.hanna_a161803_quadrasections",
+      "OeisA161800.hanna_a161804_exists_unique_and_dissection",
+      "OeisA161800.hanna_a161804_trisection_conjectures",
+      "OeisA161800.universal_p_adic_hanna_transform",
+      "OeisA161800.universal_two_adic_quadrasection",
+      "OeisA161800.hanna_cluster_initial_values"
+    ]
+  },
+  "id": "PALOMAR-2026-12-18-000013",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-18T06:24:54Z",
+    "receipt_sha256": "3807b19e470a002fb15e44cdff27d47a3f10ec1d433f902487afb8beedfe3ae2",
+    "repositories": [
+      {
+        "commit": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000013-v1/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000013-v1/b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000013-v1/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000013-v1/4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000013-v1/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000013-v1/054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000013-v1/2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000013-v1/ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "50810f72af7618bee62fe9800dc26e806c188703",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000013-v1/50810f72af7618bee62fe9800dc26e806c188703",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "2140768bb0a940f7af9a59ebfa479eaca3e15f0b",
+        "fork_repository": "PalomarArchive/lflowers01--oeis-a161800--385f35902ce3",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000013-v1/2140768bb0a940f7af9a59ebfa479eaca3e15f0b",
+        "source_repository": "lflowers01/oeis-a161800"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Paul D. Hanna"
+          }
+        ],
+        "contributors": [
+          {
+            "name": "N. J. A. Sloane",
+            "role": "author and editor of cross-referenced OEIS A127392, A002129, and A000123, and co-author of OEIS A006519"
+          },
+          {
+            "name": "Simon Plouffe",
+            "role": "co-author of cross-referenced OEIS A006519"
+          },
+          {
+            "name": "Michael Somos",
+            "role": "author of cross-referenced eta-quotient OEIS A079006 (where A127392 = 2 * A079006)"
+          }
+        ],
+        "identifier": "https://github.com/oeis/oeisdata/blob/a127d46de33c653c365bc87c6eea87620fd4dba7/seq/A161/A161800.seq",
+        "location": "Defining generating function, modulo-4 vanishing conjecture, and quadrasection theta-ratio conjecture in seq/A161/A161800.seq (blob ebaed65ecb0b33f4406141d802884852dbb821fb in oeis/oeisdata@a127d46de33c653c365bc87c6eea87620fd4dba7; live entry https://oeis.org/A161800 authored 2009-07-19, retrieved 2026-12-13 at revision = 2, 2012-03-30T18:37:17-04:00)",
+        "relationship": "formalizes",
+        "title": "Sequence A161800 in The On-Line Encyclopedia of Integer Sequences",
+        "type": "web discussion"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Paul D. Hanna"
+          }
+        ],
+        "contributors": [
+          {
+            "name": "N. J. A. Sloane",
+            "role": "author of cross-referenced OEIS A000123 and co-author of cross-referenced OEIS A006519"
+          },
+          {
+            "name": "Simon Plouffe",
+            "role": "co-author of cross-referenced OEIS A006519"
+          }
+        ],
+        "identifier": "https://github.com/oeis/oeisdata/blob/a127d46de33c653c365bc87c6eea87620fd4dba7/seq/A161/A161803.seq",
+        "location": "Defining generating function and empirical data line in seq/A161/A161803.seq (blob bb78251ef24ee5822d31dd36473306fd39aa7948 in oeis/oeisdata@a127d46de33c653c365bc87c6eea87620fd4dba7; live entry https://oeis.org/A161803 authored 2009-07-19, retrieved 2026-12-13 at revision = 2, 2012-03-30T18:37:17-04:00)",
+        "relationship": "formalizes",
+        "title": "Sequence A161803 in The On-Line Encyclopedia of Integer Sequences",
+        "type": "web discussion"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Paul D. Hanna"
+          }
+        ],
+        "contributors": [
+          {
+            "name": "Michael Somos",
+            "role": "author of cross-referenced eta-quotient sequences (OEIS A132977, A132978, A092848)"
+          },
+          {
+            "name": "N. J. A. Sloane",
+            "role": "author of cross-referenced sequences (OEIS A038500, A002129)"
+          }
+        ],
+        "identifier": "https://github.com/oeis/oeisdata/blob/a127d46de33c653c365bc87c6eea87620fd4dba7/seq/A161/A161804.seq",
+        "location": "Defining generating function and three trisection eta-quotient conjectures ('then it appears that:') in seq/A161/A161804.seq (blob a5e2b8cbad9c6b0d44a52af3f84f13e1a1bc5ae3 in oeis/oeisdata@a127d46de33c653c365bc87c6eea87620fd4dba7; live entry https://oeis.org/A161804 authored 2009-07-20, retrieved 2026-12-13 at revision = 6, 2020-02-11T02:05:20-05:00)",
+        "relationship": "formalizes",
+        "title": "Sequence A161804 in The On-Line Encyclopedia of Integer Sequences",
+        "type": "web discussion"
+      },
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Lucas Daniel Flowers"
+          }
+        ],
+        "identifier": "paper/oeis-a161800.pdf",
+        "location": "paper/oeis-a161800.pdf (LaTeX source paper/oeis-a161800.tex; Unicode Markdown twin paper/oeis-a161800.md): companion mathematical exposition, Figure 1, and Tables 1-3",
+        "relationship": "other",
+        "title": "Paul D. Hanna's p-Adic Divisor-Exponential Conjectures and Theta Dissections for OEIS A161800-A161804",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Carl Gustav Jacob Jacobi"
+          }
+        ],
+        "identifier": "https://doi.org/10.1017/CBO9781139344081",
+        "location": "Fratres Borntraeger, Regiomonti, 1829, Secs. 64-66, pp. 180-188: Sec. 64 (pp. 180-183), Sec. 65 (pp. 183-185, p. 184), and Sec. 66 (pp. 185-188) (Cambridge Library Collection reprint, 2012; Gesammelte Werke Vol. 1, pp. 49-239, https://doi.org/10.1017/CBO9781139567954.005)",
+        "relationship": "adapts",
+        "title": "Fundamenta Nova Theoriae Functionum Ellipticarum",
+        "type": "book"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Heinrich August Rothe"
+          }
+        ],
+        "identifier": "Rothe 1811, Zweyter Theil, J. A. Barth, Leipzig",
+        "location": "Zweyter Theil, Vorrede, pp. xxix-xxx (1811)",
+        "relationship": "adapts",
+        "title": "Systematisches Lehrbuch der Arithmetik",
+        "type": "book"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Leonhard Euler"
+          }
+        ],
+        "identifier": "Euler 1748, Tomus Primus, Marcus-Michael Bousquet, Lausanne",
+        "location": "Caput XVI, De Partitione Numerorum, pp. 253-275 (1748; Opera Omnia Ser. 1, Vol. 8; divisor-sum logarithmic derivatives in E175, Hist. Acad. Berlin 5 (1751), 285-295, Opera Omnia Ser. 1, Vol. 2)",
+        "relationship": "adapts",
+        "title": "Introductio in Analysin Infinitorum",
+        "type": "book"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "James Whitbread Lee Glaisher"
+          }
+        ],
+        "identifier": "Glaisher 1907, Quarterly Journal of Pure and Applied Mathematics 38 (1907), 1-62",
+        "location": "Quarterly Journal of Pure and Applied Mathematics 38 (1907), 1-62, pp. 4 and 8 (companion paper Proc. London Math. Soc. s2-5 (1907), 479-490, https://doi.org/10.1112/plms/s2-5.1.479)",
+        "relationship": "background",
+        "title": "On the representations of a number as the sum of two, four, six, eight, ten, and twelve squares",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Nathan J. Fine"
+          }
+        ],
+        "identifier": "https://doi.org/10.1090/surv/027",
+        "location": "Mathematical Surveys and Monographs, Vol. 27, American Mathematical Society, Providence, RI, 1988, Section 34, Equation (34.3), p. 84 (ISBN 0-8218-1524-5)",
+        "relationship": "background",
+        "title": "Basic Hypergeometric Series and Applications",
+        "type": "book"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Bruce C. Berndt"
+          }
+        ],
+        "contributors": [
+          {
+            "name": "Srinivasa Ramanujan",
+            "role": "author of the original mathematical notebooks"
+          }
+        ],
+        "identifier": "https://doi.org/10.1007/978-1-4612-0965-2",
+        "location": "Springer-Verlag, New York, 1991, Chapter 16, Entries 22 (pp. 36-37), 25 (p. 40), and 31 (pp. 48-51), and Chapter 20, Entry 1 (pp. 345-350) (ISBN 0-387-97503-9)",
+        "relationship": "adapts",
+        "title": "Ramanujan's Notebooks, Part III",
+        "type": "book"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Lars Hesselholt"
+          }
+        ],
+        "identifier": "https://doi.org/10.1007/s11511-015-0124-y",
+        "location": "Acta Mathematica 214, no. 1 (2015), 135-207 (preprint https://arxiv.org/abs/1006.3125v3)",
+        "relationship": "background",
+        "title": "The big de Rham-Witt complex",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Jakub Byszewski"
+          },
+          {
+            "name": "Grzegorz Graff"
+          },
+          {
+            "name": "Thomas Ward"
+          }
+        ],
+        "identifier": "https://doi.org/10.1112/blms.12531",
+        "location": "Bulletin of the London Mathematical Society 53, no. 5 (2021), 1263-1298",
+        "relationship": "background",
+        "title": "Dold sequences, periodic points, and dynamics",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Combinatorics/Enumerative/Pentagonal/PowerSeries.lean",
+        "note": "Pinned Mathlib v4.36.0 module by Weiyi Wang et al. (commit fc4f59e577feb1a4956671bc04ac18aaaf8cd842, alongside Mathlib/Combinatorics/Enumerative/Pentagonal/Basic.lean and Mathlib/RingTheory/PowerSeries/PiTopology.lean) imported by A161800/Theta3.lean for pentagonal, pentagonal_injective, and PowerSeries.WithPiTopology infinite-product infrastructure.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/NumberTheory/ModularForms/JacobiTheta/OneVariable.lean",
+        "note": "Pinned Mathlib v4.36.0 module (commit fc4f59e577feb1a4956671bc04ac18aaaf8cd842, alongside TwoVariable.lean, Bounds.lean, and Manifold.lean) formalizing complex-analytic Jacobi theta functions jacobiTheta and jacobiTheta₂ on the complex upper half-plane via Poisson summation; it does not provide formal PowerSeries ℤ triple-product or dissection identities and is not imported by this formalization.",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "https://github.com/AxiomMath/RogersRamanujan/blob/dd2ad2fe532b84a189812a30e3d3aec15a87eb60/RogersRamanujan/NumberTheory/QTheory/JacobiTripleProduct/Basic.lean",
+        "note": "Pinned Lean 4 module by Kenny Lau, Seewoo Lee, and Ken Ono (commit dd2ad2fe532b84a189812a30e3d3aec15a87eb60, preprint https://arxiv.org/abs/2607.01544v3) proving jacobi_triple_product over complete nonarchimedean commutative rings (IsTopologicallyNilpotent q) in JacobiTripleProduct/Basic.lean, MvLaurentSeries identities in PowerSeriesIdentity.lean, and Jacobi's Euler-product cube identity (q; q)_∞³ = ∑_{n ≥ 0} (−1)^n (2n + 1) q^(n(n+1)/2) (hasSum_qPochhammerInf_self_pow_three_powerSeries, distinct from Ramanujan's cubic ψ-norm A₀(X)³ + X ψ(X³)³ = ψ(X)⁴ / ψ(X³)) over CommRing R in JacobiTriangular.lean; this repository shares no code with RogersRamanujan.",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/NumberTheory/QSeries/ThetaAsymptotics.lean",
+        "note": "Pinned Lean 4 module (commit 6fbdced1be1cb1154052f19f5ca64052e32dc819) proving formal-series tsum_pow_quadratic_eq_tprod, ramanujanPsi_eq_tprod_neg_mul_expand_two, and Jacobi's Euler-product cube identity pentagonalSeries_cube_eq_jacobiCubeSeries (distinct from Ramanujan's cubic ψ-norm) over CommRing R alongside analytic tsum_pow_natAbs_sq_eq_qPochhammerInf and tsum_pow_tri_eq_qPochhammerInf (‖q‖ < 1 in a complete normed field); does not treat OEIS A161800-A161804.",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "https://github.com/facebookresearch/atlas-lean/blob/6e685a94ef079b4af05b41d33bd3344594b8b1ac/MathlibExt/Analysis/SpecialFunctions/JacobiThetaProduct.lean",
+        "note": "Pinned Lean 4 module (commit 6e685a94ef079b4af05b41d33bd3344594b8b1ac, alongside JacobiThetaTwoProduct.lean and JacobiTripleProduct.lean) proving complex-analytic Jacobi theta infinite-product identities over ℂ (jacobiTheta₂_eq_tprod on Im τ > 0 and jacobi_triple_product for ‖q‖ < 1); independent of this formal PowerSeries ℤ development.",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "https://github.com/raghavs1729/Research-Math/blob/2fbe0ded702af68698f28916cbdf5a5f3521caef/2026-11-number-theory-q-series/lean/lean-krtw/KRTW/JTP.lean",
+        "note": "Pinned Lean 4 module by Raghav Sharma (commit 2fbe0ded702af68698f28916cbdf5a5f3521caef, preprint https://doi.org/10.5281/zenodo.24580916) proving Jacobi triple product specializations jtp_theta and jtp_gen over K⟦X⟧ for a field K (together with 2026-11-number-theory-q-series/lean/lean-nahm/Nahm/JTP.lean).",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "https://github.com/tomdif/RamanujanLean/blob/f80eda88cfdc573ab50c1ccb0c67d41796da489c/RamanujanTau/ALTheta.lean",
+        "note": "Pinned Lean 4 formalization (commit f80eda88cfdc573ab50c1ccb0c67d41796da489c, alongside RamanujanTau/ALJacobi.lean, RamanujanTau/ALThetaCore.lean, RamanujanTau/MTC/ThetaMul.lean, RamanujanTau/MockTheta5ClassicalJTP.lean, and conditional Jacobi Euler-product cube lemma jacobi_cube_identity_of_coeff with a q^48 decide check in RamanujanTau/MockTheta5JacobiCube.lean, distinct from Ramanujan's cubic ψ-norm).",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "https://github.com/primaryhosting/brockian-mathematics/blob/29426ff65b6f1fd68d594e529632eb79b5be3089/aristotle/best_proofs/Brockian_Ramanujan7_qb_succ_succ.lean",
+        "note": "Pinned Lean 4 formalization (commit 29426ff65b6f1fd68d594e529632eb79b5be3089) proving finite_jtp over CommRing R and Jacobi's Euler-product cube identity jacobi_cube over PowerSeries (ZMod 7) (distinct from Ramanujan's cubic ψ-norm).",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "https://github.com/yuma-mizuno/KR-mod9-lean/blob/f8612fcd96454690967ad04daf4fd9a1c2acbe77/KanadeRussell/Product/JacobiCube.lean",
+        "note": "Pinned Lean 4 formalization by Yuma Mizuno (commit f8612fcd96454690967ad04daf4fd9a1c2acbe77) proving Jacobi's Euler-product cube identity jacobi_cube_a2 over uniform topological commutative rings (distinct from Ramanujan's cubic ψ-norm).",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "https://isa-afp.org/release/afp-Theta_Functions-2026-10-26.tar.gz",
+        "note": "Dated Isabelle/HOL Archive of Formal Proofs release archive for Theta_Functions by Manuel Eberl (release 2026-10-26; entry https://www.isa-afp.org/entries/Theta_Functions.html, published Dec. 2, 2024; see also Eberl, Li, and Paulson, ITP 2026, https://doi.org/10.4230/LIPIcs.ITP.2026.23), formalizing Ramanujan's general theta function f(a, b) and Jacobi theta product identities.",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "https://isa-afp.org/release/afp-Lambert_Series-2026-10-26.tar.gz",
+        "note": "Dated Isabelle/HOL Archive of Formal Proofs release archive for Lambert_Series by Manuel Eberl (release 2026-10-26; entry https://www.isa-afp.org/entries/Lambert_Series.html, published Nov. 24, 2023), formalizing analytic Lambert-series and divisor-sum generating function identities over ℂ as an analytic precedent independent of this formal PowerSeries ℤ logarithmic-derivative development.",
+        "relationship": "independent"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Lucas Daniel Flowers"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-18T06:24:20Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "948d98a183daabdf3936c9524d3900ebe896d790",
+    "report": {
+      "sha256": "a7d4a186492fea8d5a20673a7c5fa3fdcadd9cae8eb8c323c294de990a572302"
+    },
+    "reviewed_at": "2026-12-13T23:33:51Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "2140768bb0a940f7af9a59ebfa479eaca3e15f0b",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "60d396e4c30c73df5663fe852acf7dde720ce84b6c1d977a1fe422b7d1656350"
+    },
+    "repository": "lflowers01/oeis-a161800",
+    "repository_url": "https://github.com/lflowers01/oeis-a161800",
+    "tree_url": "https://github.com/lflowers01/oeis-a161800/tree/2140768bb0a940f7af9a59ebfa479eaca3e15f0b"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "sm37qt8c2nw2"
+  },
+  "title": "Paul D. Hanna's p-Adic Divisor-Exponential Conjectures and Theta Dissections for OEIS A161800-A161804",
+  "trust": {
+    "challenge_bytes": 20952,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Data.Nat.Factorization.Basic",
+      "Mathlib.Data.Rat.Cast.CharZero",
+      "Mathlib.NumberTheory.Divisors",
+      "Mathlib.RingTheory.PowerSeries.Basic",
+      "Mathlib.RingTheory.PowerSeries.Derivative",
+      "Mathlib.RingTheory.PowerSeries.Expand",
+      "Mathlib.RingTheory.PowerSeries.Inverse",
+      "Mathlib.RingTheory.PowerSeries.PiTopology",
+      "Mathlib.Topology.Instances.Int",
+      "Mathlib.Topology.Instances.Rat"
+    ],
+    "challenge_lines": 369,
+    "level": "high",
+    "reasons": [
+      "Challenge exceeds the preferred audit surface"
+    ]
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "559ad8a82261e5b055aa5d72c9a091fe958082d866a04d3f82d4a133318af2ea",
+    "evidence_path": "evidence/PALOMAR-2026-12-18-000013-v1/c4e5373fce4cfa6d84c9da28e0cf97d3b2f1ceb3dbfea89ef2efea761c6fc408/",
+    "evidence_tree_sha256": "c4e5373fce4cfa6d84c9da28e0cf97d3b2f1ceb3dbfea89ef2efea761c6fc408",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "f50e0c32b766c1aecc0fe6a7a78100cf84f200cd0b2f96c2cbbf33260c73c320",
+    "protected_config_sha256": "6bc1a525e026a5742188fe67184113e2bb566916e1bce077a2b8642d581f1f48",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 49173221831,
+    "solution_sha256": "861a95310b8539a0169aeea4be9bd4d213885b0e41ae61dbf2c9933063814ba3",
+    "tool_digests": {
+      "bwrap": "8ccd450c3a879e57776fd071080d24d016cd68ca9b12a7488fdbf651898caa4c",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2",
+      "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "verified_at": "2026-12-13T22:37:22Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49173221831"
+  },
+  "version": 1
+}

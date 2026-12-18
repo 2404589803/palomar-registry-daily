@@ -1,0 +1,404 @@
+{
+  "abstract": "Let N_alpha(k, r) be the least length forcing a k-power (k consecutive identical nonempty blocks) or an r-antipower (r consecutive pairwise distinct equal-length blocks) over an alpha-letter alphabet. Burcroff (2018) conjectured N_alpha(k, k) is independent of alpha >= 2. This Lean 4 + Mathlib formalization proves Fici, Restivo, Silva, and Zamboni's existence theorem (k, r >= 2), the restricted growth string reduction, the threshold sandwich, and equisatisfiability of burcroffCNF(n, k, r) (k, r >= 1). Conditionally on explicit Unsat (burcroffCNF 55 5 5) (whose external DRAT/LRAT refutation is reported separately in the companion paper), it proves N_alpha(5, 5) = 55 (alpha >= 2). Unconditionally, it verifies the length-91 binary palindrome giving N_alpha(6, 6) >= 92 (alpha >= 2), proves off-diagonal separations N_2(2, 4) = 4 < 16 = N_alpha(2, 4) and N_2(3, 4) = 19 < 21 <= N_alpha(3, 4) (alpha >= 3), proves exact small thresholds including N_alpha(3, 3) = 9 (alpha >= 2), and verifies three distinct binary length-55 avoiding words giving N_alpha(6, 5) >= 56 (alpha >= 2). Companion paper and verification archive: https://mathdiscoveries.org/results/burcroff-antipower-conjecture",
+  "authors": [
+    {
+      "name": "Tyler B. Hughes"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-18-000031-v1/82ce403eb313fb6001222af96b53fbbb3a2c5505125e3f8c7e32a869a0780ec2/",
+    "artifact_tree_sha256": "82ce403eb313fb6001222af96b53fbbb3a2c5505125e3f8c7e32a869a0780ec2",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-14T04:13:44Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO",
+      "cs.DM",
+      "cs.FL"
+    ],
+    "msc2020": [
+      "68R15",
+      "05A05"
+    ]
+  },
+  "first_registered_on": "2026-12-18",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "BurcroffAntipower.burcroff_k5_exact_of_unsat",
+      "BurcroffAntipower.witness_5_5_bin",
+      "BurcroffAntipower.witness_6_6_P",
+      "BurcroffAntipower.off_diagonal_2_4_refutes_conj",
+      "BurcroffAntipower.off_diagonal_3_4_refutes_conj",
+      "BurcroffAntipower.off_diagonal_3_4_burcroffN_lt",
+      "BurcroffAntipower.exists_not_existsAvoidingAny",
+      "BurcroffAntipower.cor_lower_unconditional",
+      "BurcroffAntipower.burcroff_threshold_sandwich_from",
+      "BurcroffAntipower.existsAvoiding_iff_rgf",
+      "BurcroffAntipower.existsAvoidingAny_iff_rgf",
+      "BurcroffAntipower.not_existsAvoidingAny_iff_unsat_burcroffCNF",
+      "BurcroffAntipower.isExactThreshold_one",
+      "BurcroffAntipower.exact_2_2",
+      "BurcroffAntipower.exact_3_3",
+      "BurcroffAntipower.exact_2_3",
+      "BurcroffAntipower.exact_4_3",
+      "BurcroffAntipower.exact_5_3",
+      "BurcroffAntipower.witness_6_5_lower"
+    ]
+  },
+  "id": "PALOMAR-2026-12-18-000031",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-18T07:27:58Z",
+    "receipt_sha256": "8db78010e5814c195f20f234c3d304377c693b09b8be16a7ec45e164566ace80",
+    "repositories": [
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000031-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000031-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000031-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000031-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000031-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000031-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000031-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000031-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000031-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "297ac9b174c7bc7f87f064fd3225c54559c7ac70",
+        "fork_repository": "PalomarArchive/mathdiscoveries--burcroff-antipower-conjecture--a12fa1daee3b",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000031-v1/297ac9b174c7bc7f87f064fd3225c54559c7ac70",
+        "source_repository": "mathdiscoveries/burcroff-antipower-conjecture"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Tyler B. Hughes"
+          }
+        ],
+        "identifier": "https://doi.org/10.5281/zenodo.24735590",
+        "location": "https://doi.org/10.5281/zenodo.24735590",
+        "relationship": "formalizes",
+        "title": "Burcroff (2018) Antipower Conjecture at k = 5 (N_alpha(5, 5) = 55), Off-Diagonal Alphabet Separation, and Binary Threshold N_2(6, 6) = 92",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Amanda Burcroff"
+          }
+        ],
+        "identifier": "doi:10.37236/8032",
+        "location": "Electron. J. Combin. 25(4) (2018), #P4.41; arXiv:1807.07945",
+        "relationship": "background",
+        "title": "(k, lambda)-Anti-Powers and Other Patterns in Words",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Gabriele Fici"
+          },
+          {
+            "name": "Antonio Restivo"
+          },
+          {
+            "name": "Manuel Silva"
+          },
+          {
+            "name": "Luca Q. Zamboni"
+          }
+        ],
+        "identifier": "doi:10.1016/j.jcta.2018.02.009",
+        "location": "J. Combin. Theory Ser. A 157 (2018), 109-119; arXiv:1606.02868",
+        "relationship": "independently-proves",
+        "title": "Anti-powers in infinite words",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Lukas Fleischer"
+          },
+          {
+            "name": "Samin Riasat"
+          },
+          {
+            "name": "Jeffrey Shallit"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/1912.08147",
+        "location": "arXiv:1912.08147v2 (2020)",
+        "relationship": "background",
+        "title": "New Bounds on Antipowers in Words",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Samin Riasat"
+          }
+        ],
+        "identifier": "http://hdl.handle.net/10012/14974",
+        "location": "Master's thesis, University of Waterloo (2019), Table A.1",
+        "relationship": "background",
+        "title": "Powers and Anti-Powers in Binary Words",
+        "type": "other"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Jeffrey Shallit"
+          }
+        ],
+        "identifier": "https://oeis.org/A274543",
+        "location": "The On-Line Encyclopedia of Integer Sequences (2016)",
+        "relationship": "background",
+        "title": "Sequence A274543",
+        "type": "other"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Luís Cruz-Filipe"
+          },
+          {
+            "name": "Marijn J. H. Heule"
+          },
+          {
+            "name": "Warren A. Hunt Jr."
+          },
+          {
+            "name": "Matt Kaufmann"
+          },
+          {
+            "name": "Peter Schneider-Kamp"
+          }
+        ],
+        "identifier": "doi:10.1007/978-3-319-63046-5_14",
+        "location": "Automated Deduction (CADE 26), LNCS 10395 (2017), 220-236; https://arxiv.org/abs/1612.02353",
+        "relationship": "background",
+        "title": "Efficient Certified RAT Verification",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Tyler B. Hughes"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-18T07:27:31Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "948d98a183daabdf3936c9524d3900ebe896d790",
+    "report": {
+      "sha256": "85ba7edbde4ce5c3e7cff76605165e0b29fedad3b48f0919ad6e65523a621fab"
+    },
+    "reviewed_at": "2026-12-14T05:21:57Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "297ac9b174c7bc7f87f064fd3225c54559c7ac70",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "repository": "mathdiscoveries/burcroff-antipower-conjecture",
+    "repository_url": "https://github.com/mathdiscoveries/burcroff-antipower-conjecture",
+    "tree_url": "https://github.com/mathdiscoveries/burcroff-antipower-conjecture/tree/297ac9b174c7bc7f87f064fd3225c54559c7ac70"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "gy7vyiy31k1k"
+  },
+  "title": "Burcroff (2018) Antipower Conjecture at k = 5, Off-Diagonal Alphabet Separations, and k = 6 Lower Bound",
+  "trust": {
+    "challenge_bytes": 12623,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Data.Fin.Basic",
+      "Mathlib.Order.ConditionallyCompleteLattice.Basic",
+      "Mathlib.Order.Lattice.Nat"
+    ],
+    "challenge_lines": 280,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "cda043b310883c82bd7e7cf7536be3c2b3633b75d8497cd1c77e283653205c7b",
+    "evidence_path": "evidence/PALOMAR-2026-12-18-000031-v1/bc80e04fcdd70388ab391b149af9802061860bc2ee377b1a7111b76666e286dd/",
+    "evidence_tree_sha256": "bc80e04fcdd70388ab391b149af9802061860bc2ee377b1a7111b76666e286dd",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "068f1b0f935936a597258ef090f1ec58669a56dcda9cc5628086bcc79cb4f42b",
+    "protected_config_sha256": "bad4e070de23019bf394ff38bf42a788b505ec7f7beb7a4722c1a757b0ab0f1a",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 49207043624,
+    "solution_sha256": "ef04e5d600d77ce29f39c71231d33c44de85540827326b644701593e9ac3b6db",
+    "tool_digests": {
+      "bwrap": "5201f21a7db8356d29b53d3951dea6e473f3bc864bbfedcef2758f1baa4e917c",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-14T03:44:18Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49207043624"
+  },
+  "version": 1
+}
