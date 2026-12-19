@@ -1,0 +1,367 @@
+{
+  "abstract": "Conditional on the Riemann hypothesis and the cited explicit inputs listed below. A Lean 4 proof that, under the Riemann Hypothesis and a list of cited explicit inputs taken as hypotheses, for every real x at least 4 and every K with 9/4 <= K <= 5/2 the interval (x, x + (log x - 2 log log x)^2 + K log x] contains a Goldbach number, an even sum of two primes. The length is at most (log x)^2 once log x >= 42.8, and it is (log x)^2 (1 + o(1)); no fixed constant below 1 in front of (log x)^2 is claimed. The method and most of the Lean code are not ours: they are Anton Vynohradov's Lean development, Goldbach numbers in intervals of length log^2 x, version 0.7, github.com/anser-software/goldbach-numbers-in-short-intervals, doi 10.5281/zenodo.24441477, paper CC BY 4.0, Lean code MIT, which proves the length (log x)^2 from the same hypotheses; in it the script T row of Proposition 13 is by Avinash Bhojanapalli, pull request 2, and the first moment refinement of the cover lemma is due to He Li, issue 1. Those 23 files are vendored here under LeanLab/Vendor/GoldbachRH. What this entry adds, in 5 files under LeanLab/Routes, is the same argument with the relative interval length delta left free in [2/x, log^2 x / x] instead of fixed at log^2 x / x, and the choice H = (log x - 2 log log x)^2 + K log x with the range inequality proved for it. The hypotheses, all arguments of the theorem and never axioms: Mathlib's RiemannHypothesis; SchoenfeldTheta and SchoenfeldPsi, Schoenfeld, Math. Comp. 30, 1976, Theorem 10, displays 6.3 and 6.2; RHZeros, the conjunction of ExplicitFormulaPsi, WeilR, WeilEn, ZeroCount and NoLowZeros; GoldbachVerifiedUpTo 4*10^18, Oliveira e Silva, Herzog and Pardi, Math. Comp. 83, 2014; Chandee, the digamma inequality of V. Chandee; and SincLogMoments, L4 and L2, three claims of Vynohradov's paper checked there by computation. Binary Goldbach is open and is not claimed. An AI agent, Claude, wrote the 5 new Lean files.",
+  "authors": [
+    {
+      "name": "Steve Hubbard"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-14-000064-v2/4ead626465c08601ca3730b6747460e4641d1175b887c34bda1733365654ccb2/",
+    "artifact_tree_sha256": "4ead626465c08601ca3730b6747460e4641d1175b887c34bda1733365654ccb2",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-15T01:14:29Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "8fc7a297f14d5adc1a551b5b4ecf283c08bd691f"
+  },
+  "classification": {
+    "arxiv": [
+      "math.NT"
+    ],
+    "msc2020": [
+      "11P32",
+      "11M26",
+      "11N05"
+    ]
+  },
+  "first_registered_on": "2026-12-14",
+  "formalization": {
+    "challenge_path": "entries/goldbachshortc/ChallengeGoldbachShortC.lean",
+    "comparator_config_path": "entries/goldbachshortc/comparator-goldbachshortc.json",
+    "definition_names": [
+      "GoldbachRH.IsGoldbachNumber",
+      "GoldbachRH.GoldbachVerifiedUpTo",
+      "GoldbachRH.SchoenfeldTheta",
+      "GoldbachRH.kerProfile",
+      "GoldbachRH.W",
+      "GoldbachRH.a1",
+      "GoldbachRH.IsNontrivialZero",
+      "GoldbachRH.zeroMult",
+      "GoldbachRH.zerosUpTo",
+      "GoldbachRH.zsum",
+      "GoldbachRH.What",
+      "GoldbachRH.cco",
+      "GoldbachRH.Rsum",
+      "GoldbachRH.ExplicitFormulaPsi",
+      "GoldbachRH.Prop13.Zero",
+      "GoldbachRH.Prop13.c2",
+      "GoldbachRH.Prop13.ZSummable",
+      "GoldbachRH.Prop13.rsum",
+      "GoldbachRH.Prop13.pc",
+      "GoldbachRH.Prop13.L4",
+      "GoldbachRH.Prop13.ell",
+      "GoldbachRH.Prop13.L2",
+      "GoldbachRH.Prop13.SchoenfeldPsi",
+      "GoldbachRH.Prop13.SincLogMoments",
+      "GoldbachRH.Prop13.N2",
+      "GoldbachRH.Prop13.ZeroCount",
+      "GoldbachRH.Prop13.NoLowZeros",
+      "GoldbachRH.Prop13.kappa",
+      "GoldbachRH.Prop13.qArch",
+      "GoldbachRH.Prop13.WeilEn",
+      "GoldbachRH.Prop13.Omega",
+      "GoldbachRH.Prop13.Garch",
+      "GoldbachRH.Prop13.Ppole",
+      "GoldbachRH.Prop13.WeilR",
+      "GoldbachRH.Prop13.Chandee",
+      "LeanLab.Routes.GoldbachShortC.RHZeros"
+    ],
+    "formalization_metadata_path": "entries/goldbachshortc/formalization.yaml",
+    "lakefile_path": "entries/goldbachshortc/lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0-rc3",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "c55e6e786f49471c72fbddbec5415808896aec1e"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "fb13df72ecefd8ddbf9291021d7f33a8673eb57b"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "29ff470276c725ae01505d55b17148c18fc7dfd3"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "7e81a29bda33a6b257bd37557a6aa6aebe175d96"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "c643bbb3c24f8a25f9c14e3a6b1ceb13d01f3de1"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "a90fbf7b02ff06a0deebf74088dff9e5fe02c9ea"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "37b0ba0b26109cf9f9c541f0f9557e50cfa1a3b9"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "3b7c8101932390d60e92a3f3d917901d5b5a773b"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "843844fa601dd56767b1eb22b7ada5b64d5e567a"
+      }
+    ],
+    "solution_path": "entries/goldbachshortc/SolutionGoldbachShortC.lean",
+    "theorem_names": [
+      "LeanLab.Routes.GoldbachShortC.goldbach_c_all",
+      "LeanLab.Routes.GoldbachShortC.goldbach_c_nine_quarters"
+    ]
+  },
+  "id": "PALOMAR-2026-12-14-000064",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-18T08:59:48Z",
+    "receipt_sha256": "bb3cd931a8eff440bde3660c177459fe33f827bf83f27648ee7418a496215772",
+    "repositories": [
+      {
+        "commit": "a90fbf7b02ff06a0deebf74088dff9e5fe02c9ea",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000064-v2/a90fbf7b02ff06a0deebf74088dff9e5fe02c9ea",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "3b7c8101932390d60e92a3f3d917901d5b5a773b",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000064-v2/3b7c8101932390d60e92a3f3d917901d5b5a773b",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "7e81a29bda33a6b257bd37557a6aa6aebe175d96",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000064-v2/7e81a29bda33a6b257bd37557a6aa6aebe175d96",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "29ff470276c725ae01505d55b17148c18fc7dfd3",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000064-v2/29ff470276c725ae01505d55b17148c18fc7dfd3",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "c55e6e786f49471c72fbddbec5415808896aec1e",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000064-v2/c55e6e786f49471c72fbddbec5415808896aec1e",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "fb13df72ecefd8ddbf9291021d7f33a8673eb57b",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000064-v2/fb13df72ecefd8ddbf9291021d7f33a8673eb57b",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "c643bbb3c24f8a25f9c14e3a6b1ceb13d01f3de1",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000064-v2/c643bbb3c24f8a25f9c14e3a6b1ceb13d01f3de1",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "37b0ba0b26109cf9f9c541f0f9557e50cfa1a3b9",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000064-v2/37b0ba0b26109cf9f9c541f0f9557e50cfa1a3b9",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "843844fa601dd56767b1eb22b7ada5b64d5e567a",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000064-v2/843844fa601dd56767b1eb22b7ada5b64d5e567a",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "ba43fa4e0bd9aa58edd67279ad57b3660b2b65fd",
+        "fork_repository": "PalomarArchive/sthubbar--goldbach-lean--98d36766e5ae",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-14-000064-v2/ba43fa4e0bd9aa58edd67279ad57b3660b2b65fd",
+        "source_repository": "sthubbar/goldbach-lean"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "A. Vynohradov"
+          }
+        ],
+        "identifier": "doi:10.5281/zenodo.24441477",
+        "license": "CC-BY-4.0",
+        "location": "Version 0.7, 2026-11-29, github.com/anser-software/goldbach-numbers-in-short-intervals commit 471d1c374c326bb26730940269cca3677e5c0817: the paper, Sections 2 to 8, Lemmas 4 to 12, Proposition 13, Table 1, and the Lean folder lean/GoldbachRH",
+        "relationship": "adapts",
+        "title": "Goldbach numbers in intervals of length log^2 x",
+        "type": "preprint"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "L. Schoenfeld"
+          }
+        ],
+        "identifier": "doi:10.1090/S0025-5718-1976-0457374-X",
+        "license": "unknown",
+        "location": "Math. Comp. 30 (1976), Theorem 10, displays 6.2 and 6.3",
+        "relationship": "other",
+        "title": "Inequalities for the Chebyshev functions theta(x) and psi(x), II",
+        "type": "article"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "T. Oliveira e Silva"
+          },
+          {
+            "name": "S. Herzog"
+          },
+          {
+            "name": "S. Pardi"
+          }
+        ],
+        "identifier": "doi:10.1090/S0025-5718-2013-02787-1",
+        "license": "unknown",
+        "location": "Math. Comp. 83 (2014), 2033-2060",
+        "relationship": "other",
+        "title": "Empirical verification of the even Goldbach conjecture and computation of prime gaps up to 4*10^18",
+        "type": "article"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "doi:10.5281/zenodo.24441477",
+        "relationship": "other"
+      },
+      {
+        "identifier": "Palomar submission kqwtch3ab1cs, not yet registered",
+        "relationship": "other"
+      },
+      {
+        "identifier": "PALOMAR-2026-10-28-000002",
+        "relationship": "other"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Steve Hubbard"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-18T08:59:26Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "948d98a183daabdf3936c9524d3900ebe896d790",
+    "report": {
+      "sha256": "8ce0692776b7827998fbf96e0e841e94b85584ce63e1b807e3c115c7dbe3730a"
+    },
+    "reviewed_at": "2026-12-15T03:38:51Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "ba43fa4e0bd9aa58edd67279ad57b3660b2b65fd",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "project_path": "entries/goldbachshortc",
+    "repository": "sthubbar/goldbach-lean",
+    "repository_url": "https://github.com/sthubbar/goldbach-lean",
+    "tree_url": "https://github.com/sthubbar/goldbach-lean/tree/ba43fa4e0bd9aa58edd67279ad57b3660b2b65fd/entries/goldbachshortc"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "kq2b0rhvxl9s"
+  },
+  "title": "Goldbach numbers in intervals shorter than log² x under the Riemann hypothesis",
+  "trust": {
+    "challenge_bytes": 15279,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib"
+    ],
+    "challenge_lines": 335,
+    "level": "high",
+    "reasons": [
+      "Challenge exceeds the preferred audit surface"
+    ]
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "cbb4f370cb8d368c9003ec2788e0ab3ed647bcb83f83e842e41a10284ab38b6c",
+    "evidence_path": "evidence/PALOMAR-2026-12-14-000064-v2/88e528b8b51a7a0d8b5da3b247cd49a869eba4832d6e60060573f4095f8feed5/",
+    "evidence_tree_sha256": "88e528b8b51a7a0d8b5da3b247cd49a869eba4832d6e60060573f4095f8feed5",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0-rc3/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "89cedc289cd5398cefba98766836741547a0039090cf636e34e82946c5b6ac9e",
+    "protected_config_sha256": "15c3e2c62d58956ed0d817f4cae48de5276cee84fccf4722f7dce63c39c7655b",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 49429737268,
+    "solution_sha256": "25433db204e693eb2c899de2e8b7147163b60e86a23b9f45b1bc072e6d2494da",
+    "tool_digests": {
+      "bwrap": "4e52494eccd4adfed0c49fe1ea7164d6b414c891ff526934e9f1f266653c5d83",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "9e36e955a251b1313c8eb5b7fa101282d51df109d34d8bb7c1cfdf51985aba29",
+      "leanexport": "c5bc1a10a21e22cbb3671d65987cdef2076833b14182d823ccb2153adf2fa954",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "470d5ce1400764999581fd26d5d72b00d990b0f4",
+    "verified_at": "2026-12-15T00:39:13Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49429737268"
+  },
+  "version": 2
+}

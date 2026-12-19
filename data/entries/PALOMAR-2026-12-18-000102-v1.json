@@ -1,0 +1,389 @@
+{
+  "abstract": "Romanoff (1934) proved that the integers of the form p + 2^k (p prime, k >= 0) have positive lower density; Erdős (1950) showed by covering congruences that a positive proportion of the odd integers are not of this form. Tao's optimization-constants table defines C45 as the asymptotic density, if it exists, of the odd integers of this form, measured among all positive integers; its upper bounds (Habsieger-Roblot 2006 and later computer certificates) rest on the covering-obstruction bound evaluated in a shift model. This project formalizes that chain on Mathlib v4.36.0 (including its prime number theorem in arithmetic progressions). (1) The covering-obstruction bound, for any finite set P of odd primes and any positive integer T with 2^T = 1 mod q for q in P: for every eps > 0 and all large N, the number of odd n <= N of the form p + 2^k is at most ((1/M) sum over a mod M of min(1/2, kappa nu(a)) + eps) N, where M is the product of P, nu(a) counts the r mod T with a - 2^r a unit mod M, and kappa = (prod q/(q-1)) / (T log 2). (2) Erdős' covering progression: no n = 7629217 mod 11184810 is a prime plus a power of two, hence the upper density is at most 1/2 - 1/11184810. (3) An explicit bound: step (1) for Erdős' covering set with T = 24, where the kernel checks the exact distribution of nu over all 5,592,405 classes and a rigorous upper bound for the right side (about 0.4924345): the upper density is at most 0.4925. (4) The exact base-profile averaging lemma of the shift model: keeping each unit's shift exact modulo gcd(D_u, 4) against the base survivors counted modulo 4 gives a bound between the exact average and the plain Jensen bound, for any phi concave on [0, infinity). (5) The link: by the Chinese remainder theorem the obstruction average of (1) equals exactly a mixture of shift models (unit primes active independently with probability ord_q(2)/q), hence it is bounded by the mixture of exact-profile bounds and by the Jensen bound, and the density bound holds in that form. The numerical evaluation of any record certificate is not formalized; 0.4925 is weaker than the published bounds.",
+  "authors": [
+    {
+      "name": "Rustam Salavatov"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-18-000102-v1/1ca933825e009e842eee28042c273be85bdbafae57c222101eb28bfe1fcb2135/",
+    "artifact_tree_sha256": "1ca933825e009e842eee28042c273be85bdbafae57c222101eb28bfe1fcb2135",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-14T23:08:28Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "classification": {
+    "arxiv": [
+      "math.NT",
+      "math.CO"
+    ],
+    "msc2020": [
+      "11P32",
+      "11B05",
+      "11Y60"
+    ]
+  },
+  "first_registered_on": "2026-12-18",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [
+      "RomanoffProfile.red",
+      "RomanoffProfile.survivors",
+      "RomanoffProfile.exactAvg",
+      "RomanoffProfile.profile",
+      "RomanoffProfile.survivalFactor",
+      "RomanoffProfile.profileAvg",
+      "RomanoffProfile.jensenBound",
+      "RomanoffProfile.erdosPhi",
+      "RomanoffProfile.IsPrimeAddPow2",
+      "RomanoffProfile.nu",
+      "RomanoffProfile.kappa",
+      "RomanoffProfile.baseR",
+      "RomanoffProfile.unitE",
+      "RomanoffProfile.mixW"
+    ],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "RomanoffProfile.exact_le_profile_le_jensen",
+      "RomanoffProfile.exact_le_profile_le_jensen_erdos",
+      "RomanoffProfile.erdos_obstruction",
+      "RomanoffProfile.erdos_progression",
+      "RomanoffProfile.erdos_upper_density",
+      "RomanoffProfile.erdos_set_upper_density",
+      "RomanoffProfile.link_eq",
+      "RomanoffProfile.link_chain",
+      "RomanoffProfile.erdos_profile_pipeline"
+    ]
+  },
+  "id": "PALOMAR-2026-12-18-000102",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-18T13:43:53Z",
+    "receipt_sha256": "31f697632ce7251412f3ce0c802dc830e8b4a2c6db19687c72747ff9533260f0",
+    "repositories": [
+      {
+        "commit": "6e2dc14d5293a89937a07edcdb4d43b9bf9073e2",
+        "fork_repository": "PalomarArchive/fortunto2--romanoff-profile-lean--e932401f5ba8",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000102-v1/6e2dc14d5293a89937a07edcdb4d43b9bf9073e2",
+        "source_repository": "fortunto2/romanoff-profile-lean"
+      },
+      {
+        "commit": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000102-v1/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000102-v1/b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000102-v1/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000102-v1/4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000102-v1/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000102-v1/054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000102-v1/2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000102-v1/ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "50810f72af7618bee62fe9800dc26e806c188703",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000102-v1/50810f72af7618bee62fe9800dc26e806c188703",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Rustam Salavatov"
+          }
+        ],
+        "identifier": "doi:10.5281/zenodo.25157165",
+        "license": "MIT",
+        "location": "https://github.com/fortunto2/romanoff-c45/releases/tag/v1.2.0",
+        "relationship": "formalizes",
+        "title": "Romanoff's constant: certificate for C45 < 0.48926165 (exact base profile modulo 4), release v1.2.0",
+        "type": "other"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "David Niedbala Giraudin"
+          }
+        ],
+        "identifier": "hexagon:2611.00570v1",
+        "location": "https://hexagonmath.org/2611.00570v1",
+        "relationship": "background",
+        "title": "An upper bound 0.4893562 for the upper density of the integers p+2^k (Lemma 2)",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Alexander LaVerdi"
+          }
+        ],
+        "identifier": "https://github.com/alexanderlvdi/verified-results/tree/fbfaaf3b7cd3bfb419db6e7885b531a00d528b8b/23-romanoff-constant-c45",
+        "location": "https://github.com/alexanderlvdi/verified-results",
+        "relationship": "background",
+        "title": "Upper bound C45 < 0.48935468 via a translation-orbit generalized Jensen obstruction certificate",
+        "type": "other"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Terence Tao and contributors"
+          }
+        ],
+        "identifier": "https://github.com/teorth/optimizationproblems",
+        "location": "https://github.com/teorth/optimizationproblems/blob/e66ebee7a819bf0864d90ec8b5718833cee1c5a2/constants/45a.md",
+        "relationship": "background",
+        "title": "Optimization constants in mathematics, constant 45a (Romanoff)",
+        "type": "other"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Laurent Habsieger"
+          },
+          {
+            "name": "Xavier-François Roblot"
+          }
+        ],
+        "identifier": "doi:10.4064/aa122-1-4",
+        "location": "Acta Arithmetica 122 (2006), 45-50",
+        "relationship": "adapts",
+        "title": "On integers of the form p + 2^k",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "N. P. Romanoff"
+          }
+        ],
+        "identifier": "doi:10.1007/BF01449161",
+        "location": "Math. Ann. 109 (1934), 668-678",
+        "relationship": "background",
+        "title": "Über einige Sätze der additiven Zahlentheorie",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "P. Erdős"
+          }
+        ],
+        "location": "Summa Brasil. Math. 2 (1950), 113-123",
+        "relationship": "adapts",
+        "title": "On integers of the form 2^k + p and some related problems",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "PALOMAR-2026-10-22-000002",
+        "note": "Hubbard formalizes Romanov's lower-density theorem and Erdős' complementary result using the subprogression 119477317 + 346729110t, obtained by imposing the additional condition 31 | n on 7629217 mod 11184810. This entry is the upper-density side; no statements are shared.",
+        "relationship": "independent"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Rustam Salavatov"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-18T13:43:23Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "948d98a183daabdf3936c9524d3900ebe896d790",
+    "report": {
+      "sha256": "8414bf46609d54bd29d3b505bc0342aca493edef065929b4f9f7cfc90d02a82a"
+    },
+    "reviewed_at": "2026-12-15T00:28:05Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "6e2dc14d5293a89937a07edcdb4d43b9bf9073e2",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "repository": "fortunto2/romanoff-profile-lean",
+    "repository_url": "https://github.com/fortunto2/romanoff-profile-lean",
+    "tree_url": "https://github.com/fortunto2/romanoff-profile-lean/tree/6e2dc14d5293a89937a07edcdb4d43b9bf9073e2"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "nj2j0rc61fjx"
+  },
+  "title": "Upper density of p + 2^k: the covering-obstruction bound, its shift model, and exact base-profile averaging",
+  "trust": {
+    "challenge_bytes": 12506,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib"
+    ],
+    "challenge_lines": 212,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "8eccf7279fe038f6654ab8ce41a4b0ab3451750a8da576d02abefc72c6b7ed19",
+    "evidence_path": "evidence/PALOMAR-2026-12-18-000102-v1/8c9d5557e4b3828276e41c3d7136b3cec92a9a79f2914bd1a493656756384420/",
+    "evidence_tree_sha256": "8c9d5557e4b3828276e41c3d7136b3cec92a9a79f2914bd1a493656756384420",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "8d1b55da4ca87b829c70894aeb2c9a3f765ca41370a3d301de01506787e15921",
+    "protected_config_sha256": "36e510bad57ad423327d43793dcdad6c9eaca18ad7cde372c06d2085ca8c8124",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 49402478544,
+    "solution_sha256": "7ec0b5dd28767459773f8e94f1612634f772a435c3936cb770e3bcf12eacf8b3",
+    "tool_digests": {
+      "bwrap": "8818a14de71d9c81214bf20780b00fde8a13fa07f81f838ffbd7e0e562813d27",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2",
+      "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "verified_at": "2026-12-14T22:01:53Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49402478544"
+  },
+  "version": 1
+}

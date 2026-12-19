@@ -1,0 +1,558 @@
+{
+  "abstract": "In December 2024 and January 2025, Peter Bala introduced OEIS A377979 as the 1-based sorted sequence a(1) < a(2) < a(3) < ... (0, 1, 3, 4, 6, 8, 11, 13, 18, 20, ...) of exponents with nonzero coefficients in the partial-Euler power series S(q) = (1 - q) * sum_{n >= 0} q^(2n(n+1)) * prod_{k >= 2n+1} (1 - q^k) and recorded five conjectures (with no earlier proof identified in our stated search): (1) [q^1] S(q) = -2 (in the example expansion) and [q^d] S(q) in {-1, 0, 1} for all d != 1; (2) periodic + + - - + + - - ... signs starting at q^3 (n >= 3); (3) an eventually period-8 quasi-polynomial formula (n >= 2, i.e., n >= 1 on 8n + 1 and n >= 0 on 8n + 2 .. 8n + 8) across eight modulo-8 quadratics referencing OEIS A244806, A033577, and A033578; (4) the rational ordinary generating function x^2(x^8 - x^7 - 2x^6 + 3x^5 + 2x^4 - 2x^3 - x^2 + 2x + 1)/((1 + x)^2(1 - x)^3(1 + x^4)); and (5) support agreement away from q^1 with the false-theta series R(q) = sum_{n >= 0} q^(3n) / prod_{k = 1}^{2n} (1 + q^k). This Lean 4 (v4.36.0, Mathlib v4.36.0) formalization in PowerSeries Z proves 12 comparator-selected declarations: formal well-posedness (Multipliable convergence and single-valued existence in Z[[q]] for U(q), the enumerator a, and the two-parameter family R_{a, eps}(q)); all five Bala conjectures on OEIS A377979; the bilateral modulo-48 theta identity for S(q) (via finite Rothe polynomials and evalNegHom (pentagonalSeries Z)) and square-discriminant characterization 48d + 1 = x^2 or 48d - 23 = y^2 (d != 1); global {-1, 0, 1} coefficients, strict + - + - sign alternation from q^3, and a branch-signed bilateral false-theta decomposition for R(q) (via internal Lean identity R(q) = 2 - R_{1,0}(q) + q * R_{1,1}(q)); {-1, 0, 1} coefficients and shifted discriminant support for the odd-denominator companion R_{3,1}(q) (via internal Lean identity q * R_{3,1}(q) = R_{1,0}(q) - R_{1,1}(q)); a four-part parametric theorem proving global {-1, 0, 1} coefficients for 0 <= k <= 3, witness [q^67] R_{9,0}(q) = 2 at k = 4, uniform -2^k <= [q^d] R_{2k+1, 0}(q) <= 2^k tail bounds for d > k^2 / 2, and witness [q^6] R_{2,0}(q) = 2 at a = 2; and 22 initial-value checks. Classical Rogers (1917), Jackson (1928), Watson (1929), Slater (1951/1952), Fine (1988), Warnaar (2003), Mc Laughlin-Sills-Zimmer (2008), and Berndt-Kim-Yee (2010) precedents, Bala's Jan 19, 2025 OEIS A143062 formula, and sister Lean 4 formalizations of OEIS A268539 and A154293 in lefttosolve2/open-math-agents are credited with no priority claimed.",
+  "authors": [
+    {
+      "name": "Lucas Daniel Flowers"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-18-000056-v1/3eb8e8dff9b39a9895338f5df1eab6b1deb14e8fe64d9776cdb14b5727a98071/",
+    "artifact_tree_sha256": "3eb8e8dff9b39a9895338f5df1eab6b1deb14e8fe64d9776cdb14b5727a98071",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-14T08:06:27Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "classification": {
+    "arxiv": [
+      "math.NT",
+      "math.CO"
+    ],
+    "msc2020": [
+      "11P84",
+      "05A30",
+      "11F27",
+      "33D15",
+      "13F25",
+      "68V20"
+    ]
+  },
+  "first_registered_on": "2026-12-18",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "OeisA377979.partial_euler_exists_unique",
+      "OeisA377979.enumerator_and_false_theta_exists_unique",
+      "OeisA377979.bala_conjecture_1_bounded_coeffs",
+      "OeisA377979.bala_conjecture_2_sign_cycle",
+      "OeisA377979.bala_conjecture_3_quasi_polynomial",
+      "OeisA377979.bala_conjecture_4_rational_ogf",
+      "OeisA377979.bala_conjecture_5_false_theta_support",
+      "OeisA377979.bala_partial_euler_bilateral_theta_and_mod48",
+      "OeisA377979.bala_false_theta_exact_coeffs_and_alternating_signs",
+      "OeisA377979.bala_false_theta_companion_r31",
+      "OeisA377979.parametric_odd_false_theta_dichotomy",
+      "OeisA377979.bala_a377979_initial_values"
+    ]
+  },
+  "id": "PALOMAR-2026-12-18-000056",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-18T10:29:30Z",
+    "receipt_sha256": "339ab7d4dd62b1fc73320317d0e7601d23c9e737ec129935787df92c66e0714f",
+    "repositories": [
+      {
+        "commit": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000056-v1/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000056-v1/b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000056-v1/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000056-v1/4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000056-v1/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000056-v1/054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000056-v1/2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000056-v1/ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "50810f72af7618bee62fe9800dc26e806c188703",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000056-v1/50810f72af7618bee62fe9800dc26e806c188703",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "72119ab9dbb8210d71640b222050964b597d24d2",
+        "fork_repository": "PalomarArchive/lflowers01--oeis-a377979--aa9942850881",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000056-v1/72119ab9dbb8210d71640b222050964b597d24d2",
+        "source_repository": "lflowers01/oeis-a377979"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Peter Bala"
+          }
+        ],
+        "contributors": [
+          {
+            "name": "N. J. A. Sloane",
+            "role": "author of cross-referenced OEIS A033577, A033578, and A268539"
+          },
+          {
+            "name": "Robert G. Wilson v",
+            "role": "author of cross-referenced OEIS A244806"
+          },
+          {
+            "name": "Vincenzo Librandi",
+            "role": "author of cross-referenced OEIS A152749"
+          },
+          {
+            "name": "Michael Somos",
+            "role": "author of cross-referenced OEIS A204221 and related pentagonal false-theta entry OEIS A143062"
+          },
+          {
+            "name": "Vladimir Joseph Stephan Orlovsky",
+            "role": "author of auxiliary sister sequence OEIS A154293"
+          }
+        ],
+        "identifier": "https://github.com/oeis/oeisdata/blob/21abb8ec2c2a8cb56f476f8920dcee872cfe4f7f/seq/A377/A377979.seq",
+        "location": "Defining partial-Euler series and five conjectures across COMMENT, FORMULA, and EXAMPLE lines in seq/A377/A377979.seq (blob 41a63275b172cc7b8c9cd3bdfee87fba5136eaf3 in oeis/oeisdata@21abb8ec2c2a8cb56f476f8920dcee872cfe4f7f; live entry https://oeis.org/A377979 authored 2024-12-16, false-theta comment added 2025-01-21, retrieved 2026-12-13 at revision = 19, 2025-01-29T22:31:11-05:00)",
+        "relationship": "formalizes",
+        "title": "Sequence A377979 in The On-Line Encyclopedia of Integer Sequences",
+        "type": "web discussion"
+      },
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Lucas Daniel Flowers"
+          }
+        ],
+        "identifier": "paper/oeis-a377979.pdf",
+        "location": "paper/oeis-a377979.pdf (LaTeX source paper/oeis-a377979.tex; Unicode Markdown twin paper/oeis-a377979.md): companion mathematical exposition, proofs, and verification tables",
+        "relationship": "other",
+        "title": "Peter Bala's Partial-Euler and False-Theta Conjectures for OEIS A377979",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Michael Somos"
+          }
+        ],
+        "contributors": [
+          {
+            "name": "Peter Bala",
+            "role": "author of Jan 19, 2025 conjectural k = 1 g.f. formula and Feb 4, 2021 / Dec 19, 2024 g.f. comments"
+          },
+          {
+            "name": "Joerg Arndt",
+            "role": "contributor of Fine partition-difference formulas"
+          }
+        ],
+        "identifier": "https://github.com/oeis/oeisdata/blob/21abb8ec2c2a8cb56f476f8920dcee872cfe4f7f/seq/A143/A143062.seq",
+        "location": "FORMULA line by Peter Bala (Jan 19, 2025) in seq/A143/A143062.seq (blob f397a8f4915518361e8426d31be17538f97cc81f, revision = 50, 2025-02-01T00:49:40-05:00 in oeis/oeisdata@21abb8ec2c2a8cb56f476f8920dcee872cfe4f7f; live entry https://oeis.org/A143062)",
+        "relationship": "adapts",
+        "title": "Sequence A143062 in The On-Line Encyclopedia of Integer Sequences",
+        "type": "web discussion"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Leonard James Rogers"
+          }
+        ],
+        "identifier": "https://doi.org/10.1112/plms/s2-16.1.315",
+        "location": "Proceedings of the London Mathematical Society s2-16, no. 1 (1917), 315-336",
+        "relationship": "background",
+        "title": "On Two Theorems of Combinatory Analysis and Some Allied Identities",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Frank Hilton Jackson"
+          }
+        ],
+        "identifier": "Jackson 1928, Messenger of Mathematics 57, 169-187",
+        "location": "Messenger of Mathematics 57 (1928), 169-187, p. 170",
+        "relationship": "background",
+        "title": "Examples of a Generalization of Euler's Transformation for Power Series",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "George Neville Watson"
+          }
+        ],
+        "identifier": "https://doi.org/10.1112/jlms/s1-4.1.39",
+        "location": "Journal of the London Mathematical Society s1-4, no. 1 (1929), 39-48",
+        "relationship": "background",
+        "title": "Theorems Stated by Ramanujan (VII): Theorems on Continued Fractions",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Lucy Joan Slater"
+          }
+        ],
+        "identifier": "https://doi.org/10.1112/plms/s2-54.2.147",
+        "location": "Proceedings of the London Mathematical Society s2-54, no. 2 (1952), 147-167, identities #39/#83 and #38/#86 (together with Slater's 1951 companion paper on Rogers's transformations of infinite series, Proc. London Math. Soc. s2-53, no. 6 (1951), 460-475, https://doi.org/10.1112/plms/s2-53.6.460)",
+        "relationship": "background",
+        "title": "Further Identities of the Rogers-Ramanujan Type",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Nathan J. Fine"
+          }
+        ],
+        "identifier": "https://doi.org/10.1090/surv/027",
+        "location": "Mathematical Surveys and Monographs, Vol. 27, American Mathematical Society, Providence, RI, 1988, Sections 9 and 14 (ISBN 0-8218-1524-5)",
+        "relationship": "adapts",
+        "title": "Basic Hypergeometric Series and Applications",
+        "type": "book"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "S. Ole Warnaar"
+          }
+        ],
+        "identifier": "https://doi.org/10.1112/s002461150201403x",
+        "location": "Proceedings of the London Mathematical Society (3) 87, no. 2 (2003), 363-395 (see also Warnaar, Indagationes Mathematicae 14, no. 3-4 (2003), 571-588, https://doi.org/10.1016/s0019-3577(03)90061-9)",
+        "relationship": "background",
+        "title": "Partial Theta Functions. I. Beyond the Lost Notebook",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "James Mc Laughlin"
+          },
+          {
+            "name": "Andrew V. Sills"
+          },
+          {
+            "name": "Peter Zimmer"
+          }
+        ],
+        "identifier": "https://doi.org/10.37236/36",
+        "location": "Electronic Journal of Combinatorics, Dynamic Survey DS15 (2008), 1-59, Equation (S.38), p. 16",
+        "relationship": "background",
+        "title": "Rogers-Ramanujan-Slater Type Identities",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Bruce C. Berndt"
+          },
+          {
+            "name": "Byungchan Kim"
+          },
+          {
+            "name": "Ae Ja Yee"
+          }
+        ],
+        "identifier": "https://doi.org/10.1016/j.jcta.2009.07.005",
+        "location": "Journal of Combinatorial Theory, Series A 117, no. 7 (2010), 957-973, Theorem 3.2",
+        "relationship": "adapts",
+        "title": "Ramanujan's lost notebook: Combinatorial proofs of identities associated with Heine's transformation or partial theta functions",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Heinrich August Rothe"
+          }
+        ],
+        "identifier": "Rothe 1811, Zweyter Theil, J. A. Barth, Leipzig",
+        "location": "Zweyter Theil, Vorrede, pp. xxix-xxx (1811)",
+        "relationship": "adapts",
+        "title": "Systematisches Lehrbuch der Arithmetik",
+        "type": "book"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "George E. Andrews"
+          },
+          {
+            "name": "Richard Askey"
+          },
+          {
+            "name": "Ranjan Roy"
+          }
+        ],
+        "identifier": "Andrews, Askey, and Roy 1999, Cambridge University Press",
+        "location": "Cambridge University Press, 1999, p. 591, Exercises 6(c)-(d)",
+        "relationship": "background",
+        "title": "Special Functions",
+        "type": "book"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Combinatorics/Enumerative/Pentagonal/PowerSeries.lean",
+        "note": "Pinned leanprover-community/mathlib4 v4.36.0 module Pentagonal.PowerSeries by Weiyi Wang (commit fc4f59e577feb1a4956671bc04ac18aaaf8cd842, alongside Pentagonal/Basic.lean and RingTheory/PowerSeries/PiTopology.lean; general library reference: The mathlib Community, CPP 2020, https://doi.org/10.1145/3372885.3373824), imported by Challenge.lean and A377979/PartialEuler.lean for pentagonalSeries Z and PowerSeries.WithPiTopology.hasProd_one_sub_X_pow Z.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/lefttosolve2/open-math-agents/blob/f68f59b28932ddf5916b36e9e8d6786e6d0f88b1/proofs/oeis-a268539.lean",
+        "note": "Merged Lean 4 proof in lefttosolve2/open-math-agents (blob e3814f993d3a57d211845ee079d47687c043c22f, merged in PR #68494 at 51ee4dc3e5047076eefffebf22c57bda98d382ec and updated in merged PR #147521 at 5989660650c8bb6b64f51b3931ac2ecd414acc0a) proving [X^k] R_{1,1}(X) != 0 <-> IsSquare (48*k + 25) over PowerSeries Q for sister sequence OEIS A268539; our A377979/FalseTheta.lean proves signed quadratic expansions directly in PowerSeries Z, shares no code with open-math-agents, and claims no priority on A268539.",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "https://github.com/lefttosolve2/open-math-agents/blob/f68f59b28932ddf5916b36e9e8d6786e6d0f88b1/proofs/oeis-a154293.lean",
+        "note": "Merged Lean 4 proof in lefttosolve2/open-math-agents (blob ad888570a921a74c004416c0dadb01de0fc65173, merged in PR #13223 at b24ead82f94d2d3841626a4721a3ffa9f7d051f3 alongside open competing statement PR #13197) proving Omar E. Pol's sequence relation 2 * a(n) = A193828(n - 1) and R. J. Mathar's rational generating function for OEIS A154293 (it does not formalize the false-theta series R_{1,0}(q) or its signed quadratic expansion); our PowerSeries Z development shares no code with open-math-agents and claims no priority on A154293.",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "https://github.com/AxiomMath/RogersRamanujan/blob/dd2ad2fe532b84a189812a30e3d3aec15a87eb60/RogersRamanujan/NumberTheory/QTheory/Bailey.lean",
+        "note": "Pinned Lean 4 formalization by Kenny Lau, Seewoo Lee, and Ken Ono (commit dd2ad2fe532b84a189812a30e3d3aec15a87eb60, preprint https://arxiv.org/abs/2607.01544v3, including QTheory/BinomialTheorem.lean, QTheory/Bailey.lean, QTheory/Pentagonal.lean, and QTheory/JacobiTripleProduct/Basic.lean); this repository shares no code with RogersRamanujan.",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "https://github.com/tomdif/RamanujanLean/blob/f80eda88cfdc573ab50c1ccb0c67d41796da489c/RamanujanTau/ALQuint.lean",
+        "note": "Pinned Lean 4 formalization (commit f80eda88cfdc573ab50c1ccb0c67d41796da489c, alongside RamanujanTau/ALJacobi.lean, RamanujanTau/ALTheta.lean, and MockTheta5Bailey*.lean); independent of this formal PowerSeries Z development.",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "https://isa-afp.org/release/afp-Pentagonal_Number_Theorem-2026-10-26.tar.gz",
+        "note": "Dated Isabelle/HOL Archive of Formal Proofs release archive for Pentagonal_Number_Theorem (release 2026-10-26; entry https://www.isa-afp.org/entries/Pentagonal_Number_Theorem.html), formalizing Euler's pentagonal number theorem.",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "https://isa-afp.org/release/afp-Rogers_Ramanujan-2026-10-26.tar.gz",
+        "note": "Dated Isabelle/HOL Archive of Formal Proofs release archive for Rogers_Ramanujan (release 2026-10-26; entry https://www.isa-afp.org/entries/Rogers_Ramanujan.html), formalizing the Rogers-Ramanujan identities.",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "https://isa-afp.org/release/afp-Theta_Functions-2026-10-26.tar.gz",
+        "note": "Dated Isabelle/HOL Archive of Formal Proofs release archive for Theta_Functions (release 2026-10-26; entry https://www.isa-afp.org/entries/Theta_Functions.html), formalizing Ramanujan's general theta function and Jacobi theta product identities.",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "https://isa-afp.org/release/afp-Combinatorial_Q_Analogues-2026-10-26.tar.gz",
+        "note": "Dated Isabelle/HOL Archive of Formal Proofs release archive for Combinatorial_Q_Analogues (release 2026-10-26; entry https://www.isa-afp.org/entries/Combinatorial_Q_Analogues.html), formalizing q-Pochhammer symbols and Gaussian q-binomial identities.",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "https://isa-afp.org/release/afp-Euler_Partition-2026-10-26.tar.gz",
+        "note": "Dated Isabelle/HOL Archive of Formal Proofs release archive for Euler_Partition (release 2026-10-26; entry https://www.isa-afp.org/entries/Euler_Partition.html), formalizing Euler's partition theorem.",
+        "relationship": "independent"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Lucas Daniel Flowers"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-18T10:29:01Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "948d98a183daabdf3936c9524d3900ebe896d790",
+    "report": {
+      "sha256": "c8a827a7517447d2213471bc0fc14b1c00791d36606874a7c9ceeea1ac511add"
+    },
+    "reviewed_at": "2026-12-14T09:33:03Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": [
+      "The opening summary groups Bala’s A143062 generating-function formula with results that have merged Lean proofs in open-math-agents. The detailed citations identify merged proofs of A268539 support and of a sequence relation and rational generating function for A154293. The submission identifies its own gSeries_succ as the proof that specializes to Bala’s A143062 formula. Revise the opening summary to attribute each result to the development that proves it, or cite a merged open-math-agents proof of the A143062 formula if one exists."
+    ]
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "72119ab9dbb8210d71640b222050964b597d24d2",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "60d396e4c30c73df5663fe852acf7dde720ce84b6c1d977a1fe422b7d1656350"
+    },
+    "repository": "lflowers01/oeis-a377979",
+    "repository_url": "https://github.com/lflowers01/oeis-a377979",
+    "tree_url": "https://github.com/lflowers01/oeis-a377979/tree/72119ab9dbb8210d71640b222050964b597d24d2"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "2g6awd7a2l0c"
+  },
+  "title": "Peter Bala's Partial-Euler and False-Theta Conjectures for OEIS A377979",
+  "trust": {
+    "challenge_bytes": 13764,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Combinatorics.Enumerative.Pentagonal.PowerSeries",
+      "Mathlib.RingTheory.PowerSeries.Basic",
+      "Mathlib.RingTheory.PowerSeries.Expand",
+      "Mathlib.RingTheory.PowerSeries.Inverse",
+      "Mathlib.RingTheory.PowerSeries.PiTopology",
+      "Mathlib.Topology.Algebra.InfiniteSum.Basic",
+      "Mathlib.Topology.Instances.Int"
+    ],
+    "challenge_lines": 257,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "b18171432d124a374018a1d76fdb7f25ca8e488cbd57b95c3cc14f1e55beace0",
+    "evidence_path": "evidence/PALOMAR-2026-12-18-000056-v1/79efc51b9513215fcc855fb89101082cd0c8fa921badf55e83a7feea64f336c3/",
+    "evidence_tree_sha256": "79efc51b9513215fcc855fb89101082cd0c8fa921badf55e83a7feea64f336c3",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "cca5faf93b48cc12f9cbdb593cf25e48080ab7b8102ab7de12f3d1b770cd82c4",
+    "protected_config_sha256": "22a605710731b10728cfc579d285c627cb07380a57d7e91ea6ac7534cc24d455",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 49233567093,
+    "solution_sha256": "6d639e1b40aa7fab8ad89269a5b3c63abd243803dfe89ed3bae9818870a05b6b",
+    "tool_digests": {
+      "bwrap": "c0a4eccca5df28ee8eff976d4b2663bbd6bf47696f212058623f8937c15d4f5b",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2",
+      "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "verified_at": "2026-12-14T07:18:03Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49233567093"
+  },
+  "version": 1
+}

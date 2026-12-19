@@ -1,0 +1,334 @@
+{
+  "abstract": "Machine-checked algebraic and combinatorial bounds for the Serval v2 fountain and sliding-window erasure-coding architecture in Lean 4 and Mathlib. The development establishes three principal result families: (1) an unconditional double-counting impossibility bound R * C(K - 1, d) <= (K + t - 1) * C(M, d) on constant-read low-RAM rateless MDS codes storing M packet-sized cells (1 <= K, K - 1 <= M) with reception overhead t—covering both linear encoders over arbitrary fields and possibly nonlinear encoders over finite alphabets with |alpha| > 1, and yielding a finite upper bound on R whenever d <= K - 1—together with exact integer +0 (t = 0) MDS upper bounds (2003, 6556, 26626, and 123871) and a GF(2) equality-attaining witness; (2) degree-D matrix-pencil non-vanishing theorems showing that evaluating an m x m matrix pencil A + X B over a field F at an algebraic element theta of minimal-polynomial degree D > m in a field extension L/F (or at a root theta in any nontrivial commutative F-algebra L of an irreducible polynomial p in F[X] with m < deg p) preserves determinant non-vanishing, rectangular r x f full column rank (for f < deg(minpoly_F(theta))), and unconditional Krylov companion nonsingularity det(theta I_f + T) != 0 (for f < deg p), specialized to binary 48 x 48 degree-64 PC6/PC5 fountain pencils and extended via GF(2) sparse-nullspace scalar-extension lifting to prove exact equivalence between trivial joint homogeneous L-kernel and full GF(2)[X] column rank of the 48 x f repair pencil (A G_free) + X (B G_free) (implying conditional pairwise block and source uniqueness), certification of that rank condition by any sufficient GF(2) block-upper-triangular recursive singular-B' + Krylov-core reduction schedule (num_rec <= f), and explicit deterministic 3-bucket Latin-67 (PC6, K = 1024), Latin-87 (PC5, K = 4096), and Triple-80 (PC5, K = 16384) code constructions (with pairwise distinct K + 48 packet rows) proving total unique systematic encoding and—for each prescribed +0-overhead prefix-replacement schedule (0 <= r <= 48, erasing systematic packet IDs 0..r-1 and receiving repair packet IDs K..K+r-1)—nonzero GF(2)[X] repair pencil determinant (with both A G_free and B G_free individually singular at r = 48) and unique +0-overhead recovery; and (3) masked shifted-Cauchy denominator-clearing and sub-leading trace-mismatch nonsingularity theorems over field extensions [K(T) : K] = D >= 2, proving in characteristic 2 that separately injective row and column label families x and y inside an additive subgroup W < K avoiding the subleading minimal-polynomial coefficient ((minpoly K T).coeff 3 not in W for D = 4; (minpoly K T).coeff 7 not in W for D = 8) guarantee nonsingularity across all 30 causal sliding-window staircase masks of T32 (1 <= e <= 3, D = 4) and all three critical degree-8 four-hole masks of T64 (e = 4, D = 8), backed by normal-basis finite-field non-vacuity witnesses over GF(2^8).",
+  "authors": [
+    {
+      "name": "Christopher Taylor"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-18-000117-v1/aeb4e46c162290ec6975661615c364f4f35e074f64875fc772d7652f600743c4/",
+    "artifact_tree_sha256": "aeb4e46c162290ec6975661615c364f4f35e074f64875fc772d7652f600743c4",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-15T01:02:28Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "9f8096e40b31715b1d8d5997f15a0bd832f7e37d"
+  },
+  "classification": {
+    "arxiv": [
+      "cs.IT",
+      "math.CO"
+    ],
+    "msc2020": [
+      "94B05",
+      "15A15",
+      "12E20",
+      "05D05",
+      "68P30"
+    ]
+  },
+  "first_registered_on": "2026-12-18",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0-rc2",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "065356127b1dc0016f66b7283ce0ce2c4055aa55"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "e50948299c4dc4a4c21b1c34b6a6a4fddc19f912"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "95e037bfdc31d3916ac615446847fb01960e2719"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "10930f8138f0462dbd744a91fc03a16fae0e046f"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "4c70ac059693669e5756e32a7a94b57ee1e99dc5"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "75d936c7af167cc93fac0d31237682fc2204591d"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "ed9b316aabe389fec1ef43c3326ab48c7e59be42"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "2842b9871b04862f944c032e34052cb9448ccb71"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "ServalV2Bounds.rateless_constant_read_mds_bound",
+      "ServalV2Bounds.rateless_constant_read_mds_div_bound",
+      "ServalV2Bounds.rateless_constant_read_nonlinear_mds_bound",
+      "ServalV2Bounds.rateless_mds_ceiling_k1024_m1144_d6",
+      "ServalV2Bounds.rateless_mds_ceiling_k4096_m4499_d5",
+      "ServalV2Bounds.rateless_mds_ceiling_k16384_m18054_d5",
+      "ServalV2Bounds.rateless_mds_ceiling_k65536_m74434_d5",
+      "ServalV2Bounds.rateless_constant_read_mds_tight_witness",
+      "ServalV2Bounds.matrix_pencil_det_eq_zero_iff",
+      "ServalV2Bounds.matrix_pencil_det_eq_zero_iff_of_irreducible",
+      "ServalV2Bounds.rectangular_matrix_pencil_full_col_rank_iff",
+      "ServalV2Bounds.krylov_reduced_pencil_det_ne_zero",
+      "ServalV2Bounds.pc6_binary_pencil_48_deg64_nonsingular_iff",
+      "ServalV2Bounds.nonvacuous_pc6_binary_pencil_48_deg64",
+      "ServalV2Bounds.pc_two_stage_unique_recovery_iff",
+      "ServalV2Bounds.pc_singular_b_krylov_schedule_rank_and_recovery",
+      "ServalV2Bounds.pc6_k1024_latin67_repair_pencil_rank_and_recovery",
+      "ServalV2Bounds.pc5_k4096_latin87_repair_pencil_rank_and_recovery",
+      "ServalV2Bounds.pc5_k16384_triple80_repair_pencil_rank_and_recovery",
+      "ServalV2Bounds.masked_shifted_cauchy_clearing_identity",
+      "ServalV2Bounds.masked_shifted_cauchy_det_ne_zero_of_lt_natDegree",
+      "ServalV2Bounds.masked_shifted_cauchy_det_ne_zero_of_trace_mismatch",
+      "ServalV2Bounds.t32_band_three_hole_cleared_poly",
+      "ServalV2Bounds.t32_causal_staircase_nonsingular",
+      "ServalV2Bounds.t64_four_hole_critical_deg8_cleared_polys",
+      "ServalV2Bounds.t64_four_hole_critical_deg8_nonsingular",
+      "ServalV2Bounds.nonvacuous_t32_and_t64_trace_mismatch"
+    ]
+  },
+  "id": "PALOMAR-2026-12-18-000117",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-18T14:47:33Z",
+    "receipt_sha256": "5e678232bd3d9484cead37936b026b8491aa1a3eafb868ab535051c0a1e3dedd",
+    "repositories": [
+      {
+        "commit": "3199b74cdec9bb0f1f7d97dd766784a680f31ff6",
+        "fork_repository": "PalomarArchive/catid--serval--66ac998765ed",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000117-v1/3199b74cdec9bb0f1f7d97dd766784a680f31ff6",
+        "source_repository": "catid/serval"
+      },
+      {
+        "commit": "75d936c7af167cc93fac0d31237682fc2204591d",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000117-v1/75d936c7af167cc93fac0d31237682fc2204591d",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "ed9b316aabe389fec1ef43c3326ab48c7e59be42",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000117-v1/ed9b316aabe389fec1ef43c3326ab48c7e59be42",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "10930f8138f0462dbd744a91fc03a16fae0e046f",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000117-v1/10930f8138f0462dbd744a91fc03a16fae0e046f",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "95e037bfdc31d3916ac615446847fb01960e2719",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000117-v1/95e037bfdc31d3916ac615446847fb01960e2719",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "065356127b1dc0016f66b7283ce0ce2c4055aa55",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000117-v1/065356127b1dc0016f66b7283ce0ce2c4055aa55",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "e50948299c4dc4a4c21b1c34b6a6a4fddc19f912",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000117-v1/e50948299c4dc4a4c21b1c34b6a6a4fddc19f912",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "4c70ac059693669e5756e32a7a94b57ee1e99dc5",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000117-v1/4c70ac059693669e5756e32a7a94b57ee1e99dc5",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000117-v1/786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "2842b9871b04862f944c032e34052cb9448ccb71",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000117-v1/2842b9871b04862f944c032e34052cb9448ccb71",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Christopher Taylor"
+          }
+        ],
+        "license": "Apache-2.0",
+        "relationship": "other",
+        "title": "Serval v2 Erasure-Coding Impossibility Bounds, Degree-D Matrix Pencils, and Shifted-Cauchy Trace-Mismatch Nonsingularity Theorems",
+        "type": "original-proof"
+      },
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Christopher Taylor"
+          }
+        ],
+        "identifier": "https://github.com/catid/serval",
+        "license": "BSD-3-Clause",
+        "location": "https://github.com/catid/serval",
+        "relationship": "background",
+        "title": "Serval: Sub-Quadratic Fountain and Streaming Erasure Codes",
+        "type": "other"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Christopher Taylor"
+      }
+    ],
+    "result_origin": "original"
+  },
+  "registered_at": "2026-12-18T14:47:09Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "948d98a183daabdf3936c9524d3900ebe896d790",
+    "report": {
+      "sha256": "c9482c78a3e7809aa480d4a4dbb6f75c550c9612b4bb5bcebda65ec2e45f7c19"
+    },
+    "reviewed_at": "2026-12-15T02:40:04Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": [
+      "The source note claims a first public presentation for the degree-D matrix-pencil theorems as a family. That family includes a general determinant criterion that follows from the usual minimal-polynomial divisibility property and the degree bound on the determinant. The submitted account explains the origin of the Serval v2 development but supplies no basis for priority on that general criterion. Limit the first-presentation claim to the Serval v2 work whose provenance is documented, identify the standard algebra it uses, and state that mathematical novelty is unknown where it has not been established.",
+      "The Challenge overview gives the condition d ≤ K − 1 for the floor ceiling, then describes the exact-MDS impossibility as holding under constant read degree alone. When d ≥ K, the factor choosing d from K − 1 is zero, so the inequality gives no finite ceiling on R. For example, over the rationals with K = M = d = 2, the repairs x₀ + a x₁ at distinct rational values of a allow recovery from any two repairs, with arbitrarily many repair IDs. Carry d ≤ K − 1 explicitly into the overview’s impossibility claim. The Lean statements and the registry abstract already give the restricted bound."
+    ]
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "3199b74cdec9bb0f1f7d97dd766784a680f31ff6",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "repository": "catid/serval",
+    "repository_url": "https://github.com/catid/serval",
+    "tree_url": "https://github.com/catid/serval/tree/3199b74cdec9bb0f1f7d97dd766784a680f31ff6"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "yh3093v9yblx"
+  },
+  "title": "ServalV2Bounds",
+  "trust": {
+    "challenge_bytes": 47334,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Algebra.CharP.Basic",
+      "Mathlib.Algebra.Group.Subgroup.Basic",
+      "Mathlib.Algebra.Polynomial.AlgebraMap",
+      "Mathlib.Algebra.Polynomial.BigOperators",
+      "Mathlib.Data.Fin.VecNotation",
+      "Mathlib.Data.Finset.Powerset",
+      "Mathlib.Data.Matrix.Basic",
+      "Mathlib.Data.ZMod.Basic",
+      "Mathlib.FieldTheory.Minpoly.Field",
+      "Mathlib.LinearAlgebra.Matrix.Determinant.Basic"
+    ],
+    "challenge_lines": 808,
+    "level": "high",
+    "reasons": [
+      "Challenge exceeds the preferred audit surface"
+    ]
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "ad54996e334e2feef0d8047c4d824f7e486853e77f5bca4cb2c8e75e6c291ef8",
+    "evidence_path": "evidence/PALOMAR-2026-12-18-000117-v1/4684e9eb0535736d99596870e7e722ea6c97bf82b20310632f89fbcff67ef416/",
+    "evidence_tree_sha256": "4684e9eb0535736d99596870e7e722ea6c97bf82b20310632f89fbcff67ef416",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0-rc2/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "e4bf0391d5cbbdf3920ac6ff7a88d0d66439db7e634961806055c25973e23101",
+    "protected_config_sha256": "e491222840706e497b577bb9281c0b1c36dea0238be554156e8908a688e4d290",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 49426271034,
+    "solution_sha256": "68e4543890561b817888eed57fdfa676c97edbc95b97d056c7b40b2f29fc0d32",
+    "tool_digests": {
+      "bwrap": "ef8d6bbee9be5845c3fd91fddf8e7389d58a1b538b538ac451974b1d109a2ea4",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "9e36e955a251b1313c8eb5b7fa101282d51df109d34d8bb7c1cfdf51985aba29",
+      "leanexport": "c5bc1a10a21e22cbb3671d65987cdef2076833b14182d823ccb2153adf2fa954",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "11acb17ec6b07a8f9e9173e6845197929540936b",
+    "verified_at": "2026-12-15T00:15:15Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49426271034"
+  },
+  "version": 1
+}

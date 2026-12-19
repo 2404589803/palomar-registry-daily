@@ -1,0 +1,399 @@
+{
+  "abstract": "In a finite simple graph G, two distinct edges conflict if they share an endpoint or an edge of G joins an endpoint of one to an endpoint of the other (BipartiteStrongEdge.EdgesConflict), and the Ore-degree theta(G) is the maximum of d_G(u) + d_G(v) over edges uv of G (0 if E(G) is empty; BipartiteStrongEdge.oreDegree). Eshal Adnan and Runze Wang (arXiv:2612.15484v1, 2026, Conjecture 1.1) conjectured that every finite simple bipartite graph G admits a strong edge coloring with floor(theta(G)^2 / 4) colors, and I-Wei Tseng (doi:10.5281/zenodo.25090395, 2026) proved Conjecture 1.1 when one part has maximum degree at most 2 (Theorem 1) and addressed maximum degree 3 with theta(G) >= 9 (Theorem 2: valid via leaf deletion and Huang-Yu-Zhou 3*Delta_B for theta >= 10, while its theta = 9 step invokes single-edge deletion at a degree-2 vertex), posing min(Delta_A, Delta_B) = 3 with theta(G) in {7, 8} as Open Question 1(1). This self-contained Lean 4 (v4.36.0, Mathlib v4.36.0) development proves four comparator-selected theorems in Solution.lean: (1) Conjecture 1.1 for all bipartite graphs with min(Delta_A, Delta_B) <= 2 across all Ore-degrees via a 1-swap B-singular decomposition (BipartiteStrongEdge.adnan_wang_of_min_part_maxDegree_le_two); (2) Conjecture 1.1 for min(Delta_A, Delta_B) <= 3 across all Ore-degrees outside {5, 9, 10, 11}, resolving both open values theta(G) in {7, 8} of Tseng's Question 1(1) (BipartiteStrongEdge.adnan_wang_of_min_part_maxDegree_le_three_main); (3) the implication that every finite simple bipartite graph with theta(G) <= 7 is strongly 12-edge-colorable whenever every finite simple bipartite graph H in Type 0 with theta(H) <= 7 and 2 <= d_H(w) <= 4 for all w is strongly 12-edge-colorable (BipartiteStrongEdge.strong_colorable_12_of_oreDegree_le_seven_core, paired in the companion manuscript with a 36-vertex girth-6 core witness G_oct having Delta_A = Delta_B = 4 and conflict degree 16 on all 60 edges); and (4) an existential lower bound on Fin theta showing that for every theta >= 2, a balanced complete bipartite graph with Ore-degree theta and side degree floor(theta / 2) admits no strong k-edge-coloring for k < floor(theta^2 / 4) (BipartiteStrongEdge.exists_bipartite_sharpness). General bipartite theta(G) = 7 on cores with degrees in [2, 4] and the single-edge gap at theta(G) = 9 for min(Delta_A, Delta_B) = 3 remain open.",
+  "authors": [
+    {
+      "name": "Lucas Daniel Flowers"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-19-000048-v1/9678122dce3bae8cc12792daae705f929789dfca0c16a3ad232f1e1b6da37ce7/",
+    "artifact_tree_sha256": "9678122dce3bae8cc12792daae705f929789dfca0c16a3ad232f1e1b6da37ce7",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-15T18:11:55Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO"
+    ],
+    "msc2020": [
+      "05C15",
+      "05C70",
+      "05C35",
+      "68V20"
+    ]
+  },
+  "first_registered_on": "2026-12-19",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "BipartiteStrongEdge.adnan_wang_of_min_part_maxDegree_le_two",
+      "BipartiteStrongEdge.adnan_wang_of_min_part_maxDegree_le_three_main",
+      "BipartiteStrongEdge.strong_colorable_12_of_oreDegree_le_seven_core",
+      "BipartiteStrongEdge.exists_bipartite_sharpness"
+    ]
+  },
+  "id": "PALOMAR-2026-12-19-000048",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-19T04:11:53Z",
+    "receipt_sha256": "69ea622996b26b43bbb832b791b98f8691fdbf5783a38ead5a31f0fb0211cf20",
+    "repositories": [
+      {
+        "commit": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000048-v1/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000048-v1/b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000048-v1/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000048-v1/4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000048-v1/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000048-v1/054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000048-v1/2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000048-v1/ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "50810f72af7618bee62fe9800dc26e806c188703",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000048-v1/50810f72af7618bee62fe9800dc26e806c188703",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "bf8c3fa2b7639dfa6e6c388c36dd8c8aa1fc5887",
+        "fork_repository": "PalomarArchive/lflowers01--bipartite-strong-edge-ore--5c719b90a5ae",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000048-v1/bf8c3fa2b7639dfa6e6c388c36dd8c8aa1fc5887",
+        "source_repository": "lflowers01/bipartite-strong-edge-ore"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Lucas Daniel Flowers"
+          }
+        ],
+        "identifier": "paper/bipartite-strong-edge-ore.pdf",
+        "location": "paper/bipartite-strong-edge-ore.pdf (LaTeX source paper/bipartite-strong-edge-ore.tex): Theorem 1.1 (adnan_wang_of_min_part_maxDegree_le_two), Theorem 1.2 (adnan_wang_of_min_part_maxDegree_le_three_main), Theorem 1.3 (strong_colorable_12_of_oreDegree_le_seven_core), and Theorem 1.4 (exists_bipartite_sharpness)",
+        "relationship": "formalizes",
+        "title": "Strong Edge Coloring of Side-Degree-Bounded Bipartite Graphs with Restricted Ore-Degree",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Eshal Adnan"
+          },
+          {
+            "name": "Runze Wang"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2612.15484v1",
+        "location": "Version v1 (9 December 2026): Section 1 Conjecture 1.1 and Equation (1.1) (pp. 2-3), and Section 3 Lemma 3.1 (p. 5)",
+        "relationship": "adapts",
+        "title": "Strong edge coloring of bipartite graphs with restricted Ore-degree",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "I-Wei Tseng"
+          }
+        ],
+        "identifier": "https://doi.org/10.5281/zenodo.25090395",
+        "location": "Zenodo preprint v1 (11 December 2026): Section 2 Lemmas 1-3 (p. 2), Section 3 Theorems 1-2 and Remark 1 (pp. 2-3), and Section 6 Question 1(1) (p. 4)",
+        "relationship": "adapts",
+        "title": "The Adnan-Wang Ore-Degree Bound for Strong Edge Colouring When One Side Has Maximum Degree at Most Three: A Leaf-Reduction Lemma, a Proof for All Ore-Degrees Except 7 and 8, and Small-Case Checks",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Mingfang Huang"
+          },
+          {
+            "name": "Gexin Yu"
+          },
+          {
+            "name": "Xiangqian Zhou"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/1806.07017v1",
+        "location": "Discrete Mathematics 340(5) (2017), 1143-1149 (arXiv:1806.07017v1), Section 2 Definition 2.1 and Lemmas 2.2-2.10",
+        "relationship": "adapts",
+        "title": "The strong chromatic index of (3, Delta)-bipartite graphs",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Julien Bensmail"
+          },
+          {
+            "name": "Aurélie Lagoutte"
+          },
+          {
+            "name": "Petru Valicov"
+          }
+        ],
+        "identifier": "https://doi.org/10.1016/j.disc.2015.08.026",
+        "location": "Discrete Mathematics 339(1) (2016), 391-398 (arXiv:1412.2624v2)",
+        "relationship": "adapts",
+        "title": "Strong edge-coloring of (3, Delta)-bipartite graphs",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "K. Nakprasit"
+          }
+        ],
+        "identifier": "https://doi.org/10.1016/j.disc.2007.07.034",
+        "location": "Discrete Mathematics 308(16) (2008), 3726-3728",
+        "relationship": "independently-proves",
+        "title": "A note on the strong chromatic index of bipartite graphs",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Jianzhuan Wu"
+          },
+          {
+            "name": "Wensong Lin"
+          }
+        ],
+        "identifier": "https://doi.org/10.1016/j.disc.2007.11.051",
+        "location": "Discrete Mathematics 308(24) (2008), 6254-6261",
+        "relationship": "background",
+        "title": "The strong chromatic index of a class of graphs",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Keaitsuda Nakprasit"
+          },
+          {
+            "name": "Kittikorn Nakprasit"
+          }
+        ],
+        "identifier": "https://combinatorialpress.com/article/ars/Volume%20118/volume-118-paper-30.pdf",
+        "location": "Ars Combinatoria 118 (2015), 373-380",
+        "relationship": "background",
+        "title": "The strong chromatic index of graphs with restricted Ore-degrees",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Lucas Daniel Flowers"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-19T04:11:27Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "948d98a183daabdf3936c9524d3900ebe896d790",
+    "report": {
+      "sha256": "790ff0f6c05cfd9558feeb616e324bc5f1dfcfa12849fc82bfd66daa0d39d718"
+    },
+    "reviewed_at": "2026-12-15T18:45:27Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": [
+      "The abstract says the single-edge gap at Ore-degree 9 remains open, and the README summary says a multi-edge repair remains open. The detailed accounts in both files say Remark 2.3 of the companion manuscript supplies a two-edge deletion and recoloring repair for the side-degree-three case. This leaves readers with conflicting accounts of the mathematical status of an excluded case. Revise the abstract and README to distinguish the gap in Tseng's original argument, the status of the companion manuscript's proposed repair, and the explicit exclusion of Ore-degree 9 from the selected Lean theorem."
+    ]
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "bf8c3fa2b7639dfa6e6c388c36dd8c8aa1fc5887",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "60d396e4c30c73df5663fe852acf7dde720ce84b6c1d977a1fe422b7d1656350"
+    },
+    "repository": "lflowers01/bipartite-strong-edge-ore",
+    "repository_url": "https://github.com/lflowers01/bipartite-strong-edge-ore",
+    "tree_url": "https://github.com/lflowers01/bipartite-strong-edge-ore/tree/bf8c3fa2b7639dfa6e6c388c36dd8c8aa1fc5887"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "r6rx8d64js4t"
+  },
+  "title": "Strong edge coloring of side-degree-bounded bipartite graphs with restricted Ore-degree (arXiv:2612.15484)",
+  "trust": {
+    "challenge_bytes": 7399,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Combinatorics.SimpleGraph.Basic",
+      "Mathlib.Combinatorics.SimpleGraph.Bipartite",
+      "Mathlib.Combinatorics.SimpleGraph.Finite",
+      "Mathlib.Data.Finset.Max"
+    ],
+    "challenge_lines": 137,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "ecc77cdc1b0b5dfefc2bb491c0c70f07d27dbb2044702b5d0fcd0f589711f1df",
+    "evidence_path": "evidence/PALOMAR-2026-12-19-000048-v1/7a2ca5c13bd4c6a208763c0664433be89bee310a1e33588da45dfec66997aac8/",
+    "evidence_tree_sha256": "7a2ca5c13bd4c6a208763c0664433be89bee310a1e33588da45dfec66997aac8",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "51d584e10028bc92da959966864c73d1cb066072f7ec7c103430fc2c22cb7728",
+    "protected_config_sha256": "3703cdf442cea71ced3e0b7d964ee576f15a86abec1c6d4d0073895498ba5918",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 49574307532,
+    "solution_sha256": "e7eb1e2403ff0407f668790c97a5f7b68d634b04097017161934484f107b8c75",
+    "tool_digests": {
+      "bwrap": "f77c054d7ef53d8233c63f36b3e86201503341c6fe04c9ac48c17beb5cda084d",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2",
+      "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "verified_at": "2026-12-15T15:22:51Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49574307532"
+  },
+  "version": 1
+}

@@ -1,0 +1,529 @@
+{
+  "abstract": "Self-contained, Mathlib4-only Lean 4 (v4.36.0 + Mathlib v4.36.0) native module formalization and companion manuscript (paper/main.pdf) resolving the Ahmadi-Belk-Tamon-Wendler (2003) Conjecture on instantaneous uniform mixing of continuous-time quantum walks on cycle graphs C_n (Open Quantum Problem [A36]) unconditionally for C_3, C_4, and all even cycles C_{2m} (m >= 3), and conditionally on SchanuelConjecture for all odd cycles C_n (n >= 5 odd): assuming SchanuelConjecture for odd n >= 5, for every integer n >= 3 the transition matrix U_n(tau) = exp(i * tau * A_n) admits instantaneous uniform mixing if and only if n in {3, 4}. Library and verification accounting: 8 core native module files under CycleUniformMixing/ (7,720 core lines; 7,944 total Lean lines across 12 files including umbrella CycleUniformMixing.lean, Challenge.lean, Solution.lean, and Audit.lean; core library, Challenge.lean, and Solution.lean frozen at commit 8f14b94); 9/9 exported headline theorems audited via #print axioms in Audit.lean depending solely on standard foundational axioms [propext, Classical.choice, Quot.sound] (zero sorry outside Challenge.lean, zero admit, zero native_decide, zero custom axioms); and 9/9 headline theorems verified by dual-kernel Palomar Comparator (nanoda + Lean default kernel under comparator.json, 7,319 build jobs, 201s comparator run). Strict unconditional vs. conditional boundary: (A) Six 100% unconditional theorems (zero Schanuel hypothesis, zero external assumptions): (1) hasUniformMixing_three and hasUniformMixing_four (existential HasUniformMixing statements for C_3 and C_4, witnessed in SmallCases.lean at tau = 2*pi/9 > 0 and tau = pi/4 > 0); (2) gelfond_schneider, a self-contained, derivative-free formalization of the Gelfond-Schneider theorem (Waldschmidt/Schneider exponential form) developed in this repository without external dependencies beyond Mathlib4; (3) no_uniform_mixing_even_cycle, unconditional exclusion of all even cycles C_{2m} (m >= 3) via bipartite conjugation symmetry, 3-row Hadamard 4-divisibility (forcing m >= 4 even), DFT eigenvalue algebraicity, and gelfond_schneider; (4) mann_theorem, a self-contained formalization of Mann's (1965) Theorem 1 on minimal vanishing Q-linear relations among roots of unity; (5) no_parallel_cosine_diff_odd, unconditional exclusion of nontrivial Q-parallel cosine differences cycleEig n a - cycleEig n b = q * (cycleEig n c - cycleEig n d) for all odd n >= 5 (with a < b, 2 * b < n, c < d, 2 * d < n, q != 0, including all non-squarefree odd n), via a mu_105-coset partition and a pure-kernel F_211^3 depth-6 binary bucket-trie certificate (64 buckets, 1,378 pairs, zero native_decide). (B) Three conditional theorems (taking an explicit Prop parameter hSchanuel : SchanuelConjecture, with zero custom axioms): (6) no_uniform_mixing_odd_cycle_of_schanuel, excluding all odd cycles C_n (n >= 5 odd) via an explicit Z-basis mu_a = theta_1^a of Z[theta_1] (rank r = phi(n)/2 >= 2), Schanuel codimension-1 algebraic independence, a UFD principal kernel factor Q dividing every cleared-denominator autocorrelation polynomial G_s, an elementary lexicographic Ostrowski weight, no_parallel_cosine_diff_odd, and a group-theoretic extremum contradiction in Z/nZ; (7) no_uniform_mixing_cycle_of_schanuel (all n >= 5); (8) uniform_mixing_cycle_iff (complete characterization HasUniformMixing n <-> n = 3 or n = 4 for all n >= 3). Upstream interface alignment and scope boundaries: Audit.lean verifies by rfl the unfolded Lean type of CycleUniformMixing.Challenge.SchanuelConjecture, which matches verbatim OAI.NumberTheory.Transcendence.schanuel in openai/math (commit d8a83e95f2784780115951f4e26343f0de305676, lean/ComparatorChallenges/Schanuel.lean, SHA-256 8c13d781e51f1052637a8c7a3eacef8adbdd811e61fa0444917916dd98484be3, without importing any code from openai/math). This repository itself is a completely self-contained Mathlib4-only conditional reduction package and makes no independent claim to prove Schanuel's conjecture unconditionally; combining its conditional theorems with the claimed proof of Schanuel's conjecture in openai/math (which has not yet undergone traditional mathematical peer review) would instantiate an unconditional corollary. Furthermore, this work resolves solely the Ahmadi-Belk-Tamon-Wendler cycle-graph conjecture in [A36] and explicitly does not address Mullin's companion question (Coutinho-Guo 2024 Open Problem 3.1, asking whether the transition matrix U(tau) = exp(i * tau * A) of any uniform mixing graph must have eigenvalues that are roots of unity, spanning general and integral graphs where adjacency eigenvalue Q-rank r = 1 renders Schanuel's bound trivial). AI-assistance disclosure: Zhaoting Ye is the sole author responsible for problem selection, research direction, scientific review, and all academic claims; AI assistants (Gemini 4 Neon) were used under the author's direction for mathematical derivation structuring, Lean 4 formalization, static verification scripts, manuscript drafting, and pre-submission cross-checking. Mathematical validity of all 9 formalized headline theorems is independently guaranteed by the deterministic Lean 4 kernel and the independent nanoda kernel under Palomar Comparator using standard foundational axioms only.",
+  "authors": [
+    {
+      "name": "Zhaoting Ye"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-19-000031-v1/09b26432e7734fa44f593d9f2a4486d7b6493507fd346a8ee0787531321c3696/",
+    "artifact_tree_sha256": "09b26432e7734fa44f593d9f2a4486d7b6493507fd346a8ee0787531321c3696",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-16T00:52:50Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "classification": {
+    "arxiv": [
+      "quant-ph",
+      "math.NT",
+      "math.CO",
+      "math-ph"
+    ],
+    "msc2020": [
+      "81P68",
+      "11J81",
+      "11R18",
+      "05C50",
+      "81Q35"
+    ]
+  },
+  "first_registered_on": "2026-12-19",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "CycleUniformMixing.Challenge.hasUniformMixing_three",
+      "CycleUniformMixing.Challenge.hasUniformMixing_four",
+      "CycleUniformMixing.Challenge.gelfond_schneider",
+      "CycleUniformMixing.Challenge.no_uniform_mixing_even_cycle",
+      "CycleUniformMixing.Challenge.mann_theorem",
+      "CycleUniformMixing.Challenge.no_parallel_cosine_diff_odd",
+      "CycleUniformMixing.Challenge.no_uniform_mixing_odd_cycle_of_schanuel",
+      "CycleUniformMixing.Challenge.no_uniform_mixing_cycle_of_schanuel",
+      "CycleUniformMixing.Challenge.uniform_mixing_cycle_iff"
+    ]
+  },
+  "id": "PALOMAR-2026-12-19-000031",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-19T03:11:38Z",
+    "receipt_sha256": "d2dbb66256640a0eaa956341144b8ab23a6f896a669f7a21b2672fb3144669b8",
+    "repositories": [
+      {
+        "commit": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000031-v1/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000031-v1/b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000031-v1/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000031-v1/4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000031-v1/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000031-v1/054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000031-v1/2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000031-v1/ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "50810f72af7618bee62fe9800dc26e806c188703",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000031-v1/50810f72af7618bee62fe9800dc26e806c188703",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "108a44b9bf3faa1dc761f56cda30cee7a407e4f9",
+        "fork_repository": "PalomarArchive/LingyeNBird--cycle-quantum-walk-uniform-mixing--6a4b167abc3d",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000031-v1/108a44b9bf3faa1dc761f56cda30cee7a407e4f9",
+        "source_repository": "LingyeNBird/cycle-quantum-walk-uniform-mixing"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "name": "Zhaoting Ye"
+          }
+        ],
+        "identifier": "https://doi.org/10.5281/zenodo.25246709",
+        "license": "MIT",
+        "location": "https://github.com/LingyeNBird/cycle-quantum-walk-uniform-mixing/blob/main/paper/main.pdf",
+        "relationship": "formalizes",
+        "title": "Instantaneous Uniform Mixing on Cycle Graphs: Unconditional Exclusion of Even Cycles and Complete Characterization Under Schanuel's Conjecture",
+        "type": "preprint"
+      },
+      {
+        "authors": [],
+        "contributors": [
+          {
+            "name": "Jean-Philippe Bruneton",
+            "role": "catalogue maintainer"
+          }
+        ],
+        "identifier": "https://openquantumproblems.com/p/A36",
+        "location": "https://openquantumproblems.com/p/A36",
+        "relationship": "background",
+        "title": "Open Quantum Problem A36: Uniform mixing of continuous-time quantum walks on cycles",
+        "type": "other"
+      },
+      {
+        "authors": [
+          {
+            "name": "A. Ahmadi"
+          },
+          {
+            "name": "R. Belk"
+          },
+          {
+            "name": "C. Tamon"
+          },
+          {
+            "name": "C. Wendler"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/quant-ph/0209106",
+        "location": "Quantum Inf. Comput. 3(6), 611-618 (2003); arXiv:quant-ph/0209106",
+        "relationship": "background",
+        "title": "Mixing in continuous quantum walks on graphs",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "W. Adamczak"
+          },
+          {
+            "name": "K. Andrew"
+          },
+          {
+            "name": "P. Hernberg"
+          },
+          {
+            "name": "C. Tamon"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/quant-ph/0308073",
+        "location": "arXiv:quant-ph/0308073 (2003)",
+        "relationship": "background",
+        "title": "A note on graphs resistant to quantum uniform mixing",
+        "type": "preprint"
+      },
+      {
+        "authors": [
+          {
+            "name": "W. Adamczak"
+          },
+          {
+            "name": "K. Andrew"
+          },
+          {
+            "name": "L. Bergen"
+          },
+          {
+            "name": "D. Ethier"
+          },
+          {
+            "name": "P. Hernberg"
+          },
+          {
+            "name": "J. Lin"
+          },
+          {
+            "name": "C. Tamon"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/0708.2096",
+        "location": "Int. J. Quantum Inf. 5(6), 781-793 (2007); arXiv:0708.2096",
+        "relationship": "background",
+        "title": "Non-uniform mixing of quantum walk on cycles",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "W. Carlson"
+          },
+          {
+            "name": "A. Ford"
+          },
+          {
+            "name": "E. Harris"
+          },
+          {
+            "name": "J. Rosen"
+          },
+          {
+            "name": "C. Tamon"
+          },
+          {
+            "name": "K. Wrobel"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/quant-ph/0608044",
+        "location": "Quantum Inf. Comput. 7(8), 738-751 (2007); arXiv:quant-ph/0608044",
+        "relationship": "background",
+        "title": "Universal mixing of quantum walk on graphs",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "C. Godsil"
+          },
+          {
+            "name": "N. Mullin"
+          },
+          {
+            "name": "A. Roy"
+          }
+        ],
+        "identifier": "https://doi.org/10.37236/4745",
+        "location": "Electron. J. Combin. 24(3), P3.22 (2017); doi:10.37236/4745; arXiv:1301.5889",
+        "relationship": "independently-proves",
+        "title": "Uniform mixing and association schemes",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "G. Coutinho"
+          },
+          {
+            "name": "K. Guo"
+          }
+        ],
+        "identifier": "https://doi.org/10.1515/spma-2024-0025",
+        "location": "Special Matrices 12, 20240025 (2024); doi:10.1515/spma-2024-0025; arXiv:2404.02236",
+        "relationship": "background",
+        "title": "Selected open problems in continuous-time quantum walks",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "X. Cao"
+          },
+          {
+            "name": "C. Zhu"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2607.04207",
+        "location": "arXiv:2607.04207 (2026)",
+        "relationship": "background",
+        "title": "Uniform mixing and epsilon-uniform mixing on cycles",
+        "type": "preprint"
+      },
+      {
+        "authors": [
+          {
+            "name": "A. Gray"
+          },
+          {
+            "name": "P. Patel"
+          },
+          {
+            "name": "I. Young"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2607.28345",
+        "location": "arXiv:2607.28345 (2026)",
+        "relationship": "background",
+        "title": "The cycle C_9 does not admit uniform mixing",
+        "type": "preprint"
+      },
+      {
+        "authors": [
+          {
+            "name": "A. O. Gelfond"
+          }
+        ],
+        "identifier": "https://zbmath.org/?q=an:0010.39302",
+        "location": "Bull. Acad. Sci. URSS, Cl. Sci. Math. Nat. (Sér. VII, No. 4), 623-634 (1934)",
+        "relationship": "independently-proves",
+        "title": "Sur le septième problème de Hilbert",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Th. Schneider"
+          }
+        ],
+        "identifier": "https://doi.org/10.1515/crll.1935.172.65",
+        "location": "J. Reine Angew. Math. 172, 65-69 (1935)",
+        "relationship": "independently-proves",
+        "title": "Transzendenzuntersuchungen periodischer Funktionen. I. Transzendenz von Potenzen",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "H. B. Mann"
+          }
+        ],
+        "identifier": "https://doi.org/10.1112/S0025579300005210",
+        "location": "Mathematika 12(2), 107-117 (1965)",
+        "relationship": "independently-proves",
+        "title": "On linear relations between roots of unity",
+        "type": "paper"
+      },
+      {
+        "authors": [],
+        "contributors": [
+          {
+            "name": "OpenAI Math Release",
+            "role": "upstream statement reference"
+          }
+        ],
+        "identifier": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/ComparatorChallenges/Schanuel.lean",
+        "location": "openai/math, lean/ComparatorChallenges/Schanuel.lean (commit d8a83e95f2784780115951f4e26343f0de305676)",
+        "relationship": "background",
+        "title": "Schanuel's Conjecture Comparator Challenge (openai/math)",
+        "type": "other"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Zhaoting Ye"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-19T03:11:13Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "948d98a183daabdf3936c9524d3900ebe896d790",
+    "report": {
+      "sha256": "dbb6d90176250162c220245868178e4124acaccb216bb745bfa0b25c0972e584"
+    },
+    "reviewed_at": "2026-12-16T02:09:26Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": [
+      "The registry abstract presents Lean and NanoDa as the Palomar verification pair and attaches the local build and timing figures to that account. The recorded Palomar run shows acceptance by Lean and con-ron, with a separate successful advisory NanoDa replay. Describe the kernels and their roles as recorded for this commit, and label the 7,319-job build and 201-second Comparator run as the submitter’s local verification wherever those figures appear.",
+      "The descriptions of the Schanuel audit can lead readers to understand that Lean compared the local proposition with the pinned upstream declaration. The `rfl` example checks equality against a proposition written out locally. Describe that check explicitly, identify the claimed textual correspondence as a separate source comparison, and make clear that an unconditional corollary would require a separately verified proof of the matching hypothesis.",
+      "The source metadata misstates how the formalization relates to two established results. It labels the even-cycle exclusion `independently-proves` although the Lean module and manuscript say that its proof follows the Godsil–Mullin–Roy bipartite framework. It also labels the Ahmadi–Belk–Tamon–Wendler paper `background` while crediting that paper with the two positive cases reproduced among the compared theorems. Record the even-cycle relationship as `formalizes` or `adapts`, give the positive cases a substantive source relationship that reflects how their proofs were developed, and identify both established results as such in the public abstract alongside the conditional result for general odd cycles."
+    ]
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "108a44b9bf3faa1dc761f56cda30cee7a407e4f9",
+    "license": {
+      "declared_identifier": "MIT",
+      "detected_identifier": "MIT",
+      "path": "LICENSE",
+      "sha256": "683d6b3f7441d368e5ca1d75d54433dc40e09b2b28cdf4b4554b57f338a54ab7"
+    },
+    "repository": "LingyeNBird/cycle-quantum-walk-uniform-mixing",
+    "repository_url": "https://github.com/LingyeNBird/cycle-quantum-walk-uniform-mixing",
+    "tree_url": "https://github.com/LingyeNBird/cycle-quantum-walk-uniform-mixing/tree/108a44b9bf3faa1dc761f56cda30cee7a407e4f9"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "ou3pvpjfmcwp"
+  },
+  "title": "Instantaneous Uniform Mixing on Cycle Graphs: Unconditional Exclusion of Even Cycles and Complete Characterization Under Schanuel's Conjecture",
+  "trust": {
+    "challenge_bytes": 4103,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Algebra.Squarefree.Basic",
+      "Mathlib.Analysis.Normed.Algebra.MatrixExponential",
+      "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
+      "Mathlib.FieldTheory.IntermediateField.Adjoin.Basic",
+      "Mathlib.RingTheory.Algebraic.Basic",
+      "Mathlib.RingTheory.AlgebraicIndependent.Basic"
+    ],
+    "challenge_lines": 97,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "433c87e72d333bc33a5f4bf3e8fe09fa0982abbe552906d130f2ecedc2ed0384",
+    "evidence_path": "evidence/PALOMAR-2026-12-19-000031-v1/cc8d34942c62f4b70223c633ba49d466a37cd7bfcb766f89e5b640c3aa49b131/",
+    "evidence_tree_sha256": "cc8d34942c62f4b70223c633ba49d466a37cd7bfcb766f89e5b640c3aa49b131",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "049a394c381c3a79c834d3ed0967b50b518917d8d772b3c656b2a11a23d0840f",
+    "protected_config_sha256": "81b78f592adaf161e1c5dc45ceb4b7a4d5c1364ad8385daba0db38b76ce262d5",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 49667291743,
+    "solution_sha256": "10bc9f5de397e71b1da9fc0f2ec115a099732f23e7138b4d4774a7b6ffc4edbb",
+    "tool_digests": {
+      "bwrap": "3daaaed28c3982dd0c9ee997ab2b0081f40910cf000bf57d9ef0dc611fe73f27",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2",
+      "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "verified_at": "2026-12-15T22:56:10Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49667291743"
+  },
+  "version": 1
+}

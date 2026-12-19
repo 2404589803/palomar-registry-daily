@@ -1,0 +1,384 @@
+{
+  "abstract": "In first-passage percolation on the plane, each edge (or each region of the\nplane) gets a random travel time, and T(x,y) is the quickest travel time\nfrom x to y. Its mean grows linearly, E T(0,z) ~ mu(z), and the KPZ\nprediction is that its random fluctuations are of order |z|^(1/3). This\nrepository proves results at that scale in Lean for three models; for\ni.i.d. weights on Z^2 it proves the prediction in full, with matching\nupper and lower bounds.\n\nMain result (i.i.d. weights on Z^2). If the edge weights have an\nexponential moment and their law is \"useful\" (an atom of mass below 1/2\nat 0 if the smallest possible weight is 0, and otherwise an atom at the\nsmallest weight below the critical probability of oriented percolation),\nthen for every z != 0:\n  - c |z|^(2/3) <= Var T(0,z) <= C |z|^(2/3);\n  - c |z|^(1/3) <= E T(0,z) - mu(z) <= C |z|^(1/3);\n  - P(|T(0,z) - mu(z)| > C v^2 |z|^(1/3)) <= e^(-v) for v >= 1;\n  - the boundary of the limit shape is C^2 with positive, Hölder\n    continuous curvature.\nBoth the upper and the lower bounds hold, uniformly in the direction.\n\nLattice, conditional results. For weights with an exponential moment and\nan atom of mass below 1/2 at the smallest weight: the limit shape is\nC^(1,1/2+eps); c |z|^(1/4+eps) <= sd T(0,z) <= C |z|^(1/2-eps); the\nfluctuation scale is determined by the second differences of the time\nconstant; and wherever the limit shape has upper and lower curvature\nbounds, the fluctuations are of order n^(1/3) with tails of exponent 3/2.\n\nContinuum, rotation-invariant model. For travel times given by a local\nfunction of Gaussian white noise or of a Poisson process (Assumption A of\nArmstrong and Bou-Rabee): E exp[(|T_s - mu s| / (C s^(1/3)))^(3/2)] <= 2\nfor s >= 1, so in particular Var T_s <= C s^(2/3).\n\nAll 15 main theorems are proved, with no sorry and no axioms beyond\nLean's standard three; each is also restated over Mathlib alone and\nchecked by the Lean comparator. The mathematics comes from research drafts\nwritten by Astra 6.3 on December 12-13, 2026, and the formalization was\ndone by AI agents. Not yet formalized: the convergence of the fluctuations\nto the KPZ directed landscape, which is in progress.",
+  "authors": [
+    {
+      "name": "Scott Armstrong"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-18-000065-v1/81cbdef905edaca4fae714d9dc1de425aaca8db3fcfcb969aed8018795b4914d/",
+    "artifact_tree_sha256": "81cbdef905edaca4fae714d9dc1de425aaca8db3fcfcb969aed8018795b4914d",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-14T13:42:48Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "9f8096e40b31715b1d8d5997f15a0bd832f7e37d"
+  },
+  "classification": {
+    "arxiv": [
+      "math.PR",
+      "math-ph"
+    ],
+    "msc2020": [
+      "60K35",
+      "82B43",
+      "60K37"
+    ]
+  },
+  "first_registered_on": "2026-12-18",
+  "formalization": {
+    "challenge_path": "lean/Comparator/PlanarP1/Challenge.lean",
+    "comparator_config_path": "lean/Comparator/PlanarP1/comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lean/lakefile.lean",
+    "lean_toolchain": "leanprover/lean4:v4.35.0-rc2",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "FPPVariance",
+        "repository": "nitromannitol/FPP-variance",
+        "revision": "95ee324efc21343ba0149ef092418dffaf728ace"
+      },
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "065356127b1dc0016f66b7283ce0ce2c4055aa55"
+      },
+      {
+        "name": "AhlbergHoffman",
+        "repository": "nitromannitol/FPP-Geodesics",
+        "revision": "9e730be7ed4d18f8fbc5b5d78447c65f77e258cd"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "e50948299c4dc4a4c21b1c34b6a6a4fddc19f912"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "95e037bfdc31d3916ac615446847fb01960e2719"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "10930f8138f0462dbd744a91fc03a16fae0e046f"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "4c70ac059693669e5756e32a7a94b57ee1e99dc5"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "75d936c7af167cc93fac0d31237682fc2204591d"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "ed9b316aabe389fec1ef43c3326ab48c7e59be42"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "2842b9871b04862f944c032e34052cb9448ccb71"
+      }
+    ],
+    "solution_path": "lean/Comparator/PlanarP1/Solution.lean",
+    "theorem_names": [
+      "FPPFluctuationsChallenge.evariance_and_mean_passageTime_oneThird_of_useful"
+    ]
+  },
+  "id": "PALOMAR-2026-12-18-000065",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-18T11:12:47Z",
+    "receipt_sha256": "0a71070d73a68122cd4b429862b4924c8f88c2ccd8de17fc7d4055df0aeab352",
+    "repositories": [
+      {
+        "commit": "75d936c7af167cc93fac0d31237682fc2204591d",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000065-v1/75d936c7af167cc93fac0d31237682fc2204591d",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "ed9b316aabe389fec1ef43c3326ab48c7e59be42",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000065-v1/ed9b316aabe389fec1ef43c3326ab48c7e59be42",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "10930f8138f0462dbd744a91fc03a16fae0e046f",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000065-v1/10930f8138f0462dbd744a91fc03a16fae0e046f",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "95e037bfdc31d3916ac615446847fb01960e2719",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000065-v1/95e037bfdc31d3916ac615446847fb01960e2719",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "065356127b1dc0016f66b7283ce0ce2c4055aa55",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000065-v1/065356127b1dc0016f66b7283ce0ce2c4055aa55",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "e50948299c4dc4a4c21b1c34b6a6a4fddc19f912",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000065-v1/e50948299c4dc4a4c21b1c34b6a6a4fddc19f912",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "4c70ac059693669e5756e32a7a94b57ee1e99dc5",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000065-v1/4c70ac059693669e5756e32a7a94b57ee1e99dc5",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000065-v1/786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "2842b9871b04862f944c032e34052cb9448ccb71",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000065-v1/2842b9871b04862f944c032e34052cb9448ccb71",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "9e730be7ed4d18f8fbc5b5d78447c65f77e258cd",
+        "fork_repository": "PalomarArchive/nitromannitol--FPP-Geodesics--ad1ea9eb9c53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000065-v1/9e730be7ed4d18f8fbc5b5d78447c65f77e258cd",
+        "source_repository": "nitromannitol/FPP-Geodesics"
+      },
+      {
+        "commit": "95ee324efc21343ba0149ef092418dffaf728ace",
+        "fork_repository": "PalomarArchive/nitromannitol--FPP-variance--3142b5c4e24c",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000065-v1/95ee324efc21343ba0149ef092418dffaf728ace",
+        "source_repository": "nitromannitol/FPP-variance"
+      },
+      {
+        "commit": "95d17e42181c96080d40e7af3d47dc421a905eac",
+        "fork_repository": "PalomarArchive/scottnarmstrong--FPP-fluctuations--5e2f05dec372",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000065-v1/95d17e42181c96080d40e7af3d47dc421a905eac",
+        "source_repository": "scottnarmstrong/FPP-fluctuations"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [],
+        "license": "Apache-2.0 (part of this repository)",
+        "location": "paper/growth.tex in this repository (pinned 2026-12-13; SHA-256 2b8d81a4c56c36b61d931f4c1be9f2c800199c5ed0b1d85dd019cba59f1046ce)",
+        "relationship": "formalizes",
+        "title": "Two sources and the fluctuation scale in planar first-passage percolation",
+        "type": "other"
+      },
+      {
+        "authors": [],
+        "license": "Apache-2.0 (part of this repository)",
+        "location": "paper/lattice/regularity.tex in this repository; SHA-256 efd07f9f7f52dc1aa1480f3f418c9001a15a0aef7a314dba2f393d2c5f434491",
+        "relationship": "formalizes",
+        "title": "Curvature and conditional crossings in planar first-passage percolation",
+        "type": "other"
+      },
+      {
+        "authors": [],
+        "license": "Apache-2.0 (part of this repository)",
+        "location": "paper/lattice/intrinsic.tex in this repository; SHA-256 12624760cf61540e337cf2fb86bc9d28f760578da326762679ca543fd9ffa53b",
+        "relationship": "formalizes",
+        "title": "The fluctuation scale from a single second difference in planar first-passage percolation",
+        "type": "other"
+      },
+      {
+        "authors": [],
+        "license": "Apache-2.0 (part of this repository)",
+        "location": "paper/lattice/aperture.tex in this repository; SHA-256 fbb41bf6815ba247f1155ef8d8d7e6032d5b4967918577d3e897c60f70779a3d",
+        "relationship": "formalizes",
+        "title": "Endpoint penalties and fluctuations in planar lattice first-passage percolation",
+        "type": "other"
+      },
+      {
+        "authors": [],
+        "license": "Apache-2.0 (part of this repository)",
+        "location": "paper/lattice/power.tex in this repository; SHA-256 e20775ca29a735a2109d429fd6f1f5e0ce116546d89e94ba69175dcc342f68a0",
+        "relationship": "formalizes",
+        "title": "A power bound on the flatness of the shape in planar first-passage percolation",
+        "type": "other"
+      },
+      {
+        "authors": [],
+        "license": "Apache-2.0 (part of this repository)",
+        "location": "paper/lattice/scales.tex in this repository; SHA-256 4aeaedfef0701b2e6cb54973d3b620043e5ed397cfc672c48e0f0c01b2afb55c",
+        "relationship": "formalizes",
+        "title": "A shape-dependent fluctuation bound for planar lattice first-passage percolation",
+        "type": "other"
+      },
+      {
+        "authors": [],
+        "license": "Apache-2.0 (part of this repository)",
+        "location": "paper/lattice/corridors.tex in this repository; SHA-256 b0de40bc7cb2474c488d145f85dd5ba3901310df62df84b8ec7b38e8e138f89b",
+        "relationship": "formalizes",
+        "title": "Contacts without curvature in planar lattice first-passage percolation",
+        "type": "other"
+      },
+      {
+        "authors": [],
+        "license": "Apache-2.0 (part of this repository)",
+        "location": "paper/lattice/lattice.tex in this repository; SHA-256 fb267a37a68820b9f90c4a39e9427f15189ccf97d9fe0914ecc997d8a778cfb5",
+        "relationship": "formalizes",
+        "title": "Competition and the fluctuation scale on the square lattice",
+        "type": "other"
+      },
+      {
+        "authors": [],
+        "license": "Apache-2.0 (part of this repository)",
+        "location": "paper/planar/planar.tex in this repository (planar v1, pinned 2026-12-13; SHA-256 25809666e4ecd82503370d23c3647f77abba34bf46365f1dd12e6b0ef9e2ee26)",
+        "relationship": "formalizes",
+        "title": "Fluctuations and curvature in planar first-passage percolation",
+        "type": "other"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/nitromannitol/FPP-variance",
+        "note": "FPP-variance, a Lake dependency pinned at commit 95ee324efc21343ba0149ef092418dffaf728ace (lean/lake-manifest.json), the library of Armstrong and Bou-Rabee. The continuum roots are stated in the vocabulary of its library IsotropicVariance (passage time over rectifiable curves, white noise, Poisson process, Assumption A as IsLocalDensity); the lattice and planar roots in the vocabulary of its library CurvatureVariance (i.i.d. weights, time constant, passage time on Z^2), and the proofs use its theorems.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/nitromannitol/FPP-Geodesics",
+        "note": "FPP-Geodesics (Lake package AhlbergHoffman), a Lake dependency pinned at commit 9e730be7ed4d18f8fbc5b5d78447c65f77e258cd. Used by the lattice and planar proofs for strict convexity of the limit shape (Theorem D of the Armstrong-Bou-Rabee geodesics paper, AhlbergHoffman.Strict.strictConvex_shapeNorm), long paths with few high edges, Harris's inequality and the BK inequality (ruling D-18 in lean/ledger/DECISIONS.md).",
+        "relationship": "builds-on"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Scott Armstrong"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-18T11:12:19Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "948d98a183daabdf3936c9524d3900ebe896d790",
+    "report": {
+      "sha256": "f0968eccc92ea0f9e766204ac91e98bf48c8791f410119973d69b37988a60d4b"
+    },
+    "reviewed_at": "2026-12-14T14:43:46Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "95d17e42181c96080d40e7af3d47dc421a905eac",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "378f08c8cab29eaf8e83d0a21369b4964b133c8032c4690665b99dd22e139286"
+    },
+    "project_path": "lean",
+    "repository": "scottnarmstrong/FPP-fluctuations",
+    "repository_url": "https://github.com/scottnarmstrong/FPP-fluctuations",
+    "tree_url": "https://github.com/scottnarmstrong/FPP-fluctuations/tree/95d17e42181c96080d40e7af3d47dc421a905eac/lean"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "jxtjwk89cz4a"
+  },
+  "title": "Fluctuations of order n^(1/3) and curvature of the limit shape in planar first-passage percolation",
+  "trust": {
+    "challenge_bytes": 6850,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Analysis.InnerProductSpace.PiL2",
+      "Mathlib.Analysis.InnerProductSpace.ProdL2",
+      "Mathlib.Analysis.Normed.Module.Seminorm.Basic",
+      "Mathlib.Analysis.SpecialFunctions.Exp",
+      "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+      "Mathlib.Combinatorics.SimpleGraph.Paths",
+      "Mathlib.Logic.Relation",
+      "Mathlib.MeasureTheory.Function.L1Space.Integrable",
+      "Mathlib.MeasureTheory.Integral.Bochner.Basic",
+      "Mathlib.Probability.Distributions.SetBernoulli",
+      "Mathlib.Probability.HasLaw",
+      "Mathlib.Probability.Independence.Basic",
+      "Mathlib.Probability.Moments.Variance"
+    ],
+    "challenge_lines": 131,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "80c48835cd450f98db8bf4381d74d99179a75e7b630f48a7a527569d69d6b09b",
+    "evidence_path": "evidence/PALOMAR-2026-12-18-000065-v1/f00c445ef2943516d0b6fe2f615da06f37049886437a70998a76a8a6d2d313b6/",
+    "evidence_tree_sha256": "f00c445ef2943516d0b6fe2f615da06f37049886437a70998a76a8a6d2d313b6",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0-rc2/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "ea0adeeca9b32d9200eeda4979279fcef12fd59cd157bfc1a5af4860c7062360",
+    "protected_config_sha256": "edebff6b6b26cd15c008f49a27b035fe2639421b22ec643653ca3e08a27e85f7",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 49281063140,
+    "solution_sha256": "45040a42c71110a9fc1628fc38f0a0b95b8ee73e3cc52573f008e150e0cd30d1",
+    "tool_digests": {
+      "bwrap": "b0ebaa61cec5aa576f1ac47265981907e9930305c3996f0a789eef6e8248c584",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "9e36e955a251b1313c8eb5b7fa101282d51df109d34d8bb7c1cfdf51985aba29",
+      "leanexport": "c5bc1a10a21e22cbb3671d65987cdef2076833b14182d823ccb2153adf2fa954",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "11acb17ec6b07a8f9e9173e6845197929540936b",
+    "verified_at": "2026-12-14T12:51:50Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49281063140"
+  },
+  "version": 1
+}

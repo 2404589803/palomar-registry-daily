@@ -1,0 +1,445 @@
+{
+  "abstract": "Standalone Lean 4.35.0 formalization over Mathlib establishing the universal linear upper bound f(k) ≤ 13 * k for every integer k ≥ 1, explicit small-k upper bounds f(4) ≤ 16 and f(5) ≤ 22, and exact base values f(1) = 1, f(2) = 3, and f(3) = 5 for the Bermond–Thomassen extremal function f(k) — the minimum out-degree threshold guaranteeing k pairwise vertex-disjoint directed cycles in every nonempty finite simple loopless digraph. The Challenge.lean interface states 14 compared theorems over 8 elementary definitions: (1) equivalence between the canonical Fin n threshold predicate ValidOutDegreeThreshold k d and quantification over arbitrary nonempty finite vertex types V : Type (validOutDegreeThreshold_iff_univ); (2) exact base values f(1) = 1, f(2) = 3 (Thomassen, 1983), and f(3) = 5 (Lichiardopol–Pór–Sereni, 2009; Bai–Manoussakis, 2018); (3) explicit small-k bounds f(4) ≤ 16 and f(5) ≤ 22; and (4) the universal linear upper bound ValidOutDegreeThreshold k (13 * k) and f(k) ≤ 13 * k for all k ≥ 1, well-definedness of f(k) as an attained threshold (validOutDegreeThreshold_bermondThomassenNumber_all), and the two-sided sandwich 2 * k - 1 ≤ f(k) ≤ 13 * k (bermondThomassenNumber_bounds). This tightens Bucić's all-k linear upper bound f(k) ≤ 18 * k (Discrete Math. 341(8), 2018) across every k ≥ 1, including the finite regime k < 10^12 outside the asymptotic threshold of Bang-Jensen, Wang, and Wang (arXiv:2610.11517, 2026). Scope boundary: the Bermond–Thomassen conjecture f(k) = 2 * k - 1 remains open for all k ≥ 4, and the asymptotic bound f(k) ≤ 2k + o(k) for k ≥ 10^12 is outside the scope of this formalization. All 14 theorems in Solution.lean match Challenge.lean in Lean 4.35.0 with zero sorry outside Challenge.lean, zero native_decide, and only the three standard Lean axioms (propext, Classical.choice, Quot.sound).",
+  "authors": [
+    {
+      "name": "Toru Tanaka"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-18-000128-v1/e6fa9b270a1d528600f5201f380223c6a5c503e978aec736d496586b9118a18f/",
+    "artifact_tree_sha256": "e6fa9b270a1d528600f5201f380223c6a5c503e978aec736d496586b9118a18f",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-15T01:14:07Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO"
+    ],
+    "msc2020": [
+      "05C20",
+      "05C35",
+      "05C38",
+      "05C70"
+    ]
+  },
+  "first_registered_on": "2026-12-18",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "BermondThomassenDisjointCycles.validOutDegreeThreshold_iff_univ",
+      "BermondThomassenDisjointCycles.bermondThomassenNumber_one",
+      "BermondThomassenDisjointCycles.validOutDegreeThreshold_two_three",
+      "BermondThomassenDisjointCycles.bermondThomassenNumber_two",
+      "BermondThomassenDisjointCycles.validOutDegreeThreshold_three_five",
+      "BermondThomassenDisjointCycles.bermondThomassenNumber_three",
+      "BermondThomassenDisjointCycles.validOutDegreeThreshold_four_sixteen",
+      "BermondThomassenDisjointCycles.bermondThomassenNumber_four_le_sixteen",
+      "BermondThomassenDisjointCycles.validOutDegreeThreshold_five_twentytwo",
+      "BermondThomassenDisjointCycles.bermondThomassenNumber_five_le_twentytwo",
+      "BermondThomassenDisjointCycles.validOutDegreeThreshold_thirteen_mul",
+      "BermondThomassenDisjointCycles.bermondThomassenNumber_le_thirteen_mul",
+      "BermondThomassenDisjointCycles.validOutDegreeThreshold_bermondThomassenNumber_all",
+      "BermondThomassenDisjointCycles.bermondThomassenNumber_bounds"
+    ]
+  },
+  "id": "PALOMAR-2026-12-18-000128",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-18T16:08:13Z",
+    "receipt_sha256": "94d1016f32bbae4568656840f2bfd2dfde1b50654c61fb8783a5ca607d13a4a2",
+    "repositories": [
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000128-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000128-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000128-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000128-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000128-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000128-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000128-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000128-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000128-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "2f89679ccbea443164e9da6ed7b04e42fdd9dc3a",
+        "fork_repository": "PalomarArchive/truth-mines--bermond-thomassen-disjoint-cycles--7f8be2643924",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000128-v1/2f89679ccbea443164e9da6ed7b04e42fdd9dc3a",
+        "source_repository": "truth-mines/bermond-thomassen-disjoint-cycles"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Matija Bucić"
+          }
+        ],
+        "identifier": "doi:10.1016/j.disc.2018.04.027",
+        "location": "Discrete Mathematics 341(8) (2018), 2231-2236; arXiv:1701.06364",
+        "relationship": "adapts",
+        "title": "An improved bound for disjoint directed cycles",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Jørgen Bang-Jensen"
+          },
+          {
+            "name": "Guanghui Wang"
+          },
+          {
+            "name": "Yun Wang"
+          }
+        ],
+        "identifier": "arXiv:2610.11517",
+        "location": "arXiv:2610.11517 (2026)",
+        "relationship": "adapts",
+        "title": "An asymptotic bound for the Bermond--Thomassen Conjecture",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Carsten Thomassen"
+          }
+        ],
+        "identifier": "doi:10.1007/bf02579195",
+        "location": "Combinatorica 3(3-4) (1983), 393-396",
+        "relationship": "formalizes",
+        "title": "Disjoint cycles in digraphs",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Nicolas Lichiardopol"
+          },
+          {
+            "name": "Attila Pór"
+          },
+          {
+            "name": "Jean-Sébastien Sereni"
+          }
+        ],
+        "identifier": "doi:10.1137/080715792",
+        "location": "SIAM Journal on Discrete Mathematics 23(2) (2009), 979-992",
+        "relationship": "formalizes",
+        "title": "A Step toward the Bermond–Thomassen Conjecture about Disjoint Cycles in Digraphs",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Yandong Bai"
+          },
+          {
+            "name": "Yannis Manoussakis"
+          }
+        ],
+        "identifier": "arXiv:1805.02999",
+        "location": "arXiv:1805.02999 (2018)",
+        "relationship": "adapts",
+        "title": "On the number of vertex-disjoint cycles in digraphs",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "J. C. Bermond"
+          },
+          {
+            "name": "C. Thomassen"
+          }
+        ],
+        "identifier": "doi:10.1002/jgt.3190050102",
+        "location": "Journal of Graph Theory 5(1) (1981), 1-43",
+        "relationship": "background",
+        "title": "Cycles in digraphs– a survey",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Noga Alon"
+          }
+        ],
+        "identifier": "doi:10.1006/jctb.1996.0062",
+        "location": "Journal of Combinatorial Theory, Series B 68(2) (1996), 167-178",
+        "relationship": "background",
+        "title": "Disjoint Directed Cycles",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Stéphane Bessy"
+          },
+          {
+            "name": "Matthijs Muis"
+          },
+          {
+            "name": "Jean-Sébastien Sereni"
+          },
+          {
+            "name": "Raphael Steiner"
+          },
+          {
+            "name": "Sebastian Wiederrecht"
+          }
+        ],
+        "identifier": "arXiv:2608.12948",
+        "location": "arXiv:2608.12948 (2026)",
+        "relationship": "background",
+        "title": "A relaxation of the Bermond-Thomassen conjecture",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "PALOMAR-2026-10-29-000007",
+        "note": "Registered Palomar entry (\"The Corrádi–Hajnal theorem on vertex-disjoint cycles\", Juan Pablo Traverso Gianini) formalizing the minimum-degree threshold for k vertex-disjoint cycles in undirected graphs; the Bermond–Thomassen problem is the directed minimum out-degree analogue.",
+        "relationship": "other"
+      },
+      {
+        "identifier": "PALOMAR-2026-10-20-000003",
+        "note": "Registered Palomar entry (\"The Erdős–Pósa theorem for cycles\", Juan Pablo Traverso Gianini) formalizing the packing-versus-hitting duality for vertex-disjoint cycles in undirected graphs.",
+        "relationship": "other"
+      },
+      {
+        "identifier": "PALOMAR-2026-12-09-000043",
+        "note": "Registered Palomar entry (\"Packing directed 4-cycles in Eulerian bipartite tournaments and regular tournaments\", wispiANt) formalizing directed cycle packing in structured tournaments.",
+        "relationship": "other"
+      },
+      {
+        "identifier": "PALOMAR-2026-12-08-000012",
+        "note": "Registered Palomar entry (\"A counterexample to the k = 4 case of Yuster's directed cycle conjecture\", wispiANt) studying directed cycle packing versus feedback sets.",
+        "relationship": "other"
+      },
+      {
+        "identifier": "PALOMAR-2026-12-08-000061",
+        "note": "Registered Palomar entry (\"Weighted directed-triangle covering: the 7/4 bound\", wispiANt) studying fractional directed-cycle covering and packing bounds in loopless digraphs.",
+        "relationship": "other"
+      },
+      {
+        "identifier": "PALOMAR-2026-10-15-000020",
+        "note": "Registered Palomar entry (\"Menger's theorem, Hamiltonian cycles, long cycles and pancyclicity\", Juan Pablo Traverso Gianini). Our repository carries a self-contained internal directed Menger lemma (exists_disjoint_cleanPaths_of_connectivity in ThreeDisjointCycles.lean) solely as a supporting ingredient and omits it from Challenge.lean.",
+        "relationship": "other"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Toru Tanaka"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-18T16:07:44Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "948d98a183daabdf3936c9524d3900ebe896d790",
+    "report": {
+      "sha256": "10166b8a5dc5191927b371d2442342590f1e8a5005bbbdeb473d271c9d38f41c"
+    },
+    "reviewed_at": "2026-12-15T03:56:29Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "2f89679ccbea443164e9da6ed7b04e42fdd9dc3a",
+    "license": {
+      "declared_identifier": "MIT",
+      "detected_identifier": "MIT",
+      "path": "LICENSE",
+      "sha256": "fb33acb3d563cbe4ceaff79b78f7ee45f184a3ca64fcd52c2f9ec61e6c310169"
+    },
+    "repository": "truth-mines/bermond-thomassen-disjoint-cycles",
+    "repository_url": "https://github.com/truth-mines/bermond-thomassen-disjoint-cycles",
+    "tree_url": "https://github.com/truth-mines/bermond-thomassen-disjoint-cycles/tree/2f89679ccbea443164e9da6ed7b04e42fdd9dc3a"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "0kixrtktelce"
+  },
+  "title": "Universal Linear Upper Bound f(k) ≤ 13k and Explicit Small-k Thresholds for the Bermond–Thomassen Conjecture",
+  "trust": {
+    "challenge_bytes": 8226,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Data.Finset.Card",
+      "Mathlib.Data.Fintype.Basic",
+      "Mathlib.Data.List.Nodup",
+      "Mathlib.Data.List.Pairwise",
+      "Mathlib.Order.Lattice.Nat"
+    ],
+    "challenge_lines": 173,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "01dcf518f7f0ba7b1b61f800cabf6c028cc04303321e87b92ff8ed4e160591f3",
+    "evidence_path": "evidence/PALOMAR-2026-12-18-000128-v1/36731593e3d1be01011311848c3674a862ad11efa311b4dd9617b873d1a48379/",
+    "evidence_tree_sha256": "36731593e3d1be01011311848c3674a862ad11efa311b4dd9617b873d1a48379",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "3929441e7bfbe0669de3359af591a885f67e155028b12bb5c882242a49e0bd0f",
+    "protected_config_sha256": "34a6f0344a493de5882653bb78d20004d6b88c4fde0c1b8511e39478a6fa6a9a",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 49431956332,
+    "solution_sha256": "3456c4cfd5c48c89edaa047adff6a970e58d0b60d9964df228d6a8516e4bd5bf",
+    "tool_digests": {
+      "bwrap": "cac0ae80665a5ec62922c6bfc525cafead79ad37202b89edc1102d3f8421914a",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-15T00:49:19Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49431956332"
+  },
+  "version": 1
+}

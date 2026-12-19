@@ -1,0 +1,507 @@
+{
+  "abstract": "Standalone Lean 4.35.0 formalization over Mathlib establishing explicit lower bounds for affine ternary cap sets in AG(d, 3) = (ZMod 3)^d and projective caps in PG(d - 1, 3), an infinite-dimension simultaneous-substitution construction for all d ≥ 21 with an exact product-closure classification against a 22-dimensional reference table, and an affine-centroid reflection-lift obstruction theorem for Hill's 112-cap in AG(6, 3). The 37 compared declarations in Challenge.lean include: (1) definition-fidelity and projective reduction theorems (isCapSet_iff_forall_ne, isCapSet_iff_no_three_ap, isCapSet_dim1_card_le_two, isProjectiveCap_dim2_card_le_two, projectivize); (2) source-based affine cap constructions for d = 6..11 (sizes 112, 236, 512, 1104, 2432, 5744); (3) secant-extension, extendable-product, and ovoid affine cap constructions for d = 12..22 (sizes 13048, 27776, 60704, 129792, symmetric 296192, 671552, 1520272, 3261440, 7073216, 15698944, symmetric 35840000); (4) projective caps of sizes 29952 in PG(13, 3), 148096 in PG(15, 3), and 17920000 in PG(21, 3); (5) an infinite family of caps of cardinality simultaneousBound n for every n ≥ 21 satisfying simultaneousBound (n + 12) = 112 · simultaneousBound (n + 6) + 384 · simultaneousBound n, exceeding (5513 / 2500)^n = (2.2052)^n for all n ≥ 159 (sharp at n = 158), additional caps in dimensions 32 (91884617728) and 37 (4813098057728), and an exact classification proving simultaneousBound n strictly beats every direct product of entries from secantTable iff n ∈ earlyGains or n ≥ 135 (sharp at n = 134); and (6) the affine-centroid origin-fixing theorem, the sharp upper bound ≤ 16 on every linear codimension-2 subspace section of hillCap (contrasted with an explicit 18-point noncentral affine codimension-2 flat), and the resulting upper bound ≤ 512 on reflection-lift caps obtained from affine automorphisms of hillCap with codimension-2 fixed-point flat. Scope boundary: these are constructive lower bounds (together with the Hill-cap reflection-lift obstruction), not upper bounds or exact maximum cap sizes (which remain open for d ≥ 7). Asymptotically, simultaneousBound n grows with exponential base (56 + √3520)^(1/6) ≈ 2.206261 (distinct from the separately proved uniform bound (5513 / 2500)^n = (2.2052)^n for n ≥ 159), which does not surpass Tyrrell's (2022) asymptotic lower bound 2.218^n for sufficiently large n. The product-closure classification is specifically relative to arbitrary direct products of the 22-entry table secantTable, not all constructions in the literature. All 37 compared theorems in Solution.lean match Challenge.lean in Lean 4.35.0 with zero sorry outside Challenge.lean, zero native_decide, and only the three standard Lean axioms (propext, Classical.choice, Quot.sound).",
+  "authors": [
+    {
+      "name": "Toru Tanaka"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-18-000106-v1/7deb09700ff3327b5e5ca0ed4bd83378cf5ce97738ebf35b964eb35fd0459402/",
+    "artifact_tree_sha256": "7deb09700ff3327b5e5ca0ed4bd83378cf5ce97738ebf35b964eb35fd0459402",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-14T23:03:31Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO"
+    ],
+    "msc2020": [
+      "05B25",
+      "51E22",
+      "11B25"
+    ]
+  },
+  "first_registered_on": "2026-12-18",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "AffineCapSetBounds.isCapSet_iff_forall_ne",
+      "AffineCapSetBounds.isCapSet_iff_no_three_ap",
+      "AffineCapSetBounds.isCapSet_dim1_card_le_two",
+      "AffineCapSetBounds.isProjectiveCap_dim2_card_le_two",
+      "AffineCapSetBounds.projectivize",
+      "AffineCapSetBounds.cap7",
+      "AffineCapSetBounds.cap8",
+      "AffineCapSetBounds.cap9",
+      "AffineCapSetBounds.cap10",
+      "AffineCapSetBounds.cap11",
+      "AffineCapSetBounds.cap12",
+      "AffineCapSetBounds.cap13",
+      "AffineCapSetBounds.cap14",
+      "AffineCapSetBounds.cap15",
+      "AffineCapSetBounds.cap16_symmetric",
+      "AffineCapSetBounds.cap17",
+      "AffineCapSetBounds.cap18",
+      "AffineCapSetBounds.cap19",
+      "AffineCapSetBounds.cap20",
+      "AffineCapSetBounds.cap21",
+      "AffineCapSetBounds.cap22_symmetric",
+      "AffineCapSetBounds.projective13",
+      "AffineCapSetBounds.projective15",
+      "AffineCapSetBounds.projective21",
+      "AffineCapSetBounds.hasCap_simultaneousBound",
+      "AffineCapSetBounds.simultaneousBound_recurrence",
+      "AffineCapSetBounds.simultaneousBound_first_values",
+      "AffineCapSetBounds.cap32_and_cap37",
+      "AffineCapSetBounds.simultaneousBound_growth",
+      "AffineCapSetBounds.secant_product_iff",
+      "AffineCapSetBounds.beats_secant_products",
+      "AffineCapSetBounds.last_secant_product_exception",
+      "AffineCapSetBounds.affineMap_fixes_origin_of_zero_sum",
+      "AffineCapSetBounds.hillCap_isCapSet_and_card",
+      "AffineCapSetBounds.hillCap_linearCodim2_card_le",
+      "AffineCapSetBounds.hillCap_noncentral_codim2_card",
+      "AffineCapSetBounds.hillCap_affine_reflectionLift_le_512"
+    ]
+  },
+  "id": "PALOMAR-2026-12-18-000106",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-18T13:59:09Z",
+    "receipt_sha256": "67919bf778a3e7ee1e74f3bc97951fa280c212bfd5d067115b1a6e30dd59e76f",
+    "repositories": [
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000106-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000106-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000106-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000106-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000106-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000106-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000106-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000106-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000106-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "a56e09e2fda1f7790a91655cb57f6a1c600955db",
+        "fork_repository": "PalomarArchive/truth-mines--affine-cap-set-bounds--3341761d186a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000106-v1/a56e09e2fda1f7790a91655cb57f6a1c600955db",
+        "source_repository": "truth-mines/affine-cap-set-bounds"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Raymond Hill"
+          }
+        ],
+        "identifier": "doi:10.1016/0012-365x(78)90120-6",
+        "location": "Discrete Mathematics 22(2) (1978), 111-137",
+        "relationship": "formalizes",
+        "title": "Caps and codes",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "A.C Mukhopadhyay"
+          }
+        ],
+        "identifier": "doi:10.1016/0097-3165(78)90026-2",
+        "location": "Journal of Combinatorial Theory, Series A 25(1) (1978), 1-13",
+        "relationship": "adapts",
+        "title": "Lower bounds on mt(r, s)",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "A. R. Calderbank"
+          },
+          {
+            "name": "P. C. Fishburn"
+          }
+        ],
+        "identifier": "doi:10.1007/bf01388452",
+        "location": "Designs, Codes and Cryptography 4(3) (1994), 203-211",
+        "relationship": "formalizes",
+        "title": "Maximal three-independent subsets of {0, 1, 2}^n",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Yves Edel"
+          },
+          {
+            "name": "Jürgen Bierbrauer"
+          }
+        ],
+        "identifier": "doi:10.1023/a:1011216716700",
+        "location": "Designs, Codes and Cryptography 23(2) (2001), 197-212",
+        "relationship": "formalizes",
+        "title": "Large Caps in Small Spaces",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Yves Edel"
+          }
+        ],
+        "identifier": "doi:10.1023/a:1027365901231",
+        "location": "Designs, Codes and Cryptography 31(1) (2004), 5-14",
+        "relationship": "adapts",
+        "title": "Extensions of Generalized Product Caps",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Bernardino Romera-Paredes"
+          },
+          {
+            "name": "Mohammadamin Barekatain"
+          },
+          {
+            "name": "Alexander Novikov"
+          },
+          {
+            "name": "Matej Balog"
+          },
+          {
+            "name": "M. Pawan Kumar"
+          },
+          {
+            "name": "Emilien Dupont"
+          },
+          {
+            "name": "Francisco J. R. Ruiz"
+          },
+          {
+            "name": "Jordan S. Ellenberg"
+          },
+          {
+            "name": "Pengming Wang"
+          },
+          {
+            "name": "Omar Fawzi"
+          },
+          {
+            "name": "Pushmeet Kohli"
+          },
+          {
+            "name": "Alhussein Fawzi"
+          }
+        ],
+        "identifier": "doi:10.1038/s41586-023-06924-6",
+        "location": "Nature 625 (2024), 468-475",
+        "relationship": "formalizes",
+        "title": "Mathematical discoveries from program search with large language models",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Matthew Holden"
+          }
+        ],
+        "identifier": "arXiv:2611.19543",
+        "location": "arXiv:2611.19543 (2026)",
+        "relationship": "adapts",
+        "title": "Large caps in F_3^9 and F_3^{11}",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Fred Tyrrell"
+          }
+        ],
+        "identifier": "arXiv:2209.10045",
+        "location": "arXiv:2209.10045 (2022)",
+        "relationship": "adapts",
+        "title": "New Lower Bounds for Cap Sets",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Iskandar Karapetyan"
+          },
+          {
+            "name": "Karen Karapetyan"
+          }
+        ],
+        "identifier": "doi:10.51408/csit2025_23",
+        "location": "Computer Science and Information Technologies (CSIT 2025)",
+        "relationship": "background",
+        "title": "About Some Large Cap Sets",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Iskandar Karapetyan"
+          },
+          {
+            "name": "Karen Karapetyan"
+          }
+        ],
+        "identifier": "doi:10.1109/codassca69992.2026.00058",
+        "location": "CODASSCA 2026 (also circulated as arXiv:2601.16917)",
+        "relationship": "background",
+        "title": "A New Method for Constructing Cap Sets",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Jordan Ellenberg"
+          },
+          {
+            "name": "Dion Gijswijt"
+          }
+        ],
+        "identifier": "doi:10.4007/annals.2017.185.1.8",
+        "location": "Annals of Mathematics 185(1) (2017), 339-343",
+        "relationship": "background",
+        "title": "On large subsets of F_q^n with no three-term arithmetic progression",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Aaron Potechin"
+          }
+        ],
+        "identifier": "doi:10.1007/s10623-007-9132-z",
+        "location": "Designs, Codes and Cryptography 46(3) (2008), 243-259",
+        "relationship": "background",
+        "title": "Maximal caps in AG(6, 3)",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Toru Tanaka"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-18T13:58:35Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "948d98a183daabdf3936c9524d3900ebe896d790",
+    "report": {
+      "sha256": "4db638e97e13b35d0479cd6464920fc890fdf80fa5856f0dca4dd1f932bedfcf"
+    },
+    "reviewed_at": "2026-12-14T23:19:49Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "a56e09e2fda1f7790a91655cb57f6a1c600955db",
+    "license": {
+      "declared_identifier": "MIT",
+      "detected_identifier": "MIT",
+      "path": "LICENSE",
+      "sha256": "fb33acb3d563cbe4ceaff79b78f7ee45f184a3ca64fcd52c2f9ec61e6c310169"
+    },
+    "repository": "truth-mines/affine-cap-set-bounds",
+    "repository_url": "https://github.com/truth-mines/affine-cap-set-bounds",
+    "tree_url": "https://github.com/truth-mines/affine-cap-set-bounds/tree/a56e09e2fda1f7790a91655cb57f6a1c600955db"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "elfkcmftv2fg"
+  },
+  "title": "Lower Bounds for Affine and Projective Ternary Cap Sets and an Affine-Centroid Reflection-Lift Obstruction on Hill's Cap",
+  "trust": {
+    "challenge_bytes": 13894,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+      "Mathlib.Algebra.Group.Action.Pi",
+      "Mathlib.Data.Finset.Basic",
+      "Mathlib.Data.Finset.Card",
+      "Mathlib.Data.Fintype.Pi",
+      "Mathlib.Data.Set.Function",
+      "Mathlib.Data.ZMod.Basic"
+    ],
+    "challenge_lines": 291,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "8eda90292df3021be39c4c6838c9a41167fd7c327cab9b386d6aa9ca0a04685c",
+    "evidence_path": "evidence/PALOMAR-2026-12-18-000106-v1/7bac17bb2a01b9f8fa2b1f4b6e271d38b0991581e88553a49bf99c43ed6d6518/",
+    "evidence_tree_sha256": "7bac17bb2a01b9f8fa2b1f4b6e271d38b0991581e88553a49bf99c43ed6d6518",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "4908fcf991e3a1a9d5ba9afa1f71145d5e66c9338a74cb22b82e99d4124cedc0",
+    "protected_config_sha256": "5b95060e1752f9d08163b5376fbb810a734630659b3895ae55f7eeac1a14f6c8",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 49384876410,
+    "solution_sha256": "82862832f426787da863cecabf9a7f1e1db57569bb46a31559a87b65aa5e2f79",
+    "tool_digests": {
+      "bwrap": "175f224d52a3da1fb4e048e4b22ad1b0cfc582b71a0512886487d7a9f8f64a2b",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-14T20:33:56Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49384876410"
+  },
+  "version": 1
+}

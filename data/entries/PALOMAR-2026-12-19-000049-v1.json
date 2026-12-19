@@ -1,0 +1,383 @@
+{
+  "abstract": "A Lean 4 / Mathlib proof, for finite simple graphs, of: (1) TutteHamiltonian.tutte_hamiltonian: for every vertex type V with [Fintype V] and [DecidableEq V] and every G : SimpleGraph V, if G is planar (IsPlanar G) and 4-connected (Hamiltonicity.IsKConnected G 4, which requires more than 4 vertices) then G is Hamiltonian (Mathlib's SimpleGraph.IsHamiltonian). (2) TutteHamiltonian.tutte_path_face (Tutte paths with both ends on a face): let V be finite, G : SimpleGraph V with G.Preconnected (any two vertices are joined by a walk; isolated vertices are therefore only possible when V has at most one vertex), M a plane map of G, o a dart of G and C the face of M through o; let x and y be vertices of C (x, y ∈ FaceApex.faceVerts M o) with x ≠ y, and e an edge of C (e ∈ faceEdges M o); if some path of G from x to y contains the edge e, then some path P of G from x to y contains e and is C-Tutte: for every connected component K of the subgraph of G induced on the vertices not on P (a nontrivial P-bridge), the set of vertices of P adjacent to a vertex of K has at most 3 elements, and at most 2 elements whenever some edge of C has an end in K (IsTutteSet G (faceEdges M o) {v | v ∈ P.support}). Trivial bridges (edges not on P with both ends on P) have two attachments and are not mentioned by the definition. (3) Sanity checks: the octahedron K_{2,2,2} on Fin 6 (i ~ j iff i mod 3 ≠ j mod 3) is planar and 4-connected (octahedron_planar_and_fourConnected) and Hamiltonian (octahedron_isHamiltonian); the Herschel graph on Fin 11 (18 listed edges, bipartite with parts {0,…,4} and {5,…,10}) is not 4-connected (herschel_not_isKConnected, it has a vertex of degree 3) and not Hamiltonian (herschel_not_isHamiltonian, a bipartite graph with an odd number of vertices). Definitions: planarity (a rotation system of the darts whose hypermap with the dart reversal has Euler defect 0, i.e. genus 0 in every component), the face permutation d ↦ rot (d.symm), the darts FaceApex.F M o and vertices FaceApex.faceVerts M o of the face through o are those of the registered entry PALOMAR-2026-10-13-000005 (jtraverso/grotzsch-ore, imported; repeated in the Challenge with the same names and code, some docstrings abridged); k-connectivity (k < |V| and G stays connected after deleting any vertex set of fewer than k vertices) is that of PALOMAR-2026-10-15-000020 (jtraverso/menger-hamiltonian, imported, repeated verbatim); faceEdges (the edges of the darts of the face), bridges, attachments, BridgeMeets and IsTutteSet are defined in this repository. The correspondence of plane maps with embeddings in the sphere (Heffter–Edmonds–Ringel) is classical and not formalized. NOT formalized: the Tutte-path theorem with an arbitrary second end y (Thomassen 1983 with the Chiba–Nishizeki correction, Sanders 1997); only the case with both ends on the face C is proved, which is all that Tutte's theorem needs. Mathlib does not contain these results.",
+  "authors": [
+    {
+      "name": "Juan Pablo Traverso Gianini"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-19-000049-v1/34d34438a46f7aac931e342f1d123a12405588953ecd32f26093f78302dfdb48/",
+    "artifact_tree_sha256": "34d34438a46f7aac931e342f1d123a12405588953ecd32f26093f78302dfdb48",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-16T03:43:26Z",
+    "renderer_commit": "371b10270cd842146ac1d535cfa756092da526ff",
+    "verso_commit": "8fc7a297f14d5adc1a551b5b4ecf283c08bd691f"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO"
+    ],
+    "msc2020": [
+      "05C10",
+      "05C45",
+      "05C38",
+      "05C40"
+    ]
+  },
+  "first_registered_on": "2026-12-19",
+  "formalization": {
+    "challenge_path": "TutteChallenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [
+      "LeanPool.K5MinorFreeChoosability.numClasses",
+      "LeanPool.K5MinorFreeChoosability.cycleCount",
+      "LeanPool.K5MinorFreeChoosability.compSetoid",
+      "LeanPool.K5MinorFreeChoosability.numComponents",
+      "LeanPool.K5MinorFreeChoosability.eulerDefect",
+      "LeanPool.K5MinorFreeChoosability.dartSymm",
+      "LeanPool.K5MinorFreeChoosability.IsPlanar",
+      "LeanPool.K5MinorFreeChoosability.PlaneMap.facePerm",
+      "LeanPool.K5MinorFreeChoosability.FaceApex.F",
+      "LeanPool.K5MinorFreeChoosability.FaceApex.faceVerts",
+      "Hamiltonicity.IsKConnected",
+      "TutteHamiltonian.InBridge",
+      "TutteHamiltonian.attachments",
+      "TutteHamiltonian.BridgeMeets",
+      "TutteHamiltonian.IsTutteSet",
+      "TutteHamiltonian.faceEdges",
+      "TutteHamiltonian.octahedron",
+      "TutteHamiltonian.herschelEdges",
+      "TutteHamiltonian.herschel"
+    ],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0-rc3",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "c55e6e786f49471c72fbddbec5415808896aec1e"
+      },
+      {
+        "name": "grotzsch",
+        "repository": "jtraverso/grotzsch-ore",
+        "revision": "ff6d5123c06e4c99bb6074e0a72e8be8d595eefa"
+      },
+      {
+        "name": "menger_hamilton",
+        "repository": "jtraverso/menger-hamiltonian",
+        "revision": "35c5f684f9bfbd244bd0999ce725623ab571adb6"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "fb13df72ecefd8ddbf9291021d7f33a8673eb57b"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "29ff470276c725ae01505d55b17148c18fc7dfd3"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "7e81a29bda33a6b257bd37557a6aa6aebe175d96"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "c643bbb3c24f8a25f9c14e3a6b1ceb13d01f3de1"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "a90fbf7b02ff06a0deebf74088dff9e5fe02c9ea"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "37b0ba0b26109cf9f9c541f0f9557e50cfa1a3b9"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "3b7c8101932390d60e92a3f3d917901d5b5a773b"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "843844fa601dd56767b1eb22b7ada5b64d5e567a"
+      }
+    ],
+    "solution_path": "TutteSolution.lean",
+    "theorem_names": [
+      "TutteHamiltonian.tutte_hamiltonian",
+      "TutteHamiltonian.tutte_path_face",
+      "TutteHamiltonian.octahedron_planar_and_fourConnected",
+      "TutteHamiltonian.octahedron_isHamiltonian",
+      "TutteHamiltonian.herschel_not_isKConnected",
+      "TutteHamiltonian.herschel_not_isHamiltonian"
+    ]
+  },
+  "id": "PALOMAR-2026-12-19-000049",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-19T04:15:01Z",
+    "receipt_sha256": "0afb3d1f95b547596166488ebc68d2bd6cd4d61933a727ca020b9e3612de8d27",
+    "repositories": [
+      {
+        "commit": "ff6d5123c06e4c99bb6074e0a72e8be8d595eefa",
+        "fork_repository": "PalomarArchive/jtraverso--grotzsch-ore--8ebd0df3e665",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000049-v1/ff6d5123c06e4c99bb6074e0a72e8be8d595eefa",
+        "source_repository": "jtraverso/grotzsch-ore"
+      },
+      {
+        "commit": "35c5f684f9bfbd244bd0999ce725623ab571adb6",
+        "fork_repository": "PalomarArchive/jtraverso--menger-hamiltonian--0fd5dfe41e84",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000049-v1/35c5f684f9bfbd244bd0999ce725623ab571adb6",
+        "source_repository": "jtraverso/menger-hamiltonian"
+      },
+      {
+        "commit": "1204f577b8e13486b793266fe852eab1656f7c2c",
+        "fork_repository": "PalomarArchive/jtraverso--tutte-hamiltonian--4e6f088760a7",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000049-v1/1204f577b8e13486b793266fe852eab1656f7c2c",
+        "source_repository": "jtraverso/tutte-hamiltonian"
+      },
+      {
+        "commit": "a90fbf7b02ff06a0deebf74088dff9e5fe02c9ea",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000049-v1/a90fbf7b02ff06a0deebf74088dff9e5fe02c9ea",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "3b7c8101932390d60e92a3f3d917901d5b5a773b",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000049-v1/3b7c8101932390d60e92a3f3d917901d5b5a773b",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "7e81a29bda33a6b257bd37557a6aa6aebe175d96",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000049-v1/7e81a29bda33a6b257bd37557a6aa6aebe175d96",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "29ff470276c725ae01505d55b17148c18fc7dfd3",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000049-v1/29ff470276c725ae01505d55b17148c18fc7dfd3",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "c55e6e786f49471c72fbddbec5415808896aec1e",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000049-v1/c55e6e786f49471c72fbddbec5415808896aec1e",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "fb13df72ecefd8ddbf9291021d7f33a8673eb57b",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000049-v1/fb13df72ecefd8ddbf9291021d7f33a8673eb57b",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "c643bbb3c24f8a25f9c14e3a6b1ceb13d01f3de1",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000049-v1/c643bbb3c24f8a25f9c14e3a6b1ceb13d01f3de1",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "37b0ba0b26109cf9f9c541f0f9557e50cfa1a3b9",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000049-v1/37b0ba0b26109cf9f9c541f0f9557e50cfa1a3b9",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "843844fa601dd56767b1eb22b7ada5b64d5e567a",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000049-v1/843844fa601dd56767b1eb22b7ada5b64d5e567a",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "W. T. Tutte"
+          }
+        ],
+        "identifier": "doi:10.1090/S0002-9947-1956-0081471-8",
+        "license": "all rights reserved",
+        "location": "Transactions of the American Mathematical Society 82 (1956) 99–116",
+        "relationship": "formalizes",
+        "title": "A theorem on planar graphs",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "K. Ozeki"
+          }
+        ],
+        "identifier": "doi:10.55937/sut/1424794984",
+        "license": "all rights reserved",
+        "location": "SUT Journal of Mathematics 50 (2014); Theorem 2, statements (I) and (II), Claims 1–3",
+        "relationship": "adapts",
+        "title": "A shorter proof of Thomassen's theorem on Tutte paths in plane graphs",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "C. Thomassen"
+          }
+        ],
+        "identifier": "doi:10.1002/jgt.3190070205",
+        "license": "all rights reserved",
+        "location": "Journal of Graph Theory 7 (1983) 169–176",
+        "relationship": "background",
+        "title": "A theorem on paths in planar graphs",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "N. Chiba"
+          },
+          {
+            "name": "T. Nishizeki"
+          }
+        ],
+        "identifier": "doi:10.1002/jgt.3190100404",
+        "license": "all rights reserved",
+        "location": "Journal of Graph Theory 10 (1986) 449–450",
+        "relationship": "background",
+        "title": "A theorem on paths in planar graphs",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "PALOMAR-2026-10-13-000005 v2 (jtraverso/grotzsch-ore @ ff6d512)",
+        "note": "Pinned dependency (git require at the registered commit ff6d5123c06e4c99bb6074e0a72e8be8d595eefa): plane maps and IsPlanar, the face permutation, faces FaceApex.F / faceVerts and the apex-over-a-face construction, K5/K3,3-minor-freeness of planar graphs, restriction of plane maps to subgraphs and the region theorems (Grotzsch namespace). Imported, not copied; the definitions appearing in the statements are repeated in the Challenge with the same names and code (some docstrings abridged).",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "PALOMAR-2026-10-15-000020 v2 (jtraverso/menger-hamiltonian @ 35c5f68)",
+        "note": "Pinned dependency (git require at the registered commit 35c5f684f9bfbd244bd0999ce725623ab571adb6): Hamiltonicity.IsKConnected, Menger's theorem and Dirac's theorem (used for the octahedron). Imported, not copied; IsKConnected is repeated verbatim in the Challenge.",
+        "relationship": "builds-on"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Juan Pablo Traverso Gianini"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-19T04:14:38Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "948d98a183daabdf3936c9524d3900ebe896d790",
+    "report": {
+      "sha256": "1ce85d829cb91267440ad4c58088b635e8f2a64d8faeb7457c5ca68763abca27"
+    },
+    "reviewed_at": "2026-12-16T05:55:25Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "1204f577b8e13486b793266fe852eab1656f7c2c",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "repository": "jtraverso/tutte-hamiltonian",
+    "repository_url": "https://github.com/jtraverso/tutte-hamiltonian",
+    "tree_url": "https://github.com/jtraverso/tutte-hamiltonian/tree/1204f577b8e13486b793266fe852eab1656f7c2c"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "83ic0a37ybb1"
+  },
+  "title": "Tutte's theorem: every 4-connected planar graph is Hamiltonian (via Tutte paths)",
+  "trust": {
+    "challenge_bytes": 9872,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib"
+    ],
+    "challenge_lines": 258,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "2d511c4f6616374c99f6a040f98fa95a0c9085f3ccd222892e65aedbe51ac831",
+    "evidence_path": "evidence/PALOMAR-2026-12-19-000049-v1/155d73ecdda841806588928ca500cb321a27756d4c1721115f17b941d8ccc004/",
+    "evidence_tree_sha256": "155d73ecdda841806588928ca500cb321a27756d4c1721115f17b941d8ccc004",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0-rc3/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "cfc65a0cc0db5b60440c17faf4f5817440c4a3ccac5a4fd09ac482f6f838a25a",
+    "protected_config_sha256": "7ec5a5a8249ff5ef46f2a7e911d588cce2a671817cb7eb273264e39159f4b9d0",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 49708734917,
+    "solution_sha256": "ae60056c4bb020e52da592e12c16be160fd20692ca20f2aeef45e3fc4bb1b164",
+    "tool_digests": {
+      "bwrap": "efeb1cbf36614d20aca5ffa311768f13a002dd66aa575c8216cf5972733c1340",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "9e36e955a251b1313c8eb5b7fa101282d51df109d34d8bb7c1cfdf51985aba29",
+      "leanexport": "c5bc1a10a21e22cbb3671d65987cdef2076833b14182d823ccb2153adf2fa954",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "470d5ce1400764999581fd26d5d72b00d990b0f4",
+    "verified_at": "2026-12-16T03:22:28Z",
+    "workflow_commit": "371b10270cd842146ac1d535cfa756092da526ff",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49708734917"
+  },
+  "version": 1
+}

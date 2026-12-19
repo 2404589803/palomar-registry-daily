@@ -1,0 +1,557 @@
+{
+  "abstract": "Standalone, pure-kernel Lean 4 formalization (Paper 4 in the Open Quantum Problem E28 Quartet) establishing general-n and general-m asymptotic results for multi-qubit Stabilizer Rényi Entropy (Pauli fourth moment F_n), symplectic contextuality scaling, structural barriers to Welch-bound saturation, and Pauli-slicing renormalization. Scope and verification accounting: comparator.json verifies 40 headline Tier A theorems in Challenge.lean spanning all four pillars of the companion manuscript. Provenance distinction: no_pauli_sic_via_cubic_trace independently proves the complex Pauli-SIC non-existence theorem of Godsil and Roy (2009) (n >= 2, n != 3) via an elementary three-line cubic-trace argument (recorded below with relationship independently-proves), while the companion preprint (recorded below with relationship formalizes) and this library jointly present all remaining compared theorem families: (1) two-sided asymptotic contextuality scaling 1 - 2 ρ_n* = Θ(2^(-n/2)) on W(2n-1, 2) via finite Z_4-phase central-binomial averaging (upper bound 1 - 2 ρ <= 2√(2^n+1)/(2^n+2) for n >= 2, matching lower bound (1/7) 2^(-n/2) for n >= 4), the same spectral upper bound on every elliptic quadric Q^-(2n-1, 2) (n >= 3), and the spikeSign frustration formula (n >= 2) and strict suboptimality (n >= 12) on W(2n-1, 2) under Lean's mod-2 Pauli phase convention; (2) three quantitative ingredients of the asymptotic chain linking F_n*, α_n*, and c_n* (for n >= 2, bounding F_n(ψ) >= 1 + (d-1)^2/(x^2 d(d+1)) from a uniform contextuality cap 1 - 2 ρ_n(σ) <= c/√d with any x in [1/√2, 1] satisfying c/2 <= x^3 - (1-x^2)^(3/2); for n >= 1, bounding α_n from F_n; and for n >= 2, extracting a unit state satisfying α_n(ψ) >= √((d - 1)/d) · (d + 2)/(2√(d(d + 1))) · c_n(σ) where c_n(σ) = √d(1 - 2 ρ_n(σ)) (prefactor tending to 1/2 as n -> ∞); while the two finite-dimensional forward Rayleigh cubic inequalities (matTr_cube_ge_of_rayleigh and signCubeSum_ge_of_L1) are proved in AsymptoticContextuality.lean and included in Audit.lean's axiom-audit list, from which the companion manuscript deduces in prose the limiting implication α_n* -> 1 => c_n* -> 2), the universal real-state lower bound 3D/(D+2) (m >= 1) together with the real Pauli-SIC exclusion theorem (ruling out equality F_m(φ) = 3D/(D+2) for all real unit states with m >= 2, m != 4; attainability at m = 1 and m = 4 is outside the compared Lean declarations and is exhibited by explicit states in the manuscript), the sign-blind LP barrier over the normalized squared Pauli expectation distribution p(r) = c_r(ψ)^2/d showing that q_SIC attains the Welch objective 2d/(d+1) while satisfying nonnegativity, normalization, q(0) = 1/d, symplectic WHT self-duality, and sympWHT(q^k) >= 0 for all k >= 0, Gaussian-integer congruence (S(σ)+I)/2 in M_d(Z[i]) (n >= 2), and the finite-dimensional computational-basis IPR estimate (I_2(ψ) - 2d/(d+1))^2 <= (d-1)(F_n(ψ) - 2d/(d+1)) (which forces I_2(ψ) -> 2 whenever the Welch surplus is o(1/d)); (3) characteristic-2 Gowers-U^3 surplus decomposition, single-coset Welch lower bound 2d(d-17)/(d+1)^2 for any unit state with zero-shift probability autocorrelation r_0 = 2/(d+1) (whose lower bound tends to 2 as n -> ∞), complex-symmetric Σ = |ψ⟩⟨ψ*| Parseval duality and Takagi bound, 3B quartic trace sandwich, elementary Fermat two-squares Z_4-rigidity lemma, and the R_{4m}-ideal O^ε(2s,2) stabilizer ratio (s >= 1, ε = ±1, d >= 0) together with permanent positivity of the closed-form d^(-2) coefficient C_2^exact(4m, 2r) > 0 for all t = 4m >= 16 and 1 <= r <= 2m - 1 (exact Arf term 2^(4m-3) - ε 2^(2m-2) for both ε = (-1)^(m+r) in {-1, +1}); (4) exact positive-definite k = 1 Z_0-slicing identity, existential lower-bound reduction (∀ ψ, ∃ unit φ_0 φ_1, (1 - (2^(m+1)+1)^(-1/2))^4 J_m(φ_0, φ_1) <= F_{m+1}(ψ), constructed internally in the proof via Clifford conjugation to Z_0 and slicing), complex-symmetric self-duality of J_m, explicit finite-dimensional lower bounds (m >= 2) on J_m(φ_1, φ_2) converging to 17/8 = 2.125 as m -> ∞ (and strictly > 2 for all m >= 4) whenever at least one unit slice either has a unit complex-symmetric Pauli weight (∃ p, symPauliNormSq φ p = 1, i.e., Clifford-realness) or has a non-identity Pauli stabilizer (∃ q != 0, c_q(φ)^2 = 1), together with the quantitative additive-subgroup concentration bound J_m >= 2 + S_H^2/(2(K - 1)) - (1 + S_H)/D for every additive subgroup H of F_2^(2m) with 1 < K = |H| < D^2, where D = 2^m and S_H = (1/2) Σ_{q in H \\ {0}} (c_q(φ_1)^2 + c_q(φ_2)^2) (and J_m >= 2 + (K - 1)/8 - K/D when either slice is stabilized by all of H), twisted autocorrelation Identities I & II, and the matrix-free indefinite (1,1)-spread reduction (m >= 1) paired with an all-distinct-pairs bulk-eigenvalue floor implication. In addition, Audit.lean runs #print axioms on a curated audit list of 91 named declarations in AsymptoticMagic (all 91/91 check cleanly with zero sorry, zero native_decide, and standard foundational axioms only). Epistemic boundary: the manuscript's Tier B results (complete analytic proofs in prose: exact t = 8 Clifford-PPT witnesses, the identification of the Lean closed form c2Coeff with the true d^(-2) coefficient, the explicit m = 4 real Pauli-SIC witness, m = 2 and odd m >= 5 stabilizer-free C = 0 rigidity/phase-lock, diagonalized 4(1-γ^2)^2 refinement of Theorem 5.8, exact rank-2 arrowhead disproof of unconstrained β_m* < 1, Meta-Obstructions #11-#14, and limit deductions such as the asymptotic chain of Theorem 3.2 and the 17/8 limits of Theorem 5.2) and Tier C content (reproducible C numerical tables and three open conjectures) are explicitly outside Challenge.lean. AI-assistance disclosure: the bulk of the technical work (mathematical exploration, Lean 4 formalization, companion C/Python scripts, and manuscript drafting) was carried out using AI systems under the author's problem selection, direction, and oversight; mathematical validity of all compared theorems rests on Lean 4's pure type-checking kernel.",
+  "authors": [
+    {
+      "name": "Zhaoting Ye"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-18-000129-v1/6a23fbf22ee2e05dddf31071e6b2cfcbbe7ffe45009c283c8ace2daf2b79713c/",
+    "artifact_tree_sha256": "6a23fbf22ee2e05dddf31071e6b2cfcbbe7ffe45009c283c8ace2daf2b79713c",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-15T09:38:35Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "classification": {
+    "arxiv": [
+      "quant-ph",
+      "math-ph",
+      "math.CO",
+      "math.CA"
+    ],
+    "msc2020": [
+      "81P45",
+      "81P13",
+      "05B25",
+      "11T23",
+      "43A25"
+    ]
+  },
+  "first_registered_on": "2026-12-18",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "AsymptoticMagic.Challenge.frustPairs_ge_spectral",
+      "AsymptoticMagic.Challenge.elliptic_frustPairs_ge_spectral",
+      "AsymptoticMagic.Challenge.avg_pauliExpect_z4Phase_eq_centralBinom",
+      "AsymptoticMagic.Challenge.exists_signAssign_omega_inv_sqrt",
+      "AsymptoticMagic.Challenge.spikeSign_frust_gap_eq",
+      "AsymptoticMagic.Challenge.spikeSign_strictly_suboptimal_asymptotic",
+      "AsymptoticMagic.Challenge.pauliMoment4_ge_of_contextuality_const",
+      "AsymptoticMagic.Challenge.pauliAlpha_ge_of_pauliMoment4",
+      "AsymptoticMagic.Challenge.exists_unit_state_pauliAlpha_ge_of_frustPairs",
+      "AsymptoticMagic.Challenge.no_pauli_sic_via_cubic_trace",
+      "AsymptoticMagic.Challenge.pauliMoment4_real_state_ge",
+      "AsymptoticMagic.Challenge.no_real_pauli_sic_all",
+      "AsymptoticMagic.Challenge.sympWHT_qSIC_eq",
+      "AsymptoticMagic.Challenge.sympWHT_qSIC_pow_nonneg",
+      "AsymptoticMagic.Challenge.qSIC_moment4_eq_welch",
+      "AsymptoticMagic.Challenge.signMat_add_id_half_gaussInt",
+      "AsymptoticMagic.Challenge.compBasisIPR_sub_welch_sq_le",
+      "AsymptoticMagic.Challenge.pauliMoment4_sub_welch_eq_gowers",
+      "AsymptoticMagic.Challenge.indivCosetReEnergy_ge_welch_floor",
+      "AsymptoticMagic.Challenge.sum_symPauliNormSq_sub_ideal_sq",
+      "AsymptoticMagic.Challenge.pauliMoment4_sub_welch_ge_symPauliAlpha",
+      "AsymptoticMagic.Challenge.pauliAlpha_pow_four_le_signMat_fourth",
+      "AsymptoticMagic.Challenge.signMat_fourth_le_sq_of_alpha_bound",
+      "AsymptoticMagic.Challenge.int_sq_add_sq_eq_pow_four",
+      "AsymptoticMagic.Challenge.orthProjCoeff_sum_eq_stabilizer_ratio",
+      "AsymptoticMagic.Challenge.c2_cancellation_pos_ge_16",
+      "AsymptoticMagic.Challenge.twoStateJ_ge_two_sub_inv_add_overlap",
+      "AsymptoticMagic.Challenge.twoStateJ_eq_dual_symPauli",
+      "AsymptoticMagic.Challenge.pauliMoment4_slicing_identity",
+      "AsymptoticMagic.Challenge.pauliMoment4_ge_twoStateJ_universal",
+      "AsymptoticMagic.Challenge.twoStateJ_ge_seventeen_eighths_of_real",
+      "AsymptoticMagic.Challenge.twoStateJ_gt_two_of_real",
+      "AsymptoticMagic.Challenge.twoStateJ_ge_seventeen_eighths_of_stabilizer",
+      "AsymptoticMagic.Challenge.twoStateJ_gt_two_of_stabilizer",
+      "AsymptoticMagic.Challenge.twoStateJ_ge_two_add_subspace_gap",
+      "AsymptoticMagic.Challenge.twoStateJ_ge_of_k_stabilizers",
+      "AsymptoticMagic.Challenge.crossPauli_selfDual_deriv",
+      "AsymptoticMagic.Challenge.crossPauli_autocorr_outer",
+      "AsymptoticMagic.Challenge.twoState_indefiniteSpread_ge",
+      "AsymptoticMagic.Challenge.twoState_indefiniteSpread_le_of_bulkFloor"
+    ]
+  },
+  "id": "PALOMAR-2026-12-18-000129",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-18T16:12:09Z",
+    "receipt_sha256": "40ab208fa4aae7ef6e2c2e78260191ec90246b86420566144a384953d56003dd",
+    "repositories": [
+      {
+        "commit": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000129-v1/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000129-v1/b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000129-v1/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000129-v1/4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000129-v1/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000129-v1/054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000129-v1/2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000129-v1/ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "50810f72af7618bee62fe9800dc26e806c188703",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000129-v1/50810f72af7618bee62fe9800dc26e806c188703",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "67ba604a38a0d52b3bfa2cc7adcfa16279914311",
+        "fork_repository": "PalomarArchive/LingyeNBird--asymptotic-multiqubit-magic--ab97d7b5a65f",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000129-v1/67ba604a38a0d52b3bfa2cc7adcfa16279914311",
+        "source_repository": "LingyeNBird/asymptotic-multiqubit-magic"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "name": "Zhaoting Ye"
+          }
+        ],
+        "identifier": "https://doi.org/10.5281/zenodo.24650668",
+        "license": "MIT",
+        "location": "https://github.com/LingyeNBird/asymptotic-multiqubit-magic",
+        "relationship": "formalizes",
+        "title": "Asymptotic Multi-Qubit Magic, Structural Barriers to Welch-Bound Saturation, and Pauli-Slicing Renormalization",
+        "type": "preprint"
+      },
+      {
+        "authors": [
+          {
+            "name": "Zhaoting Ye"
+          }
+        ],
+        "identifier": "https://doi.org/10.5281/zenodo.24565157",
+        "location": "https://github.com/LingyeNBird/two-qubit-maximal-magic",
+        "relationship": "background",
+        "title": "Rigorous Resolution of the Two-Qubit Maximal Magic Conjecture via SO(6) Geometry and Certified Equivariant Sum-of-Squares Proofs",
+        "type": "other"
+      },
+      {
+        "authors": [
+          {
+            "name": "Zhaoting Ye"
+          }
+        ],
+        "identifier": "https://doi.org/10.5281/zenodo.24566133",
+        "location": "https://github.com/LingyeNBird/multi-qubit-mub-nonexistence",
+        "relationship": "background",
+        "title": "Non-Existence of Multi-Qubit Pauli-Covariant MUB Fiducial States and Alltop Phase Functions on F_2^n (n >= 3)",
+        "type": "other"
+      },
+      {
+        "authors": [
+          {
+            "name": "Zhaoting Ye"
+          }
+        ],
+        "identifier": "https://github.com/LingyeNBird/four-qubit-contextuality-magic",
+        "location": "Companion manuscript and Lean 4 formalization (four-qubit-contextuality-magic)",
+        "relationship": "background",
+        "title": "Unconditional Four-Qubit Magic Separation Beyond the MUB Bound and Exact Symplectic Contextuality Degrees of W(7,2) and Q^-(7,2)",
+        "type": "other"
+      },
+      {
+        "authors": [
+          {
+            "name": "Qiaofeng Liu"
+          },
+          {
+            "name": "Ian Low"
+          },
+          {
+            "name": "Zhewei Yin"
+          }
+        ],
+        "identifier": "https://doi.org/10.1088/2058-9565/ae3028",
+        "location": "Quantum Sci. Technol. 11, 015035 (2026); arXiv:2502.17550",
+        "relationship": "background",
+        "title": "Maximal Magic for Two-qubit States",
+        "type": "paper"
+      },
+      {
+        "authors": [],
+        "contributors": [
+          {
+            "name": "Jean-Philippe Bruneton",
+            "role": "catalogue maintainer"
+          }
+        ],
+        "identifier": "https://openquantumproblems.com/p/E28",
+        "location": "https://openquantumproblems.com/p/E28",
+        "relationship": "background",
+        "title": "Open Quantum Problem E28: Maximal stabilizer Rényi entropy without a Weyl–Heisenberg SIC",
+        "type": "other"
+      },
+      {
+        "authors": [
+          {
+            "name": "Lorenzo Leone"
+          },
+          {
+            "name": "Salvatore F. E. Oliviero"
+          },
+          {
+            "name": "Alioscia Hamma"
+          }
+        ],
+        "identifier": "https://doi.org/10.1103/PhysRevLett.128.050402",
+        "location": "Phys. Rev. Lett. 128, 050402 (2022)",
+        "relationship": "background",
+        "title": "Stabilizer Rényi Entropy",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Chris Godsil"
+          },
+          {
+            "name": "Aidan Roy"
+          }
+        ],
+        "identifier": "https://doi.org/10.1016/j.ejc.2008.01.002",
+        "location": "Eur. J. Comb. 30(1), 246–262 (2009)",
+        "relationship": "independently-proves",
+        "title": "Equiangular lines, mutually unbiased bases, and spin models",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "David Gross"
+          },
+          {
+            "name": "Sepehr Nezami"
+          },
+          {
+            "name": "Michael Walter"
+          }
+        ],
+        "identifier": "https://doi.org/10.1007/s00220-021-04118-7",
+        "location": "Commun. Math. Phys. 385(3), 1325–1393 (2021)",
+        "relationship": "background",
+        "title": "Schur–Weyl duality for the Clifford group with applications: Property testing, a robust Hudson theorem, and de Finetti representations",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Henri de Boutray"
+          },
+          {
+            "name": "Frédéric Holweck"
+          },
+          {
+            "name": "Alain Giorgetti"
+          },
+          {
+            "name": "Pierre-Alain Masson"
+          },
+          {
+            "name": "Metod Saniga"
+          }
+        ],
+        "identifier": "https://doi.org/10.1088/1751-8121/aca36f",
+        "location": "J. Phys. A: Math. Theor. 55(47), 475301 (2022)",
+        "relationship": "background",
+        "title": "Contextuality degree of quadrics in multi-qubit symplectic polar spaces",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Axel Muller"
+          },
+          {
+            "name": "Metod Saniga"
+          },
+          {
+            "name": "Alain Giorgetti"
+          },
+          {
+            "name": "Henri de Boutray"
+          },
+          {
+            "name": "Frédéric Holweck"
+          }
+        ],
+        "identifier": "https://doi.org/10.1017/S0960129524000057",
+        "location": "Math. Struct. Comput. Sci. 34(4), 322–343 (2024)",
+        "relationship": "background",
+        "title": "New and improved bounds on the contextuality degree of multi-qubit configurations",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Bogdan S. Damski"
+          },
+          {
+            "name": "Rafał Bistroń"
+          },
+          {
+            "name": "Diego Ponterio"
+          },
+          {
+            "name": "Jakub Czartowski"
+          },
+          {
+            "name": "Karol Życzkowski"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2603.15550",
+        "location": "arXiv:2603.15550 (2026)",
+        "relationship": "background",
+        "title": "Product Weyl–Heisenberg covariant mutually unbiased bases and extremal non-stabilizerness",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Lloyd R. Welch"
+          }
+        ],
+        "identifier": "https://doi.org/10.1109/TIT.1974.1055219",
+        "location": "IEEE Trans. Inf. Theory 20(3), 397–399 (1974)",
+        "relationship": "background",
+        "title": "Lower bounds on the maximum cross correlation of signals",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Stuart G. Hoggar"
+          }
+        ],
+        "identifier": "https://doi.org/10.1023/A:1005009727232",
+        "location": "Geom. Dedicata 69(3), 287–289 (1998)",
+        "relationship": "background",
+        "title": "64 Lines from a Quaternionic Polytope",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://palomar-registry.org/entry?id=PALOMAR-2026-11-27-000019&version=1",
+        "note": "Companion Lean 4 formalization by the same author (E28 Paper 1, two-qubit-maximal-magic; Zenodo 10.5281/zenodo.24565157).",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "https://palomar-registry.org/entry?id=PALOMAR-2026-11-27-000023&version=1",
+        "note": "Companion Lean 4 formalization by the same author (E28 Paper 2, multi-qubit-mub-nonexistence; Zenodo 10.5281/zenodo.24566133).",
+        "relationship": "independent"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Zhaoting Ye"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-18T16:11:36Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "948d98a183daabdf3936c9524d3900ebe896d790",
+    "report": {
+      "sha256": "bc142b2c12d9b35ed7e292dd58ce07027222c322735a3e2cfdf87df320514543"
+    },
+    "reviewed_at": "2026-12-15T09:59:42Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": [
+      "The note for Muller et al. says the finite-dimensional bounds on both W(2n−1, 2) and Q⁻(2n−1, 2) are extended here to exact Θ(2⁻ⁿ/²) scaling. This can be read as claiming a matching lower bound for elliptic quadrics. Specify in the source note that the two-sided scaling is for W(2n−1, 2) and that the elliptic-quadric result is the spectral upper bound."
+    ]
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "67ba604a38a0d52b3bfa2cc7adcfa16279914311",
+    "license": {
+      "declared_identifier": "MIT",
+      "detected_identifier": "MIT",
+      "path": "LICENSE",
+      "sha256": "7128cd524b8e716c0c6291b2591ae75cf39a18f561994d90d5a0379320ce00bb"
+    },
+    "repository": "LingyeNBird/asymptotic-multiqubit-magic",
+    "repository_url": "https://github.com/LingyeNBird/asymptotic-multiqubit-magic",
+    "tree_url": "https://github.com/LingyeNBird/asymptotic-multiqubit-magic/tree/67ba604a38a0d52b3bfa2cc7adcfa16279914311"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "w15bhi3p9yl4"
+  },
+  "title": "Asymptotic Multi-Qubit Magic, Structural Barriers to Welch-Bound Saturation, and Pauli-Slicing Renormalization",
+  "trust": {
+    "challenge_bytes": 40590,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Analysis.Matrix.Spectrum",
+      "Mathlib.Analysis.Real.Sqrt",
+      "Mathlib.Basic.Complex.Basic",
+      "Mathlib.Data.Nat.Choose.Basic",
+      "Mathlib.Data.ZMod.Basic",
+      "Mathlib.NumberTheory.Zsqrtd.GaussianInt"
+    ],
+    "challenge_lines": 727,
+    "level": "high",
+    "reasons": [
+      "Challenge exceeds the preferred audit surface"
+    ]
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "5478b3834b5c2977d48f78c7a8e419d6e386c26c762a8c0d7492fa6ae596c0d9",
+    "evidence_path": "evidence/PALOMAR-2026-12-18-000129-v1/41779b354e7427a84ff672aeac9a6ca1d7629a1e0004601f7b70d4d132076fa7/",
+    "evidence_tree_sha256": "41779b354e7427a84ff672aeac9a6ca1d7629a1e0004601f7b70d4d132076fa7",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "5329a9fe4d0f4b174328de4b926b9a642d0adee1b5c51dfd8e96f7cce494f11d",
+    "protected_config_sha256": "611840c5d69e7f3e1307ea43b102f9a5385f7230b6d92a32599246d489cd9f44",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 49476136303,
+    "solution_sha256": "393b45e11760b609ee82d25f3f3f9fbf375a3470feae52e2541cf2209eed1cb4",
+    "tool_digests": {
+      "bwrap": "d3bf55808e7a52235e5a6f4b844bd60b60b1128b1d9b76ec8ce1ea8729822836",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2",
+      "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "verified_at": "2026-12-15T06:08:29Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49476136303"
+  },
+  "version": 1
+}

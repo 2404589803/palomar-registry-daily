@@ -1,0 +1,358 @@
+{
+  "abstract": "Lean 4 formalization of Theorems 2 to 5 of the December 2026 revision of Alaa and van der Schaar, \"Bayesian Inference of Individualized Treatment Effects using Multi-task Gaussian Processes\" (NIPS 2017), and of a guarantee, called Theorem 6 here, that combines them. Theorem 6 is not in the paper: it was developed during this formalization, no literature search was made for it, and its novelty is unknown. Setting: each subject has two potential outcomes f_w(X_i) plus noise, one of which is observed, and a multi-task Gaussian process prior is placed on (f_0, f_1). Two error measures appear and are different. The oracle loss of the paper's equation (4) is the mean squared difference between the estimated effect and the difference of the two noisy potential outcomes; it includes the noise of both outcomes. The latent-effect PEHE (precision in estimating heterogeneous effects) is the squared error against the latent effect T = f_1 - f_0. Theorem 2 concerns the oracle loss. Its posterior expectation given the data, which the paper calls the Bayesian PEHE risk, equals for the posterior mean estimator 1/n times a criterion: the squared error on the factual outcomes plus the total posterior variance of the counterfactual outcomes. Minimizing that risk over the hyper-parameters is therefore minimizing the criterion. In the two statements of Theorem 2 for an arbitrary posterior law, the latent values are not assumed integrable and their means are Mathlib integrals, which are zero for a non-integrable function; these two statements are about ordinary posterior means only when the latent values are integrable, as they are in the model-level and Gaussian statements. The algorithm of the paper minimizes a leave-one-out objective instead of the criterion, and that objective is not formalized. The statements of Theorems 3 to 6 assume model noise standard deviations that are strictly positive in both arms; the one exception is an auxiliary algebraic identity between two closed-form expressions in Theorem 3, which has no hypotheses and is a statement about posterior means only when the factual covariance is invertible. Theorems 3 to 6 are stated in a feature space of the kernel, where a function is represented by a feature vector. The RKHS norm of a function is the minimum of the norms of the vectors that represent it. The Lean penalties and norm bounds use the norm of the particular vector supplied, which equals the RKHS norm for the canonical feature map and can be larger otherwise, since adding a component orthogonal to all feature vectors keeps the function and increases the norm. Theorem 3: for a separable kernel B k with B positive definite, with fhat_0 and fhat_1 the closed-form posterior-mean vectors of the two potential-outcome functions and That = fhat_1 - fhat_0, the pair (fhat_0, That) is the unique minimizer, in the coordinates (baseline f_0, treatment effect T), of a penalized least squares objective whose penalties are the squared norms of T and of f_0 - gamma T, suitably scaled. Theorem 4 bounds the total closed-form posterior variance of the counterfactual outcomes from below by ridge-penalized kernel mean matching discrepancies between the two arms, as defined in this formalization. Theorem 5 is frequentist and concerns the latent-effect PEHE. Assume that the true function is represented by a supplied feature vector of norm at most B, and that the factual noise variables are independent and centred with variances at most the model noise variances. Then the mean squared error of the estimated effect against the latent effect is at most max(1, B^2) times its closed-form posterior variance. If in addition the model noise standard deviations are equal in the two arms, the expected in-sample latent-effect PEHE is at most 2 max(1, B^2) / n times the counterfactual variance term. Theorem 6 concerns the in-sample latent-effect PEHE. Let the hyper-parameter set be finite, and assume that every candidate has model noise standard deviations that are strictly positive in both arms and equal in the two arms, that every candidate represents the same true latent values by a supplied feature vector of norm at most B_theta, and that the noise variables are independent and sub-Gaussian with variance proxies at most the model noise variances of every candidate. Then with probability at least 1 - delta the in-sample latent-effect PEHE is at most 2 (B_theta^2 + 2 log(2 n |Theta| / delta)) / n times the counterfactual variance term, hence at most that multiple of the criterion of Theorem 2, simultaneously for all candidates; with a common norm bound this holds at every minimizer of that criterion with the minimum of the criterion on the right. The guarantee is for minimizers of the criterion of Theorem 2 and does not cover the leave-one-out objective of the paper's algorithm. Other adaptations are listed under fidelity. According to the manuscript, its Theorems 3 to 5 were derived with an AI model and revised by the authors; Theorem 6 and all Lean statements and proofs were written by an AI agent and machine-checked; see automation and review. Licence: Apache-2.0.",
+  "authors": [
+    {
+      "name": "Ahmed Alaa"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-18-000113-v1/9eb505917788462a6c5e96a77fae99beb4651f904fc045e8fe42f796bc34811b/",
+    "artifact_tree_sha256": "9eb505917788462a6c5e96a77fae99beb4651f904fc045e8fe42f796bc34811b",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-15T04:16:06Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "9f8096e40b31715b1d8d5997f15a0bd832f7e37d"
+  },
+  "classification": {
+    "arxiv": [
+      "stat.ML",
+      "cs.LG",
+      "math.ST"
+    ],
+    "msc2020": [
+      "62C12",
+      "62F15",
+      "62D20",
+      "62G08",
+      "46E22",
+      "60G15",
+      "68V20"
+    ]
+  },
+  "first_registered_on": "2026-12-18",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0-rc2",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "065356127b1dc0016f66b7283ce0ce2c4055aa55"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "e50948299c4dc4a4c21b1c34b6a6a4fddc19f912"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "95e037bfdc31d3916ac615446847fb01960e2719"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "10930f8138f0462dbd744a91fc03a16fae0e046f"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "4c70ac059693669e5756e32a7a94b57ee1e99dc5"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "75d936c7af167cc93fac0d31237682fc2204591d"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "ed9b316aabe389fec1ef43c3326ab48c7e59be42"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "2842b9871b04862f944c032e34052cb9448ccb71"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "CMGP.theorem2_bayesianPEHERisk_posteriorMean",
+      "CMGP.theorem2_riskBasedEmpiricalBayes",
+      "CMGP.theorem2_condExp",
+      "CMGP.gaussianProcess_posteriorMean",
+      "CMGP.gaussianProcess_counterfactualVariance",
+      "CMGP.theorem2_gaussianProcess",
+      "CMGP.exists_isGaussianProcessModel",
+      "CMGP.theorem3_posteriorMean",
+      "CMGP.theorem3_multiTaskRegularizer",
+      "CMGP.theorem3_unique",
+      "CMGP.theorem4_kernelMeanMatching",
+      "CMGP.theorem4_condVar",
+      "CMGP.kernelMeanMatching_eq_posteriorVariance",
+      "CMGP.gaussianProcess_effectVariance",
+      "CMGP.theorem5_pointwise",
+      "CMGP.theorem5_inSample",
+      "CMGP.theorem5_population",
+      "CMGP.theorem6_selectionGuarantee",
+      "CMGP.theorem6_minimizer",
+      "CMGP.gaussianNoise_hasSubgaussianMGF"
+    ]
+  },
+  "id": "PALOMAR-2026-12-18-000113",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-18T14:32:15Z",
+    "receipt_sha256": "aced57ccddc6deba191633e22a36a128bde11aa8c0c7bc7d18fe933cc3985c74",
+    "repositories": [
+      {
+        "commit": "0db3a87f10c4a05e1987299f1040cb01b9bbdb22",
+        "fork_repository": "PalomarArchive/ahmedmalaa--cmgp-lean--3b74046e4d41",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000113-v1/0db3a87f10c4a05e1987299f1040cb01b9bbdb22",
+        "source_repository": "ahmedmalaa/cmgp-lean"
+      },
+      {
+        "commit": "75d936c7af167cc93fac0d31237682fc2204591d",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000113-v1/75d936c7af167cc93fac0d31237682fc2204591d",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "ed9b316aabe389fec1ef43c3326ab48c7e59be42",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000113-v1/ed9b316aabe389fec1ef43c3326ab48c7e59be42",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "10930f8138f0462dbd744a91fc03a16fae0e046f",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000113-v1/10930f8138f0462dbd744a91fc03a16fae0e046f",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "95e037bfdc31d3916ac615446847fb01960e2719",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000113-v1/95e037bfdc31d3916ac615446847fb01960e2719",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "065356127b1dc0016f66b7283ce0ce2c4055aa55",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000113-v1/065356127b1dc0016f66b7283ce0ce2c4055aa55",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "e50948299c4dc4a4c21b1c34b6a6a4fddc19f912",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000113-v1/e50948299c4dc4a4c21b1c34b6a6a4fddc19f912",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "4c70ac059693669e5756e32a7a94b57ee1e99dc5",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000113-v1/4c70ac059693669e5756e32a7a94b57ee1e99dc5",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000113-v1/786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "2842b9871b04862f944c032e34052cb9448ccb71",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000113-v1/2842b9871b04862f944c032e34052cb9448ccb71",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Ahmed M. Alaa"
+          },
+          {
+            "name": "Mihaela van der Schaar"
+          }
+        ],
+        "identifier": "arXiv:1704.02801v2",
+        "license": "unknown",
+        "location": "https://arxiv.org/abs/1704.02801v2",
+        "relationship": "adapts",
+        "title": "Bayesian Inference of Individualized Treatment Effects using Multi-task Gaussian Processes",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Carl Edward Rasmussen"
+          },
+          {
+            "name": "Christopher K. I. Williams"
+          }
+        ],
+        "identifier": "ISBN 978-0-262-18253-9",
+        "location": "MIT Press, 2006, Section 2.2",
+        "relationship": "background",
+        "title": "Gaussian Processes for Machine Learning",
+        "type": "book"
+      },
+      {
+        "authors": [
+          {
+            "name": "Jiayuan Huang"
+          },
+          {
+            "name": "Arthur Gretton"
+          },
+          {
+            "name": "Karsten Borgwardt"
+          },
+          {
+            "name": "Bernhard Schölkopf"
+          },
+          {
+            "name": "Alexander Smola"
+          }
+        ],
+        "location": "Advances in Neural Information Processing Systems, 2006",
+        "relationship": "background",
+        "title": "Correcting Sample Selection Bias by Unlabeled Data",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Ahmed Alaa"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-18T14:31:49Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "948d98a183daabdf3936c9524d3900ebe896d790",
+    "report": {
+      "sha256": "50cef230136539243604af73eaf3a8475d95cdd27ae217211ae74574badc4e64"
+    },
+    "reviewed_at": "2026-12-15T04:49:52Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": [
+      "The README links arXiv v2 and then attributes Theorems 3 to 5 to Section 4 without naming the December 2026 revision. Readers following the link cannot locate those results there, according to the source note in formalization.yaml. Identify the December 2026 author-supplied manuscript as the source of Theorems 3 to 5 in the README and label the arXiv link as the earlier version."
+    ]
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "0db3a87f10c4a05e1987299f1040cb01b9bbdb22",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "repository": "ahmedmalaa/cmgp-lean",
+    "repository_url": "https://github.com/ahmedmalaa/cmgp-lean",
+    "tree_url": "https://github.com/ahmedmalaa/cmgp-lean/tree/0db3a87f10c4a05e1987299f1040cb01b9bbdb22"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "meai7hsgklm7"
+  },
+  "title": "Risk-based empirical Bayes for multi-task Gaussian process causal inference: risk identity, regularization, balancing, PEHE bounds and a guarantee for the selected hyper-parameter",
+  "trust": {
+    "challenge_bytes": 45471,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Analysis.InnerProductSpace.GramMatrix",
+      "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+      "Mathlib.LinearAlgebra.Matrix.PosDef",
+      "Mathlib.MeasureTheory.Integral.Prod",
+      "Mathlib.Probability.CondVar",
+      "Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence",
+      "Mathlib.Probability.Distributions.Gaussian.Real",
+      "Mathlib.Probability.HasLaw",
+      "Mathlib.Probability.Independence.Basic",
+      "Mathlib.Probability.Moments.SubGaussian"
+    ],
+    "challenge_lines": 687,
+    "level": "high",
+    "reasons": [
+      "Challenge exceeds the preferred audit surface"
+    ]
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "279d8b0c7d65848c7c6fb9baa09923657f11da4879b75cdf69d9c85897839a42",
+    "evidence_path": "evidence/PALOMAR-2026-12-18-000113-v1/444a39905b6cf57635dc65beb17675d295aea81ebe7c2425c94f3d5008dbfa16/",
+    "evidence_tree_sha256": "444a39905b6cf57635dc65beb17675d295aea81ebe7c2425c94f3d5008dbfa16",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0-rc2/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "93e21b011dc9eaf33cc3d7cec0be1ab91d736c691506df572fc526b110fde725",
+    "protected_config_sha256": "68e41584ab1d6afe3537d80b591786b55502925b64e78d0ea14582875629cf4c",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 49434501389,
+    "solution_sha256": "f509a3077819b16c94a6df8a57d0a2741a2f3849b8d9cadefc956d56d60116e2",
+    "tool_digests": {
+      "bwrap": "fa3496b2d11dd5dad9d8d2d747ce7cbd932c44c2d58c2183ff50f6b50cc63430",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "9e36e955a251b1313c8eb5b7fa101282d51df109d34d8bb7c1cfdf51985aba29",
+      "leanexport": "c5bc1a10a21e22cbb3671d65987cdef2076833b14182d823ccb2153adf2fa954",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "11acb17ec6b07a8f9e9173e6845197929540936b",
+    "verified_at": "2026-12-15T01:06:32Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49434501389"
+  },
+  "version": 1
+}

@@ -1,0 +1,458 @@
+{
+  "abstract": "In arXiv:2612.11185v1 (7 December 2026), Todor Antic, Mahmoud Elashmawi, Jelena Glisic, Morteza Saghafian, Josef Tkadlec, and Carola Wenk introduced turning codes w in {L, R}^(n - 2) of directed (possibly crossing) spanning paths on n >= 3 planar points S in general position, posed Conjectures 4.1-4.4 in Section 4, and proved Lemma 1.2 and Theorem 1.6 (prescribed-code peeling and <= C(n, 2) - (n - 2) covering baseline), Theorem 1.3 (computer-free 1-anchor base sqrt(2) and 3,315-order-type computer-assisted base (720/61)^(1/6) = 1.508923...), Theorem 1.7 (convex L^(n-2) decomposition), Proposition 1.8 (convex LL(RL)^((n-4)/2) non-decomposability), Figure 2 (n = 8 complement asymmetry), and Figure 8 (n = 10 L^5 R^3 relabeling). This Lean 4 (v4.36.0, Mathlib v4.36.0) package establishes four groups of results: (1) every strictly convex n-point set S (n >= 3, indexed in CCW hull order) and every w in {L, R}^(n - 2) admits a covering of K_n[S] by 84 * n * (Nat.log2 n + 1) = O(n log n) spanning paths of code w (gpCoveredBy_convex_n_log_n), resolving Conjecture 4.3 on convex point sets; (2) a five-point determinant identity and 64-case Fin 4 tournament check yield the computer-free general-position bound universal_four_block_freq_refined (q = (n - 2) / 4, r = (n - 2) % 4) bounding gpFreq S w by n! * (5/24)^q (r = 0), n! * (5/24)^(q - 1) / 6 (r = 1), n! * (5/24)^q / 2 (r = 2), and n! * (5/24)^q / 3 (r = 3) with exponential base (24/5)^(1/4) = 1.480166..., beating Theorem 1.3's 1-anchor computer-free bound at n = 6, 8, 10 and all n >= 12 (while n in {5, 7, 9, 11} favors 1-anchor and computer-assisted (720/61)^(1/6) = 1.508923... remains tighter asymptotically); (3) odd-degree Walsh-Fourier vanishing proves exact compCode and revCode invariance on all general-position sets of size 3 <= n <= 7, paired with odd-n zigzag symmetry and existential n = 8 asymmetry exists_gp_eight_zigzag_freq_ne_comp (witnessed internally by witnessS8 at 72 != 68); and (4) on convex K_{2m}, all-m balanced L^(m-1)R^(m-1) terraces (closing n == 2 mod 4 beyond %-commented 4 | n multipliers), odd-m piecewise-affine L^m R^(m-2) paths (extending Figure 8's n = 10 and %-commented n = 6 LRRR to q >= 3, n >= 14), K_8 single-switch decompositions, Klein-4 LL(RL)^(m-2) obstructions, n * C(n - 2, k) near-zigzag counts, and K_4 and K_6 classifications. General-position Conjectures 4.1, 4.2, 4.3 (arbitrary turning codes, plus convex 1-orbit for n >= 13), and 4.4 and multi-switch convex characterization for n >= 8 remain open.",
+  "authors": [
+    {
+      "name": "Lucas Daniel Flowers"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-18-000062-v1/f55b09abb6734671563857dcf02a5bd90499b20619aaecf99ff928d4bb6377fa/",
+    "artifact_tree_sha256": "f55b09abb6734671563857dcf02a5bd90499b20619aaecf99ff928d4bb6377fa",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-14T13:37:22Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "classification": {
+    "arxiv": [
+      "cs.CG",
+      "math.CO"
+    ],
+    "msc2020": [
+      "52C10",
+      "05C38",
+      "05C70",
+      "68V20"
+    ]
+  },
+  "first_registered_on": "2026-12-18",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "TurningCodes.orient2D_parabolaSet",
+      "TurningCodes.parabolaSet_inConvexCCWPosition",
+      "TurningCodes.turningCode_eq_convexTurningCode_of_convexCCW",
+      "TurningCodes.convexDecomposable_imp_gpDecomposable",
+      "TurningCodes.klein4_convex_decomp_iff",
+      "TurningCodes.zigzag_convex_decomp",
+      "TurningCodes.zigzag_gp_decomp",
+      "TurningCodes.allLeft_convex_decomp",
+      "TurningCodes.allLeft_gp_decomp",
+      "TurningCodes.balanced_two_run_convex_decomp",
+      "TurningCodes.balanced_two_run_gp_decomp",
+      "TurningCodes.piecewise_affine_odd_half_decomp",
+      "TurningCodes.single_switch_convex_decomp_eight",
+      "TurningCodes.llrlCode_not_convexDecomposable",
+      "TurningCodes.convexFreq_nearZigzagCode",
+      "TurningCodes.convexDecomposable_four_all",
+      "TurningCodes.convexDecomposable_six_iff",
+      "TurningCodes.universal_pairing_freq_le",
+      "TurningCodes.universal_three_block_freq_le",
+      "TurningCodes.universal_four_block_freq_le",
+      "TurningCodes.universal_four_block_freq_refined",
+      "TurningCodes.gpFreq_revCompCode",
+      "TurningCodes.gpFreq_zigzag_odd_eq_comp",
+      "TurningCodes.walshCoeff_odd_eq_zero_of_le_seven",
+      "TurningCodes.gpFreq_compCode_eq_of_le_seven",
+      "TurningCodes.gpFreq_revCode_eq_of_le_seven",
+      "TurningCodes.exists_gp_eight_zigzag_freq_ne_comp",
+      "TurningCodes.peeling_covers_switch_chords",
+      "TurningCodes.exists_path_with_chord",
+      "TurningCodes.convexCoveredBy_of_equalBigrams_le",
+      "TurningCodes.twoArc_turn_decoupling",
+      "TurningCodes.convexCoveredBy_n_log_n",
+      "TurningCodes.gpCoveredBy_convex_n_log_n"
+    ]
+  },
+  "id": "PALOMAR-2026-12-18-000062",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-18T10:49:56Z",
+    "receipt_sha256": "9446e83ba67aca1e303432d9d6788a17c6dbdf125d8aeb02109c9976e6510da9",
+    "repositories": [
+      {
+        "commit": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000062-v1/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000062-v1/b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000062-v1/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000062-v1/4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000062-v1/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000062-v1/054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000062-v1/2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000062-v1/ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "50810f72af7618bee62fe9800dc26e806c188703",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000062-v1/50810f72af7618bee62fe9800dc26e806c188703",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "c6ec4a90187c7e601e9029e07dd04dd605cdada5",
+        "fork_repository": "PalomarArchive/lflowers01--turning-codes-spanning-paths--6d4cd6c2edbc",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000062-v1/c6ec4a90187c7e601e9029e07dd04dd605cdada5",
+        "source_repository": "lflowers01/turning-codes-spanning-paths"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Lucas Daniel Flowers"
+          }
+        ],
+        "identifier": "paper/turning-codes-spanning-paths.pdf",
+        "location": "Companion manuscript paper/turning-codes-spanning-paths.pdf (LaTeX source paper/turning-codes-spanning-paths.tex, Sections 2-5: Proposition 2.3, Lemmas 3.1-3.2, Theorem 3.3, Lemma 4.1, Theorems 4.2-4.3, and Theorems 5.1-5.2) co-released in this repository snapshot",
+        "relationship": "formalizes",
+        "title": "Subquadratic Convex Coverings, Computer-Free Frequency Bounds, Walsh-Fourier Symmetries, and Convex Path Decompositions for Turning Codes of Point Sets",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Todor Antic"
+          },
+          {
+            "name": "Mahmoud Elashmawi"
+          },
+          {
+            "name": "Jelena Glisic"
+          },
+          {
+            "name": "Morteza Saghafian"
+          },
+          {
+            "name": "Josef Tkadlec"
+          },
+          {
+            "name": "Carola Wenk"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2612.11185v1",
+        "location": "Section 1.1 (definitions, Lemma 1.2 lem:peeling, Figure 2), Section 2 Theorem 1.3 (thm:upper) and Theorem 1.6 (thm:covering), Section 3 Theorem 1.7 (thm:convex-decomp), Proposition 1.8 (prop:nondecomp), and Figure 8, Section 4 Conjectures 4.1-4.4, and %-commented v1 source file arxiv_2_.tex (SHA-256 55de14f7a0fc07d9a966054d6d1f026267840172006d5a114da2c465592242e5, lines 391 and 1062-1172; 7 December 2026; doi:10.48550/arXiv.2612.11185)",
+        "relationship": "adapts",
+        "title": "Turning Codes of Spanning Paths in Point Sets",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Adrian Dumitrescu"
+          },
+          {
+            "name": "Janos Pach"
+          },
+          {
+            "name": "Morteza Saghafian"
+          },
+          {
+            "name": "Alex Scott"
+          }
+        ],
+        "identifier": "https://doi.org/10.2140/cnt.2026.15.73",
+        "location": "Combinatorics and Number Theory 15(1), pp. 73-88 (2026)",
+        "relationship": "background",
+        "title": "Covering complete geometric graphs by monotone paths",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Oswin Aichholzer"
+          },
+          {
+            "name": "Franz Aurenhammer"
+          },
+          {
+            "name": "Hannes Krasser"
+          }
+        ],
+        "identifier": "https://doi.org/10.1023/A:1021231927255",
+        "location": "Order 19(3), pp. 265-281 (2002)",
+        "relationship": "background",
+        "title": "Enumerating Order Types for Small Point Sets with Applications",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Sanjay Ramassamy"
+          }
+        ],
+        "identifier": "https://doi.org/10.37236/7145",
+        "location": "The Electronic Journal of Combinatorics 25(1), Paper P1.66 (2018)",
+        "relationship": "background",
+        "title": "Extensions of Partial Cyclic Orders, Euler Numbers and Multidimensional Boustrophedons",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Brian Alspach"
+          }
+        ],
+        "identifier": "Bull. Inst. Combin. Appl. 52 (2008), 7-20",
+        "location": "Bulletin of the Institute of Combinatorics and its Applications 52, pp. 7-20 (2008); after Edouard Lucas, Recreations Mathematiques Vol. II (1892)",
+        "relationship": "background",
+        "title": "The wonderful Walecki construction",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "R. A. Bailey"
+          }
+        ],
+        "identifier": "https://doi.org/10.1111/j.2517-6161.1984.tb01305.x",
+        "location": "Journal of the Royal Statistical Society Series B 46(2), pp. 323-334 (1984); after E. J. Williams, Austral. J. Sci. Res. Ser. A 2, pp. 149-168 (1949)",
+        "relationship": "background",
+        "title": "Quasi-complete Latin squares: construction and randomization",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "M. A. Ollis"
+          }
+        ],
+        "identifier": "https://doi.org/10.1016/j.disc.2005.07.007",
+        "location": "Discrete Mathematics 305(1-3), pp. 250-263 (2005); see also Electron. J. Combin. DS10 (2013), doi:10.37236/30",
+        "relationship": "background",
+        "title": "On terraces for abelian groups",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "PALOMAR-2026-11-08-000007",
+        "note": "Pinned to version 1 (https://data.palomar-registry.org/entries/PALOMAR-2026-11-08-000007-v1.json, jtraverso/walecki-decompositions), which formalizes abstract SimpleGraph Hamiltonian cycle and path decompositions on arbitrary finite types without planar coordinates, cyclic orientations, or turning codes. The present repository neither imports nor adapts code from that package.",
+        "relationship": "independent"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Lucas Daniel Flowers"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-18T10:49:32Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "948d98a183daabdf3936c9524d3900ebe896d790",
+    "report": {
+      "sha256": "2e7ce224a475610046aea26e8255a19119c3f20ac40b066e7c100a719acf0016"
+    },
+    "reviewed_at": "2026-12-14T14:09:46Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "c6ec4a90187c7e601e9029e07dd04dd605cdada5",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "60d396e4c30c73df5663fe852acf7dde720ce84b6c1d977a1fe422b7d1656350"
+    },
+    "repository": "lflowers01/turning-codes-spanning-paths",
+    "repository_url": "https://github.com/lflowers01/turning-codes-spanning-paths",
+    "tree_url": "https://github.com/lflowers01/turning-codes-spanning-paths/tree/c6ec4a90187c7e601e9029e07dd04dd605cdada5"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "qw44gb2kkwsl"
+  },
+  "title": "Subquadratic Convex Coverings, Frequency Bounds, Walsh-Fourier Symmetries, and Convex Decompositions for Turning Codes",
+  "trust": {
+    "challenge_bytes": 30290,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+      "Mathlib.Algebra.BigOperators.Ring.Finset",
+      "Mathlib.Basic.Real.Basic",
+      "Mathlib.Data.Fin.Basic",
+      "Mathlib.Data.Finset.Basic",
+      "Mathlib.Data.Finset.Card",
+      "Mathlib.Data.Finset.Prod",
+      "Mathlib.Data.Fintype.Basic",
+      "Mathlib.Data.Fintype.BigOperators",
+      "Mathlib.Data.Fintype.Card",
+      "Mathlib.Data.Fintype.Fin",
+      "Mathlib.Data.Fintype.Perm",
+      "Mathlib.Data.Nat.Choose.Basic",
+      "Mathlib.Data.Nat.Factorial.Basic",
+      "Mathlib.Data.Nat.Log",
+      "Mathlib.Data.Sym.Sym2",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Ring"
+    ],
+    "challenge_lines": 666,
+    "level": "high",
+    "reasons": [
+      "Challenge exceeds the preferred audit surface"
+    ]
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "6b2b038326d48fa75e598eb980a507ec9b25d52975b779a88a789e89d338329f",
+    "evidence_path": "evidence/PALOMAR-2026-12-18-000062-v1/de55027f1e7f876fd2325aeb0fc38e01364c9cdfac14d78877ea0d86a6df5ad3/",
+    "evidence_tree_sha256": "de55027f1e7f876fd2325aeb0fc38e01364c9cdfac14d78877ea0d86a6df5ad3",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "66e4309786eda3007f626c30964a36ff328f3cbe4bc75fb3a7dc19fe61217e7b",
+    "protected_config_sha256": "efb19a337886e74c5dfb172d1c499e0b9bf5b046910c30780aca64ef7adfd678",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 49277262085,
+    "solution_sha256": "d4a243532737152d91c8b151006b7135c7b3b85fce80926d6e16a27183eb2c5c",
+    "tool_digests": {
+      "bwrap": "472e8ab1178cd9f50951be3835e6d96e3499302fa986d071db4afbed42b45adc",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2",
+      "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "verified_at": "2026-12-14T12:00:07Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49277262085"
+  },
+  "version": 1
+}

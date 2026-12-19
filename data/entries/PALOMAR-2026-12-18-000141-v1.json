@@ -1,0 +1,460 @@
+{
+  "abstract": "Standalone Lean 4.35.0 formalization over Mathlib proving the eventual exponential upper bound R(k, k) ≤ ⌊(623 / 200)^k⌋ = ⌊3.115^k⌋ for two-colour diagonal Ramsey numbers (Erdős Problem #77). Using three local definitions built over Mathlib primitives (EventualUpper, ForcesMono, and diagonalRamseyNumber), the compared Challenge.lean interface states four main upper-bound theorems: diagonal_ramsey (EventualUpper (623 / 200) for SimpleGraph (Fin n)), ramsey_two_edge_colours (eventually ForcesMono k ⌊(623 / 200 : ℝ) ^ k⌋₊), diagonalRamseyNumber_le_floor (eventually diagonalRamseyNumber k ≤ ⌊(623 / 200 : ℝ) ^ k⌋₊), and diagonalRamseyNumber_growth_rate (Filter.limsup (fun k => (diagonalRamseyNumber k : ℝ) ^ ((k : ℝ)⁻¹)) Filter.atTop ≤ 623 / 200). To certify definition fidelity, Challenge.lean also exports forcesMono_iff_simpleGraph (equivalence between the edge-colouring and SimpleGraph formulations for all k and n), diagonalRamseyNumber_isLeast (finiteness and exact minimality of the sInf definition for every k : ℕ), and the exact small Ramsey anchors diagonalRamseyNumber_one (R(1, 1) = 1), diagonalRamseyNumber_two (R(2, 2) = 2), and diagonalRamseyNumber_three (R(3, 3) = 6). For sufficiently large k, the asymptotic base 623 / 200 = 3.115 is smaller than the bases in the cited literature: Erdős–Szekeres (1935, base 4), Campos–Griffiths–Morris–Sahasrabudhe (2023, 4 - ε), Gupta–Ndiaye–Norin–Wei (2024, 3.8 / 3.7992...), Lu–Wang (2026, 3.69507), Zhao–Booth-Clibborn–Schwahn (2026, 3.4986238), and Chen–Fan–Wang (2026, 3.4451); global priority relative to the full literature outside these cited works is not claimed or verified. Scope boundary: the threshold K : ℕ is existential and non-effective; this repository provides no explicit K, no lower bound, no off-diagonal or multicolour Ramsey bounds, and does not resolve the existence or exact value of lim_{k → ∞} R(k, k)^(1 / k). All 9 compared theorems in Solution.lean match Challenge.lean in Lean 4.35.0 with zero sorry outside Challenge.lean, zero native_decide, and only the three standard Lean axioms (propext, Classical.choice, Quot.sound).",
+  "authors": [
+    {
+      "name": "Toru Tanaka"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-18-000141-v1/79ef2d92e746038ac60842d62bcc55f683632a73653db4fa61108c9c51c17238/",
+    "artifact_tree_sha256": "79ef2d92e746038ac60842d62bcc55f683632a73653db4fa61108c9c51c17238",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-15T11:46:27Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO"
+    ],
+    "msc2020": [
+      "05D10",
+      "05C55"
+    ]
+  },
+  "first_registered_on": "2026-12-18",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "DiagonalRamsey.forcesMono_iff_simpleGraph",
+      "DiagonalRamsey.diagonalRamseyNumber_isLeast",
+      "DiagonalRamsey.diagonalRamseyNumber_one",
+      "DiagonalRamsey.diagonalRamseyNumber_two",
+      "DiagonalRamsey.diagonalRamseyNumber_three",
+      "DiagonalRamsey.diagonal_ramsey",
+      "DiagonalRamsey.ramsey_two_edge_colours",
+      "DiagonalRamsey.diagonalRamseyNumber_le_floor",
+      "DiagonalRamsey.diagonalRamseyNumber_growth_rate"
+    ]
+  },
+  "id": "PALOMAR-2026-12-18-000141",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-18T17:12:15Z",
+    "receipt_sha256": "98dfe62d89fe8fad6bdc7a3ee2a568d3eace34efe7502c883a5b7a2badf14b37",
+    "repositories": [
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000141-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000141-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000141-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000141-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000141-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000141-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000141-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000141-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000141-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "d4c86f1d9d70b650e6f0175f1dd542f06734247d",
+        "fork_repository": "PalomarArchive/truth-mines--diagonal-ramsey-bound--5adc7bfdbc82",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000141-v1/d4c86f1d9d70b650e6f0175f1dd542f06734247d",
+        "source_repository": "truth-mines/diagonal-ramsey-bound"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Toru Tanaka"
+          }
+        ],
+        "relationship": "other",
+        "title": "Eventual upper bound R(k, k) ≤ ⌊(623 / 200)^k⌋ for two-colour diagonal Ramsey numbers",
+        "type": "original-proof"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Guantao Chen"
+          },
+          {
+            "name": "Qiong Fan"
+          },
+          {
+            "name": "Chunxiang Wang"
+          }
+        ],
+        "identifier": "arXiv:2612.04894",
+        "location": "arXiv:2612.04894 (2026)",
+        "relationship": "background",
+        "title": "A new upper bound for diagonal Ramsey numbers R(n, n)",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Zhipeng Lu"
+          },
+          {
+            "name": "Sichen Wang"
+          }
+        ],
+        "identifier": "arXiv:2609.14525",
+        "location": "arXiv:2609.14525 (2026)",
+        "relationship": "background",
+        "title": "Retained-Set Descent for Diagonal Ramsey Numbers",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Parth Gupta"
+          },
+          {
+            "name": "Ndiame Ndiaye"
+          },
+          {
+            "name": "Sergey Norin"
+          },
+          {
+            "name": "Louis Wei"
+          }
+        ],
+        "identifier": "arXiv:2407.19026",
+        "location": "arXiv:2407.19026 (2024)",
+        "relationship": "background",
+        "title": "Optimizing the CGMS upper bound on Ramsey numbers",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Marcelo Campos"
+          },
+          {
+            "name": "Simon Griffiths"
+          },
+          {
+            "name": "Robert Morris"
+          },
+          {
+            "name": "Julian Sahasrabudhe"
+          }
+        ],
+        "identifier": "arXiv:2303.09521",
+        "location": "arXiv:2303.09521 (2023)",
+        "relationship": "background",
+        "title": "An exponential improvement for diagonal Ramsey",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "David Conlon"
+          }
+        ],
+        "identifier": "doi:10.4007/annals.2009.170.941",
+        "location": "Annals of Mathematics 170(2) (2009), 941-960",
+        "relationship": "background",
+        "title": "A new upper bound for diagonal Ramsey numbers",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Paul Erdős"
+          }
+        ],
+        "identifier": "doi:10.1090/S0002-9904-1947-08785-1",
+        "location": "Bulletin of the American Mathematical Society 53(4) (1947), 292-294",
+        "relationship": "background",
+        "title": "Some remarks on the theory of graphs",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Paul Erdős"
+          },
+          {
+            "name": "George Szekeres"
+          }
+        ],
+        "location": "Compositio Mathematica 2 (1935), 463-470",
+        "relationship": "background",
+        "title": "A combinatorial problem in geometry",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "F. P. Ramsey"
+          }
+        ],
+        "identifier": "doi:10.1112/plms/s2-30.1.264",
+        "location": "Proceedings of the London Mathematical Society s2-30(1) (1930), 264-286",
+        "relationship": "background",
+        "title": "On a Problem of Formal Logic",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [],
+        "contributors": [
+          {
+            "name": "Paul Erdős",
+            "role": "problem-proposer"
+          },
+          {
+            "name": "Thomas Bloom",
+            "role": "curator"
+          }
+        ],
+        "identifier": "https://www.erdosproblems.com/77",
+        "location": "Erdős Problems database, problem #77",
+        "relationship": "background",
+        "title": "Erdős Problem #77: Exponential growth rate of R(k, k)",
+        "type": "web discussion"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "PALOMAR-2026-12-11-000041",
+        "note": "Gabriel Dahia (gdahia/MulticolourRamsey), Lean 4 formalization of Balister–Bollobás–Campos–Griffiths–Hurley–Morris–Sahasrabudhe–Tiba (J. Amer. Math. Soc. 39 (2026), 765–780), proving multicolour Ramsey upper bounds and the two-colour exponential improvement R(k, k) ≤ exp(-δ k) 4^k (SimpleGraph.exists_eventually_ramseyNumber_fin_two_le_exp_mul_pow').",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "https://github.com/sichen-wang/diagonal-ramsey-numbers",
+        "note": "Zhipeng Lu and Sichen Wang, Lean 4.32.1 formalization accompanying arXiv:2609.14525 proving R(k, k) ≤ 3.69507^k for all sufficiently large k.",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "https://github.com/w2ll2am/diagonal-ramsey",
+        "note": "Zhipu Zhao, William Booth-Clibborn, and Casper Schwahn, Lean 4 formalization proving R(k, k) ≤ 3.4986238^k for all sufficiently large k (building on sichen-wang/diagonal-ramsey-numbers).",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "https://github.com/tomato414941/truth-mines/pull/453",
+        "note": "Source monorepo pull request by Toru Tanaka merged on 2026-12-15 at commit 1fd8fcaab915589c50e4ab690a7b03d0b465ff5e (TruthMines/DiagonalRamsey/), packaged here as a standalone Palomar Comparator repository with a proof-free Challenge.lean interface, definition-fidelity certifications, and derived ForcesMono, diagonalRamseyNumber, and Filter.limsup theorems.",
+        "relationship": "other"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Toru Tanaka"
+      }
+    ],
+    "result_origin": "original"
+  },
+  "registered_at": "2026-12-18T17:11:45Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "948d98a183daabdf3936c9524d3900ebe896d790",
+    "report": {
+      "sha256": "2b4bb63f0700169b3c3da1910516592b0262aae67a928531d1da613fb6042c07"
+    },
+    "reviewed_at": "2026-12-15T12:21:45Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "d4c86f1d9d70b650e6f0175f1dd542f06734247d",
+    "license": {
+      "declared_identifier": "MIT",
+      "detected_identifier": "MIT",
+      "path": "LICENSE",
+      "sha256": "fb33acb3d563cbe4ceaff79b78f7ee45f184a3ca64fcd52c2f9ec61e6c310169"
+    },
+    "repository": "truth-mines/diagonal-ramsey-bound",
+    "repository_url": "https://github.com/truth-mines/diagonal-ramsey-bound",
+    "tree_url": "https://github.com/truth-mines/diagonal-ramsey-bound/tree/d4c86f1d9d70b650e6f0175f1dd542f06734247d"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "x4mcp6d18hnn"
+  },
+  "title": "Eventual Upper Bound R(k, k) ≤ ⌊(623 / 200)^k⌋ for Diagonal Ramsey Numbers",
+  "trust": {
+    "challenge_bytes": 5110,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Algebra.Order.Floor.Ring",
+      "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.Order.Lattice.Nat",
+      "Mathlib.Order.LiminfLimsup"
+    ],
+    "challenge_lines": 113,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "8bce4cf5592d21c49ec8cd29cd60f36f30cb5200e1ca689bf2b4be45f4182a51",
+    "evidence_path": "evidence/PALOMAR-2026-12-18-000141-v1/fc3a2f71dfd625b2d2b0f7a45c4e97345034645f067fccfba9a9a8e3a7ae4bcf/",
+    "evidence_tree_sha256": "fc3a2f71dfd625b2d2b0f7a45c4e97345034645f067fccfba9a9a8e3a7ae4bcf",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "80c801da9a6142973c7c4b063b8078b436203c0a2c5ea013bdf9c00549a93c90",
+    "protected_config_sha256": "2de660cdd7463de562f257f03280e10f9ced48342b22a805bded7e2eeee908e0",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 49507630360,
+    "solution_sha256": "c1ddca888a3ad7793c849efe8cc644e3434481a526b7b37ae14c847e962193e7",
+    "tool_digests": {
+      "bwrap": "8a916f7d6df72594e1c0f42e62dd6a78497833ea78ba45c73e19792b827718c5",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-15T09:31:49Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49507630360"
+  },
+  "version": 1
+}

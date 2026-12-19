@@ -1,0 +1,469 @@
+{
+  "abstract": "Complete, unconditional, sorry-free Lean 4.35.0 / Mathlib formalization of ten theorem declarations covering seven numbered problems or conjectures from `google-deepmind/formal-conjectures` @ `81d5b5b` (with Erdős Problem 1015 contributing three variants and Erdős Problem 1208 contributing two upper-bound declarations), spanning multiplicative number theory, Ramsey graph partitioning, discrete Euclidean geometry, and refutations of Written on the Wall II graph conjectures, with zero unproved hypotheses and zero `native_decide`.\nPlain-language summary of definitions and all ten compared theorem declarations: (1) `Erdos977.erdos_977.variants.schinzel` (Schinzel 1962): Defining `Nat.maxPrimeFac n` as `1` for `n = 1` and the largest element of `n.primeFactorsList` (`0` for `n = 0`) otherwise, every `n > 12` satisfies `2 * n < Nat.maxPrimeFac (2 ^ n - 1)`. Proved via cyclotomic non-primitive prime divisor uniqueness, Möbius lower bounds on `Φ_n(2)`, Gaussian-norm Aurifeuillian factorizations for `n ≡ 2 (mod 4)`, quadratic reciprocity for `2`, and structurally fueled binary modular exponentiation for finite small cases. (2) `Erdos940.erdos_940.variants.two` (Baker–Brüdern 1994): Defining `k.Full n` (`∀ p ∈ n.primeFactors, p ^ k ∣ n`) and natural asymptotic density `S.HasDensity α` (`Tendsto S.partialDensity atTop (𝓝 α)`), the set `{n : ℕ | ∃ S : Multiset ℕ, S.card ≤ 2 ∧ (∀ s ∈ S, (2).Full s) ∧ n = S.sum}` of sums of at most two squarefull (`2`-powerful) numbers has natural density `0`. Proved by decomposing positive `2`-powerful numbers as `a² b³`, bounding the large cube tail by `O(√N / √Y)`, applying Jacobi quadratic reciprocity to show primes `p ≡ -1 (mod 8d)` cannot divide `a₁² b₁³ + a₂² b₂³` to exact power `1`, and sieving by CRT using Dirichlet's divergence `∑_{p ≡ -1 (mod q)} 1/p = ∞` from Mathlib's `LSeries_residueClass_lower_bound`. (3) `Erdos983.erdos_983.parts.i` (disproof of the Erdős–Straus 1970 conjecture [Er70b, pp. 138, 140], due to Liam Price and GPT-5.5 Pro, erdosproblems.com/forum/thread/983#post-6104, with exposition by Nat Sothanaphan at #post-6525, using Pomerance's 1979 prime-convexity theorem [Po79, Corollary after Theorem 2.2]): Defining `Erdos983.numSmooth A S` as the count of `S`-smooth elements of `A` and `Erdos983.f k n` as the least `r` such that every `k`-subset of `{1, …, n}` has `r` primes generating `> r` smooth elements, `2 * π(√n) - f(π(n) + 1, n)` does not tend to `+∞`. Pomerance's Corollary after Theorem 2.2 yields infinitely many peaks `N` with `p_{N-i} p_{N+i} < p_N^2` for `1 ≤ i < N`; at `n = p_N^2 - 1` (so `π(√n) = N - 1`), the alternating prime-product path construction of Price gives `f(π(n) + 1, n) ≥ 2N - 1 = 2 π(√n) + 1`, hence `2 π(√n) - f(π(n) + 1, n) ≤ -1` for infinitely many `n`. (4–6) `Erdos1015.erdos_1015.variants.{upper, linear, root}` (Burr–Erdős–Spencer 1975 / Moon 1966): Defining `Erdos1015.f t n` as the smallest `b` such that every two-edge-colouring of `K_n` admits a packing of vertex-disjoint monochromatic `K_t`'s leaving at most `b` vertices uncovered, proves: (a) `∃ C, ∀ t ≥ 1, ∀ᶠ n, f t n ≤ C * 4^t` (greedy Ramsey extraction via Erdős–Szekeres `R(t, t) ≤ 4^t`), (b) `¬ ∃ C, ∀ t ≥ 1, ∀ᶠ n, f t n ≤ C * t` (superlinear lower bound via the explicit probabilistic Ramsey lower bound `f_ge_two_pow`, which establishes `2 ^ ((t - 3) / 2) ≤ f t n` for every `t ≥ 4` and every `n ≥ 2 ^ ((t - 3) / 2)`, evaluated at `t = 2 * (k₀ + 6) + 3` for `k₀ > max C 1`), and (c) `¬ ∀ ε > 0, ∀ᶠ t, ∀ᶠ n, (f t n)^(1/t) ≤ 1 + ε` — equivalently, there exists `ε > 0` such that arbitrarily large `t` admit arbitrarily large `n` with `(f t n)^(1/t) > 1 + ε`. In the Lean proof, taking `ε = 1 / 10` and applying `f_ge_two_pow` (`2 ^ ((t - 3) / 2) ≤ f t n` for all `t ≥ 4` and `n ≥ 2 ^ ((t - 3) / 2)`) to every `t ≥ 12` (where `t ≤ 3 * ((t - 3) / 2)` and `(11 / 10)^3 < 2`) yields `(f t n)^(1/t) > 11 / 10` for all `t ≥ 12` and all `n ≥ 2 ^ ((t - 3) / 2)`. (7–8) `Erdos1208.erdos_1208.upper_bound` and `Erdos1208.erdos_1208.upper_bound_plane` (Erdős / Landau / Thiele / Charalambides): Defining `F d n` as the minimum over `n`-point sets `P ⊂ ℝ^d` of the largest pairwise-distinct-distance subset of `P`, pairs the general `d`-dimensional integer-grid benchmark `F_d(n) = O(n^(1/d))` (`d ≥ 2`) directly with the sharper planar Landau bound `F_2(n) = O(n^(1/2) / (log n)^(1/4))`, proved completely elementarily via an explicit Landau upper bound `B(X) ≤ 260 X / √(log X)` for all `X ≥ 16` on the two-squares counting function `B(X) = #{k ∈ [1, X] | ∃ a b : ℕ, k = a² + b²}` (`card_two_squares_le`). Specifically, the Lean proof uses the multiplicative divisor sum `∑_{d ∣ n} χ₄(d)` (internally named `r4` after the modulus `4` of `χ₄`; classically equal to `(1 / 4) r₂(n)`, one quarter of the signed, ordered two-square representation count, and equal to `n.divisors.card` on integers whose prime factors are all `≡ 1 (mod 4)`), proves `∑_{n ≤ Z} (∑_{d ∣ n} χ₄(d)) / n ≤ 1 + log Z` (`sum_r4_div_le`), combines this with Chebyshev's bound `ψ(x) ≤ (log 4 + 4) x` to bound `M(Y) = #{m ∈ [1, Y] | NoMod4Three m} ≤ 60 Y / √(log Y)` for `Y ≥ 3` (`card_noMod4Three_le`), and covers `B(X)` via the square-part decomposition `k = s² m` (`sq_add_sq_decomp`). (9) `WrittenOnTheWallII.GraphConjecture269.conjecture269` (Zhu–Wang 2026): Refutes the claim that every connected `C_4`-free graph `G` on `≥ 2` vertices satisfies `⌈1 + distAvgSet G G.center⌉ ≤ G.totalDominationNumber`, via an explicit 170-vertex side-symmetric algebraic counterexample (`γ_t ≤ 4` while `distAvgSet G G.center = 3 + 2/13695`). (10) `WrittenOnTheWallII.GraphConjecture422c.conjecture422c` (Zixuan He 2026): Refutes the claim that every connected graph `G` on `n > 3` vertices satisfies `i(G) ≤ α(G[A]) + 2 ⌊Δ(G[Aᶜ])/3⌋` (`A = {v | 2 deg(v) ≤ n}`), via an explicit 162-vertex counterexample constructed as the complete join of two identical 81-vertex halves, where each half consists of a `K_9` with 8 pendant leaves attached to each of its 9 clique vertices. Because every vertex in one half is adjacent to all 81 vertices of the other half, every leaf has degree `1 + 81 = 82` and every clique vertex has degree `8 + 8 + 81 = 97`, so `2 deg(v) ≥ 164 > 162` for every vertex `v`. Consequently `A = ∅`, `α(G[A]) = 0`, `Δ(G[Aᶜ]) = 97`, and `i(G) ≥ 65 > 0 + 2 ⌊97/3⌋ = 64`.",
+  "authors": [
+    {
+      "name": "Skyler Niedzielski"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-18-000057-v1/2e9a89730d49b7e977b35944621839c1bef281c93a97af58e7687351e29131f8/",
+    "artifact_tree_sha256": "2e9a89730d49b7e977b35944621839c1bef281c93a97af58e7687351e29131f8",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-14T08:02:53Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.NT",
+      "math.CO"
+    ],
+    "msc2020": [
+      "11A41",
+      "11B05",
+      "05C55",
+      "05C69",
+      "52C10"
+    ]
+  },
+  "first_registered_on": "2026-12-18",
+  "formalization": {
+    "challenge_path": "Palomar/PowerfulNumbersRamseyAndGraphDisproofsII/Challenge.lean",
+    "comparator_config_path": "Palomar/PowerfulNumbersRamseyAndGraphDisproofsII/comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "Palomar/PowerfulNumbersRamseyAndGraphDisproofsII/formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "Palomar/PowerfulNumbersRamseyAndGraphDisproofsII/Solution.lean",
+    "theorem_names": [
+      "Erdos977.erdos_977.variants.schinzel",
+      "Erdos940.erdos_940.variants.two",
+      "Erdos983.erdos_983.parts.i",
+      "Erdos1015.erdos_1015.variants.upper",
+      "Erdos1015.erdos_1015.variants.linear",
+      "Erdos1015.erdos_1015.variants.root",
+      "Erdos1208.erdos_1208.upper_bound",
+      "Erdos1208.erdos_1208.upper_bound_plane",
+      "WrittenOnTheWallII.GraphConjecture269.conjecture269",
+      "WrittenOnTheWallII.GraphConjecture422c.conjecture422c"
+    ]
+  },
+  "id": "PALOMAR-2026-12-18-000057",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-18T10:33:11Z",
+    "receipt_sha256": "6e44146e8650c824db7b9225fa4f495ab347f39b470ec1ab0cdd38bbd3483dd3",
+    "repositories": [
+      {
+        "commit": "0c2fc23ceae63de99f167479f068189a5230a8f4",
+        "fork_repository": "PalomarArchive/ChironTheCentaur--formal-conjectures-proofs--63f2d980366f",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000057-v1/0c2fc23ceae63de99f167479f068189a5230a8f4",
+        "source_repository": "ChironTheCentaur/formal-conjectures-proofs"
+      },
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000057-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000057-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000057-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000057-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000057-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000057-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000057-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000057-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000057-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Andrzej Schinzel"
+          }
+        ],
+        "location": "Proc. Cambridge Philos. Soc. 58 (1962), 555–562",
+        "relationship": "formalizes",
+        "title": "On primitive prime factors of a^n - b^n",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "R. C. Baker"
+          },
+          {
+            "name": "Jörg Brüdern"
+          }
+        ],
+        "location": "Math. Proc. Cambridge Philos. Soc. 116 (1994), 1–5",
+        "relationship": "formalizes",
+        "title": "On sums of two squarefull numbers",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Liam Price"
+          },
+          {
+            "name": "Nat Sothanaphan"
+          }
+        ],
+        "location": "https://www.erdosproblems.com/forum/thread/983#post-6104 (with exposition at #post-6525, 2026)",
+        "relationship": "formalizes",
+        "title": "Disproof of Erdős Problem 983 part (i)",
+        "type": "other"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Carl Pomerance"
+          }
+        ],
+        "location": "Math. Comp. 33 (1979), 399–408 (Corollary after Theorem 2.2)",
+        "relationship": "other",
+        "title": "The prime number graph",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Paul Erdős"
+          }
+        ],
+        "location": "Proc. Second Chapel Hill Conf. on Combinatorial Mathematics and its Applications (1970), 136–145 (pp. 138 and 140)",
+        "relationship": "other",
+        "title": "Some applications of graph theory to number theory",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Stefan A. Burr"
+          },
+          {
+            "name": "Paul Erdős"
+          },
+          {
+            "name": "Joel H. Spencer"
+          }
+        ],
+        "location": "Trans. Amer. Math. Soc. 209 (1975), 87–99",
+        "relationship": "formalizes",
+        "title": "Ramsey theorems for multiple copies of graphs",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Marios Charalambides"
+          }
+        ],
+        "location": "J. Geom. 104 (2013), 439–442",
+        "relationship": "formalizes",
+        "title": "A note on distinct distance subsets",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Ermelinda DeLaViña"
+          }
+        ],
+        "location": "http://cms.uhd.edu/faculty/delavinae/research/wowII/",
+        "relationship": "other",
+        "title": "Written on the Wall II: Conjectures of Graffiti.pc (Conjectures 269 and 422c)",
+        "type": "other"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Qirui Zhu"
+          },
+          {
+            "name": "Jiayuan Wang"
+          }
+        ],
+        "location": "Zenodo doi:10.5281/zenodo.24724578 (2026)",
+        "relationship": "formalizes",
+        "title": "Counterexample to Written on the Wall II Conjecture 269",
+        "type": "preprint"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Zixuan He"
+          }
+        ],
+        "location": "Zenodo doi:10.5281/zenodo.24670208 (2026)",
+        "relationship": "formalizes",
+        "title": "Counterexample to Written on the Wall II Conjecture 422c",
+        "type": "preprint"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/ErdosProblems/977.lean",
+        "note": "Reproduces `Erdos977.erdos_977.variants.schinzel` verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/ErdosProblems/940.lean",
+        "note": "Reproduces `Erdos940.erdos_940.variants.two` verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/ErdosProblems/983.lean",
+        "note": "Reproduces `Erdos983.erdos_983.parts.i` verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/ErdosProblems/1015.lean",
+        "note": "Reproduces `Erdos1015.erdos_1015.variants.{upper, linear, root}` verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/ErdosProblems/1208.lean",
+        "note": "Reproduces `Erdos1208.erdos_1208.upper_bound` and `Erdos1208.erdos_1208.upper_bound_plane` verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/WrittenOnTheWallII/GraphConjecture269.lean",
+        "note": "Reproduces `WrittenOnTheWallII.GraphConjecture269.conjecture269` verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/WrittenOnTheWallII/GraphConjecture422c.lean",
+        "note": "Reproduces `WrittenOnTheWallII.GraphConjecture422c.conjecture422c` verbatim.",
+        "relationship": "builds-on"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Skyler Niedzielski"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-18T10:32:50Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "948d98a183daabdf3936c9524d3900ebe896d790",
+    "report": {
+      "sha256": "566cf77c173fe2dab7953325f90bf26c5a7e6bfb10de91062a307f4e99d68dd0"
+    },
+    "reviewed_at": "2026-12-14T09:13:25Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": [
+      "The account credits both Moon (1966) and Burr–Erdős–Spencer (1975) for the Erdős 1015 variants. The structured citation identifies the Burr–Erdős–Spencer paper, leaving readers unable to trace Moon’s contribution to the upper bound or either lower-bound variant. Identify the Moon work and explain its relationship to the relevant result or to the formulation of the problem.",
+      "The narrative credits Thiele in its joint account of the two Erdős 1208 upper bounds, while the structured source entry assigns both bounds to the Charalambides paper. This leaves Thiele’s role in the general grid bound, the sharper planar bound, or the problem’s history unclear. Identify the Thiele reference and explain which part of the account it supports."
+    ]
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "0c2fc23ceae63de99f167479f068189a5230a8f4",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "repository": "ChironTheCentaur/formal-conjectures-proofs",
+    "repository_url": "https://github.com/ChironTheCentaur/formal-conjectures-proofs",
+    "tree_url": "https://github.com/ChironTheCentaur/formal-conjectures-proofs/tree/0c2fc23ceae63de99f167479f068189a5230a8f4"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "xbssre583ts1"
+  },
+  "title": "Powerful Numbers, Greatest Prime Factors, Ramsey Partitioning, and WOWII Graph Disproofs IV",
+  "trust": {
+    "challenge_bytes": 10460,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Analysis.Asymptotics.Defs",
+      "Mathlib.Analysis.InnerProductSpace.PiL2",
+      "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+      "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected",
+      "Mathlib.Combinatorics.SimpleGraph.DegreeSum",
+      "Mathlib.Combinatorics.SimpleGraph.Diam",
+      "Mathlib.Combinatorics.SimpleGraph.Metric",
+      "Mathlib.Data.Finset.Card",
+      "Mathlib.Data.Multiset.Sum",
+      "Mathlib.Data.Nat.Factorization.Basic",
+      "Mathlib.Data.Nat.Prime.Nth",
+      "Mathlib.Data.Nat.Sqrt",
+      "Mathlib.Data.Set.Card",
+      "Mathlib.NumberTheory.PrimeCounting",
+      "Mathlib.Order.Filter.AtTopBot.Basic",
+      "Mathlib.Order.Lattice.Nat",
+      "Mathlib.Topology.MetricSpace.Basic"
+    ],
+    "challenge_lines": 272,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "98cc137188ab12be72077bd7556647533ef39c5ae8141ef729e26ac9e3c26513",
+    "evidence_path": "evidence/PALOMAR-2026-12-18-000057-v1/21d26100e4ef747dbcae715d35e3761c78a2ece2e15a8e86bef5e9dd29341cf6/",
+    "evidence_tree_sha256": "21d26100e4ef747dbcae715d35e3761c78a2ece2e15a8e86bef5e9dd29341cf6",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "aa6cf86839a1a559315d6dddcaf71bf19e8345340e9dd0f846bf747ff16199f0",
+    "protected_config_sha256": "eaa58d282a4ce67c6c5639002cff56e2197b2545b6223d73715b56220f1569ea",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 49229034292,
+    "solution_sha256": "6b3b9b7732a6d4c37256a7809b94a04da40ddb75999ee13427f4c8ed7bcbf0f8",
+    "tool_digests": {
+      "bwrap": "9e3e85167679cba27f3d0644f48e2439b1341a860472228a4dc89952c9c263f3",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-14T06:46:23Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49229034292"
+  },
+  "version": 1
+}

@@ -1,0 +1,575 @@
+{
+  "abstract": "Standalone, pure-kernel Lean 4 formalization (Paper 3 in the Open Quantum Problem E28 Quartet) establishing unconditional strict separation of all four-qubit pure quantum states beyond the mutually unbiased bases (MUB) fourth Pauli-moment benchmark, an end-to-end pure-kernel proof-assistant determination of the exact four-qubit symplectic contextuality degrees CD(Q^-(7,2)) = 315 and CD(W(7,2)) = 1575, and a universal all-n >= 4 symplectic frustration density lift ρ_n >= 5/17. Scope and provenance accounting: comparator.json verifies 18 zero-redundancy headline theorems in Challenge.lean / Solution.lean (with nanoda enabled) spanning all four core pillars of the manuscript. Provenance distinction: no_pauli_sic_all independently proves Godsil and Roy's (2009) complex Pauli-SIC non-existence obstruction for n in {2} U {4, 5, ...}, and cd_Qminus72_eq_315 / cd_W72_eq_1575 provide an independent pure-kernel Lean 4 proof of the four-qubit contextuality degrees independently proved via C/Python computation in Brent W. Jonah (October 2026) (both sources recorded below with relationship independently-proves), whereas the remaining compared results are first presented here—(1) unconditional strict separation F_4(|ψ⟩) > 31/16 across all of CP^15 (yielding M_2(|ψ⟩) < ln(256/31) algebraically), direct contextuality-bridge bound F_4(|ψ⟩) >= 193/100, their modular reductions from signCubeSum_4 <= 6615, and unified symplectic Turán thresholds on F_2^8; (2) exact max signCubeSum_4 = 6615 and simultaneous explicit attainment on all 120 elliptic quadrics by spikeSign4 (alongside the pure-kernel formalization of CD(Q^-(7,2)) = 315 and CD(W(7,2)) = 1575); (3) universal all-n >= 4 hyperbolic-pair symplectic lift ρ_n >= 5/17 (stated in cross-multiplied integer form) and signCubeSum_n <= (7/17)·3 L_n plus the exact all-n triangle-line cocycle homomorphism; and (4) general pure-state quantitative Welch separation for n in {2} U {4, 5, ...}, four-qubit Kramers elliptic-quadric stability F_4 >= 32/17 + 33/10000, and the universal all-n >= 2 contextuality-to-magic bridge. In addition, Audit.lean independently audits all 28/28 declarations across the full 41-file library FourQubitMagic (zero sorry, zero native_decide, standard foundational axioms only). Originality boundary: Appendix A's independent direct degree-8 Hermitian GNW t = 8 SOS calibration re-proof of F_2^* = 7/4 (TwoQubitExactCert* and TwoQubitExactMin, originally proved via SO(6) geometry in Paper 1 PALOMAR-2026-11-27-000019 v1), the weaker n = 2 demonstration bound pauliMoment4_two_ge, and the internal certificate witness check mainTree_valid are deliberately omitted from Challenge.lean / Solution.lean / comparator.json to preserve strict separation from Paper 1, while remaining audited in Audit.lean (28/28). AI-assistance disclosure: the bulk of the technical work (mathematical exploration, certificate search, Lean 4 formalization, companion scripts, and manuscript drafting) was carried out using AI systems under the author's problem selection, direction, and oversight; mathematical validity of all compared theorems rests on Lean 4's pure type-checking kernel.",
+  "authors": [
+    {
+      "name": "Zhaoting Ye"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-18-000060-v1/d239804d178ac222b50fbf93efe86f6efc0b1c6269af54fbfe80dcde79b1d56b/",
+    "artifact_tree_sha256": "d239804d178ac222b50fbf93efe86f6efc0b1c6269af54fbfe80dcde79b1d56b",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-14T11:06:47Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "classification": {
+    "arxiv": [
+      "quant-ph",
+      "math.CO",
+      "cs.LO"
+    ],
+    "msc2020": [
+      "81P45",
+      "81P13",
+      "05B25",
+      "05C35",
+      "68V15"
+    ]
+  },
+  "first_registered_on": "2026-12-18",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "FourQubitMagic.Challenge.pauliMoment4_four_gt_mub",
+      "FourQubitMagic.Challenge.pauliMoment4_four_ge_193_100",
+      "FourQubitMagic.Challenge.pauliMoment4_four_gt_mub_of_contextuality_1575",
+      "FourQubitMagic.Challenge.pauliMoment4_four_of_contextuality_1575",
+      "FourQubitMagic.Challenge.symp_turan_unified",
+      "FourQubitMagic.Challenge.cd_Qminus72_eq_315",
+      "FourQubitMagic.Challenge.cd_W72_eq_1575",
+      "FourQubitMagic.Challenge.signCubeSum_four_max_eq_6615",
+      "FourQubitMagic.Challenge.frustPairs_Qminus72_spikeSign4",
+      "FourQubitMagic.Challenge.frustPairs_ge_five_seventeenths",
+      "FourQubitMagic.Challenge.signCubeSum_le_seven_seventeenths",
+      "FourQubitMagic.Challenge.general_n_triangle_line_bit",
+      "FourQubitMagic.Challenge.general_n_triangle_line_homomorphism",
+      "FourQubitMagic.Challenge.pauliMoment4_ge_welch_add_universal",
+      "FourQubitMagic.Challenge.pauliMoment4_gt_welch",
+      "FourQubitMagic.Challenge.no_pauli_sic_all",
+      "FourQubitMagic.Challenge.pauliMoment4_four_ge_kramers",
+      "FourQubitMagic.Challenge.pauliMoment4_contextuality_bridge"
+    ]
+  },
+  "id": "PALOMAR-2026-12-18-000060",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-18T10:43:07Z",
+    "receipt_sha256": "861c98e3d5a19d19f508f43a4acd3c013003b4b5ae0bbfce20526ca2c96848fd",
+    "repositories": [
+      {
+        "commit": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000060-v1/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000060-v1/b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000060-v1/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000060-v1/4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000060-v1/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000060-v1/054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000060-v1/2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000060-v1/ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "50810f72af7618bee62fe9800dc26e806c188703",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000060-v1/50810f72af7618bee62fe9800dc26e806c188703",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "22fd6b2e082f7ecae27741afb08da5d39360cc77",
+        "fork_repository": "PalomarArchive/LingyeNBird--four-qubit-contextuality-magic--12d4dfb09dbe",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000060-v1/22fd6b2e082f7ecae27741afb08da5d39360cc77",
+        "source_repository": "LingyeNBird/four-qubit-contextuality-magic"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "name": "Zhaoting Ye"
+          }
+        ],
+        "identifier": "https://doi.org/10.5281/zenodo.25185609",
+        "license": "MIT",
+        "location": "https://github.com/LingyeNBird/four-qubit-contextuality-magic",
+        "relationship": "other",
+        "title": "Unconditional Four-Qubit Magic Separation Beyond the MUB Bound and Exact Symplectic Contextuality Degrees of W(7,2) and Q^-(7,2)",
+        "type": "preprint"
+      },
+      {
+        "authors": [
+          {
+            "name": "Zhaoting Ye"
+          }
+        ],
+        "identifier": "https://doi.org/10.5281/zenodo.24565157",
+        "location": "https://github.com/LingyeNBird/two-qubit-maximal-magic",
+        "relationship": "background",
+        "title": "Rigorous Resolution of the Two-Qubit Maximal Magic Conjecture via SO(6) Geometry and Certified Equivariant Sum-of-Squares Proofs",
+        "type": "other"
+      },
+      {
+        "authors": [
+          {
+            "name": "Zhaoting Ye"
+          }
+        ],
+        "identifier": "https://doi.org/10.5281/zenodo.24566133",
+        "location": "https://github.com/LingyeNBird/multi-qubit-mub-nonexistence",
+        "relationship": "background",
+        "title": "Non-Existence of Multi-Qubit Pauli-Covariant MUB Fiducial States and Alltop Phase Functions on F_2^n",
+        "type": "other"
+      },
+      {
+        "authors": [
+          {
+            "name": "Zhaoting Ye"
+          }
+        ],
+        "identifier": "https://doi.org/10.5281/zenodo.24650668",
+        "location": "https://github.com/LingyeNBird/asymptotic-multiqubit-magic",
+        "relationship": "background",
+        "title": "Asymptotic Multi-Qubit Magic, Structural Barriers to Welch-Bound Saturation, and Pauli-Slicing Renormalization",
+        "type": "other"
+      },
+      {
+        "authors": [
+          {
+            "name": "Qiaofeng Liu"
+          },
+          {
+            "name": "Ian Low"
+          },
+          {
+            "name": "Zhewei Yin"
+          }
+        ],
+        "identifier": "https://doi.org/10.1088/2058-9565/ae3028",
+        "location": "Quantum Sci. Technol. 11(1), 015035 (2026); arXiv:2502.17550",
+        "relationship": "background",
+        "title": "Maximal magic for two-qubit states",
+        "type": "paper"
+      },
+      {
+        "authors": [],
+        "contributors": [
+          {
+            "name": "Jean-Philippe Bruneton",
+            "role": "catalogue maintainer"
+          }
+        ],
+        "identifier": "https://openquantumproblems.com/p/E28",
+        "location": "https://openquantumproblems.com/p/E28",
+        "relationship": "background",
+        "title": "Open Quantum Problem E28: Maximal stabilizer Rényi entropy without a Weyl–Heisenberg SIC",
+        "type": "other"
+      },
+      {
+        "authors": [
+          {
+            "name": "Lorenzo Leone"
+          },
+          {
+            "name": "Salvatore F. E. Oliviero"
+          },
+          {
+            "name": "Alioscia Hamma"
+          }
+        ],
+        "identifier": "https://doi.org/10.1103/PhysRevLett.128.050402",
+        "location": "Phys. Rev. Lett. 128(5), 050402 (2022)",
+        "relationship": "background",
+        "title": "Stabilizer Rényi entropy",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Axel Muller"
+          },
+          {
+            "name": "Metod Saniga"
+          },
+          {
+            "name": "Alain Giorgetti"
+          },
+          {
+            "name": "Frédéric Holweck"
+          },
+          {
+            "name": "Colm Kelleher"
+          }
+        ],
+        "identifier": "https://doi.org/10.1088/1751-8121/add22b",
+        "location": "J. Phys. A: Math. Theor. 58(21), 215302 (2025); arXiv:2407.02928",
+        "relationship": "background",
+        "title": "A new heuristic approach for contextuality degree estimates and its four- to six-qubit portrayals",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Axel Muller"
+          },
+          {
+            "name": "Metod Saniga"
+          },
+          {
+            "name": "Alain Giorgetti"
+          },
+          {
+            "name": "Henri de Boutray"
+          },
+          {
+            "name": "Frédéric Holweck"
+          }
+        ],
+        "identifier": "https://doi.org/10.1017/S0960129524000057",
+        "location": "Math. Struct. Comput. Sci. 34(4), 322–343 (2024); arXiv:2305.10225",
+        "relationship": "background",
+        "title": "New and improved bounds on the contextuality degree of multi-qubit configurations",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Henri de Boutray"
+          },
+          {
+            "name": "Frédéric Holweck"
+          },
+          {
+            "name": "Alain Giorgetti"
+          },
+          {
+            "name": "Pierre-Alain Masson"
+          },
+          {
+            "name": "Metod Saniga"
+          }
+        ],
+        "identifier": "https://doi.org/10.1088/1751-8121/aca36f",
+        "location": "J. Phys. A: Math. Theor. 55(47), 475301 (2022); arXiv:2105.13798",
+        "relationship": "background",
+        "title": "Contextuality degree of quadrics in multi-qubit symplectic polar spaces",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Zhengyu Li"
+          },
+          {
+            "name": "Amandeep Gupta"
+          },
+          {
+            "name": "Vijay Ganesh"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2610.26465",
+        "location": "arXiv:2610.26465 (2026)",
+        "relationship": "background",
+        "title": "The four-qubit hyperbolic quadric has contextuality degree 315",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Brent W. Jonah"
+          }
+        ],
+        "identifier": "https://aqora.io",
+        "location": "Preprint posted on Aqora (October 2026)",
+        "relationship": "independently-proves",
+        "title": "Answers to two open problems of Li, Gupta and Ganesh on multi-qubit contextuality degrees",
+        "type": "other"
+      },
+      {
+        "authors": [
+          {
+            "name": "Bogdan S. Damski"
+          },
+          {
+            "name": "Rafał Bistroń"
+          },
+          {
+            "name": "Diego Ponterio"
+          },
+          {
+            "name": "Jakub Czartowski"
+          },
+          {
+            "name": "Karol Życzkowski"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2603.15550",
+        "location": "arXiv:2603.15550 (2026)",
+        "relationship": "background",
+        "title": "Product Weyl–Heisenberg covariant mutually unbiased bases and extremal non-stabilizerness",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Chris Godsil"
+          },
+          {
+            "name": "Aidan Roy"
+          }
+        ],
+        "identifier": "https://doi.org/10.1016/j.ejc.2008.01.002",
+        "location": "Eur. J. Comb. 30(1), 246–262 (2009)",
+        "relationship": "independently-proves",
+        "title": "Equiangular lines, mutually unbiased bases, and spin models",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Lloyd R. Welch"
+          }
+        ],
+        "identifier": "https://doi.org/10.1109/TIT.1974.1055219",
+        "location": "IEEE Trans. Inf. Theory 20(3), 397–399 (1974)",
+        "relationship": "background",
+        "title": "Lower bounds on the maximum cross correlation of signals",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "David Gross"
+          },
+          {
+            "name": "Sepehr Nezami"
+          },
+          {
+            "name": "Michael Walter"
+          }
+        ],
+        "identifier": "https://doi.org/10.1007/s00220-021-04118-7",
+        "location": "Commun. Math. Phys. 385(3), 1325–1393 (2021)",
+        "relationship": "background",
+        "title": "Schur–Weyl duality for the Clifford group with applications: Property testing, a robust Hudson theorem, and de Finetti representations",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://palomar-registry.org/entry?id=PALOMAR-2026-11-27-000019&version=1",
+        "note": "Companion Lean 4 formalization by the same author (E28 Paper 1, two-qubit-maximal-magic; Zenodo 10.5281/zenodo.24565157).",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "https://palomar-registry.org/entry?id=PALOMAR-2026-11-27-000023&version=1",
+        "note": "Companion Lean 4 formalization by the same author (E28 Paper 2, multi-qubit-mub-nonexistence; Zenodo 10.5281/zenodo.24566133).",
+        "relationship": "independent"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Zhaoting Ye"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-18T10:42:40Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "948d98a183daabdf3936c9524d3900ebe896d790",
+    "report": {
+      "sha256": "bbed15910bf5fff4c00f55433fc243419b74c47f4e79cd6449a3bd9bc550f749"
+    },
+    "reviewed_at": "2026-12-14T12:50:11Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": [
+      "The submission claims the first pure-kernel formalization of the two exact contextuality degrees and first presentation of the remaining results outside its named independent proofs. The cited comparisons establish what differs from particular earlier works, but the account gives no literature search supporting those broader priority claims. Give the scope and results of a search that supports the claims, or describe the specific contributions and state that priority is unknown.",
+      "The README says Lean independently guarantees every mathematical claim reported in the repository. Audit.lean lists axiom checks for 28 named declarations, and the mechanical report records 18 Comparator declarations. The metadata itself identifies the entropy inequality as a consequence derived in prose. Revise the README to identify the declared theorems and audit scope separately from mathematical claims and consequences presented only in prose.",
+      "The README attributes Pauli-covariant MUB fiducial non-existence to Paper 2 for n ≥ 2. The metadata and manuscript give n ≥ 3, and the manuscript describes two-qubit Pauli-MUB fiducials attaining the two-qubit optimum. Correct the companion-paper summary to give n ≥ 3 for MUB fiducial non-existence and state the Alltop result’s range separately."
+    ]
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "22fd6b2e082f7ecae27741afb08da5d39360cc77",
+    "license": {
+      "declared_identifier": "MIT",
+      "detected_identifier": "MIT",
+      "path": "LICENSE",
+      "sha256": "7128cd524b8e716c0c6291b2591ae75cf39a18f561994d90d5a0379320ce00bb"
+    },
+    "repository": "LingyeNBird/four-qubit-contextuality-magic",
+    "repository_url": "https://github.com/LingyeNBird/four-qubit-contextuality-magic",
+    "tree_url": "https://github.com/LingyeNBird/four-qubit-contextuality-magic/tree/22fd6b2e082f7ecae27741afb08da5d39360cc77"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "14m26f37hr8e"
+  },
+  "title": "Unconditional Four-Qubit Magic Separation Beyond the MUB Bound and Exact Symplectic Contextuality Degrees of W(7,2) and Q^-(7,2)",
+  "trust": {
+    "challenge_bytes": 16848,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Analysis.Real.Sqrt",
+      "Mathlib.Basic.Complex.Basic",
+      "Mathlib.Data.ZMod.Basic"
+    ],
+    "challenge_lines": 313,
+    "level": "high",
+    "reasons": [
+      "Challenge exceeds the preferred audit surface"
+    ]
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "9818172e61e96de202ad40f1887769822d620805076a1c74d30d7bb45e76467b",
+    "evidence_path": "evidence/PALOMAR-2026-12-18-000060-v1/0f314ff7ae6cba633292e7c02ff3c86efeccce918f26f0a096c932148b6bd5ac/",
+    "evidence_tree_sha256": "0f314ff7ae6cba633292e7c02ff3c86efeccce918f26f0a096c932148b6bd5ac",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "f75ca78c059f09d40d5486373d0994264f36b01aa0011836b181d1ab5bb8e358",
+    "protected_config_sha256": "4a0d8c22331f29864aa7eae0852142dc6613c453e4d72edf5b8ce953c2e9a073",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 49260231296,
+    "solution_sha256": "f2b9d8144b7756e2372db5f0f969946ad14f39e1b8f32d264b41eefd7944586d",
+    "tool_digests": {
+      "bwrap": "5b1daa071f2b53c6ebc8ea5d1d6bf3c1272ec30a819e6299733a8fd9e8333ca3",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2",
+      "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "verified_at": "2026-12-14T10:36:33Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49260231296"
+  },
+  "version": 1
+}

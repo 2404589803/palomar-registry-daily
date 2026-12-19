@@ -1,0 +1,407 @@
+{
+  "abstract": "Give a finite simple graph G integer vertex weights wv and integer edge weights we, and define the weight of a closed walk c as the sum of wv over c.support.tail plus the sum of we over c.edges (Arxiv2407_01198.cycleWeight, counting each vertex and undirected edge once when c.IsCycle holds). Motivated by Alon and Krivelevich (2021), Ajit A. Diwan (arXiv:2407.01198v1, 2024, Theorem 2) proved that minimum degree at least 2k - 1 forces a simple cycle of weight divisible by k for every k >= 2 (settling k = 2 at minimum degree 3, previously formalized in Lean 4 by @minimumnz in lefttosolve2/open-math-agents), showed via K_{k-1} vee T that minimum degree k does not suffice under unrestricted integer weights (Sections 1 and 4), and asked in Question 2 whether minimum degree k + 1 suffices for all k >= 2. Accompanied by the co-released manuscript paper/cycles-weight-divisible-by-3.pdf, this Lean 4 (v4.36.0, Mathlib v4.36.0) development establishes: (1) the k = 3 case of Diwan's Question 2 at minimum degree 4 for arbitrary integer vertex and edge weights (Arxiv2407_01198.exists_cycle_weight_dvd_three), together with the combined 2 <= k <= 3 statement at minimum degree k + 1 (Arxiv2407_01198.exists_cycle_weight_dvd_le_three); (2) a formalization of the sufficient minimum-degree bound |A| + 1 for zero-sum simple cycles under pure edge weights in any finite elementary abelian 2-group A of order |A| >= 2 (Arxiv2407_01198.exists_zero_edge_cycle_of_two_torsion); (3) a sufficient minimum-degree bound 5 for the k = 4 case whenever all integer vertex weights are even (Arxiv2407_01198.exists_cycle_weight_dvd_four_of_even_vertex_weights); and (4) Lean 4 formalizations of Diwan's general 2k - 1 baseline (Arxiv2407_01198.exists_cycle_weight_dvd_of_two_mul_sub_one) and existential connected minimum-degree-k counterexample statement above each size threshold N (Arxiv2407_01198.exists_arbitrarily_large_sharpness, proved in CyclesMod3/Foundations.lean via the star-join specialization K_{k-1} vee K_{1,m} with binary vertex weights and zero edge weights). Combining Theorem 1.1 with Diwan's Section 4 3-degeneracy reduction also settles the k = 3 edge-density threshold at |E(G)| >= 3n - 5 (n >= 4) as a sharp informal corollary; Diwan's Question 2 and edge-density question for unrestricted k >= 4 remain open.",
+  "authors": [
+    {
+      "name": "Lucas Daniel Flowers"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-18-000100-v1/645fc1999c97b248e56a00b27ec106b0cb386a2efabb365abfe6ef0dc8ebbe96/",
+    "artifact_tree_sha256": "645fc1999c97b248e56a00b27ec106b0cb386a2efabb365abfe6ef0dc8ebbe96",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-14T23:05:26Z",
+    "renderer_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "verso_commit": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO"
+    ],
+    "msc2020": [
+      "05C38",
+      "05C22",
+      "05C35",
+      "20K01"
+    ]
+  },
+  "first_registered_on": "2026-12-18",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "Arxiv2407_01198.exists_cycle_weight_dvd_three",
+      "Arxiv2407_01198.exists_cycle_weight_dvd_le_three",
+      "Arxiv2407_01198.exists_zero_edge_cycle_of_two_torsion",
+      "Arxiv2407_01198.exists_cycle_weight_dvd_four_of_even_vertex_weights",
+      "Arxiv2407_01198.exists_cycle_weight_dvd_of_two_mul_sub_one",
+      "Arxiv2407_01198.exists_arbitrarily_large_sharpness"
+    ]
+  },
+  "id": "PALOMAR-2026-12-18-000100",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-18T13:36:11Z",
+    "receipt_sha256": "cc4fa7de72b2e90c0cd6616b21b8760b2bd4f86fde57b994dd66b2c7633cc820",
+    "repositories": [
+      {
+        "commit": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000100-v1/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000100-v1/b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000100-v1/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000100-v1/4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000100-v1/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000100-v1/054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000100-v1/2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000100-v1/ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "50810f72af7618bee62fe9800dc26e806c188703",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000100-v1/50810f72af7618bee62fe9800dc26e806c188703",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "773e6c906b131b36ee17c635c7cdf516c23e1d8c",
+        "fork_repository": "PalomarArchive/lflowers01--cycles-weight-divisible-by-k--048a9a62b0f3",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000100-v1/773e6c906b131b36ee17c635c7cdf516c23e1d8c",
+        "source_repository": "lflowers01/cycles-weight-divisible-by-k"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Lucas Daniel Flowers"
+          }
+        ],
+        "identifier": "paper/cycles-weight-divisible-by-3.pdf",
+        "location": "paper/cycles-weight-divisible-by-3.pdf (LaTeX source paper/cycles-weight-divisible-by-3.tex): Theorem 1.1 (exists_cycle_weight_dvd_three), Corollary 1.2 (exists_cycle_weight_dvd_le_three), Theorem 1.3(i) (exists_zero_edge_cycle_of_two_torsion), Theorem 1.3(ii) (exists_cycle_weight_dvd_four_of_even_vertex_weights), and Theorem 1.4(i)-(ii) (exists_cycle_weight_dvd_of_two_mul_sub_one and exists_arbitrarily_large_sharpness)",
+        "relationship": "formalizes",
+        "title": "Cycles of Weight Divisible by 3 at Minimum Degree 4 and Parity-Constrained Abelian Group Extensions",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Ajit A. Diwan"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2407.01198v1",
+        "location": "Version v1 (1 July 2024): Section 1 (pp. 1-2), Section 3 Definitions 1-4, Theorem 2, and Lemma 3 (pp. 8-13), and Section 4 Question 2, edge-density reduction, and sharpness construction (p. 14)",
+        "relationship": "adapts",
+        "title": "Cycles of weight divisible by k",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Noga Alon"
+          },
+          {
+            "name": "Michael Krivelevich"
+          }
+        ],
+        "identifier": "https://doi.org/10.1002/jgt.22716",
+        "location": "Journal of Graph Theory 98(4) (2021), 623-629 (arXiv:2012.05112v3)",
+        "relationship": "background",
+        "title": "Divisible subdivisions",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Varun Sivashankar"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2608.14515v1",
+        "location": "Preprint v1 (14 August 2026), Section 1.3, p. 2",
+        "relationship": "background",
+        "title": "Zero-sum cycles in regular digraphs",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Guantao Chen"
+          },
+          {
+            "name": "Akira Saito"
+          }
+        ],
+        "identifier": "https://doi.org/10.1006/jctb.1994.1019",
+        "location": "Journal of Combinatorial Theory, Series B 60(2) (1994), 277-292",
+        "relationship": "background",
+        "title": "Graphs with a cycle of length divisible by three",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Yufan Luo"
+          },
+          {
+            "name": "Jie Ma"
+          },
+          {
+            "name": "Ziyuan Zhao"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2601.13552v1",
+        "location": "Preprint v1 (20 January 2026), Section 1",
+        "relationship": "background",
+        "title": "Dean's conjecture and cycles modulo k",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "G. A. Dirac"
+          }
+        ],
+        "identifier": "https://doi.org/10.1112/jlms/s1-27.1.85",
+        "location": "Journal of the London Mathematical Society 27(1) (1952), 85-92",
+        "relationship": "background",
+        "title": "A property of 4-chromatic graphs and some remarks on critical graphs",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Ajit A. Diwan"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2004.08528v1",
+        "location": "Preprint v1 (18 April 2020), Section 1",
+        "relationship": "background",
+        "title": "Subdivisions of maximal 3-degenerate graphs of order d+1 in graphs of minimum degree d",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/e9d6584f46a23a9b04d3a5ad09071b6b5cc9f322/FormalConjectures/Arxiv/2407.01198/CyclesOfWeightDivisibleByK.lean",
+        "note": "Pinned Formal Conjectures statement module at repository commit e9d6584f46a23a9b04d3a5ad09071b6b5cc9f322 (file git-blob SHA-1 691f5dc33cd408d1e65406c4ab35ded7f2dc4be2, SHA-256 4bb96ae817d2b1b1364e7750839831f92f985cdcc8eec1cb9d28a1ef5558f15f, added in commit 24a00e46d6c29e85bcae9db8e0b86bdc298aa118 / PR #10020 by Arav-Bhandari and Paul Lezeau). Challenge.lean and Solution.lean copy its cycleWeight definition token-for-token inside the flattened plain-ASCII namespace Arxiv2407_01198.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/lefttosolve2/open-math-agents/blob/b2932978eb761a65453e8e626dc4d79e4d92a58e/statements/arxiv-2407.01198.lean",
+        "note": "Pinned Open Math Agents statement file at repository commit b2932978eb761a65453e8e626dc4d79e4d92a58e (@max-otc, introduced in commit cd45e05e6943bc6f19cb9f9d7d3fa09a04b71c7f / PR #68117, file git-blob SHA-1 d8b96e510aa6f8a13e3dc1ecf7ec554b1d447a10) formulating Diwan's abelian-group conjecture in namespace OMA.S_arxiv_2407_01198.",
+        "relationship": "other"
+      },
+      {
+        "identifier": "https://github.com/lefttosolve2/open-math-agents/blob/b2932978eb761a65453e8e626dc4d79e4d92a58e/reductions/arxiv-2407.01198.R1.lean",
+        "note": "Pinned Open Math Agents reduction module at repository commit b2932978eb761a65453e8e626dc4d79e4d92a58e (file git-blob SHA-1 92c3293a61fb1d8421e2041250bb587ccbaf4d9d; Apache-2.0 NOTICE at https://github.com/lefttosolve2/open-math-agents/blob/b2932978eb761a65453e8e626dc4d79e4d92a58e/NOTICE, Copyright 2026 Guillaume Baud and the Left to Solve contributors, crediting @minimumnz in the file header). Retained in LICENSE and CyclesMod3/*.lean headers: we adapt @minimumnz's map_cycleWeightGroup (Foundations.lean), single-vertex cycle closure (cons_concat_isCycle*, WalkCycleAlgebra.lean), order-2 deficit_induction (WalkCycleAlgebra.lean), and K-free Finset.exists_max_image vertex-deficit pattern (Diwan2kMinus1, EvenParityK4, ConnectedDeficitK3, CycleMod3MinDeg4), while independently implementing exists_connected_fin_reduction (via SimpleGraph.ConnectedComponent without [DecidableEq V]), odd/even coboundary absorptions, two-path concatenation/reversal and Fintype pigeonhole lemmas, sharpnessGraph, the 20-cycle K_5 cover, higher-rank 2|A| - 1 transitions, NoPureEdgeStall, and all k = 3 connected-component, escaping-core, pendant-tail, large-stall, and (G, K) barrier modules. Within @minimumnz's R1 file, |A| >= 3 is reduced to leaf definitions OMA.R_arxiv_2407_01198_R1.H1 (minDegree >= 2|A| - 1) and OMA.R_arxiv_2407_01198_R1.H2 (|A| + 1 <= minDegree <= 2|A| - 2). Neither proofs/arxiv-2407.01198.R1.H1.lean nor proofs/arxiv-2407.01198.R1.H2.lean exists at b2932978eb761a65453e8e626dc4d79e4d92a58e (or main commit 906d85cf60bba8a74f31010a4a3fcda51ea8f352, tree 2edd6085a1f7eca0b3cb53536086f15af4fd8e98). Dated prior-art search record (2026-12-13 UTC across Palomar /api/v1/results and recent.json through PALOMAR-2026-12-13-000048, GitHub repo/PR/code queries for \"2407.01198\", \"Arxiv2407_01198\", \"CyclesOfWeightDivisibleByK\", \"exists_cycle_weight_dvd\", \"cycleWeight\", \"Diwan\", formal-conjectures HEAD f35ed296fa0afc69dbb1706cc6f8f0120698d24e, wiki.lefttosolve.com/api/problem/arxiv-2407.01198, arXiv Atom, Pith, Crossref, Zenodo, DataCite, GitLab, and MathOverflow; Codeberg/Exa HTTP 429 and anti-bot HTML endpoints not counted as zero hits, and private/unindexed/concurrent work undetermined): in lefttosolve2/open-math-agents, open PR #188331 (@dynamicwebpaige, https://github.com/lefttosolve2/open-math-agents/blob/969ea88328094a1e3b1419625c671840507ee2ae/reductions/arxiv-2407.01198.R1.lean and https://github.com/lefttosolve2/open-math-agents/blob/969ea88328094a1e3b1419625c671840507ee2ae/proofs/arxiv-2407.01198.R1.H1.lean) introduces a competing |A| = 2 reduction naming Dirac's 1952 K_4-subdivision theorem H1, whereas open PRs #288058 (https://github.com/lefttosolve2/open-math-agents/blob/9df1d59bad65ea3b3e53e3f70554210a6ca12e0e/proofs/arxiv-2407.01198.R1.H1.lean) and #288562 (https://github.com/lefttosolve2/open-math-agents/blob/1a08f9568c0eac80647bc6549aee35e6bf3b1fff/proofs/arxiv-2407.01198.R1.H1.lean) target H1 as Diwan's known 2|A| - 1 bound, with no PR found for H2.",
+        "relationship": "adapts"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Lucas Daniel Flowers"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-18T13:35:38Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "948d98a183daabdf3936c9524d3900ebe896d790",
+    "report": {
+      "sha256": "9dc7307e09012345720f8b64dc80ae247a02c04d3737f02ea029f8796a690f82"
+    },
+    "reviewed_at": "2026-12-14T23:25:08Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": [
+      "The companion manuscript explains the modulo-4 no-stall condition by a parity argument, and the README reports the 16-pair enumeration as part of the standalone Python replay. The selected Lean proof itself depends on an exhaustive check of all 16 pairs in `noPureEdgeStall_zmod4`, proved with `decide +kernel`. Add this dependency to the Lean proof account and identify the parity argument as a mathematical explanation of the condition being checked."
+    ]
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "773e6c906b131b36ee17c635c7cdf516c23e1d8c",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "bd9188a51763a8f6244c68da9617b499836188c500506c861cf2a023b904e60f"
+    },
+    "repository": "lflowers01/cycles-weight-divisible-by-k",
+    "repository_url": "https://github.com/lflowers01/cycles-weight-divisible-by-k",
+    "tree_url": "https://github.com/lflowers01/cycles-weight-divisible-by-k/tree/773e6c906b131b36ee17c635c7cdf516c23e1d8c"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "wpirpz5ri5sl"
+  },
+  "title": "Cycles of weight divisible by 3 at minimum degree 4 and parity-constrained abelian group extensions (arXiv:2407.01198v1)",
+  "trust": {
+    "challenge_bytes": 8331,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected",
+      "Mathlib.Combinatorics.SimpleGraph.Finite",
+      "Mathlib.Combinatorics.SimpleGraph.Paths"
+    ],
+    "challenge_lines": 143,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "45c92a5e521fb1de581ac30558f1eb7f46837693cf37d07d9eba0da06ce13ea7",
+    "evidence_path": "evidence/PALOMAR-2026-12-18-000100-v1/33390e7f186d135127c14da62e37ed6ef0fd3815ce6c368d0c26dfd5082e8bc4/",
+    "evidence_tree_sha256": "33390e7f186d135127c14da62e37ed6ef0fd3815ce6c368d0c26dfd5082e8bc4",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "0239222c52b8556f113156a516cd7106ba48d71813a709258b4f33e3137090cf",
+    "protected_config_sha256": "1a0d1afa1aa7ea2da87eba06a847c0a7f9a552a537ab29d4491a62e5f19a2690",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 49388172901,
+    "solution_sha256": "080830287460fb3b88dec4f3726ea1fd11e047ca3817739537005300fc59f150",
+    "tool_digests": {
+      "bwrap": "24d23e3dfe907301f34581b12ab8a183dc40b0f78be2e8387ff363833f477a87",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2",
+      "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "verified_at": "2026-12-14T20:47:02Z",
+    "workflow_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49388172901"
+  },
+  "version": 1
+}
