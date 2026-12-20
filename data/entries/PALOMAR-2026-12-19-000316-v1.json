@@ -1,0 +1,323 @@
+{
+  "abstract": "Lovász's theorem on covering graphs by paths and cycles, for finite simple graphs G : SimpleGraph V with [Fintype V] (V in any universe, n = Fintype.card V, n = 0 allowed), and its sharpness. The statements use one definition made here, LovaszPC.IsPathCycleDecomposition G paths cycles (Mathlib only): paths is a list of walks (u, v, p : G.Walk u v) with p.IsPath and p.length ≠ 0, cycles a list of closed walks (u, c : G.Walk u u) with c.IsCycle, the concatenated list of their edges has no duplicates, and an edge e lies in G.edgeSet exactly when it lies in that list; so every edge of G is traversed exactly once by exactly one walk. \"/ 2\" is natural division, i.e. ⌊·/2⌋. (1) LovaszPC.lovasz_paths_cycles: every G has such a decomposition with paths.length + cycles.length ≤ n / 2. (2) LovaszPC.lovasz_paths_cycles_nonIsolated: assuming [DecidableRel G.Adj], the same with the bound m / 2, m = #{v | 0 < G.degree v} the number of non-isolated vertices. (3) LovaszPC.lovasz_odd_degree_paths: assuming [DecidableRel G.Adj] and that G.degree v is odd for every vertex v (in particular no isolated vertices), G has such a decomposition with cycles = [] and at most n / 2 paths. (4) LovaszPC.complete_graph_card_le: for every n : ℕ (including 0 and 1), every such decomposition of the complete graph ⊤ : SimpleGraph (Fin n) has paths.length + cycles.length ≥ n / 2, so the bound in (1) is attained for every n. Proof of (1)-(2) by induction on the number of vertices of positive even degree, built on the registered entry PALOMAR-2026-12-05-000070 (lake dependency, nothing copied): its lovasz_indep_even gives the case where these vertices are pairwise non-adjacent, and its universal_star_absorb_paths_cycles absorbs, at a vertex a of positive even degree, the star of edges from a to its neighbours of positive even degree, after the cycles of the inductive decomposition are set aside. (3) is that entry's lovasz_at_most_single_even. (4) counts edges: a simple path has at most n − 1 edges, a simple cycle at most n, and K_n has n(n − 1)/2.",
+  "authors": [
+    {
+      "name": "Juan Pablo Traverso Gianini"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-19-000316-v1/eca756f6ab35b733428e45cf7a21966257c3ea782685e97b614de5048168f4c1/",
+    "artifact_tree_sha256": "eca756f6ab35b733428e45cf7a21966257c3ea782685e97b614de5048168f4c1",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-19T19:24:35Z",
+    "renderer_commit": "376657d4d8127a301358b3f10bbcf535307ef954",
+    "verso_commit": "8fc7a297f14d5adc1a551b5b4ecf283c08bd691f"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO"
+    ],
+    "msc2020": [
+      "05C70",
+      "05C38"
+    ]
+  },
+  "first_registered_on": "2026-12-19",
+  "formalization": {
+    "challenge_path": "LovaszPCChallenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [
+      "LovaszPC.IsPathCycleDecomposition"
+    ],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0-rc3",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "c55e6e786f49471c72fbddbec5415808896aec1e"
+      },
+      {
+        "name": "gallai_path_decomposition",
+        "repository": "truth-mines/gallai-path-decomposition",
+        "revision": "1b36fbf0ad31a5e9db1d01496f8999b07c3fd400"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "fb13df72ecefd8ddbf9291021d7f33a8673eb57b"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "29ff470276c725ae01505d55b17148c18fc7dfd3"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "7e81a29bda33a6b257bd37557a6aa6aebe175d96"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "c643bbb3c24f8a25f9c14e3a6b1ceb13d01f3de1"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "a90fbf7b02ff06a0deebf74088dff9e5fe02c9ea"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "37b0ba0b26109cf9f9c541f0f9557e50cfa1a3b9"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "3b7c8101932390d60e92a3f3d917901d5b5a773b"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "843844fa601dd56767b1eb22b7ada5b64d5e567a"
+      }
+    ],
+    "solution_path": "LovaszPCSolution.lean",
+    "theorem_names": [
+      "LovaszPC.lovasz_paths_cycles",
+      "LovaszPC.lovasz_paths_cycles_nonIsolated",
+      "LovaszPC.lovasz_odd_degree_paths",
+      "LovaszPC.complete_graph_card_le"
+    ]
+  },
+  "id": "PALOMAR-2026-12-19-000316",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-19T23:06:03Z",
+    "receipt_sha256": "29853a7fb3e31182f6c1cbab9b8e3bb8b81b87b612597fae035041a1d9d1a1e0",
+    "repositories": [
+      {
+        "commit": "b406f19b01ca052abcf431554708108dc4c2e81d",
+        "fork_repository": "PalomarArchive/jtraverso--lovasz-paths-cycles--b90ea69eb074",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000316-v1/b406f19b01ca052abcf431554708108dc4c2e81d",
+        "source_repository": "jtraverso/lovasz-paths-cycles"
+      },
+      {
+        "commit": "a90fbf7b02ff06a0deebf74088dff9e5fe02c9ea",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000316-v1/a90fbf7b02ff06a0deebf74088dff9e5fe02c9ea",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "3b7c8101932390d60e92a3f3d917901d5b5a773b",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000316-v1/3b7c8101932390d60e92a3f3d917901d5b5a773b",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "7e81a29bda33a6b257bd37557a6aa6aebe175d96",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000316-v1/7e81a29bda33a6b257bd37557a6aa6aebe175d96",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "29ff470276c725ae01505d55b17148c18fc7dfd3",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000316-v1/29ff470276c725ae01505d55b17148c18fc7dfd3",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "c55e6e786f49471c72fbddbec5415808896aec1e",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000316-v1/c55e6e786f49471c72fbddbec5415808896aec1e",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "fb13df72ecefd8ddbf9291021d7f33a8673eb57b",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000316-v1/fb13df72ecefd8ddbf9291021d7f33a8673eb57b",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "c643bbb3c24f8a25f9c14e3a6b1ceb13d01f3de1",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000316-v1/c643bbb3c24f8a25f9c14e3a6b1ceb13d01f3de1",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "37b0ba0b26109cf9f9c541f0f9557e50cfa1a3b9",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000316-v1/37b0ba0b26109cf9f9c541f0f9557e50cfa1a3b9",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "843844fa601dd56767b1eb22b7ada5b64d5e567a",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000316-v1/843844fa601dd56767b1eb22b7ada5b64d5e567a",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "1b36fbf0ad31a5e9db1d01496f8999b07c3fd400",
+        "fork_repository": "PalomarArchive/truth-mines--gallai-path-decomposition--1d88cfdea0dd",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000316-v1/1b36fbf0ad31a5e9db1d01496f8999b07c3fd400",
+        "source_repository": "truth-mines/gallai-path-decomposition"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "László Lovász"
+          }
+        ],
+        "license": "all rights reserved",
+        "location": "Theory of Graphs (Proc. Colloq. Tihany, 1966), P. Erdős and G. Katona (eds.), Academic Press, New York, 1968, pp. 231–236. Main theorem (paths and cycles) and its corollary for graphs whose vertices all have odd degree.",
+        "relationship": "formalizes",
+        "title": "On covering of graphs",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "António Girão"
+          },
+          {
+            "name": "Bertille Granet"
+          },
+          {
+            "name": "Daniela Kühn"
+          },
+          {
+            "name": "Deryk Osthus"
+          }
+        ],
+        "identifier": "arXiv:1911.05501",
+        "license": "arXiv non-exclusive distribution license",
+        "location": "Section 1.1, Theorem 1.1 (statement of Lovász's theorem) and the remarks on Gallai's conjecture.",
+        "relationship": "background",
+        "title": "Path and cycle decompositions of dense graphs",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "PALOMAR-2026-12-05-000070 v1 (truth-mines/gallai-path-decomposition @ 1b36fbf0ad31a5e9db1d01496f8999b07c3fd400)",
+        "note": "Pinned lake dependency (MIT, Toru Tanaka); nothing copied or renamed. Imported: EdgePath, EdgeCycle, IsPathDecomp, evenPosDegVerts, oddDegVerts, nonIsoVerts, endpointCount, deleteStar, cycleListEdgeUnion and lemmas about them, and the theorems lovasz_indep_even, lovasz_at_most_single_even and universal_star_absorb_paths_cycles (GallaiPathDecomposition/DeanKouider.lean). The entry does not state the ⌊n/2⌋ paths-and-cycles theorem; this package proves it from these results. The entry declares Lean/Mathlib v4.35.0; its modules used here (ChallengeDefs, Defs, CycleStar, DeanKouider) compile unchanged with the v4.35.0-rc3 toolchain and Mathlib of this package.",
+        "relationship": "builds-on"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Juan Pablo Traverso Gianini"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-19T23:05:39Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "2b00c548f7876b418fef2527635f158a73c07948",
+    "report": {
+      "sha256": "dbba68414bf0dbbbd7417f7b06a4616329e03399c7958ef70e7fd165b3283fdb"
+    },
+    "reviewed_at": "2026-12-19T19:46:30Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "b406f19b01ca052abcf431554708108dc4c2e81d",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6"
+    },
+    "repository": "jtraverso/lovasz-paths-cycles",
+    "repository_url": "https://github.com/jtraverso/lovasz-paths-cycles",
+    "tree_url": "https://github.com/jtraverso/lovasz-paths-cycles/tree/b406f19b01ca052abcf431554708108dc4c2e81d"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "411y0s30xc8q"
+  },
+  "title": "Lovász (1968): every graph decomposes into at most ⌊n/2⌋ paths and cycles",
+  "trust": {
+    "challenge_bytes": 3731,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Combinatorics.SimpleGraph.Finite",
+      "Mathlib.Combinatorics.SimpleGraph.Paths"
+    ],
+    "challenge_lines": 80,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "70ba603aeffa41941dd2e1b738b0d7db8ce154853161f7c0f5faab85229f32bd",
+    "evidence_path": "evidence/PALOMAR-2026-12-19-000316-v1/fe6b0ac7c60417af9811cec2de8540071c2fa542d4a39394dd0a13550da5c507/",
+    "evidence_tree_sha256": "fe6b0ac7c60417af9811cec2de8540071c2fa542d4a39394dd0a13550da5c507",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0-rc3/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "8881628aff6d68ce791ea9abac0ecd28ff7bfe341c0bf95365c03af110f722b1",
+    "protected_config_sha256": "0b1e21e248b5604b6123d8556fae75726a846d1c8d8306a1ccdf0e6a419d8ff8",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 50480615156,
+    "solution_sha256": "53586cfa6dacee8743449c25d028ced86ca3ed6d8712f56eb80b1d019a4b7e74",
+    "tool_digests": {
+      "bwrap": "00bce9127a39b395014cbaa1d30c6a4084e8fcd77a84d6fce89771e54024dcdb",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "9e36e955a251b1313c8eb5b7fa101282d51df109d34d8bb7c1cfdf51985aba29",
+      "leanexport": "c5bc1a10a21e22cbb3671d65987cdef2076833b14182d823ccb2153adf2fa954",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "470d5ce1400764999581fd26d5d72b00d990b0f4",
+    "verified_at": "2026-12-19T11:18:51Z",
+    "workflow_commit": "caa497978142027688f3644be6a876fc0a797180",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/50480615156"
+  },
+  "version": 1
+}

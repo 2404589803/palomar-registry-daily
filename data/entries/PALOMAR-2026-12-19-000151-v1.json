@@ -1,0 +1,387 @@
+{
+  "abstract": "Formalizes four hypothesis-free Lean 4 declarations for Idris Ali Shaik's manuscript on Goldbach representations N = p + q with a small odd prime summand p <= h for even integers N in short intervals (X, X + Y]. In Solution.lean, analytic prime-distribution inputs for Theorems 1 and 2, Proposition C.1, and the represented half of Proposition 3 Clause 2 are discharged via LFunction_eq_zero_re and riemannHypothesis in the Main module of the pinned GRH module port (using only Lean's three standard axioms); the spectral Kuznetsov / Deshouillers-Iwaniec upgrade of Theorem 2 above theta/4 to (7*theta - 2)/16 (13/64 at theta = 3/4, 5/16 at theta = 1) is excluded from this v1 release.\nTheorem 1 (theorem_1_power_cutoff_asymptotic) holds for all block exponents 2/3 < theta < 1 and open summand exponents 1/3 < eta < min(theta, 3/4): on I = (X, X + X^theta] with h = floor(X^eta) as X -> infinity, the weighted pair moment M(X, X^theta; h) tends to C = goldbachConst, the exceptional even ratio E(X, X^theta; h)/X^theta tends to 0, and the block L^2 norm of the normalized discrepancy (log X / K_h) G(n; h) - singularSeries(n) tends to 0 (where K_h = |oddPrimesUpTo h|). For each 2/3 < theta < 1, there exists eps : R -> R (depending on theta) with eps(X) > 0 for all X and eps(X) -> 0 such that all three limits hold at h(X) = floor(X^(1/3 + eps(X))).\nThe algebraic zero-density margin (theorem_1_zero_density_open_range_margin) is proved independently of GRH/RH by lifting a finite rational certificate verified with kernel decide. It certifies only the real-algebraic exponent inequality (A.4) at fixed d = 1/4 (theta = 3/4), not analytic zero-density bounds for Dirichlet L-functions or a non-GRH proof of Theorem 1: for every eta > 37/100 and z > 0, there exists u in (1 - eta, 63/100) with u + u/2 < 1 and u + 1/4 + 1/25 < 1 such that for all s in [1/2, 1), nu in [z, 63/200], and reals n, m satisfying the four piecewise large-length (nu >= 1/50) and small-length (z <= nu < 1/50) upper bounds in Challenge.lean, n + m < 2(1 - s).\nTheorem 2 and Proposition C.1 (theorem_2_logarithmic_cutoff_and_density_one_criterion) fix 1/2 < theta <= 1, h(X)/(log X * log log X) -> infinity with eventually h(X) <= (log X)^2, and a threshold t(X) with eventually 0 <= t(X) and t(X)/(K_{h(X)} / log X) -> 0. On E = evenBlock X (X^theta), the elementary theta/4 branch gives liminf_{X -> infinity} |{N in E : G(N; h(X)) > t(X)}| / |E| >= theta/4 (3/16 = 18.75% at theta = 3/4, 1/4 = 25% at theta = 1) and limsup_{X -> infinity} M(X, X^theta; h(X)) <= 4*C/theta. Under the same hypotheses, Proposition C.1 shows that the criterion limsup_{X -> infinity} M(X, X^theta; h(X)) <= C implies M(X, X^theta; h(X)) -> C, |{N in E : G(N; h(X)) <= t(X)}| / |E| -> 0, and E(X, X^theta; h(X)) / |E| -> 0 (since goldbachPairMoment >= 0 for X > 0 secures coboundedness, boundedness above of M is explicitly proved in Goldbach/TheoremTwoElementaryGRH.lean:771-780, and Proposition C.1 independently excludes the unbounded case within the bundled theorem).\nProposition 3 (proposition_3_critical_cutoff_and_obstruction) establishes five clauses: on Y = X^(3/4), (1) h(X)/(log X * log log X) -> 0 implies the represented even fraction tends to 0, and (2) for each c > 0 there exist delta, eps > 0 such that eventually both the represented and unrepresented even fractions at floor(c * log X * log log X) are at least delta and eps. Across all 0 < theta <= 1, (3) for each A > 0 there exists eps > 0 such that eventually, uniformly for x^theta <= y <= x and h <= A * log x * log log x, at least an eps-fraction of even integers in (x, x + y] are unrepresented; (4) for any family with eventually x^theta <= Y(x) <= x, vanishing exceptional even fraction forces H(x)/(log x * log log x) -> infinity; and (5) for each C >= 0 there exists eps > 0 such that eventually, uniformly for x^theta <= y <= x and every per-block finite set P of at most C * log x positive odd integers p <= floor((log x)^2) (p % 2 = 1), at least an eps-fraction of even integers n in (x, x + y] have every n - p (p in P) composite with a proper divisor 2 <= d < n - p.",
+  "authors": [
+    {
+      "name": "Idris Ali Shaik",
+      "orcid": "0009-0009-9699-9712",
+      "orcid_record_checked_at": "2026-12-16T21:37:12Z"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-19-000151-v1/686fb94f0eb521351851ae421d9c39cf5f9b6085cdb18c722cad3348ee3d2e1f/",
+    "artifact_tree_sha256": "686fb94f0eb521351851ae421d9c39cf5f9b6085cdb18c722cad3348ee3d2e1f",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-18T02:39:04Z",
+    "renderer_commit": "371b10270cd842146ac1d535cfa756092da526ff",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.NT"
+    ],
+    "msc2020": [
+      "11P32",
+      "11N05",
+      "11M26"
+    ]
+  },
+  "first_registered_on": "2026-12-19",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "PrimeNumberTheoremAnd",
+        "repository": "AlexKontorovich/PrimeNumberTheoremAnd",
+        "revision": "2c476fa6441c607096d93c8fc7ac0a227a655dae"
+      },
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "PrimeCert",
+        "repository": "b-mehta/PrimeCert",
+        "revision": "916ee9c35a57af128d5089a69172415051e700ca"
+      },
+      {
+        "name": "leancert",
+        "repository": "alerad/leancert",
+        "revision": "d3e7f686eb6bfdcbb987eeb931c0bab953e8f43e"
+      },
+      {
+        "name": "checkdecls",
+        "repository": "PatrickMassot/checkdecls",
+        "revision": "3d425859e73fcfbef85b9638c2a91708ef4a22d4"
+      },
+      {
+        "name": "LeanArchitect",
+        "repository": "hanwenzhu/LeanArchitect",
+        "revision": "9f3bb53916b9d6fa05b7777389e1844f82b1c9a6"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      },
+      {
+        "name": "GRH",
+        "repository": "shaikidris/grh-compact-module",
+        "revision": "64fc79cabad35b89e913a49e1a8de11bb5ed5766"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "Goldbach.theorem_1_power_cutoff_asymptotic",
+      "Goldbach.theorem_1_zero_density_open_range_margin",
+      "Goldbach.theorem_2_logarithmic_cutoff_and_density_one_criterion",
+      "Goldbach.proposition_3_critical_cutoff_and_obstruction"
+    ]
+  },
+  "id": "PALOMAR-2026-12-19-000151",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-19T11:46:51Z",
+    "receipt_sha256": "fbbbcb23e7e1728cacf8fe6a3a213d2a034ae08a634c0649f18053800c087c0e",
+    "repositories": [
+      {
+        "commit": "d3e7f686eb6bfdcbb987eeb931c0bab953e8f43e",
+        "fork_repository": "PalomarArchive/alerad--leancert--f3752754ce0e",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000151-v1/d3e7f686eb6bfdcbb987eeb931c0bab953e8f43e",
+        "source_repository": "alerad/leancert"
+      },
+      {
+        "commit": "2c476fa6441c607096d93c8fc7ac0a227a655dae",
+        "fork_repository": "PalomarArchive/AlexKontorovich--PrimeNumberTheoremAnd--8a93fdfc4bd1",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000151-v1/2c476fa6441c607096d93c8fc7ac0a227a655dae",
+        "source_repository": "AlexKontorovich/PrimeNumberTheoremAnd"
+      },
+      {
+        "commit": "916ee9c35a57af128d5089a69172415051e700ca",
+        "fork_repository": "PalomarArchive/b-mehta--PrimeCert--6e1ce9df1ff2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000151-v1/916ee9c35a57af128d5089a69172415051e700ca",
+        "source_repository": "b-mehta/PrimeCert"
+      },
+      {
+        "commit": "9f3bb53916b9d6fa05b7777389e1844f82b1c9a6",
+        "fork_repository": "PalomarArchive/hanwenzhu--LeanArchitect--25c443d37079",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000151-v1/9f3bb53916b9d6fa05b7777389e1844f82b1c9a6",
+        "source_repository": "hanwenzhu/LeanArchitect"
+      },
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000151-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000151-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000151-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000151-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000151-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000151-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000151-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000151-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000151-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "3d425859e73fcfbef85b9638c2a91708ef4a22d4",
+        "fork_repository": "PalomarArchive/PatrickMassot--checkdecls--17681c736a92",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000151-v1/3d425859e73fcfbef85b9638c2a91708ef4a22d4",
+        "source_repository": "PatrickMassot/checkdecls"
+      },
+      {
+        "commit": "580fb81e40523c87c6ab583a9d29793deb8726b6",
+        "fork_repository": "PalomarArchive/shaikidris--goldbach-small-summand-palomar--7644ccc3633e",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000151-v1/580fb81e40523c87c6ab583a9d29793deb8726b6",
+        "source_repository": "shaikidris/goldbach-small-summand-palomar"
+      },
+      {
+        "commit": "64fc79cabad35b89e913a49e1a8de11bb5ed5766",
+        "fork_repository": "PalomarArchive/shaikidris--grh-compact-module--c2fd4b8d3201",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000151-v1/64fc79cabad35b89e913a49e1a8de11bb5ed5766",
+        "source_repository": "shaikidris/grh-compact-module"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Idris Ali Shaik",
+            "orcid": "0009-0009-9699-9712",
+            "orcid_record_checked_at": "2026-12-16T21:37:12Z"
+          }
+        ],
+        "relationship": "formalizes",
+        "title": "Goldbach representations with a summand at most X^(0.37+eps) for almost all even integers in (X, X + X^(3/4)]",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Idris Ali Shaik",
+            "orcid": "0009-0009-9699-9712",
+            "orcid_record_checked_at": "2026-12-16T21:37:12Z"
+          }
+        ],
+        "identifier": "https://doi.org/10.5281/zenodo.24746794",
+        "relationship": "formalizes",
+        "title": "Goldbach representations with a summand at most X^(0.37+eps) for almost all even integers in (X, X + X^(3/4)]",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/lsernau/grh-lean",
+        "note": "Compact Lean 4 proof of the Riemann Hypothesis and Dirichlet GRH by Levent Alpoge with Claude, pinned at 72fead102f663d5c7a407964a13dc0cf9d977207 (Apache-2.0), imported via the Lean v4.35.0 module-system port https://github.com/shaikidris/grh-compact-module pinned at 64fc79cabad35b89e913a49e1a8de11bb5ed5766 (794 modules; Statements.lean and Main.lean theorem types preserved verbatim, renaming one colliding internal definition nabla -> borelNabla for compatibility with PrimeNumberTheoremAnd).",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd",
+        "note": "Pinned at 2c476fa6441c607096d93c8fc7ac0a227a655dae for prime-counting, Mertens, contour-integration, and zeta-bound primitives.",
+        "relationship": "builds-on"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Idris Ali Shaik",
+        "orcid": "0009-0009-9699-9712",
+        "orcid_record_checked_at": "2026-12-16T21:37:12Z"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-19T11:46:14Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "948d98a183daabdf3936c9524d3900ebe896d790",
+    "report": {
+      "sha256": "ec81c58216a5a019c6f3549b9bf22a0109685e33cf429585cb0c045f0816d5b6"
+    },
+    "reviewed_at": "2026-12-18T05:41:20Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "580fb81e40523c87c6ab583a9d29793deb8726b6",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "repository": "shaikidris/goldbach-small-summand-palomar",
+    "repository_url": "https://github.com/shaikidris/goldbach-small-summand-palomar",
+    "tree_url": "https://github.com/shaikidris/goldbach-small-summand-palomar/tree/580fb81e40523c87c6ab583a9d29793deb8726b6"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "4t5ft8ojw7il"
+  },
+  "title": "Goldbach representations with a small prime summand in prescribed short intervals: power-cutoff Theorem 1, algebraic open-range zero-density margin, elementary theta/4 branch of Theorem 2 with Proposition C.1, and critical threshold Proposition 3 (v1)",
+  "trust": {
+    "challenge_bytes": 21773,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+      "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+      "Mathlib.Data.Nat.Factors",
+      "Mathlib.Data.Nat.Prime.Basic",
+      "Mathlib.Data.Nat.Totient",
+      "Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic",
+      "Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt",
+      "Mathlib.Order.Filter.AtTopBot.Basic",
+      "Mathlib.Order.LiminfLimsup",
+      "Mathlib.Topology.Algebra.InfiniteSum.Defs"
+    ],
+    "challenge_lines": 343,
+    "level": "high",
+    "reasons": [
+      "Challenge exceeds the preferred audit surface"
+    ]
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "4e63c683b1a2829195fc6ac055d550a7ea24132bcbabbbf66733542fa77fe7c4",
+    "evidence_path": "evidence/PALOMAR-2026-12-19-000151-v1/20cbf11d65148b221979d067bbf46cbfe81c17206ec9634a0ed95cc458a3a645/",
+    "evidence_tree_sha256": "20cbf11d65148b221979d067bbf46cbfe81c17206ec9634a0ed95cc458a3a645",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "cf0b62982b7cc9ea5edf1277a948601c864b03b3907765ac932fd5e78d43f392",
+    "protected_config_sha256": "a0ee41b0a46e7991c269606419b217516baf5334723a8c559ebda6335718e491",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 49910900235,
+    "solution_sha256": "637898650827cdaf54dbb29cc561a34c54833ec100ac1ff0faad75619962ab74",
+    "tool_digests": {
+      "bwrap": "57d6211fde53a831a812b8739fd7eb34458b1d5c692804bbbfdcb6e0320d40dc",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-16T23:23:53Z",
+    "workflow_commit": "371b10270cd842146ac1d535cfa756092da526ff",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49910900235"
+  },
+  "version": 1
+}

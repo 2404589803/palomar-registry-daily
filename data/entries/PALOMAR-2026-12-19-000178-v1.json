@@ -1,0 +1,344 @@
+{
+  "abstract": "In online metric TSP, points of a metric space (requests) arrive one at a time, and an online algorithm maintains a tour, that is, a cyclic ordering, of all requests received so far. Each new request is inserted between two consecutive points of the current tour, and the relative order of the earlier requests is never changed. This project formalizes all results of the paper; the compared theorems are the following five. (1) There is a deterministic online algorithm whose tour, after every arrival and in every metric space, is at most C times as long as a shortest tour through the requests received so far, for an absolute constant C with 0 < C < 5 * 10^24 (OnlineTSP.exists_constant_competitive_online_tsp). Insertion algorithms with competitive ratio O(log n) have been known since Rosenkrantz, Stearns, and Lewis (1977), and whether a constant ratio is possible was asked by Azar, Panigrahi, and Vardi (ICALP 2026). (2) In the array model, where every request must be written upon arrival into an empty cell of an array and the occupied cells are visited from left to right, for every delta > 0 an array of floor(n^(1+delta)) cells suffices for a constant competitive ratio (OnlineTSP.exists_competitive_online_array). (3) A conjecture of David and Schul: for A >= 1 and p > 2, in every connected metric space the sum over balls B(z, A 2^-i), z in a 2^-i-separated set X_i, of beta_infinity(B)^p times the radius is at most C(A,p) times the one-dimensional Hausdorff measure of the space, without the doubling assumption of their Theorem A (OnlineTSP.david_schul_without_doubling). (4) No online algorithm, not even a randomized one against an adversary who fixes the input in advance, is better than 2-competitive: for every m >= 4 there is an input of 2m requests, with a shortest tour of length m, on which the expected length of the tour of the algorithm is at least (2 - 3/sqrt(m) - 4/m) m (OnlineTSP.randomized_lower_bound and OnlineTSP.no_randomized_competitive_below_two). (5) In the array model, not even a randomized algorithm is c-competitive with n^(1+1/(32c+3)) cells, already on the real line (OnlineTSP.randomized_array_space_lower_bound), extending a deterministic lower bound of Azar, Panigrahi, and Vardi. The algorithm of (1) maintains a hierarchy of nets (a cover tree with the oldest candidate as the parent), lays the tree out from left to right, and places each new point on the left or right of its parent by comparing its distance to its grandparent with that of its parent; the algorithm of (2) uses it as a guide. The analysis views a shortest tour as a curve and uses a quantitative principle in the spirit of Jones's analyst's traveling salesman theorem, at every precision. The development also proves the remaining results of the paper, which are not part of the compared theorems: implementations of both algorithms with exact rational arithmetic produce the same outputs with a polynomial number of bit operations, and an implementation of the algorithm of (1) needs O(t) unit operations for the t-th request; the path version and an online Steiner tree algorithm with one swap per arrival; two corollaries of David and Schul without doubling (bilateral flatness numbers for every exponent q > 1, and nets in l_infinity); the deterministic lower bound 5/4 and the lower bound 2 in the array model; the claims about the algorithm on the real line; and the values of the constants.",
+  "authors": [
+    {
+      "name": "Jakub Tarnawski"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-19-000178-v1/94684baee526bd204e1789ee206179c3db908da75731bb0e48b22257ccaf045f/",
+    "artifact_tree_sha256": "94684baee526bd204e1789ee206179c3db908da75731bb0e48b22257ccaf045f",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-18T17:43:27Z",
+    "renderer_commit": "caa497978142027688f3644be6a876fc0a797180",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "cs.DS",
+      "math.MG"
+    ],
+    "msc2020": [
+      "68W27",
+      "68W25",
+      "68W20",
+      "90C27",
+      "28A75"
+    ]
+  },
+  "first_registered_on": "2026-12-19",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "OnlineTSP.exists_constant_competitive_online_tsp",
+      "OnlineTSP.exists_competitive_online_array",
+      "OnlineTSP.david_schul_without_doubling",
+      "OnlineTSP.randomized_lower_bound",
+      "OnlineTSP.no_randomized_competitive_below_two",
+      "OnlineTSP.randomized_array_space_lower_bound"
+    ]
+  },
+  "id": "PALOMAR-2026-12-19-000178",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-19T13:28:32Z",
+    "receipt_sha256": "51dec25b2202228128fe4ddcaba9207bf6e5e021372c1ab69c6f5c7eb5123bfc",
+    "repositories": [
+      {
+        "commit": "697231aa873a1d7f349cfc17f08bc76fe6717a5c",
+        "fork_repository": "PalomarArchive/dj3500--online-tsp-lean--43c2e72870e3",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000178-v1/697231aa873a1d7f349cfc17f08bc76fe6717a5c",
+        "source_repository": "dj3500/online-tsp-lean"
+      },
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000178-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000178-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000178-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000178-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000178-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000178-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000178-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000178-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000178-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Jakub Tarnawski"
+          }
+        ],
+        "location": "All results; Appendix A describes the formalization",
+        "relationship": "formalizes",
+        "title": "A Constant-Competitive Algorithm for Online Metric TSP",
+        "type": "article"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Yossi Azar"
+          },
+          {
+            "name": "Debmalya Panigrahi"
+          },
+          {
+            "name": "Or Vardi"
+          }
+        ],
+        "identifier": "https://doi.org/10.4230/LIPIcs.ICALP.2026.18",
+        "relationship": "background",
+        "title": "Online Metric TSP: Beyond the sqrt(n) Barrier",
+        "type": "article"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Guy C. David"
+          },
+          {
+            "name": "Raanan Schul"
+          }
+        ],
+        "identifier": "https://doi.org/10.4171/RMI/1216",
+        "relationship": "background",
+        "title": "A sharp necessary condition for rectifiable curves in metric spaces",
+        "type": "article"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Daniel J. Rosenkrantz"
+          },
+          {
+            "name": "Richard E. Stearns"
+          },
+          {
+            "name": "Philip M. Lewis II"
+          }
+        ],
+        "identifier": "https://doi.org/10.1137/0206041",
+        "relationship": "background",
+        "title": "An Analysis of Several Heuristics for the Traveling Salesman Problem",
+        "type": "article"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Jakub Tarnawski"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-19T13:28:09Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "948d98a183daabdf3936c9524d3900ebe896d790",
+    "report": {
+      "sha256": "b0b30b6cc7dacf8fa6512c33a25fac7479754234a770ead239d023eafda2c624"
+    },
+    "reviewed_at": "2026-12-18T18:40:18Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": [
+      "The README calls Theorem 1.1 the first constant-competitive algorithm for online metric TSP with arbitrary insertions. The cited logarithmic guarantee and the question attributed to Azar, Panigrahi, and Vardi explain the result’s significance, but the submitted account gives no literature search supporting priority. Document a search for earlier constant-competitive algorithms in the same model or remove “first” and state that priority has not been established.",
+      "The public abstract says five theorems are compared, while the README opens its audit section by describing four main results and saying the last has two forms. The selected configuration compares six theorem declarations across five result families, with two declarations for the randomized tour lower bound and a separate declaration for the randomized array-space lower bound. Use that count and grouping consistently in the abstract and the README so readers can identify the full comparison."
+    ]
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "697231aa873a1d7f349cfc17f08bc76fe6717a5c",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c"
+    },
+    "repository": "dj3500/online-tsp-lean",
+    "repository_url": "https://github.com/dj3500/online-tsp-lean",
+    "tree_url": "https://github.com/dj3500/online-tsp-lean/tree/697231aa873a1d7f349cfc17f08bc76fe6717a5c"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "l45j8y525i94"
+  },
+  "title": "A constant-competitive algorithm for online metric TSP",
+  "trust": {
+    "challenge_bytes": 26147,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+      "Mathlib.MeasureTheory.Integral.Bochner.Basic",
+      "Mathlib.MeasureTheory.Measure.Hausdorff",
+      "Mathlib.Topology.MetricSpace.Basic"
+    ],
+    "challenge_lines": 383,
+    "level": "high",
+    "reasons": [
+      "Challenge exceeds the preferred audit surface"
+    ]
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "438382de9ebc363256274249686d65c6601d2604d32dd5923072788d1bb6a3d9",
+    "evidence_path": "evidence/PALOMAR-2026-12-19-000178-v1/d2a0a161e6c4077acc544906a0a90c154211bac13925ba258928f0868be9c0bc/",
+    "evidence_tree_sha256": "d2a0a161e6c4077acc544906a0a90c154211bac13925ba258928f0868be9c0bc",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "73ca9eadd5b97d5488dd1f26fd33acbb5416f3601a4aa326eedc0470e3bc976e",
+    "protected_config_sha256": "8de592b51a47c304a5ab58298ecb6a20bdec8e5f051af9b6586b3301a63b3dac",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 50150572099,
+    "solution_sha256": "e134838e818b5ba1f3ad72d790e57986b18f930b36761eecc4512424b8733587",
+    "tool_digests": {
+      "bwrap": "4ce9e8d50e7851852c0a774f43a16e52b91a5efdda1a8a7a2e08b864b3f0463c",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-17T20:36:07Z",
+    "workflow_commit": "371b10270cd842146ac1d535cfa756092da526ff",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/50150572099"
+  },
+  "version": 1
+}

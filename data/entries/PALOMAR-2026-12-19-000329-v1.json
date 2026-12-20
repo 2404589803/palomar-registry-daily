@@ -1,0 +1,382 @@
+{
+  "abstract": "The compared statement uses only Mathlib definitions, zero custom definitions, zero custom interface structures, and zero custom axioms, and its proof uses zero custom axioms and imports only Mathlib together with the BrocardFactorial proof library (25 pure-Mathlib modules). Lean proves four mathematical pillars of Brocard's (1876) Problem Solved: Only Three Solutions Exist (v1.11, Concept DOI 10.5281/zenodo.25238880): (1) unconditional spectral constants Q* = 1 - sqrt(5/8) > 40/191 and Q_3 = (4 sqrt(8/9) - 2)/7, telescoping Legendre bound T(n) <= (11/12) theta(n) - (1/12) sum_{r=2}^{12} theta(n/r) (Theorem 1.3(1)), n(log n - 1) < log(n!), wild valuations, 2-adic odd-prime exponent bound ell <= 43 (8 <= n < 10^5), exact kernel classification of 1 <= n <= 34 across all 20 shifts 1 <= |A| <= 10 (17 triples) and all n! +/- 1 = m^k (m, k >= 2) (Proposition 4.1(1)), modular square and Fermat odd-power witness soundness with quadratic-residue cardinality (p + 1)/2, injectivity of the 24 Galois-orbit split ratios, exact Hermitian identity frame H_fr = I_2 (Proposition 2.2), local jet-defect vanishing (Lemma 2.3), and stability margins rho > R*/2 and R_3/2 (Lemma A.1); (2) in-Lean derivation of all three specialized twelfth-root cover spectral inequalities (Proposition 2.4 Eq. (2.12), non-strict Proposition 3.1 Eq. (A.10), and combined Proposition 3.2 Eqs. (B.5)+(B.7)) from the external quadratic spectral height corollary emwExternalInput ([OAI26emw], Theorem 3.5 and Section 15 of OpenAI's unpublished December 14, 2026 preprint The Erdős–Mollin–Walsh conjecture and gaps in powerful progressions, github.com/openai/math commit d8a83e95f2; emwExternalInput explicitly requires a primitive twelfth root of unity zeta in the totally imaginary Galois number field E and formulates its finite-place p-adic local conditions using the twelfth roots of unity in C_p, while remaining independent of the factorial construction); (3) sweep-free analytic theorems given only explicit Chebyshev bounds ([BKLNW21]) and emwExternalInput: T(n) < 0.7416 n (n >= 6.1e7), explicit one-sign lower bounds on log P(n! +/- 1) for n >= 100 and positivity for n >= 9.3e7, powerful cutoff n < 9.3e7 and 3-full cutoff n < 10^5 (Theorem 1.3(2)-(3), Proposition 3.1), universal gap inequality (1.11)/(3.3) for X >= 2 with log X >= 600 (Theorem 1.4(1), Proposition 3.2), full power-scale gap chain (n!)^{1/10000} < (n!)^{Q*-1/6} exp(-T(n)-20) <= |M - n!| for every n >= 10^8 and every positive powerful integer M (every prime divisor of M occurring with exponent at least 2), uniform logarithmic cutoff n < max(10^8, 1000 log |A|) for every nonzero shift A such that |n! + A| is powerful or n! + A = m^k for a natural number m and k >= 2 (Theorem 1.4(2)), and Erdos #936 bound 0 < (49/240) n log a - 191/2 <= log P(a^n +/- 1) for a >= 2, n >= 1000 (Theorem 1.4(3), Corollary 3.3); and (4) end-to-end resolution adding the external finite modular prime-witness existence hypothesis on 35 <= n <= 10^8 (all 20 shifts 1 <= |A| <= 10) and 35 <= n <= 10^5 (16 odd primes 3 <= ell <= 59, checked separately by the deterministic C verifier in the public preprint release): Theorem 1.1 (Brocard's problem n! + 1 = m^2 iff (n, m) in {(4,5), (5,11), (7,71)}), Theorem 1.2 (n! + 1 = m^k iff (n, m, k) in {(4,5,2), (5,11,2), (7,71,2)} and n! - 1 != m^k for m, k >= 2), and Theorem 1.4(4) (exact 17 triples for all 20 shifts 1 <= |A| <= 10). Three explicit external premises enter as hypotheses rather than being proved inside Lean: [BKLNW21] Chebyshev bounds, the [OAI26emw] spectral corollary emwExternalInput and its three-item translation boundary (unramified compositum, ramified Witt/canonical lifts, and global flag/frame realizations), and (for Pillar 4 only) the separate deterministic C modular sweeps on [35, 10^8] and [35, 10^5]. Separately, the asymptotic o(1) remark in Theorem 1.4(2) and the m in {0, 1} addendum of Theorem 1.2 are conclusions left unformalized (outside the compared theorem, not external premises). The scalar split-height prime-valuation identity (Proposition 2.2(1), Eq. (2.8)) is proved as part of the supporting development in BrocardFactorial.GaloisFrame rather than stated in the compared theorem.",
+  "authors": [
+    {
+      "name": "Dave Goel"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-19-000329-v1/ef2796991f5b34fdde2d68ec0102be1e5f0cd1eae326ce9f40f06c085561a7e4/",
+    "artifact_tree_sha256": "ef2796991f5b34fdde2d68ec0102be1e5f0cd1eae326ce9f40f06c085561a7e4",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-18T21:55:55Z",
+    "renderer_commit": "caa497978142027688f3644be6a876fc0a797180",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.NT"
+    ],
+    "msc2020": [
+      "11D61",
+      "11D41",
+      "11N25",
+      "11J86"
+    ]
+  },
+  "first_registered_on": "2026-12-19",
+  "formalization": {
+    "challenge_path": "lean/RegistryChallenge.lean",
+    "comparator_config_path": "lean/comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "lean/formalization.yaml",
+    "lakefile_path": "lean/lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "lean/RegistrySolution.lean",
+    "theorem_names": [
+      "BrocardFactorialTarget.brocard_problem_and_factorial_powers_theorems"
+    ]
+  },
+  "id": "PALOMAR-2026-12-19-000329",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-19T23:52:02Z",
+    "receipt_sha256": "1cb68193eccaacecd0d92fd40f058a9d316f5a8a93fe7c6985c4dfb600598c0e",
+    "repositories": [
+      {
+        "commit": "1ff9d32f98c6d3afea5571bdffa80cb96e597584",
+        "fork_repository": "PalomarArchive/david44hello--paper_brocard-factorial-powers--194ddb04c54e",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000329-v1/1ff9d32f98c6d3afea5571bdffa80cb96e597584",
+        "source_repository": "david44hello/paper_brocard-factorial-powers"
+      },
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000329-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000329-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000329-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000329-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000329-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000329-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000329-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000329-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000329-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "name": "Dave Goel"
+          }
+        ],
+        "identifier": "10.5281/zenodo.25238880",
+        "location": "https://doi.org/10.5281/zenodo.25238880",
+        "relationship": "formalizes",
+        "title": "Brocard's (1876) Problem Solved: Only Three Solutions Exist",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Samuel Broadbent"
+          },
+          {
+            "name": "Habiba Kadiri"
+          },
+          {
+            "name": "Allysa Lumley"
+          },
+          {
+            "name": "Nathan Ng"
+          },
+          {
+            "name": "Kirsten Wilk"
+          }
+        ],
+        "identifier": "10.1090/mcom/3643",
+        "location": "https://doi.org/10.1090/mcom/3643",
+        "relationship": "background",
+        "title": "Sharper bounds for the Chebyshev function θ(x)",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "OpenAI"
+          }
+        ],
+        "identifier": "github:openai/math@d8a83e95f2",
+        "location": "https://github.com/openai/math/tree/d8a83e95f2",
+        "relationship": "background",
+        "title": "The Erdős–Mollin–Walsh conjecture and gaps in powerful progressions",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Bruce C. Berndt"
+          },
+          {
+            "name": "William F. Galway"
+          }
+        ],
+        "identifier": "10.1023/a:1009873805276",
+        "location": "https://doi.org/10.1023/a:1009873805276",
+        "relationship": "background",
+        "title": "On the Brocard–Ramanujan Diophantine Equation n! + 1 = m2",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Marius Overholt"
+          }
+        ],
+        "identifier": "10.1112/blms/25.2.104",
+        "location": "https://doi.org/10.1112/blms/25.2.104",
+        "relationship": "background",
+        "title": "The Diophantine Equation n! + 1 = m^2",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Richard M. Pollack"
+          },
+          {
+            "name": "Harold N. Shapiro"
+          }
+        ],
+        "identifier": "10.1002/cpa.3160260303",
+        "location": "https://doi.org/10.1002/cpa.3160260303",
+        "relationship": "background",
+        "title": "The next to last case of a factorial diophantine equation",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Richard K. Guy"
+          }
+        ],
+        "identifier": "10.1007/978-0-387-26677-0",
+        "location": "https://doi.org/10.1007/978-0-387-26677-0",
+        "relationship": "background",
+        "title": "Unsolved Problems in Number Theory",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Dave Goel"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-19T23:51:41Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "948d98a183daabdf3936c9524d3900ebe896d790",
+    "report": {
+      "sha256": "672f1586d0531784ab5675b236f9581bec3197d807d6daf31ad78b9e9b2fa671"
+    },
+    "reviewed_at": "2026-12-19T01:54:24Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": [
+      "The fidelity entry claims that the compared theorem matches Proposition 2.2 verbatim. The Challenge includes the split-ratio injectivity and Hermitian frame identities, while the scalar split-height prime-valuation identity in Proposition 2.2(1), Eq. (2.8), is outside the compared theorem. Qualify the fidelity claim to identify which parts of Proposition 2.2 the comparison covers and retain the separate attribution of Eq. (2.8) to the supporting development.",
+      "The account calls the 24 ratios a Galois orbit. The compared conjuncts establish distinctness and frame identities for an explicitly indexed complex list. The injectivity hypotheses admit z = 1/2 and D = 4096, for which the list contains 2 while every automorphism over ℚ fixes 1/2. Describe the unconditional result as distinctness and frame identities for the explicit list, and state separately where its realization as a Galois orbit is established or assumed.",
+      "The account of the spectral premise describes active twelfth-root contact in ℂₚ without stating the resulting field-membership restriction. At an active prime, the integral chart (a,b,c,d) = (0,1,1,−t) forces z − t to belong to every subfield containing ℚₚ and the twelfth roots of unity. Thus each active local image of z must lie in ℚₚ(μ₁₂). Arbitrarily close contact with a root in ℂₚ can occur outside that field. State this restriction in the source correspondence and identify which cited result or external realization assumption supplies it."
+    ]
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "1ff9d32f98c6d3afea5571bdffa80cb96e597584",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "project_path": "lean",
+    "repository": "david44hello/paper_brocard-factorial-powers",
+    "repository_url": "https://github.com/david44hello/paper_brocard-factorial-powers",
+    "tree_url": "https://github.com/david44hello/paper_brocard-factorial-powers/tree/1ff9d32f98c6d3afea5571bdffa80cb96e597584/lean"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "mneybgk7xhl9"
+  },
+  "title": "Brocard's problem, generalized factorial powers n! +/- 1 = m^k, quantitative simple prime factors of n! +/- 1 and a^n +/- 1, and power-scale gaps around factorials",
+  "trust": {
+    "challenge_bytes": 20451,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Analysis.Complex.Norm",
+      "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+      "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+      "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
+      "Mathlib.Data.Nat.Factorial.Basic",
+      "Mathlib.Data.Nat.Factorization.Basic",
+      "Mathlib.FieldTheory.Galois.Basic",
+      "Mathlib.NumberTheory.Padics.Complex",
+      "Mathlib.Order.Interval.Finset.Nat",
+      "Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots"
+    ],
+    "challenge_lines": 284,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "0cdabcb6fdbb08c896e3c95f66cabd1e12367b7c2a4dc5ba0bb69dfb4233aedb",
+    "evidence_path": "evidence/PALOMAR-2026-12-19-000329-v1/b78dbf19350d82d6c688dd198870a043cff13a5c932e6c06f1bcd63ad267d360/",
+    "evidence_tree_sha256": "b78dbf19350d82d6c688dd198870a043cff13a5c932e6c06f1bcd63ad267d360",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "edfb219037ddaa07e4262f621bcbe80914b3add6f11e484251354e39b5aace38",
+    "protected_config_sha256": "84d8643568eb6fe253cafc7ed333f45eb8fd31b915e50e985d0c119e50566845",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 50266026494,
+    "solution_sha256": "ca66b578ada2f22233f6aefe696214e9a96df39382b656c23e132c04d35c3698",
+    "tool_digests": {
+      "bwrap": "bef467d6823068d7dbdad26018758a876cd12bd841fd5c3610f9957482f91709",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-18T09:30:25Z",
+    "workflow_commit": "371b10270cd842146ac1d535cfa756092da526ff",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/50266026494"
+  },
+  "version": 1
+}

@@ -1,0 +1,308 @@
+{
+  "abstract": "Frieze's theorem on the random minimum spanning tree, parts (1a) (convergence of the expectation) and (1b) (convergence in probability), for i.i.d. nonnegative edge weights with a general distribution F with finite mean and right derivative F'(0) = D > 0, and its uniform [0, 1] case. Definitions made here (Mathlib only, no dependency definitions): FriezeZeta3.KEdge n := {e : Sym2 (Fin n) // ¬ e.IsDiag}, the N = n(n − 1)/2 edges of the complete graph K_n on Fin n; FriezeZeta3.treeWeight w T, the sum of w e over the edges e of a graph T : SimpleGraph (Fin n), for w : KEdge n → ℝ; FriezeZeta3.mstWeight n w, the infimum (a minimum, for n ≥ 1) of treeWeight w T over all T : SimpleGraph (Fin n) with T.IsTree (Mathlib: connected and acyclic); for n = 0 there is no tree and the infimum over the empty family is 0 by Lean's convention. The random weights have the product law Measure.pi (fun _ : KEdge n => ν): one independent weight with law ν for each edge of K_n. Write ζ₃ := ∑' k : ℕ, 1 / (k + 1)^3 (a real number) and (H) for the hypotheses: ν is a probability measure on ℝ with ν (Set.Iio 0) = 0 (nonnegative weights), Integrable (fun x => x) ν (finite mean), and D is a real number with D > 0 and ν.real (Set.Iic x) / x → D as x → 0 from the right (Filter 𝓝[>] 0). (1) FriezeZeta3.frieze_mst: under (H), for every n : ℕ the map mstWeight n is integrable for Measure.pi (fun _ : KEdge n => ν), and the expectation ∫ w, mstWeight n w ∂(Measure.pi fun _ => ν) tends to ζ₃ / D as n → ∞. (2) FriezeZeta3.frieze_mst_prob: under (H), for every real ε > 0, the probability (Measure.pi fun _ : KEdge n => ν) {w | ε < |mstWeight n w − ζ₃ / D|} (an extended nonnegative real) tends to 0 as n → ∞. No finite-variance hypothesis is assumed. (3) FriezeZeta3.frieze_uniform: the conclusion of (1) for ν = volume.restrict (Set.Icc 0 1) (uniform [0, 1] weights), with limit ζ₃. (4) FriezeZeta3.frieze_uniform_prob: the conclusion of (2) for the same uniform ν, with limit ζ₃: for every ε > 0, the probability of {w | ε < |mstWeight n w − ζ₃|} tends to 0. (5) FriezeZeta3.zeta_three_eq: riemannZeta 3 = ζ₃ (the real series cast to ℂ), so the limits are ζ(3)/D and ζ(3). (6) FriezeZeta3.mstWeight_one: mstWeight 1 w = 0 for every w : KEdge 1 → ℝ (K_1 has no edge). (7) FriezeZeta3.mstWeight_two: mstWeight 2 w = w e for every w : KEdge 2 → ℝ and every e : KEdge 2 (K_2 has exactly one edge). Proof: for nonnegative weights and n ≥ 1, mstWeight n w = ∫_{t>0} (κ(G_w(t)) − 1) dt, where G_w(t) is the graph of the edges of weight ≤ t and κ counts its connected components (a forest with edge set A has |A| + κ(A) = n, and an exchange argument shows that the edges of weight ≤ t of a minimum spanning tree form a spanning forest of G_w(t)); by Tonelli the expectation is ∫_{t>0} (E κ(G(n, F(t))) − 1) dt. The expected number of components is bounded above and below by counting tree components of each size with Cayley's formula (imported from the registered entry PALOMAR-2026-10-16-000019) and small dense vertex sets with a union bound; with t = x/n and dominated convergence (dominating function e^(12 − D x / 4) on the region where F(t) ≥ D t / 2), the integral tends to ∫_0^∞ H(Dx) dx with H(c) = ∑_{k≥1} k^(k−2) c^(k−1) e^(−kc) / k!, which equals ∑_{k≥1} 1/(D k^3); the remaining range of t contributes at most ε_n ∫ (1 − F) with ε_n → 0. For (2): κ(G_w(t)) decreases in t, so the minimum spanning tree weight is at least a Riemann lower sum of κ − 1 at finitely many thresholds t = x/n; κ is at least the number of tree components with at most K vertices, whose variance is at most its mean plus K² F(t) n² (second moment over pairs of disjoint vertex sets); Chebyshev's inequality and the monotonicity of H give the lower tail P(L_n < ζ(3)/D − δ) → 0, and the upper tail follows from L_n ≥ 0 and the convergence of the expectation.",
+  "authors": [
+    {
+      "name": "Juan Pablo Traverso Gianini"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-20-000043-v1/4afbd7754a144f96090ca88948af15416f7174027108ac128d2532c6d885b394/",
+    "artifact_tree_sha256": "4afbd7754a144f96090ca88948af15416f7174027108ac128d2532c6d885b394",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-20T05:16:11Z",
+    "renderer_commit": "c18d9ea8e9c24a9e334bc0e6c0900b241162ea92",
+    "verso_commit": "8fc7a297f14d5adc1a551b5b4ecf283c08bd691f"
+  },
+  "classification": {
+    "arxiv": [
+      "math.PR",
+      "math.CO"
+    ],
+    "msc2020": [
+      "05C80",
+      "60C05",
+      "05C05",
+      "90C27"
+    ]
+  },
+  "first_registered_on": "2026-12-20",
+  "formalization": {
+    "challenge_path": "FriezeZeta3Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [
+      "FriezeZeta3.KEdge",
+      "FriezeZeta3.treeWeight",
+      "FriezeZeta3.mstWeight"
+    ],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0-rc3",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "c55e6e786f49471c72fbddbec5415808896aec1e"
+      },
+      {
+        "name": "matrix_tree",
+        "repository": "jtraverso/matrix-tree",
+        "revision": "aeab0f267c523dd3cac9a287b589f65a99d20d01"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "fb13df72ecefd8ddbf9291021d7f33a8673eb57b"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "29ff470276c725ae01505d55b17148c18fc7dfd3"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "7e81a29bda33a6b257bd37557a6aa6aebe175d96"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "c643bbb3c24f8a25f9c14e3a6b1ceb13d01f3de1"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "a90fbf7b02ff06a0deebf74088dff9e5fe02c9ea"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "37b0ba0b26109cf9f9c541f0f9557e50cfa1a3b9"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "3b7c8101932390d60e92a3f3d917901d5b5a773b"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "843844fa601dd56767b1eb22b7ada5b64d5e567a"
+      }
+    ],
+    "solution_path": "FriezeZeta3Solution.lean",
+    "theorem_names": [
+      "FriezeZeta3.frieze_mst",
+      "FriezeZeta3.frieze_mst_prob",
+      "FriezeZeta3.frieze_uniform",
+      "FriezeZeta3.frieze_uniform_prob",
+      "FriezeZeta3.zeta_three_eq",
+      "FriezeZeta3.mstWeight_one",
+      "FriezeZeta3.mstWeight_two"
+    ]
+  },
+  "id": "PALOMAR-2026-12-20-000043",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-20T06:36:28Z",
+    "receipt_sha256": "293798104441c0f8f1f1f202f2d6115232fa793987d0a944a1a8e0e6ddc15f40",
+    "repositories": [
+      {
+        "commit": "a3ebc15c4210411f7e80b1eaba112dfa0566bb4c",
+        "fork_repository": "PalomarArchive/jtraverso--frieze-random-mst-zeta3--3e6ee463622f",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000043-v1/a3ebc15c4210411f7e80b1eaba112dfa0566bb4c",
+        "source_repository": "jtraverso/frieze-random-mst-zeta3"
+      },
+      {
+        "commit": "aeab0f267c523dd3cac9a287b589f65a99d20d01",
+        "fork_repository": "PalomarArchive/jtraverso--matrix-tree--5efe2b63de2b",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000043-v1/aeab0f267c523dd3cac9a287b589f65a99d20d01",
+        "source_repository": "jtraverso/matrix-tree"
+      },
+      {
+        "commit": "a90fbf7b02ff06a0deebf74088dff9e5fe02c9ea",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000043-v1/a90fbf7b02ff06a0deebf74088dff9e5fe02c9ea",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "3b7c8101932390d60e92a3f3d917901d5b5a773b",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000043-v1/3b7c8101932390d60e92a3f3d917901d5b5a773b",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "7e81a29bda33a6b257bd37557a6aa6aebe175d96",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000043-v1/7e81a29bda33a6b257bd37557a6aa6aebe175d96",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "29ff470276c725ae01505d55b17148c18fc7dfd3",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000043-v1/29ff470276c725ae01505d55b17148c18fc7dfd3",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "c55e6e786f49471c72fbddbec5415808896aec1e",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000043-v1/c55e6e786f49471c72fbddbec5415808896aec1e",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "fb13df72ecefd8ddbf9291021d7f33a8673eb57b",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000043-v1/fb13df72ecefd8ddbf9291021d7f33a8673eb57b",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "c643bbb3c24f8a25f9c14e3a6b1ceb13d01f3de1",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000043-v1/c643bbb3c24f8a25f9c14e3a6b1ceb13d01f3de1",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "37b0ba0b26109cf9f9c541f0f9557e50cfa1a3b9",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000043-v1/37b0ba0b26109cf9f9c541f0f9557e50cfa1a3b9",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "843844fa601dd56767b1eb22b7ada5b64d5e567a",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000043-v1/843844fa601dd56767b1eb22b7ada5b64d5e567a",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Alan M. Frieze"
+          }
+        ],
+        "identifier": "doi:10.1016/0166-218X(85)90058-7",
+        "license": "all rights reserved",
+        "location": "Discrete Applied Mathematics 10 (1985), no. 1, 47–56. The Theorem on p. 47: (1a), for i.i.d. nonnegative edge lengths with distribution function F differentiable at 0 with D = F'(0) > 0 and finite mean, lim E(L_n) = ζ(3)/D; (1b), under finite variance, L_n → ζ(3)/D in probability. Sections \"The uniform case\" and \"Extension to the general case\".",
+        "relationship": "formalizes",
+        "title": "On the value of a random minimum spanning tree problem",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "PALOMAR-2026-10-16-000019 v1 (jtraverso/matrix-tree @ aeab0f267c523dd3cac9a287b589f65a99d20d01)",
+        "note": "Pinned lake dependency; nothing copied or renamed. Imported: MatrixTree.cayley (Cayley's formula, Nat.card {T : SimpleGraph (Fin n) // T.IsTree} = n ^ (n − 2) for n ≥ 1), from MatrixTreeLib/MatrixTree.lean, used to count the spanning trees of a vertex set. Same Lean toolchain and Mathlib revision as this package.",
+        "relationship": "builds-on"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Juan Pablo Traverso Gianini"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-20T06:36:04Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "12dfdf712ddf2a51e3663b768ca4980a0a02583b",
+    "report": {
+      "sha256": "ab9a2b5d01ac732a057b5673f910e483404343c719bce2c390821d2694f74290"
+    },
+    "reviewed_at": "2026-12-20T06:34:49Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "a3ebc15c4210411f7e80b1eaba112dfa0566bb4c",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6"
+    },
+    "repository": "jtraverso/frieze-random-mst-zeta3",
+    "repository_url": "https://github.com/jtraverso/frieze-random-mst-zeta3",
+    "tree_url": "https://github.com/jtraverso/frieze-random-mst-zeta3/tree/a3ebc15c4210411f7e80b1eaba112dfa0566bb4c"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "l92twwqp8maw"
+  },
+  "title": "Frieze (1985): the weight of a random minimum spanning tree tends to ζ(3)/D",
+  "trust": {
+    "challenge_bytes": 6049,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib"
+    ],
+    "challenge_lines": 110,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "d85dcb0b72465dc0e4e7491d0514f7f534d1423b5535091a1d5fc1a17d43914e",
+    "evidence_path": "evidence/PALOMAR-2026-12-20-000043-v1/2477f769524952dc3014e9ba75a2e591362cc2a0726c950734c4fb3bb4fb1d0a/",
+    "evidence_tree_sha256": "2477f769524952dc3014e9ba75a2e591362cc2a0726c950734c4fb3bb4fb1d0a",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0-rc3/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "ff655f2e1ae3998b55e1cdf1703b8b36787fb96ed304f9c3fea37efcbef5d61b",
+    "protected_config_sha256": "62840dc3f019dee71c3fd261e66e534ae202504b79f94923df27ca1458dd14db",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 50562627381,
+    "solution_sha256": "3b51f2589512eb94420f5c50de09ccbd5a32e79da1adaca93f7fbf18ef00fe1b",
+    "tool_digests": {
+      "bwrap": "5f31fb2ba0b7e8cd48b8a562a337cd79b76ad51471690b6ddeb9c5a1aa11a306",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "9e36e955a251b1313c8eb5b7fa101282d51df109d34d8bb7c1cfdf51985aba29",
+      "leanexport": "c5bc1a10a21e22cbb3671d65987cdef2076833b14182d823ccb2153adf2fa954",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "470d5ce1400764999581fd26d5d72b00d990b0f4",
+    "verified_at": "2026-12-20T01:07:16Z",
+    "workflow_commit": "c18d9ea8e9c24a9e334bc0e6c0900b241162ea92",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/50562627381"
+  },
+  "version": 1
+}

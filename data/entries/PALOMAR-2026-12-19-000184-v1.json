@@ -1,0 +1,493 @@
+{
+  "abstract": "Complete, unconditional, sorry-free Lean 4.35.0 / Mathlib formalization of eight landmark theorems across affine algebraic geometry, invariant theory and field rationality, transcendence and analytic number theory, graph theory, complex analysis, and uniform distribution modulo one from `google-deepmind/formal-conjectures` @ `81d5b5b`, using only standard Lean axioms and zero `native_decide`.\nPlain-language summary of definitions and all eight compared theorems: (1) `Arxiv2208_14736.zariski_cancellation_problem.variants.false_pos_card` (Neena Gupta 2014, *Invent. Math.* 195, 279–288): Gupta's theorem disproves Zariski cancellation in dimension 3 over arbitrary fields of positive characteristic; the compared declaration covers the prime-field case `ZMod p` for every prime `p` and every 3-element index type `ι`, showing that the 3-variable polynomial ring `MvPolynomial ι (ZMod p)` is NOT cancellative (`IsCancellative`), i.e., there exists a finitely generated `ZMod p`-algebra `B` with `B[X] ≃ₐ[ZMod p] A[X]` and `B ≄ₐ[ZMod p] A`. Proved uniformly for all primes `p` (including `p = 2`) using Asanuma's 3-fold `B = k[X, Y, Z, T]/(X^2 Y - (Z^{p^2} + T^{p(p+1)} + T))`, explicit stable polynomial isomorphism `B[W] ≃ₐ[k] k[X, Z, T, W]`, locally finite iterative higher derivations (exponential maps), Miyanishi localization `D_S ≃ₐ[K_D] K_D[X]`, two-stage homogenization (`deg₁` and weighted `deg₂`) to `C = k[X, Y, Z, T]/(X^2 Y - (Z^p + T^{p+1})^p)`, and Gupta's Lemma 3.5 (characteristic-`p` derivation obstruction + `f`-adic initial exponential map + `Dual3`-quotient PID contradiction). (2) `NoetherProblem.noether_problem.variants.four` (Emmy Noether 1917–1918; arbitrary-field positive resolution for `n ≤ 4` including characteristic 2 as in Mowaffaq Hajja & Ming-chang Kang 1995, *J. Algebra* 177, 511–535): For every field `K` (of arbitrary characteristic, including `char K = 2` and `char K = 3`), every rational extension `L/K` in four indeterminates (`Fintype.card ι = 4`), every identification `e : L ≃ₐ[K] FractionRing (MvPolynomial ι K)`, and every subgroup `H` of `K`-automorphisms acting by permutations of the four indeterminates, the fixed field `IntermediateField.fixedField H` is again a rational extension of `K` (`HasNoetherProperty K L ι`). Proved directly by classifying all subgroups of `Equiv.Perm (Fin 4)` into their 11 conjugacy classes via `S_4 = V_4 ⋊ S_3` (`subgroup_perm4_cases`), constructing an `S_4`-equivariant pure-transcendence basis for `K(x_0, x_1, x_2, x_3)^{V_4}` in both `char K ≠ 2` (character-ratio basis) and `char K = 2` (resolvent-pairing basis) so `D_4`, `A_4`, and `S_4` reduce to `⟨(1 2)⟩`, `⟨(0 1 2)⟩`, and `S_3` on `S_4 / V_4 ≅ S_3`, and handling `C_4` over arbitrary fields via explicit invariant generators (including Artin–Schreier invariants in `char K = 2`). (3) `RiemannZetaValues.irrational_three` (Roger Apéry 1979, proved via Frits Beukers 1979): `∃ x : ℝ, Irrational x ∧ riemannZeta 3 = x`. Proved via Beukers's shifted Legendre integral `I_n = ∫₀¹ ∫₀¹ (-log(xy))/(1 - xy) P_n(x) P_n(y) dx dy`, showing `d_n^3 I_n = A_n ζ(3) + B_n` with `A_n, B_n ∈ ℤ` and `d_n = lcm(1, ..., n)`, repeated integration by parts plus Möbius involution giving `0 < I_n ≤ 2 ζ(3) (√2 - 1)^{4n} < 2 ζ(3) / 33^n`, and Chebyshev's 30-identity yielding `d_N^3 ≤ 32.5^N` for large `N`. (4) `LovaszPlummerConjecture.sheehan_conjecture.variants.thomassen` (Carsten Thomassen 1998, *J. Combin. Theory Ser. B* 72, 104–109): Every finite `r`-regular Hamiltonian graph with `r ≥ 300` has a second Hamiltonian cycle with a distinct edge set. Proved via a self-contained finite symmetric Lovász Local Lemma on `V → Bool` (pure `ℚ`), existence of a cycle-independent chord-dominating set `A`, bipartite Thomason (1978) lollipop parity on odd-degree balanced bipartite graphs, and `W`-`W` cycle-edge subdivision. (5) `MeanValueProblem.mean_value_problem_leq_4` (Steve Smale 1981, *Bull. Amer. Math. Soc.* 4, 1–36): For every complex polynomial `p` of degree `d ≥ 2` and every noncritical `z : ℂ` (`p'(z) ≠ 0`), there exists a critical point `c` (`p'(c) = 0`, necessarily distinct from `z`) satisfying the ordinary quotient bound `‖p(z) - p(c)‖ / ‖z - c‖ ≤ 4 ‖p'(z)‖`. The compared Lean statement quantifies over all `z : ℂ` without requiring `c ≠ z`: when `z` is itself a critical point (`p'(z) = 0`), choosing `c = z` satisfies the inequality via Lean's convention `0 / 0 = 0`, so the declaration supplies no distinct critical point at critical `z`. Proved for noncritical `z` via affine normalization (`q(0) = 0`, `q'(0) = 1`), holomorphic inverse branch on the critical-value disk, Grönwall's Area Theorem, Bieberbach's `|a₂| ≤ 2`, and the Koebe 1/4 theorem. (6) `MultivariableMahlerMeasure.smyth_three_variable_linear_mahler_measure` (Christopher J. Smyth 1981, *Bull. Austral. Math. Soc.* 23, 49–63): The logarithmic Mahler measure of `1 + X_0 + X_1 + X_2` over the 3-torus equals `(7 / (2 π^2)) * (riemannZeta 3).re`. Proved via nonnegative Tonelli reduction, Jensen's linear formula, symmetry reduction to `8 ∫₀^{1/2} (1/2 - u) log(2 cos(π u)) du`, complex Taylor expansion for `r ∈ (0, 1)`, and dominated convergence as `r → 1⁻`. (7) `Bugeaud61.problem_10_61.variants.almost_every` (Jurjen F. Koksma 1935, *Compositio Math.* 2, 250–258): For every real `α > 1`, the sequence `(ξ α^{n+1})_{n ≥ 0}` is equidistributed modulo 1 (`IsEquidistributedModuloOne`) for Lebesgue-almost every `ξ : ℝ`. Proved via Weyl's criterion (trigonometric polynomial density on `AddCircle 1`), `L²` exponential-sum orthogonality on `[-K, K]`, Tonelli along the `r²` subsequence, and sandwiching `r² ≤ N < (r+1)²`. (8) `Bugeaud06.furstenberg_two_three` (Harry Furstenberg 1967, *Math. Systems Theory* 1, 1–49; elementary proof following Michael D. Boshernitzan 1994, *Adv. Math.* 108, 104–117): For every irrational `ξ : ℝ`, `{↑(ξ * 2^m * 3^n) : m, n ≥ 1}` is dense in `AddCircle 1`.",
+  "authors": [
+    {
+      "name": "Skyler Niedzielski"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-19-000184-v1/346bf3a3446a3781531186bcfefbfbda59423857f570a1672798e4dd3a56b6ea/",
+    "artifact_tree_sha256": "346bf3a3446a3781531186bcfefbfbda59423857f570a1672798e4dd3a56b6ea",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-18T02:37:05Z",
+    "renderer_commit": "371b10270cd842146ac1d535cfa756092da526ff",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.AG",
+      "math.AC",
+      "math.NT",
+      "math.CO",
+      "math.CV",
+      "math.DS"
+    ],
+    "msc2020": [
+      "14R10",
+      "12F20",
+      "14E08",
+      "11J72",
+      "11K06",
+      "11R06",
+      "05C45",
+      "30C15"
+    ]
+  },
+  "first_registered_on": "2026-12-19",
+  "formalization": {
+    "challenge_path": "Palomar/AperyGuptaNoetherThomassenSmaleSmythKoksmaFurstenbergI/Challenge.lean",
+    "comparator_config_path": "Palomar/AperyGuptaNoetherThomassenSmaleSmythKoksmaFurstenbergI/comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "Palomar/AperyGuptaNoetherThomassenSmaleSmythKoksmaFurstenbergI/formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "Palomar/AperyGuptaNoetherThomassenSmaleSmythKoksmaFurstenbergI/Solution.lean",
+    "theorem_names": [
+      "Arxiv2208_14736.zariski_cancellation_problem.variants.false_pos_card",
+      "NoetherProblem.noether_problem.variants.four",
+      "RiemannZetaValues.irrational_three",
+      "LovaszPlummerConjecture.sheehan_conjecture.variants.thomassen",
+      "MeanValueProblem.mean_value_problem_leq_4",
+      "MultivariableMahlerMeasure.smyth_three_variable_linear_mahler_measure",
+      "Bugeaud61.problem_10_61.variants.almost_every",
+      "Bugeaud06.furstenberg_two_three"
+    ]
+  },
+  "id": "PALOMAR-2026-12-19-000184",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-19T13:52:58Z",
+    "receipt_sha256": "4d73cb9f5e952e09dc2c077775a33a229e60d90ed7db587af2f1ee8378f957ba",
+    "repositories": [
+      {
+        "commit": "520335297197701d2e1ecfc0bf070991c8744955",
+        "fork_repository": "PalomarArchive/ChironTheCentaur--formal-conjectures-proofs--63f2d980366f",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000184-v1/520335297197701d2e1ecfc0bf070991c8744955",
+        "source_repository": "ChironTheCentaur/formal-conjectures-proofs"
+      },
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000184-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000184-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000184-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000184-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000184-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000184-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000184-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000184-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000184-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Neena Gupta"
+          }
+        ],
+        "location": "Invent. Math. 195 (2014), 279–288",
+        "relationship": "formalizes",
+        "title": "On the cancellation problem for the affine space A^3 in characteristic p",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Neena Gupta"
+          }
+        ],
+        "location": "arXiv:2208.14736 (2022)",
+        "relationship": "other",
+        "title": "The Zariski Cancellation Problem and related problems in Affine Algebraic Geometry",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Emmy Noether"
+          }
+        ],
+        "location": "Math. Ann. 78 (1917–1918), 221–229",
+        "relationship": "other",
+        "title": "Gleichungen mit vorgeschriebener Gruppe",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Mowaffaq Hajja"
+          },
+          {
+            "name": "Ming-chang Kang"
+          }
+        ],
+        "location": "J. Algebra 177 (1995), no. 2, 511–535",
+        "relationship": "formalizes",
+        "title": "Some actions of symmetric groups",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Roger Apéry"
+          }
+        ],
+        "location": "Astérisque 61 (1979), 11–13",
+        "relationship": "formalizes",
+        "title": "Irrationalité de ζ(2) et ζ(3)",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Frits Beukers"
+          }
+        ],
+        "location": "Bull. London Math. Soc. 11 (1979), 268–272",
+        "relationship": "other",
+        "title": "A note on the irrationality of ζ(2) and ζ(3)",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Carsten Thomassen"
+          }
+        ],
+        "location": "J. Combin. Theory Ser. B 72 (1998), 104–109",
+        "relationship": "formalizes",
+        "title": "Independent dominating sets and a second Hamiltonian cycle in regular graphs",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Steve Smale"
+          }
+        ],
+        "location": "Bull. Amer. Math. Soc. (N.S.) 4 (1981), no. 1, 1–36",
+        "relationship": "formalizes",
+        "title": "The fundamental theorem of algebra and complexity theory",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Christopher J. Smyth"
+          }
+        ],
+        "location": "Bull. Austral. Math. Soc. 23 (1981), no. 1, 49–63",
+        "relationship": "formalizes",
+        "title": "On measures of polynomials in several variables",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Jurjen F. Koksma"
+          }
+        ],
+        "location": "Compositio Math. 2 (1935), 250–258",
+        "relationship": "formalizes",
+        "title": "Ein mengentheoretischer Satz über die Gleichverteilung modulo Eins",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Harry Furstenberg"
+          }
+        ],
+        "location": "Math. Systems Theory 1 (1967), 1–49",
+        "relationship": "formalizes",
+        "title": "Disjointness in ergodic theory, minimal sets, and a problem in diophantine approximation",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Michael D. Boshernitzan"
+          }
+        ],
+        "location": "Adv. Math. 108 (1994), no. 1, 104–117",
+        "relationship": "other",
+        "title": "Density modulo 1 of dilations of sublacunary sequences",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Arxiv/2208.14736/ZariskiCancellation.lean",
+        "note": "Reproduces `IsCancellative` and `zariski_cancellation_problem.variants.false_pos_card` verbatim under canonical ASCII namespace `Arxiv2208_14736`.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Wikipedia/NoetherProblem.lean",
+        "note": "Reproduces `IsRationalExtension`, `HasNoetherProperty`, and `noether_problem.variants.four` verbatim (`variants.two` and `variants.three` were previously registered as PALOMAR-2026-12-04-000054; `variants.four` is newly proved here over arbitrary fields).",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Wikipedia/RiemannZetaValues.lean",
+        "note": "Reproduces `RiemannZetaValues.irrational_three` verbatim (independent formalizations of Apéry's theorem exist outside this benchmark, e.g., in Isabelle/AFP and Coq).",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Wikipedia/LovaszPlummerConjecture.lean",
+        "note": "Reproduces `IsHamiltonianCycle` and `sheehan_conjecture.variants.thomassen` verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Wikipedia/MeanValueProblem.lean",
+        "note": "Reproduces `MeanValueProblem.mean_value_problem_leq_4` verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Wikipedia/MultivariableMahlerMeasure.lean",
+        "note": "Reproduces `MvPolynomial.torusPoint`, `MvPolynomial.logMahlerMeasure`, and `smyth_three_variable_linear_mahler_measure` verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Books/BugeaudDistributionModuloOne/Problem10_61.lean",
+        "note": "Reproduces `IsEquidistributed`, `IsEquidistributedModuloOne`, and `Bugeaud61.problem_10_61.variants.almost_every` verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Books/BugeaudDistributionModuloOne/Problem10_6.lean",
+        "note": "Reproduces `Bugeaud06.furstenberg_two_three` verbatim.",
+        "relationship": "builds-on"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Skyler Niedzielski"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-19T13:52:35Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "948d98a183daabdf3936c9524d3900ebe896d790",
+    "report": {
+      "sha256": "016b566807240419538c314142024de3a7f0f8411640db6290b5c666b5b4bce0"
+    },
+    "reviewed_at": "2026-12-18T05:06:00Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "520335297197701d2e1ecfc0bf070991c8744955",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "repository": "ChironTheCentaur/formal-conjectures-proofs",
+    "repository_url": "https://github.com/ChironTheCentaur/formal-conjectures-proofs",
+    "tree_url": "https://github.com/ChironTheCentaur/formal-conjectures-proofs/tree/520335297197701d2e1ecfc0bf070991c8744955"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "p0n3391u0g9f"
+  },
+  "title": "Gupta Positive-Characteristic Zariski Cancellation Counterexample, Noether's Problem for Four Indeterminates, Apéry Irrationality of ζ(3), Thomassen Second Hamiltonian Cycle, Smale Mean Value Bound, Smyth Mahler Measure, Koksma Metric Equidistribution, and Furstenberg ×2 ×3 Density",
+  "trust": {
+    "challenge_bytes": 8509,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Algebra.Field.ZMod",
+      "Mathlib.Algebra.MvPolynomial.Basic",
+      "Mathlib.Algebra.MvPolynomial.Rename",
+      "Mathlib.Algebra.Polynomial.Basic",
+      "Mathlib.Algebra.Polynomial.Derivative",
+      "Mathlib.Algebra.Polynomial.Eval.Defs",
+      "Mathlib.Analysis.Complex.Basic",
+      "Mathlib.Analysis.SpecialFunctions.Complex.Log",
+      "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
+      "Mathlib.Basic.Complex.Basic",
+      "Mathlib.Basic.Real.Basic",
+      "Mathlib.Combinatorics.SimpleGraph.Basic",
+      "Mathlib.Combinatorics.SimpleGraph.Finite",
+      "Mathlib.Combinatorics.SimpleGraph.Paths",
+      "Mathlib.Data.Fintype.Card",
+      "Mathlib.FieldTheory.Galois.Basic",
+      "Mathlib.MeasureTheory.Integral.Bochner.Set",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.NumberTheory.LSeries.RiemannZeta",
+      "Mathlib.NumberTheory.Real.Irrational",
+      "Mathlib.RingTheory.FiniteType",
+      "Mathlib.RingTheory.Localization.FractionRing",
+      "Mathlib.Topology.Instances.AddCircle.Defs",
+      "Mathlib.Topology.Instances.AddCircle.Real"
+    ],
+    "challenge_lines": 206,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "2c071f45adabeb42c02771b82f04eb0db68fbf2f8dac60ba631db7069f94c45e",
+    "evidence_path": "evidence/PALOMAR-2026-12-19-000184-v1/b7ff20b082334e7492a2e17058a433030093cab058ab32bbc11cca36219c697e/",
+    "evidence_tree_sha256": "b7ff20b082334e7492a2e17058a433030093cab058ab32bbc11cca36219c697e",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "f3b3b79f5ebf0a464b147c54f7763c43b5a93417767ecf51c97bec4054a5f920",
+    "protected_config_sha256": "e3f0ece0299374bbcb496f48e1b7e6dfba691aa6dbec951bcf1508b9bc92f7c7",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 49901888431,
+    "solution_sha256": "3fe82c96ae3a8b95498aeea05ac6357c2f4d1e5272230eb82764a900e5642484",
+    "tool_digests": {
+      "bwrap": "221b93a1cf281c2093712142b7997ebf78d393c9a4632c4ef6f45a0d83c23373",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-16T20:59:31Z",
+    "workflow_commit": "371b10270cd842146ac1d535cfa756092da526ff",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49901888431"
+  },
+  "version": 1
+}

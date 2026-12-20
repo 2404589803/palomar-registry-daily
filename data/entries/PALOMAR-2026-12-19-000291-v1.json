@@ -1,0 +1,556 @@
+{
+  "abstract": "Complete, unconditional, sorry-free Lean 4.35.0 / Mathlib formalization of ten theorem declarations covering nine distinct problems in algebraic geometry, finite group theory, operator algebras, quantum error correction, number theory, noncommutative semirings, and loop theory from `google-deepmind/formal-conjectures` @ `81d5b5b`, with zero unproved hypotheses and zero `native_decide`.\nPlain-language summary of definitions and all ten compared theorems: (1) `FiniteLocallyFreeGroupSchemeExponent.killed_by_rank.variants.commutative` (Deligne / Tate–Oort 1970): Defining `IsKilledBy R A m` as `toConv (AlgHom.id R A) ^ m = 1`, proves that every finite locally free commutative group scheme of rank `n` over an arbitrary commutative ring `R` is killed by `n` (characteristic-free and universe-polymorphic). (2) `Arxiv2208_14736.zariski_cancellation_problem.variants.dim_one` (Abhyankar–Eakin–Heinzer 1972): Defining `IsCancellative k A` as `Nonempty (A[X] ≃ₐ[k] B[X]) → Nonempty (A ≃ₐ[k] B)`, proves that the univariate polynomial ring `k[X]` is cancellative over any field `k` in arbitrary characteristic. (3) `Kourovka19_25.kourovka_19_25` (Kourovka Problem 19.25 posed by Curtin and Pourgholi; refuted by van Doorn–Judin–Monticone–Morrison 2026): Refutes the conjecture that matching order and `∑ g, φ (orderOf g)` preserves simplicity, explicitly constructing `G = PSU(3,3) ≅ SU(3,3)` (proved simple of order `6048`) and non-simple `H = C_6 × S_4 × (C_7 ⋊ C_6)` (order `6048`, equal totient sum `23984`). (4) `Kourovka20_49.kourovka_20_49.variants.solvable` (Kourovka Problem 20.49 posed by Lucchini; solvable case by Detomi–Lucchini 2013): Every finite solvable group `G` contains elements `a, b : G` with `Monoid.exponent (Subgroup.closure {a, b}) = Monoid.exponent G`. (5)–(6) `UnitaryOrbitAmplification.unitary_orbit_amplification.variants.{order_two, strict_decrease}` (Marcoux–Zhang 2021, Theorems 5.3 and 5.1): Finite block-diagonal amplification `amplify k` preserves unitary orbit distance for normal `2 × 2` complex matrices, whereas there exist non-normal complex matrices whose unitary orbit distance strictly decreases after finite amplification. (7) `OpenQuantumProblem14.tough_error_models.variants.lower_bound_of_one_mem` (Knill–Laflamme–Viola 2000, Theorem 4): For every positive ambient dimension `n > 0`, every `e`-dimensional operator error model `E` on `ℂ^n` containing `1` (which forces `e ≥ 1`) admits a Knill–Laflamme quantum error-correcting code `C` of dimension at least `n / (e^2 (e^2 + 1))`. In the zero-dimensional case `n = 0` (where `1 = 0` on `ℂ^0`, so `e = 0` is also admitted), Lean evaluates the quotient `0 / 0` to `0` and the zero code `C = ⊥` satisfies the inequality. (8) `AgohGiuga.agoh_giuga.variants.le_primeFactors_card_of_isStrongGiuga` (Giuga 1950): Every strong Giuga number (`a.Composite` with `a ∣ 1 + ∑_{0 < i < a} i^(a-1)`) has at least `9` distinct prime factors. (9) `Mathoverflow486451.exists_semiring_unique_left_maximal_not_unique_right_maximal` (problem posed in MathOverflow 486451; explicit semiring construction developed independently for this formalization): Constructs an explicit semiring `{0} ∪ ℕ³` whose addition combines pointwise minima of shifted monotone maps on `ℕ` and whose multiplication composes them, having a unique maximal left ideal yet at least two distinct maximal right ideals. (10) `NiemenmaaConjecture.csorgo_abelian_inner_mapping_class_three` (Csörgő 2007; explicit presentation following Drápal–Vojtěchovský 2008): Constructs the order-128 loop `Q = 𝔽₂³ × 𝔽₂³ × 𝔽₂` with multiplication `(x, u, z) * (y, v, w) = (x + y, u + v + β(x, y), z + w + x · v)`, proves `Inn(Q)` is abelian, and establishes exact central nilpotency class `3` (class `≤ 3` and not `≤ 2`).",
+  "authors": [
+    {
+      "name": "Skyler Niedzielski"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-19-000291-v1/99200ce2b9902c3eda5cc9c39009652d107daf226a4ad1d7026eccd94fa0f7f8/",
+    "artifact_tree_sha256": "99200ce2b9902c3eda5cc9c39009652d107daf226a4ad1d7026eccd94fa0f7f8",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-19T16:05:31Z",
+    "renderer_commit": "376657d4d8127a301358b3f10bbcf535307ef954",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.AG",
+      "math.AC",
+      "math.GR",
+      "math.OA",
+      "quant-ph",
+      "math.NT",
+      "math.RA"
+    ],
+    "msc2020": [
+      "14L15",
+      "13B25",
+      "20D06",
+      "20N05",
+      "47B15",
+      "81P70",
+      "11A07",
+      "16Y60"
+    ]
+  },
+  "first_registered_on": "2026-12-19",
+  "formalization": {
+    "challenge_path": "Palomar/DeligneGroupSchemesCancellationQuantumLoopsAndSemiringsI/Challenge.lean",
+    "comparator_config_path": "Palomar/DeligneGroupSchemesCancellationQuantumLoopsAndSemiringsI/comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "Palomar/DeligneGroupSchemesCancellationQuantumLoopsAndSemiringsI/formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "Palomar/DeligneGroupSchemesCancellationQuantumLoopsAndSemiringsI/Solution.lean",
+    "theorem_names": [
+      "FiniteLocallyFreeGroupSchemeExponent.killed_by_rank.variants.commutative",
+      "Arxiv2208_14736.zariski_cancellation_problem.variants.dim_one",
+      "Kourovka19_25.kourovka_19_25",
+      "Kourovka20_49.kourovka_20_49.variants.solvable",
+      "UnitaryOrbitAmplification.unitary_orbit_amplification.variants.order_two",
+      "UnitaryOrbitAmplification.unitary_orbit_amplification.variants.strict_decrease",
+      "OpenQuantumProblem14.tough_error_models.variants.lower_bound_of_one_mem",
+      "AgohGiuga.agoh_giuga.variants.le_primeFactors_card_of_isStrongGiuga",
+      "Mathoverflow486451.exists_semiring_unique_left_maximal_not_unique_right_maximal",
+      "NiemenmaaConjecture.csorgo_abelian_inner_mapping_class_three"
+    ]
+  },
+  "id": "PALOMAR-2026-12-19-000291",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-19T21:29:52Z",
+    "receipt_sha256": "f00f2fd34775abef2a9eda98db2c1de80067e7abe3eff09c2e745689d5c57fcf",
+    "repositories": [
+      {
+        "commit": "0a85770a5cafc946e5be937df3157cbfce32caab",
+        "fork_repository": "PalomarArchive/ChironTheCentaur--formal-conjectures-proofs--63f2d980366f",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000291-v1/0a85770a5cafc946e5be937df3157cbfce32caab",
+        "source_repository": "ChironTheCentaur/formal-conjectures-proofs"
+      },
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000291-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000291-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000291-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000291-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000291-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000291-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000291-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000291-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000291-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "John Tate"
+          },
+          {
+            "name": "Frans Oort"
+          }
+        ],
+        "location": "Ann. Sci. Éc. Norm. Supér. (4) 3 (1970), 1–21 (Deligne's theorem, p. 4)",
+        "relationship": "formalizes",
+        "title": "Group schemes of prime order",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Shreeram S. Abhyankar"
+          },
+          {
+            "name": "Paul Eakin"
+          },
+          {
+            "name": "William Heinzer"
+          }
+        ],
+        "location": "J. Algebra 23 (1972), 310–342",
+        "relationship": "formalizes",
+        "title": "On the uniqueness of the coefficient ring in a polynomial ring",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "E. I. Khukhro"
+          },
+          {
+            "name": "V. D. Mazurov"
+          }
+        ],
+        "contributors": [
+          {
+            "name": "Brian Curtin",
+            "role": "problem-proposer"
+          },
+          {
+            "name": "G. R. Pourgholi",
+            "role": "problem-proposer"
+          }
+        ],
+        "identifier": "arXiv:1401.0300v40",
+        "location": "Problem 19.25",
+        "relationship": "background",
+        "title": "Unsolved Problems in Group Theory. The Kourovka Notebook",
+        "type": "book"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Wouter van Doorn"
+          },
+          {
+            "name": "E. Judin"
+          },
+          {
+            "name": "Pietro Monticone"
+          },
+          {
+            "name": "David Morrison"
+          }
+        ],
+        "location": "arXiv:2607.17477v1, Theorem 4.1 (2026)",
+        "relationship": "formalizes",
+        "title": "On Some Problems from the Kourovka Notebook",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "E. I. Khukhro"
+          },
+          {
+            "name": "V. D. Mazurov"
+          }
+        ],
+        "contributors": [
+          {
+            "name": "Andrea Lucchini",
+            "role": "problem-proposer"
+          }
+        ],
+        "identifier": "arXiv:1401.0300v50",
+        "location": "Problem 20.49",
+        "relationship": "background",
+        "title": "Unsolved Problems in Group Theory. The Kourovka Notebook",
+        "type": "book"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Eloisa Detomi"
+          },
+          {
+            "name": "Andrea Lucchini"
+          }
+        ],
+        "location": "J. London Math. Soc. (2) 87 (2013), no. 3, 689–706",
+        "relationship": "formalizes",
+        "title": "Probabilistic generation of finite groups with a unique minimal normal subgroup",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Laurent W. Marcoux"
+          },
+          {
+            "name": "Yuanhang Zhang"
+          }
+        ],
+        "location": "J. Funct. Anal. 280 (2021), §5 (doi:10.1016/j.jfa.2020.108778), Theorems 5.1 and 5.3",
+        "relationship": "formalizes",
+        "title": "On Specht's Theorem in UHF C*-algebras",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Emanuel Knill"
+          },
+          {
+            "name": "Raymond Laflamme"
+          },
+          {
+            "name": "Lorenza Viola"
+          }
+        ],
+        "location": "Phys. Rev. Lett. 84 (2000), 2525–2528, Theorem 4",
+        "relationship": "formalizes",
+        "title": "Theory of Quantum Error Correction for General Noise",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Giuseppe Giuga"
+          }
+        ],
+        "location": "Ist. Lombardo Sci. Lett. Rend. Cl. Sci. Mat. Nat. (3) 14 (1950), 511–528",
+        "relationship": "formalizes",
+        "title": "Su una presumibile proprietà caratteristica dei numeri primi",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Junyan Xu"
+          }
+        ],
+        "identifier": "https://mathoverflow.net/questions/486451",
+        "location": "MathOverflow question 486451",
+        "relationship": "background",
+        "title": "Reference request: right local semirings (MathOverflow 486451)",
+        "type": "web post"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Piroska Csörgő"
+          }
+        ],
+        "location": "European J. Combin. 28 (2007), no. 3, 858–867",
+        "relationship": "formalizes",
+        "title": "Abelian inner mappings and nilpotency class greater than two",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Aleš Drápal"
+          },
+          {
+            "name": "Petr Vojtěchovský"
+          }
+        ],
+        "location": "European J. Combin. 29 (2008), no. 7, 1662–1681",
+        "relationship": "adapts",
+        "title": "Explicit constructions of loops with commuting inner mappings",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Paper/FiniteLocallyFreeGroupSchemeExponent.lean",
+        "note": "Reproduces `IsKilledBy` and `killed_by_rank.variants.commutative` verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Arxiv/2208.14736/ZariskiCancellation.lean",
+        "note": "Reproduces `IsCancellative` and `zariski_cancellation_problem.variants.dim_one` under canonical ASCII namespace `Arxiv2208_14736`.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Kourovka/19_25.lean",
+        "note": "Reproduces `kourovka_19_25` under canonical ASCII namespace `Kourovka19_25`.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Kourovka/20_49.lean",
+        "note": "Reproduces `kourovka_20_49.variants.solvable` under canonical ASCII namespace `Kourovka20_49`.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Paper/UnitaryOrbitAmplification.lean",
+        "note": "Reproduces `orbitDist`, `amplify`, `order_two`, and `strict_decrease` verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/OpenQuantumProblems/14.lean",
+        "note": "Reproduces `Hilb`, `Op`, `CorrectsErrors`, and `lower_bound_of_one_mem` verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Wikipedia/AgohGiuga.lean",
+        "note": "Reproduces `IsStrongGiuga` and `le_primeFactors_card_of_isStrongGiuga` verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Mathoverflow/486451.lean",
+        "note": "Reproduces `Mathoverflow486451.exists_semiring_unique_left_maximal_not_unique_right_maximal` verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/81d5b5b/FormalConjectures/Wikipedia/NiemenmaaConjecture.lean",
+        "note": "Reproduces `IsLoop`, `loopMltGroup`, `loopInnGroup`, `loopCenter`, `IsCentrallyNilpotentLoopLe`, and `csorgo_abelian_inner_mapping_class_three` verbatim.",
+        "relationship": "builds-on"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Skyler Niedzielski"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-19T21:29:30Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "2b00c548f7876b418fef2527635f158a73c07948",
+    "report": {
+      "sha256": "d4c1557ef2e55ef85e631a051c8cdeef6aeebcc0ec0c03d1a027bcb8a1c5a57b"
+    },
+    "reviewed_at": "2026-12-19T16:24:05Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "0a85770a5cafc946e5be937df3157cbfce32caab",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "repository": "ChironTheCentaur/formal-conjectures-proofs",
+    "repository_url": "https://github.com/ChironTheCentaur/formal-conjectures-proofs",
+    "tree_url": "https://github.com/ChironTheCentaur/formal-conjectures-proofs/tree/0a85770a5cafc946e5be937df3157cbfce32caab"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "neu36zgnwou2"
+  },
+  "title": "Deligne's Group Scheme Theorem, Zariski Cancellation, Kourovka Finite Groups, Quantum Orbits and Codes, Giuga, Asymmetric Semirings, and Csörgő's Class-3 Loop",
+  "trust": {
+    "challenge_bytes": 11783,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+      "Mathlib.Algebra.BigOperators.Ring.Finset",
+      "Mathlib.Algebra.Group.Subgroup.Lattice",
+      "Mathlib.Algebra.Polynomial.AlgebraMap",
+      "Mathlib.Analysis.CStarAlgebra.Matrix",
+      "Mathlib.Analysis.InnerProductSpace.PiL2",
+      "Mathlib.Analysis.InnerProductSpace.Projection.Basic",
+      "Mathlib.Data.Matrix.Block",
+      "Mathlib.Data.Nat.Factorization.Basic",
+      "Mathlib.Data.Nat.Totient",
+      "Mathlib.GroupTheory.Exponent",
+      "Mathlib.GroupTheory.GroupAction.Basic",
+      "Mathlib.GroupTheory.OrderOfElement",
+      "Mathlib.GroupTheory.Perm.Basic",
+      "Mathlib.GroupTheory.Solvable",
+      "Mathlib.GroupTheory.Subgroup.Simple",
+      "Mathlib.Order.Lattice.Nat",
+      "Mathlib.RingTheory.FinitePresentation",
+      "Mathlib.RingTheory.Flat.Basic",
+      "Mathlib.RingTheory.HopfAlgebra.Convolution",
+      "Mathlib.RingTheory.Ideal.Maximal",
+      "Mathlib.RingTheory.Ideal.Operations",
+      "Mathlib.RingTheory.Polynomial.Basic",
+      "Mathlib.RingTheory.Spectrum.Prime.FreeLocus"
+    ],
+    "challenge_lines": 272,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "e809f5b2d64597b21701aa650618e74b5bc28da955458b6279319394abb2c83b",
+    "evidence_path": "evidence/PALOMAR-2026-12-19-000291-v1/823a78e6977b46733dfb37ed55ad30b8d0481fdc94c8ffa63ee008ba23555e25/",
+    "evidence_tree_sha256": "823a78e6977b46733dfb37ed55ad30b8d0481fdc94c8ffa63ee008ba23555e25",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "1be36aaf3af1a96f6fbe6d385f1237e6e87b7083d846801a6bfb05d9053276fe",
+    "protected_config_sha256": "a96f87a4fef9c35f1cf2ef541be8b9a36e0b5ebafd8eb58eb5dd77ed5e22976a",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 50442751360,
+    "solution_sha256": "5a8c3259dc55e643c00778fa04c74eca3105b6de229ffc050c3d15721107b238",
+    "tool_digests": {
+      "bwrap": "f82e2f9aa69f15ba641a05bd591841963f95f9dc440c3b480339b9afd81a0593",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-19T04:26:26Z",
+    "workflow_commit": "caa497978142027688f3644be6a876fc0a797180",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/50442751360"
+  },
+  "version": 1
+}

@@ -1,0 +1,536 @@
+{
+  "abstract": "Graph-level and algorithmic results of Paper IV (Preprint 1.0.1) of the PSD series, stated with Mathlib definitions and the definitions module PSDBlockAllocationSpec. G is a finite simple graph on a finite type V (possibly empty); edge vectors are indexed by G.edgeSet. A supported correlation of G is a PSD real matrix R with unit diagonal and R_uv = 0 for distinct non-adjacent u, v. A vector z is Poisson-admissible if some finite probability weight on the matchings M of G has edge marginals exactly z and E prod_{e in M} (1 + a_e) <= exp(sum_e z_e a_e) for every a >= 0. phi_G(w) is the supremum of sum_e w_e R_e^2 over supported correlations; G is universally rational if phi_G(w) is rational for every rational w. kappa_r(G) is the supremum of t in [0, 1] such that t (|R_e|^r)_e is Poisson-admissible for every supported correlation R; the threshold r*(G) in [0, infinity] is the infimum of the r >= 2 with kappa_r(G) = 1; blocks are the maximal vertex sets of size >= 2 without a separation of order <= 1. Compared statements: (Section 2) Theorem 2.2 on graphs for budgets alpha_{vb} >= 0 with sum_b alpha_{vb} <= 1; Example 2.4 (the admissible set of C_4 is not convex); Lemma 2.5 (compactness, thinning 0 <= y <= z, the retention factors of the powered image are exactly [0, kappa_r(G)]); Lemma 2.6 (every PSD matrix supported on G is a nonnegative diagonal plus PSD matrices supported on the blocks); Proposition 2.7 (G universally rational iff every block is); Theorem 2.8 (for exponents r_B >= 2 and factors 0 <= t_B <= 1 on the blocks, the vector t_B |R_e|^(r_B), B the block of e, is admissible for every supported correlation R iff t_B <= kappa_{r_B}(G[B]) for every block); Corollary 2.9 (for r >= 2, kappa_r(G) is the minimum over the blocks, and 1 without blocks); for 0 < r < 2 the path with two edges has kappa_r < 1. (Section 3) Lemma 3.1/C.1 (two-vector diagonal coupling maximum with joint support <= 2, any dimension >= 1); Proposition 3.2 for the book with m >= 0 leaves: formula (3.3) for all real a, b in R^m and real c (the optimum is the largest of the values of the pairs i < j of the m + 2 coordinates, and there are C(m+2, 2) such pairs), and, for rational a, b, c, one Turing machine, polynomial in the length of the binary word of (a, b, c), whose output is the word of the optimum and of the rational squares of the edge entries of one optimal supported correlation; Theorem 3.4: there is one function f on binary words, computed by one Turing machine (Mathlib's Turing.TM2ComputableInPolyTime, all stack alphabets finite) in time polynomial in the length of the input word, such that for every n, every graph G on Fin n and all rational edge weights w, if every block of G is a book or triangle-free then f maps the word of (G, w) to the word of (phi_G(w), Q), where Q is the rational n x n matrix of the squared entries of a supported correlation of G attaining phi_G(w), and otherwise f returns the empty word; the output words are nonempty and determine (phi_G(w), Q), the input word determines n, G and w, and its length is at most 12 (L + 6) n^2 + 6 n + 1 if all numerators and denominators have at most L >= 1 binary digits; Theorem 3.5 (for chordal G: universally rational iff rational optimal squares iff all blocks are books iff no K_4 and no induced gem; otherwise a {-1,0,1} weight vector with irrational optimum); Proposition 3.6 (house weights in {-1,0,1,2} with value 20 - 12 sqrt 2, not universally rational); K_n is not universally rational for n >= 4. (Section 4) Lemma 4.2 and Theorem 4.3 (matching number <= 2: compatible-pair bound; z >= 0 admissible iff feasible pair masses); Proposition 4.1 (books with >= 1 leaf: kappa_r = 1/3 for r >= 2; no leaves: 1 for r >= 0); Theorem 4.6 (kappa_2(C_4) = 7/8); Theorem 4.7 (kappa_r(C_4) = 2 / max_{theta in [0, 1/2]} D_{r/2}(theta) for r >= 2); Proposition B.1 (least full-retention exponent r_0 of C_4 exists, 2.457914286470267 < r_0 < 2.457914286470268); Proposition 4.8 (kappa_r(C_5) = 1 and kappa_r(K_{2,m}) = kappa_r(C_4) for m >= 2, r >= 2); Corollary 4.9 (triangle-free blocks with matching number <= 2); Corollary 4.10 (Chernoff tail for 0 <= c <= 1, delta >= 0). (Section 5) Proposition 5.1 (r*(G) finite iff G triangle-free; then r* = max(2, block thresholds)); Proposition 5.2 (kappa_r >= 1/2 for triangle-free G, r >= 2); Corollary 5.4 (kappa_r(K_{2s-1}) = 1/(2s-1) for s >= 2, kappa_r(K_4) = (3 - sqrt 3)/6, kappa_r(K_5) = 1/5, kappa_r(K_n) transcendental iff n even and n >= 6, all for r >= 0); Corollary 5.5 (blocks all cliques and an edge present: kappa_r(G) = kappa_r(K_q) for the largest block order q, r >= 2); Corollary 5.3 at r = 2 with the compact rational description after it (blocks books, pentagons or K_{2,m} with m >= 2, rational supported correlation Q: there are rational tables p, of a probability on \"no block\" or a block for each vertex, and w, of a probability on the matchings with at most two edges for each block, such that keeping the edges of the matching of B whose two endpoints chose B gives a law with marginals kappa_2(G[B]) Q_e^2, the Poisson product bound and, for every a >= 0 and degree k, E e_k(a on the kept edges) <= (sum_e z_e a_e)^k / k!; there are at most |E| blocks and (|E| + 1)^2 such matchings). (Appendix A) gem weights in {-1,0,1} with optimum H(lambda) at the nonnegative root of P, the gem is not universally rational, P has exactly one nonnegative root and H is irrational there.",
+  "authors": [
+    {
+      "name": "Juan Pablo Traverso Gianini"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-19-000289-v1/0043418c83611d01f2a347af1856c5a2e57ce41ca5d2f1650077f4797b0f3b48/",
+    "artifact_tree_sha256": "0043418c83611d01f2a347af1856c5a2e57ce41ca5d2f1650077f4797b0f3b48",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-19T16:06:11Z",
+    "renderer_commit": "376657d4d8127a301358b3f10bbcf535307ef954",
+    "verso_commit": "8fc7a297f14d5adc1a551b5b4ecf283c08bd691f"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO",
+      "math.OC",
+      "math.PR",
+      "cs.CC"
+    ],
+    "msc2020": [
+      "05C50",
+      "90C22",
+      "05C70",
+      "60C05",
+      "68V20"
+    ]
+  },
+  "first_registered_on": "2026-12-19",
+  "formalization": {
+    "challenge_path": "PSDBlockAllocationChallenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [
+      "BlockAllocation.IsPoissonWeight",
+      "BlockAllocation.HasPoissonLaw",
+      "BlockAllocation.edgeLeft",
+      "BlockAllocation.edgeRight",
+      "BlockAllocation.EdgeCompatible",
+      "BlockAllocation.IsMatching",
+      "BlockAllocation.MatchingState",
+      "BlockAllocation.PoissonAdmissible",
+      "BlockAllocation.matchingNumber",
+      "BlockAllocation.SupportedCorrelation",
+      "BlockAllocation.objective",
+      "BlockAllocation.phi",
+      "BlockAllocation.UniversallyRational",
+      "BlockAllocation.RationalOptimizers",
+      "BlockAllocation.TernaryIrrationalWitness",
+      "BlockAllocation.poweredEdge",
+      "BlockAllocation.poweredImage",
+      "BlockAllocation.retentionFactors",
+      "BlockAllocation.kappa",
+      "BlockAllocation.fullRetentionExponents",
+      "BlockAllocation.fullRetentionThreshold",
+      "BlockAllocation.RowSupported",
+      "BlockAllocation.GraphSupported",
+      "BlockAllocation.HasFeasiblePairMasses",
+      "BlockAllocation.Irreducible",
+      "BlockAllocation.IsBlock",
+      "BlockAllocation.blocks",
+      "BlockAllocation.largestBlockOrder",
+      "BlockAllocation.BookOn",
+      "BlockAllocation.BookBlocks",
+      "BlockAllocation.IsChordal",
+      "BlockAllocation.gem",
+      "BlockAllocation.house",
+      "BlockAllocation.square",
+      "BlockAllocation.NoK4",
+      "BlockAllocation.NoGem",
+      "BlockAllocation.bookGraph",
+      "BlockAllocation.path",
+      "BlockAllocation.HasWidthTwoModel",
+      "BlockAllocation.PolynomialTime",
+      "BlockAllocation.pairWord",
+      "BlockAllocation.encodeInt",
+      "BlockAllocation.encodeRat",
+      "BlockAllocation.encodeWords",
+      "BlockAllocation.encodeVector",
+      "BlockAllocation.encodeMatrix",
+      "BlockAllocation.adjacencyMatrix",
+      "BlockAllocation.weightMatrix",
+      "BlockAllocation.encodeInstance",
+      "BlockAllocation.encodeSolution",
+      "BlockAllocation.BookOrTriangleFreeBlocks",
+      "BlockAllocation.bookObjective",
+      "BlockAllocation.bookOptimum",
+      "BlockAllocation.elliptopeSupport",
+      "BlockAllocation.padZero",
+      "BlockAllocation.pairValue",
+      "BlockAllocation.encodeBook",
+      "BlockAllocation.encodeBookSolution",
+      "BlockAllocation.CommonBlocks",
+      "BlockAllocation.SmallMatching",
+      "BlockAllocation.keptEdges",
+      "BlockAllocation.tableWeight",
+      "BlockAllocation.homogeneousMoment",
+      "BlockAllocation.c4U",
+      "BlockAllocation.c4V",
+      "BlockAllocation.c4Radicand",
+      "BlockAllocation.rayDenom",
+      "BlockAllocation.gemP",
+      "BlockAllocation.gemH",
+      "BlockAllocation.score",
+      "BlockAllocation.mean",
+      "BlockAllocation.tailMass"
+    ],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0-rc3",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "c55e6e786f49471c72fbddbec5415808896aec1e"
+      },
+      {
+        "name": "poisson_matching",
+        "repository": "jtraverso/poisson-matchings",
+        "revision": "22d24d9d7cb1bf958e27960e29a49b83fd3ca444"
+      },
+      {
+        "name": "edmonds_matching_polytope",
+        "repository": "jtraverso/edmonds-matching-polytope",
+        "revision": "94dd85abf873f58861bb0ab5bd24a83079c7a149"
+      },
+      {
+        "name": "chordal_classes",
+        "repository": "jtraverso/chordal-split-threshold-graphs",
+        "revision": "ed65dcdc7339767d3e8e412420abbf54eae65ddb"
+      },
+      {
+        "name": "dross",
+        "repository": "jtraverso/dross-fractional-triangle-decomposition",
+        "revision": "7720b7b591e606d5a56f1d935d8be650dcbf6c6f"
+      },
+      {
+        "name": "baranyai_factorization",
+        "repository": "jtraverso/baranyai-theorem",
+        "revision": "0ff6d6f4005b0b68114e0b99e6d342742918b629"
+      },
+      {
+        "name": "openai_math_lean435",
+        "repository": "jtraverso/openai-math-lean435",
+        "revision": "e68f684a8f4ee7429f8f74cdef28595029331a07"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "fb13df72ecefd8ddbf9291021d7f33a8673eb57b"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "29ff470276c725ae01505d55b17148c18fc7dfd3"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "7e81a29bda33a6b257bd37557a6aa6aebe175d96"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "c643bbb3c24f8a25f9c14e3a6b1ceb13d01f3de1"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "a90fbf7b02ff06a0deebf74088dff9e5fe02c9ea"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "37b0ba0b26109cf9f9c541f0f9557e50cfa1a3b9"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "3b7c8101932390d60e92a3f3d917901d5b5a773b"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "843844fa601dd56767b1eb22b7ada5b64d5e567a"
+      }
+    ],
+    "solution_path": "PSDBlockAllocationSolution.lean",
+    "theorem_names": [
+      "BlockAllocation.poissonAdmissible_allocate",
+      "BlockAllocation.isCompact_poissonAdmissible",
+      "BlockAllocation.poissonAdmissible_downward",
+      "BlockAllocation.retentionFactors_eq_Icc",
+      "BlockAllocation.exists_block_psd_decomposition",
+      "BlockAllocation.universallyRational_iff_induced_blocks",
+      "BlockAllocation.heterogeneous_retention_iff",
+      "BlockAllocation.kappa_eq_min_induced_blocks",
+      "BlockAllocation.kappa_eq_one_of_no_blocks",
+      "BlockAllocation.square_poissonAdmissible_not_convex",
+      "BlockAllocation.exists_two_coordinate_matrix_maximum",
+      "BlockAllocation.chordal_four_conditions",
+      "BlockAllocation.ternary_irrational_of_not_bookBlocks",
+      "BlockAllocation.house_integer_witness",
+      "BlockAllocation.house_not_universallyRational",
+      "BlockAllocation.complete_not_universallyRational",
+      "BlockAllocation.book_formula",
+      "BlockAllocation.exists_polynomialTime_book_oracle",
+      "BlockAllocation.exists_polynomialTime_block_optimizer",
+      "BlockAllocation.encodeSolution_ne_nil_and_injective",
+      "BlockAllocation.encodeInstance_injective",
+      "BlockAllocation.length_encodeInstance_le",
+      "BlockAllocation.graph_weighted_compatibility_bound",
+      "BlockAllocation.graph_poisson_iff_pair_capacities",
+      "BlockAllocation.kappa_book",
+      "BlockAllocation.kappa_book_no_leaves",
+      "BlockAllocation.kappa_square_two",
+      "BlockAllocation.kappa_square_eq_two_div_max",
+      "BlockAllocation.exists_enclosed_square_threshold",
+      "BlockAllocation.kappa_cycleGraph_five",
+      "BlockAllocation.kappa_completeBipartite_fin_two",
+      "BlockAllocation.kappa_blocks_matching_two",
+      "BlockAllocation.upper_tail_chernoff",
+      "BlockAllocation.threshold_finite_iff",
+      "BlockAllocation.threshold_eq_max_induced_blocks",
+      "BlockAllocation.half_le_kappa_triangleFree",
+      "BlockAllocation.kappa_odd_clique",
+      "BlockAllocation.kappa_K4",
+      "BlockAllocation.kappa_K5",
+      "BlockAllocation.kappa_clique_transcendental_iff",
+      "BlockAllocation.kappa_eq_largest_clique",
+      "BlockAllocation.path_kappa_lt_one",
+      "BlockAllocation.exists_compact_rational_law",
+      "BlockAllocation.compact_table_size",
+      "BlockAllocation.gem_ternary_witness",
+      "BlockAllocation.gem_not_universallyRational",
+      "BlockAllocation.gemP_existsUnique_nonneg_root",
+      "BlockAllocation.gemH_irrational_of_nonneg_root"
+    ]
+  },
+  "id": "PALOMAR-2026-12-19-000289",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-19T21:20:55Z",
+    "receipt_sha256": "13002762318b01ab2f19021aa59d8b4a578a4a16ade63e2bdc46948f3860dc85",
+    "repositories": [
+      {
+        "commit": "0ff6d6f4005b0b68114e0b99e6d342742918b629",
+        "fork_repository": "PalomarArchive/jtraverso--baranyai-theorem--0fb5997ac7ea",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000289-v1/0ff6d6f4005b0b68114e0b99e6d342742918b629",
+        "source_repository": "jtraverso/baranyai-theorem"
+      },
+      {
+        "commit": "ed65dcdc7339767d3e8e412420abbf54eae65ddb",
+        "fork_repository": "PalomarArchive/jtraverso--chordal-split-threshold-graphs--600d961f6749",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000289-v1/ed65dcdc7339767d3e8e412420abbf54eae65ddb",
+        "source_repository": "jtraverso/chordal-split-threshold-graphs"
+      },
+      {
+        "commit": "7720b7b591e606d5a56f1d935d8be650dcbf6c6f",
+        "fork_repository": "PalomarArchive/jtraverso--dross-fractional-triangle-decomposition--f57504b1525c",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000289-v1/7720b7b591e606d5a56f1d935d8be650dcbf6c6f",
+        "source_repository": "jtraverso/dross-fractional-triangle-decomposition"
+      },
+      {
+        "commit": "94dd85abf873f58861bb0ab5bd24a83079c7a149",
+        "fork_repository": "PalomarArchive/jtraverso--edmonds-matching-polytope--a32c69454bfc",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000289-v1/94dd85abf873f58861bb0ab5bd24a83079c7a149",
+        "source_repository": "jtraverso/edmonds-matching-polytope"
+      },
+      {
+        "commit": "e68f684a8f4ee7429f8f74cdef28595029331a07",
+        "fork_repository": "PalomarArchive/jtraverso--openai-math-lean435--a8b190b22048",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000289-v1/e68f684a8f4ee7429f8f74cdef28595029331a07",
+        "source_repository": "jtraverso/openai-math-lean435"
+      },
+      {
+        "commit": "22d24d9d7cb1bf958e27960e29a49b83fd3ca444",
+        "fork_repository": "PalomarArchive/jtraverso--poisson-matchings--c88e5319e8aa",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000289-v1/22d24d9d7cb1bf958e27960e29a49b83fd3ca444",
+        "source_repository": "jtraverso/poisson-matchings"
+      },
+      {
+        "commit": "7218a0c6cee61b4b67bac2534e3c2e27a2aede51",
+        "fork_repository": "PalomarArchive/jtraverso--psd-block-allocation--d6ae800017c8",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000289-v1/7218a0c6cee61b4b67bac2534e3c2e27a2aede51",
+        "source_repository": "jtraverso/psd-block-allocation"
+      },
+      {
+        "commit": "a90fbf7b02ff06a0deebf74088dff9e5fe02c9ea",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000289-v1/a90fbf7b02ff06a0deebf74088dff9e5fe02c9ea",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "3b7c8101932390d60e92a3f3d917901d5b5a773b",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000289-v1/3b7c8101932390d60e92a3f3d917901d5b5a773b",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "7e81a29bda33a6b257bd37557a6aa6aebe175d96",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000289-v1/7e81a29bda33a6b257bd37557a6aa6aebe175d96",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "29ff470276c725ae01505d55b17148c18fc7dfd3",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000289-v1/29ff470276c725ae01505d55b17148c18fc7dfd3",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "c55e6e786f49471c72fbddbec5415808896aec1e",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000289-v1/c55e6e786f49471c72fbddbec5415808896aec1e",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "fb13df72ecefd8ddbf9291021d7f33a8673eb57b",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000289-v1/fb13df72ecefd8ddbf9291021d7f33a8673eb57b",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "c643bbb3c24f8a25f9c14e3a6b1ceb13d01f3de1",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000289-v1/c643bbb3c24f8a25f9c14e3a6b1ceb13d01f3de1",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "37b0ba0b26109cf9f9c541f0f9557e50cfa1a3b9",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000289-v1/37b0ba0b26109cf9f9c541f0f9557e50cfa1a3b9",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "843844fa601dd56767b1eb22b7ada5b64d5e567a",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-19-000289-v1/843844fa601dd56767b1eb22b7ada5b64d5e567a",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Juan Pablo Traverso Gianini"
+          }
+        ],
+        "identifier": "https://doi.org/10.5281/zenodo.25058093",
+        "license": "CC-BY-4.0",
+        "location": "Paper IV, Preprint 1.0.1 (December 12, 2026): Theorem 2.2, Example 2.4, Lemmas 2.5 and 2.6, Proposition 2.7, Theorem 2.8, Corollary 2.9 and the remark on r < 2, Lemma 3.1, Proposition 3.2, Theorem 3.4, Theorem 3.5, Proposition 3.6, Table 1 (complete graphs), Proposition 4.1, Lemma 4.2, Theorem 4.3, Theorems 4.6 and 4.7, Proposition 4.8, Corollaries 4.9 and 4.10, Propositions 5.1 and 5.2, Corollary 5.3 at r = 2 and the paragraph after it, Corollaries 5.4 and 5.5, Proposition A.1, Corollary A.2, Proposition B.1, Lemma C.1",
+        "relationship": "formalizes",
+        "title": "Block allocation for sparse semidefinite images: rational optimization and Poisson matching laws",
+        "type": "preprint"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "OpenAI"
+          }
+        ],
+        "identifier": "https://github.com/openai/math",
+        "license": "Apache-2.0",
+        "location": "commit d8a83e95f2784780115951f4e26343f0de305676, directory lean/OAI",
+        "relationship": "other",
+        "title": "openai/math: Lean formalizations (modules OAI.Combinatorics.KMedianRecovery, OAI.Combinatorics.PerfectMatching, OAI.Computability.MatchingCount)",
+        "type": "other"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "PALOMAR-2026-08-29-000006",
+        "note": "Nima Anari's Beyond Bethe permanent approximation (nimaanari/formalization-beyond-bethe), with Samuel Schlesinger's complexitylib. The Paper IV release vendors a port of it for the second version of the book oracle described in status.scope; this package neither contains nor requires any of that code.",
+        "relationship": "other"
+      },
+      {
+        "identifier": "PALOMAR-2026-12-11-000022",
+        "note": "Poisson bounds for marked matchings (jtraverso/poisson-matchings), required at 22d24d9d7cb1bf958e27960e29a49b83fd3ca444 (the registered sources with a root lakefile, registered as version 2): clique series and transcendence (Corollary 5.4) and the thinning identities.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "PALOMAR-2026-12-10-000051",
+        "note": "Paper II of the series; its matching-polytope library jtraverso/edmonds-matching-polytope is required at 94dd85abf873f58861bb0ab5bd24a83079c7a149, the commit used by that entry (Edmonds' polytope, PSD consequences and powers).",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "PALOMAR-2026-10-28-000010",
+        "note": "Edmonds' perfect matching polytope and matching polytope (same repository, later commit 94dd85a required).",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "PALOMAR-2026-10-18-000006",
+        "note": "Chordal, split, threshold and cograph structure (jtraverso/chordal-split-threshold-graphs @ ed65dcdc7339767d3e8e412420abbf54eae65ddb): Dirac's simplicial vertex theorem (GraphClassesLib.Erdos81PaperIIContrib.Chordal) used in Theorem 3.5.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "PALOMAR-2026-10-15-000008",
+        "note": "Dross's theorem (jtraverso/dross-fractional-triangle-decomposition @ 7720b7b591e606d5a56f1d935d8be650dcbf6c6f): max-flow min-cut (LeanPool.MaxFlowMinCut) for the pair-capacity and pentagon flows.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "PALOMAR-2026-11-06-000003",
+        "note": "Baranyai's theorem (jtraverso/baranyai-theorem @ 0ff6d6f4005b0b68114e0b99e6d342742918b629): integral maximum flows (BaranyaiLib.IntegralFlow) for the rational flow laws.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "PALOMAR-2026-12-10-000054",
+        "note": "Paper I of the series (robust PSD completion). Background only; no code imported.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "PALOMAR-2026-12-13-000018",
+        "note": "Paper III of the series (jtraverso/psd-powered-images @ a4b5512: powered images and their block decompositions), the block-locality setting extended here. Background only; no code imported.",
+        "relationship": "builds-on"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Juan Pablo Traverso Gianini"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-19T21:20:17Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "2b00c548f7876b418fef2527635f158a73c07948",
+    "report": {
+      "sha256": "7ae8459bf8eab4d0c51b3c2133eeb44b5a555221f8dba5b1092f2831def5369e"
+    },
+    "reviewed_at": "2026-12-19T16:29:35Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": [
+      "The README says the encodings are the only definitions beyond Mathlib that readers need to trust for Theorem 3.4. The Challenge also defines the eligible graph class, the feasible matrices, the optimum, and the finiteness condition on the machine’s stack alphabets. Revise the README to identify those local definitions so readers can audit the theorem’s domain and guarantees.",
+      "The metadata attributes the imported and adapted Lean code to openai/math, but places that attribution only in the mathematical sources list. Record the pinned openai/math formalization in related_formalizations and explain which code is imported through the port and which declarations are adapted locally.",
+      "The powered-image description applies ordinary power notation to every supported correlation, and the retention-interval theorem allows every real exponent. For a negative exponent, the identity correlation has zero edge entries. Mathlib maps those entries to zero, whereas ordinary negative powers are undefined there. The Lean image therefore contains the zero vector even on a graph with an edge. State the convention and its scope in the powered-image documentation."
+    ]
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "7218a0c6cee61b4b67bac2534e3c2e27a2aede51",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "repository": "jtraverso/psd-block-allocation",
+    "repository_url": "https://github.com/jtraverso/psd-block-allocation",
+    "tree_url": "https://github.com/jtraverso/psd-block-allocation/tree/7218a0c6cee61b4b67bac2534e3c2e27a2aede51"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "h3010dz88dlk"
+  },
+  "title": "Block allocation for sparse semidefinite images: rational optimization and Poisson matching laws",
+  "trust": {
+    "challenge_bytes": 42080,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib"
+    ],
+    "challenge_lines": 854,
+    "level": "high",
+    "reasons": [
+      "Challenge exceeds the preferred audit surface"
+    ]
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "8f2a601a04dc426bafdb84ee2c7109529961a606e94e013002ead6da3750a4b4",
+    "evidence_path": "evidence/PALOMAR-2026-12-19-000289-v1/c21f77985f5ee7c23b3d37bcb2b40944e5e8947752a036c69d5cf59eccd30b67/",
+    "evidence_tree_sha256": "c21f77985f5ee7c23b3d37bcb2b40944e5e8947752a036c69d5cf59eccd30b67",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0-rc3/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "4f82e5a59ac1dcf72f87dd022e82d03c5ef26c231807338814e748faa68f656b",
+    "protected_config_sha256": "2678368e8db0d8218b7929ade997dd9e0648261713da864cad38d0dcc73fd0f7",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 50443002897,
+    "solution_sha256": "24022d6cee140012023a6e243837608063485b33b963dc247fb8c190d8133dde",
+    "tool_digests": {
+      "bwrap": "b299f4e6ad2e584a6d29a75bc6570b76509d0d6ec86a47dee17e323825e1ecb5",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "9e36e955a251b1313c8eb5b7fa101282d51df109d34d8bb7c1cfdf51985aba29",
+      "leanexport": "c5bc1a10a21e22cbb3671d65987cdef2076833b14182d823ccb2153adf2fa954",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "470d5ce1400764999581fd26d5d72b00d990b0f4",
+    "verified_at": "2026-12-19T04:31:14Z",
+    "workflow_commit": "caa497978142027688f3644be6a876fc0a797180",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/50443002897"
+  },
+  "version": 1
+}
