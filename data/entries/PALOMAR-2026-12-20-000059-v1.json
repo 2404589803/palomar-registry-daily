@@ -1,0 +1,348 @@
+{
+  "abstract": "Source-based Lean 4.36.0 + Mathlib4 formalization adapting Liao, Sotiraki, and Zampetakis (arXiv:2612.13413v1, ITCS 2027) and Guruswami, Lyu, and Wang (APPROX/RANDOM 2022, doi:10.4230/LIPIcs.APPROX/RANDOM.2022.20) on syntactic locality and depth thresholds for low-depth TFNP problems. What Lean formally certifies: (1) for EXACT-EOL (PPAD) and LEAF (PPA), computable functional solvers solveEOL1 and solveLeaf1 on syntactic NC^0_1 inputs with formal Work.steps counter bounds O(n^4) and O(n^6), alongside explicit computable fixed-bit-width circuit-transformation constructions (lowDepthReduceExactEOL2, lowDepthReduceLeaf2, and XOR-conjugated lowDepthReduceLeaf2Zero fixing u* = 0^N) from arbitrary fan-in-2 circuits to syntactic NC^0_2 circuits certifying polynomial output-width bounds O(s^2) and O(L^2), syntactic locality-1 (NC^0_1) decoding (decode(encode x) = x), promise preservation, and exact solution correspondences (bypassing LOCAL-EOL/LOCAL-LEAF via shifted and active-gated 0-preserving pipelines plus a 3-bit locality-2 forbidden-predicate eliminator); (2) for LOCALOPT (PLS), computable greedy 2-SAT solver solveLocalOpt2 returning a global lexicographic maximizer of any NC^0_2 potential V under arbitrary unrestricted successor S with formal Work.steps counter bound O(M(N+1)(M+1)), alongside computable linear-width O(g) fixed-bit-width syntactic NC^0_3 construction lowDepthReduceLocalOpt3 certifying syntactic locality-1 decoding and unconditional exact solution IFF; (3) computable solvers solveCollision2, solvePigeon2, solveEmpty2 (adapting the Guruswami-Lyu-Wang RANDOM 2022 expanding NC^0_2-Avoid recursion in recAvoid and adding input-XOR conjugation conjLoc2 plus the square bijective-affine base case for EMPTY), and complete-basis {AND, OR, NAND, NOR} AC^0_1-ITER solver solveIter1 with formal Work.steps counter bounds O(n^3) and O(n(n + |C|)); and (4) adversarial non-vacuity kernel witnesses NV1-NV5 (with NV3 certifying two distinct rejected noncanonical states decoding to the same source optimum x10). External complexity arguments outside the Lean model: concluding asymptotic polynomial-time Karp-reduction hardness (PPAD/PPA/PLS-completeness) relies on an external Turing-machine uniformity and polynomial compilation-time argument over serialized circuit descriptions, and concluding polynomial unit-cost RAM running time from the formal Work.steps bounds relies on an external mutable-array RAM implementation and cost argument (since the Lean solvers represent assignments and matrices as pure functions).",
+  "authors": [
+    {
+      "name": "Yoon-Jong Lee"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-20-000059-v1/baecc4e77ccddfb93c12363c7a7fe80db57180421f92abff89ab1b511a2a3f8c/",
+    "artifact_tree_sha256": "baecc4e77ccddfb93c12363c7a7fe80db57180421f92abff89ab1b511a2a3f8c",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-19T09:36:34Z",
+    "renderer_commit": "caa497978142027688f3644be6a876fc0a797180",
+    "verso_commit": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "classification": {
+    "arxiv": [
+      "cs.CC",
+      "cs.LO",
+      "cs.DS"
+    ],
+    "msc2020": [
+      "68Q15",
+      "68Q17",
+      "68Q06",
+      "68W05",
+      "03B05"
+    ]
+  },
+  "first_registered_on": "2026-12-20",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [
+      "LowDepthTFNP.lowDepthReduceExactEOL2",
+      "LowDepthTFNP.lowDepthReduceLeaf2",
+      "LowDepthTFNP.lowDepthReduceLeaf2Zero",
+      "LowDepthTFNP.lowDepthReduceLocalOpt3"
+    ],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "LowDepthTFNP.mainTheorem1_master",
+      "LowDepthTFNP.mainTheorem2_master",
+      "LowDepthTFNP.mainTheorem3_master",
+      "LowDepthTFNP.mainTheorem4_master",
+      "LowDepthTFNP.nvSuite_master",
+      "LowDepthTFNP.lowDepthTFNP_all_main_specs",
+      "LowDepthTFNP.lowDepthTFNP_asymptotic_sharp_dichotomies"
+    ]
+  },
+  "id": "PALOMAR-2026-12-20-000059",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-20T10:51:12Z",
+    "receipt_sha256": "0b755840253b09a8244a180d04c8020f732075f6d38514c89284fd248ebc74f5",
+    "repositories": [
+      {
+        "commit": "1dcf4d6854ff73c001709c1684519b1a822acfe8",
+        "fork_repository": "PalomarArchive/kpcpark--low-depth-tfnp--52b3a6a42e27",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000059-v1/1dcf4d6854ff73c001709c1684519b1a822acfe8",
+        "source_repository": "kpcpark/low-depth-tfnp"
+      },
+      {
+        "commit": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000059-v1/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000059-v1/b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000059-v1/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000059-v1/4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000059-v1/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000059-v1/054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000059-v1/2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000059-v1/ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "50810f72af7618bee62fe9800dc26e806c188703",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000059-v1/50810f72af7618bee62fe9800dc26e806c188703",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "name": "Yoon-Jong Lee"
+          }
+        ],
+        "identifier": "doi:10.5281/zenodo.25293698",
+        "license": "MIT",
+        "relationship": "other",
+        "title": "Sharp Locality Dichotomies and Constructive Tractability Thresholds for Low-Depth Total Search Problems in TFNP",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Zihao Liao"
+          },
+          {
+            "name": "Katerina Sotiraki"
+          },
+          {
+            "name": "Manolis Zampetakis"
+          }
+        ],
+        "identifier": "arXiv:2612.13413v1",
+        "location": "Table 1, Sec. 2.2, Defs. 3.7/3.14/4.1/4.4/5.1/5.6/5.8, Thms. 3.11/3.16/3.17/4.2/4.3/4.5/5.3, Lems. 3.8/3.18/5.2/5.4/5.5/5.7/5.9/5.10 (pp. 4-31)",
+        "relationship": "adapts",
+        "title": "On the Complexity of Low-Depth Total Search Problems",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Venkatesan Guruswami"
+          },
+          {
+            "name": "Xin Lyu"
+          },
+          {
+            "name": "Xiuhan Wang"
+          }
+        ],
+        "identifier": "doi:10.4230/LIPIcs.APPROX/RANDOM.2022.20",
+        "location": "Proc. APPROX/RANDOM 2022, LIPIcs Vol. 245, pp. 20:1-20:21 (polynomial-time expanding NC^0_2-Avoid algorithm)",
+        "relationship": "adapts",
+        "title": "Range Avoidance for Low-Depth Circuits and Connections to Pseudorandomness",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "doi:10.5281/zenodo.24604175",
+        "note": "Companion Lean 4 formalization of unbounded-fan-in low-depth Boolean circuit lower bounds, sharing circuit-complexity methodology on an independent model.",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "doi:10.5281/zenodo.24735244",
+        "note": "Companion Lean 4 formalization of 2-CNF encoding lower bounds, sharing Boolean-constraint formalization methodology on an independent problem.",
+        "relationship": "independent"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Yoon-Jong Lee"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-20T10:50:49Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "2b00c548f7876b418fef2527635f158a73c07948",
+    "report": {
+      "sha256": "d34260df5238bbbb7f3c13e2ca1da9eb28d72357e36356a8ca0e70e70b1e0899"
+    },
+    "reviewed_at": "2026-12-19T11:12:14Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": [
+      "The README says that every theorem in the paper is proved in Lean and that all mathematical claims are machine-checked. This gives readers the impression that Lean certifies the stated complexity-class completeness and RAM running-time conclusions. The abstract and scope notes correctly identify the external uniformity, compilation-time, and RAM implementation arguments. Qualify both blanket claims to identify the machine-checked circuit-transformation contracts, solver correctness, and Work.steps bounds, and keep the external complexity conclusions explicitly qualified.",
+      "The prose gives an O(M(N+1)(M+1)) Work.steps bound for any locality-2 potential, including potentials with zero output bits. At M = 0 that expression vanishes for every N, while the solver still runs a final 2-SAT pass and records 4N+4 steps. Qualify the stated order by M ≥ 1 or give the all-width bound O((N+1)(M+1)^2). The explicit bound in Lean already covers M = 0.",
+      "The manuscript calls the target origin the unique source. On two bits, the promised instance S(a,b) = (a,1), P(a,b) = (a,0) has two reciprocal edges, 00 → 01 and 10 → 11. The reduction gives the encoding of 10 a reciprocal successor and no reciprocal predecessor, so it is another source alongside the target origin. Replace “unique source” with “designated source” to match the transformation and its Lean contract."
+    ]
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "1dcf4d6854ff73c001709c1684519b1a822acfe8",
+    "license": {
+      "declared_identifier": "MIT",
+      "detected_identifier": "MIT",
+      "path": "LICENSE",
+      "sha256": "7234215341b00ecc5f55bb61adf4669f92bed9b53e8664f8e99708c7671c7d1f"
+    },
+    "repository": "kpcpark/low-depth-tfnp",
+    "repository_url": "https://github.com/kpcpark/low-depth-tfnp",
+    "tree_url": "https://github.com/kpcpark/low-depth-tfnp/tree/1dcf4d6854ff73c001709c1684519b1a822acfe8"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "pbfd7a2tzsig"
+  },
+  "title": "low-depth-tfnp",
+  "trust": {
+    "challenge_bytes": 50591,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Data.Finset.Card",
+      "Mathlib.Data.Fintype.BigOperators"
+    ],
+    "challenge_lines": 893,
+    "level": "high",
+    "reasons": [
+      "Challenge exceeds the preferred audit surface"
+    ]
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "a082bf3ddd20210ca536ec257711716185513e4bee7a1864d37889b065443f4b",
+    "evidence_path": "evidence/PALOMAR-2026-12-20-000059-v1/53d47f353c79fee980b0c030ad07f49d006443dc27507f3b12c48bfb24939de5/",
+    "evidence_tree_sha256": "53d47f353c79fee980b0c030ad07f49d006443dc27507f3b12c48bfb24939de5",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "0d4f53626fcbd00fcb224d99fd56261a368c6e418ad164ba808c3a8d5cbeaedb",
+    "protected_config_sha256": "97bbb28c772aabf90b709177dc9ff579dd888c5be6edd154ad5fed87736d0443",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 50380727027,
+    "solution_sha256": "45c1e05afeadc5f4f3594750349b8f336a399e5145aedc6f5ef0b10d111e73b1",
+    "tool_digests": {
+      "bwrap": "c5d22164e5f16e2401915056443186cc45e0026495286c5820fafd5309786104",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2",
+      "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "verified_at": "2026-12-18T20:25:51Z",
+    "workflow_commit": "caa497978142027688f3644be6a876fc0a797180",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/50380727027"
+  },
+  "version": 1
+}

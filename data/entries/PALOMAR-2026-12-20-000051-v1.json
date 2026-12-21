@@ -1,0 +1,434 @@
+{
+  "abstract": "Pure-kernel Lean 4.35 + Mathlib formalization refuting Conjecture 1.1 of Jakub Konieczny (arXiv:1905.03283v3) on noncorrelated binary pattern sequences, proving all 10 of 10 compared theorems unconditionally (zero sorry in the proved library, zero native_decide, standard axioms only). For a finite set A of binary words beginning and ending with 1, let a_A(n) = (-1)^{sum_{v in A} #(v, n)} count overlapping occurrences of v in 0^{|v|-1} (n)_2. Conjecture 1.1 proposed that whenever a_A has vanishing shift correlations at every positive lag, A must contain all words of the form 1{0,1}^{ell-2}1 where ell = max_{v in A} |v|. We exhibit the explicit 12-word length-6 pattern set witnessA = 1{0,1}^3 1 union 1{0,1}10{0,1}1 (omitting 100001), establish its binary recurrences a(2n) = a(n) and a(2n+1) = eps(n) a(n), evaluate all 32 residue-class correlation limits explicitly, and prove every positive-lag correlation vanishes. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/arxiv-1905-03283-konieczny-conj-1-1-disproof",
+  "authors": [
+    {
+      "name": "Tyler B. Hughes"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-20-000051-v1/cb8322c3546d7c060350b9a1bd42efa879badea6f314f60a57ee97f8d697c458/",
+    "artifact_tree_sha256": "cb8322c3546d7c060350b9a1bd42efa879badea6f314f60a57ee97f8d697c458",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-20T05:21:33Z",
+    "renderer_commit": "c18d9ea8e9c24a9e334bc0e6c0900b241162ea92",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.NT"
+    ],
+    "msc2020": [
+      "11B85",
+      "11A63",
+      "68R15"
+    ]
+  },
+  "first_registered_on": "2026-12-20",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "KoniecznyDisproof.witnessA_card",
+      "KoniecznyDisproof.witnessA_beginsEndsWithOne",
+      "KoniecznyDisproof.witnessA_maxLen",
+      "KoniecznyDisproof.witnessA_not_containsAll",
+      "KoniecznyDisproof.patternSeq_witnessA_even",
+      "KoniecznyDisproof.patternSeq_witnessA_odd",
+      "KoniecznyDisproof.witnessA_resSum_tendsto",
+      "KoniecznyDisproof.limVal_sum_zero",
+      "KoniecznyDisproof.witnessA_noncorrelated",
+      "KoniecznyDisproof.not_conjecture_1_1"
+    ]
+  },
+  "id": "PALOMAR-2026-12-20-000051",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-20T07:55:45Z",
+    "receipt_sha256": "987dcc6facaea74ad21005e2815e4b1efd059619edb6c3d200e3869b19380e1b",
+    "repositories": [
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000051-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000051-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000051-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000051-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000051-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000051-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000051-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000051-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000051-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "92510a820be779e30fcaf8a8421c8e5119538be5",
+        "fork_repository": "PalomarArchive/mathdiscoveries--arxiv-1905-03283-konieczny-conj-1-1-disproof--e61bd04f79ba",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000051-v1/92510a820be779e30fcaf8a8421c8e5119538be5",
+        "source_repository": "mathdiscoveries/arxiv-1905-03283-konieczny-conj-1-1-disproof"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Tyler B. Hughes"
+          }
+        ],
+        "identifier": "https://doi.org/10.5281/zenodo.25407248",
+        "location": "https://doi.org/10.5281/zenodo.25407248",
+        "relationship": "formalizes",
+        "title": "A Length-6 Counterexample to Konieczny's Conjecture 1.1 on Noncorrelated Binary Pattern Sequences",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Jakub Konieczny"
+          }
+        ],
+        "identifier": "arxiv:1905.03283",
+        "location": "https://arxiv.org/abs/1905.03283",
+        "relationship": "background",
+        "title": "Algorithmic classification of noncorrelated binary pattern sequences",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Yu Zheng"
+          },
+          {
+            "name": "Li Peng"
+          },
+          {
+            "name": "Teturo Kamae"
+          }
+        ],
+        "identifier": "doi:10.1088/1361-6544/abe91a",
+        "location": "https://doi.org/10.1088/1361-6544/abe91a",
+        "relationship": "background",
+        "title": "Spectral properties of pattern sequences of general degrees",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Yu Zheng"
+          },
+          {
+            "name": "Li Peng"
+          },
+          {
+            "name": "Teturo Kamae"
+          }
+        ],
+        "identifier": "doi:10.3934/dcds.2018223",
+        "location": "https://doi.org/10.3934/dcds.2018223",
+        "relationship": "background",
+        "title": "Characterization of noncorrelated pattern sequences and correlation dimensions",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Shuo Li"
+          }
+        ],
+        "identifier": "arxiv:2406.16411",
+        "location": "https://arxiv.org/abs/2406.16411",
+        "relationship": "background",
+        "title": "On the Orthogonality of Generalized Pattern Sequences",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "László Mérai"
+          },
+          {
+            "name": "Arne Winterhof"
+          }
+        ],
+        "identifier": "arxiv:2105.03086",
+        "location": "https://arxiv.org/abs/2105.03086",
+        "relationship": "background",
+        "title": "Pseudorandom sequences derived from automatic sequences",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Russell Jay Hendel"
+          }
+        ],
+        "identifier": "arxiv:2505.20547",
+        "location": "https://arxiv.org/abs/2505.20547",
+        "relationship": "background",
+        "title": "Runs, Squares, Palindromes, and Unbordered Factors of a Family of Binary Pattern Sequences with the All-One Pattern",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Vincent Jugé"
+          },
+          {
+            "name": "Irène Marcovici"
+          }
+        ],
+        "identifier": "doi:10.2478/puma-2022-0012",
+        "location": "https://doi.org/10.2478/puma-2022-0012",
+        "relationship": "background",
+        "title": "Finding automatic sequences with few correlations",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Vincent Jugé"
+          },
+          {
+            "name": "Irène Marcovici"
+          }
+        ],
+        "identifier": "doi:10.1051/ita/2024008",
+        "location": "https://doi.org/10.1051/ita/2024008",
+        "relationship": "background",
+        "title": "Finding automatic sequences with few correlations",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Jean-Paul Allouche"
+          },
+          {
+            "name": "Pierre Liardet"
+          }
+        ],
+        "identifier": "doi:10.4064/aa-60-1-1-27",
+        "location": "https://doi.org/10.4064/aa-60-1-1-27",
+        "relationship": "background",
+        "title": "Generalized Rudin-Shapiro sequences",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Jean-Paul Allouche"
+          },
+          {
+            "name": "Jeffrey Shallit"
+          }
+        ],
+        "identifier": "doi:10.1017/CBO9780511546563",
+        "location": "https://doi.org/10.1017/CBO9780511546563",
+        "relationship": "background",
+        "title": "Automatic Sequences: Theory, Applications, Generalizations",
+        "type": "book"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Tyler B. Hughes"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-20T07:55:16Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "12dfdf712ddf2a51e3663b768ca4980a0a02583b",
+    "report": {
+      "sha256": "c6feab76f2d25788faa80b8e7eb2853188b972d444298d6c55318be204e7364b"
+    },
+    "reviewed_at": "2026-12-20T07:52:39Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "92510a820be779e30fcaf8a8421c8e5119538be5",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "repository": "mathdiscoveries/arxiv-1905-03283-konieczny-conj-1-1-disproof",
+    "repository_url": "https://github.com/mathdiscoveries/arxiv-1905-03283-konieczny-conj-1-1-disproof",
+    "tree_url": "https://github.com/mathdiscoveries/arxiv-1905-03283-konieczny-conj-1-1-disproof/tree/92510a820be779e30fcaf8a8421c8e5119538be5"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "lc5pycl30o4a"
+  },
+  "title": "A Length-6 Counterexample to Konieczny's Conjecture 1.1 on Noncorrelated Binary Pattern Sequences",
+  "trust": {
+    "challenge_bytes": 6252,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Analysis.SpecificLimits.Basic"
+    ],
+    "challenge_lines": 150,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "e8180e9005867f97f44ae17c16ba89339a9ecd12dd8118c897a97c507fb317c3",
+    "evidence_path": "evidence/PALOMAR-2026-12-20-000051-v1/c3ee7ef696e84b0c9d9d52303ae4683d5f03230d8ce00aaf16fc81878f8ccc41/",
+    "evidence_tree_sha256": "c3ee7ef696e84b0c9d9d52303ae4683d5f03230d8ce00aaf16fc81878f8ccc41",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "7fa65e5ac941a92fe610058eefbebdda0f2de7eb1d73147c749d112657c930ef",
+    "protected_config_sha256": "88c6a4a861d31937f68860dbf32dbe14b431201d407513db3afb1f8351b297c9",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 50574627873,
+    "solution_sha256": "442438044aad3bfb19075c7cd9ad4df1a6683fb7c31cf54d030dd59f4082d800",
+    "tool_digests": {
+      "bwrap": "f2bc042abe34cf59bbceaeb9ab69185499564c37f084785bc18faa7c0bf6b065",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-20T03:18:20Z",
+    "workflow_commit": "c18d9ea8e9c24a9e334bc0e6c0900b241162ea92",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/50574627873"
+  },
+  "version": 1
+}

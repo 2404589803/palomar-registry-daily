@@ -1,0 +1,346 @@
+{
+  "abstract": "The sole compared statement, FonarevStaircase.finite_set_staircase_propagation, imports only two Mathlib modules with zero top-level custom definitions (using eleven explicit theorem-local let bindings), zero custom interface structures, and zero custom axioms, and its proof in RegistrySolution uses zero open proofs and only Lean's three standard axioms (propext, Classical.choice, Quot.sound) by privately importing FonarevFullness.Proofs.Orbit, FonarevFullness.Proofs.Main, and FonarevFullness.Proofs.Staircase. Formalizing the finite-set combinatorial staircase propagation theorem underlying Theorem 1.1 of the cited v1 preprint (public v1 TeX lines 45, 64-78, 86-91, 137-149, 156-183, 211-212, 249+, 425-426, 526+, and 586-598), Lean proves that for every pair of integers 1 <= k < n (including k = 1) and any property T of finite sets of integers, if (1) T holds on every shifted generator set shift (rhoSet l) t for each lexicographically minimal upper-triangular Young diagram l in Y^{mu}_{k,n} and every natural number 0 <= t < o(l), and (2) for every diagram l in Y_{k,n} with first row n - k and every integer twist t in Z, T propagates to either endpoint of the shifted Fonarev staircase family {shift (rhoSet (tailDiag l)) t, shift (rhoSet l) t} union {shift (rhoSet (muB l b)) t | 0 <= b < n - k} (with mathematical 1-based row index j in {1, ..., k} represented at 0-based Lean list offset i = j - 1 and trailing row lambda_{k+1} = 0 in muB) whenever T holds on every other term of that family, then T holds on every k-element subset of [0, n - 1]. The proof translates the local staircase rule to finite-set windows (whose local terms can leave [0, n - 1]), constructs a finite invariant box containing all target subsets, identifies generator windows via global minima of a periodic height function, and eliminates any counterexample via a strict lexicographic Lyapunov triple. Geometric fullness of Fonarev's collection in D^b(Gr(k, n)), categorical interpretation as equivariant vector bundles, exactness of Type-A staircase complexes, triangulated subcategory closure, Kapranov's generation theorem, Corollaries 1.2 and 1.4, Remarks 1.3, 1.5, and 3.3, and the worked examples of Section 6 remain outside this comparison.",
+  "authors": [
+    {
+      "name": "Dave Goel"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-20-000133-v1/b746de81a9fa25762fa3866a0ab6326f8d912875353a46d5b0735215c267d7f2/",
+    "artifact_tree_sha256": "b746de81a9fa25762fa3866a0ab6326f8d912875353a46d5b0735215c267d7f2",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-20T15:28:16Z",
+    "renderer_commit": "c18d9ea8e9c24a9e334bc0e6c0900b241162ea92",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO",
+      "math.AG"
+    ],
+    "msc2020": [
+      "05E10",
+      "05A05",
+      "14F08",
+      "14M15"
+    ]
+  },
+  "first_registered_on": "2026-12-20",
+  "formalization": {
+    "challenge_path": "lean/RegistryChallenge.lean",
+    "comparator_config_path": "lean/comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "lean/formalization.yaml",
+    "lakefile_path": "lean/lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "lean/RegistrySolution.lean",
+    "theorem_names": [
+      "FonarevStaircase.finite_set_staircase_propagation"
+    ]
+  },
+  "id": "PALOMAR-2026-12-20-000133",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-20T18:17:35Z",
+    "receipt_sha256": "53e3f208abdd070879110818803a322ad9f055311633413f5bf4e86e9b619800",
+    "repositories": [
+      {
+        "commit": "7f02666a5438879a284fa88ee619a762838890f3",
+        "fork_repository": "PalomarArchive/david44hello--paper_fonarev-minimal-lefschetz-grassmannians--94a2f10d2104",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000133-v1/7f02666a5438879a284fa88ee619a762838890f3",
+        "source_repository": "david44hello/paper_fonarev-minimal-lefschetz-grassmannians"
+      },
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000133-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000133-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000133-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000133-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000133-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000133-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000133-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000133-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000133-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "name": "Dave Goel"
+          }
+        ],
+        "identifier": "10.5281/zenodo.25363782",
+        "location": "https://doi.org/10.5281/zenodo.25363782",
+        "relationship": "formalizes",
+        "title": "Fonarev's Minimal Upper-Triangular Lefschetz Collections Are Full on Every Grassmannian",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "A. V. Fonarev"
+          }
+        ],
+        "identifier": "10.1070/IM2013v077n05ABEH002669",
+        "location": "https://doi.org/10.1070/IM2013v077n05ABEH002669",
+        "relationship": "background",
+        "title": "Minimal Lefschetz decompositions of the derived categories for Grassmannians",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "A. V. Fonarev"
+          }
+        ],
+        "identifier": "10.4213/rm10188e",
+        "location": "https://doi.org/10.4213/rm10188e",
+        "relationship": "background",
+        "title": "Derived categories of Grassmannians: a survey",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "A. Kuznetsov"
+          },
+          {
+            "name": "M. Smirnov"
+          }
+        ],
+        "identifier": "10.1112/plms.12294",
+        "location": "https://doi.org/10.1112/plms.12294",
+        "relationship": "background",
+        "title": "On residual categories for Grassmannians",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "M. M. Kapranov"
+          }
+        ],
+        "identifier": "10.1007/BF01393744",
+        "location": "https://doi.org/10.1007/BF01393744",
+        "relationship": "background",
+        "title": "On the derived categories of coherent sheaves on some homogeneous spaces",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "A. Kuznetsov"
+          }
+        ],
+        "identifier": "10.1112/plms/pdm056",
+        "location": "https://doi.org/10.1112/plms/pdm056",
+        "relationship": "background",
+        "title": "Exceptional collections for Grassmannians of isotropic lines",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Dave Goel"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-20T18:17:14Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "12dfdf712ddf2a51e3663b768ca4980a0a02583b",
+    "report": {
+      "sha256": "6006476039f3f80e6dbc8eec7e6f1d68bfd2cec45d559f5927b21817779344e4"
+    },
+    "reviewed_at": "2026-12-20T18:06:22Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": [
+      "The structured provenance record omits the public v1 Lean development on which the selected proof builds, so readers using that record cannot distinguish the reused formalization from the cited mathematical preprint. Add a related_formalizations entry identifying the pinned public v1 Lean development and note that the selected proof reuses its FonarevFullness lemmas."
+    ]
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "7f02666a5438879a284fa88ee619a762838890f3",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "project_path": "lean",
+    "repository": "david44hello/paper_fonarev-minimal-lefschetz-grassmannians",
+    "repository_url": "https://github.com/david44hello/paper_fonarev-minimal-lefschetz-grassmannians",
+    "tree_url": "https://github.com/david44hello/paper_fonarev-minimal-lefschetz-grassmannians/tree/7f02666a5438879a284fa88ee619a762838890f3/lean"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "q6d97q65eyap"
+  },
+  "title": "Finite-set staircase propagation from Fonarev's minimal upper-triangular diagrams",
+  "trust": {
+    "challenge_bytes": 7257,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Data.Int.Interval",
+      "Mathlib.Data.Set.Card"
+    ],
+    "challenge_lines": 130,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "8cb2ea7caef412ebbd3c6e7f7af55c6eda8d137d0a547adc173e7ac7a9f6b3f4",
+    "evidence_path": "evidence/PALOMAR-2026-12-20-000133-v1/a18aab602fe65592b4144275e7650be3ce491b04196d45a7c4850295e6d78def/",
+    "evidence_tree_sha256": "a18aab602fe65592b4144275e7650be3ce491b04196d45a7c4850295e6d78def",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "6d962d0b0108e4cf769eeb2e673b08e6abb7dca4bedf08195e50a44a8abe94e2",
+    "protected_config_sha256": "e1042f3766dc00f27bcae2cb122c0887c134bd7fcfd045a814b6b8dad6fad64f",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 50632945417,
+    "solution_sha256": "23dc729ef387272ae6a00ac7faa49a7460b79d2d84d9c94b7cc9c81bc651f543",
+    "tool_digests": {
+      "bwrap": "6c2c75b672a86c6b89e4d62b710991f7848d029275e4359fea6941030eda2861",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-20T13:47:08Z",
+    "workflow_commit": "c18d9ea8e9c24a9e334bc0e6c0900b241162ea92",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/50632945417"
+  },
+  "version": 1
+}

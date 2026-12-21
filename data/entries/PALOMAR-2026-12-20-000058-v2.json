@@ -1,0 +1,365 @@
+{
+  "abstract": "A complete Lean 4 / Mathlib formalization of the main results of P. Flajolet and A. Odlyzko, \"Singularity analysis of generating functions\" (SIAM J. Discrete Math. 3 (1990), 216–240), the foundation of the transfer method of analytic combinatorics. If f is analytic in a Δ-domain at 1 and f(z) = O(|1-z|^α) or o(|1-z|^α) as z → 1 in that domain, then its Taylor coefficients satisfy [zⁿ]f = O(n^{-α-1}) or o(n^{-α-1}), respectively (Theorem 1, Corollary 1). If f(z) = K(1-z)^α + o(|1-z|^α), then [zⁿ]f = K n^{-α-1}/Γ(-α) + o(n^{-α-1}); for K ≠ 0 and α ∉ {0, 1, 2, …} this means [zⁿ]f ∼ K n^{-α-1}/Γ(-α), while for α ∈ {0, 1, 2, …} it means [zⁿ]f = o(n^{-α-1}), since 1/Γ(-α) = 0 (Corollary 2); Corollary 3 covers finite sums of such terms. Also formalized are the full asymptotic expansion of [zⁿ](1-z)^α (Proposition 1 and equation (2.2)), the extension to the scale (1-z)^α (log 1/(1-z))^γ (log log 1/(1-z))^δ (Theorem 2, Corollary 4), the complete asymptotic expansions of the coefficients of the standard functions of that scale (Theorems 3A, 3B, Corollaries 5, 6), the transfer for large functions (Theorem 4) and for general slowly varying factors (Theorem 5), Darboux's lemma, and the example of 2-regular graphs. Theorems 3A, 3B and Corollaries 5, 6 are proved for all complex exponents, without the paper's integrality exclusions; two misprints of the paper (in Proposition 1 and Theorem 3B) are corrected. All proofs are complete and use only the standard axioms. See the repository README at https://github.com/dkrenn/singularity-analysis-lean for a detailed overview.",
+  "authors": [
+    {
+      "name": "Daniel Krenn"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-20-000058-v2/c04f1fee784b755b62e2d1c7fbf318bfe818f1e0a5082e2174eb7531b40e5633/",
+    "artifact_tree_sha256": "c04f1fee784b755b62e2d1c7fbf318bfe818f1e0a5082e2174eb7531b40e5633",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-20T12:15:26Z",
+    "renderer_commit": "c18d9ea8e9c24a9e334bc0e6c0900b241162ea92",
+    "verso_commit": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO",
+      "math.CV"
+    ],
+    "msc2020": [
+      "05A16",
+      "30E15",
+      "41A60",
+      "05A15",
+      "68V20"
+    ]
+  },
+  "first_registered_on": "2026-12-20",
+  "formalization": {
+    "challenge_path": "lean/Challenge.lean",
+    "comparator_config_path": "lean/comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "lean/formalization.yaml",
+    "lakefile_path": "lean/lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+      }
+    ],
+    "solution_path": "lean/Solution.lean",
+    "theorem_names": [
+      "SingularityAnalysis.mem_Delta_iff_arg",
+      "SingularityAnalysis.lamGen_eq",
+      "SingularityAnalysis.proposition1",
+      "SingularityAnalysis.eq2_2",
+      "SingularityAnalysis.transfer_bigO",
+      "SingularityAnalysis.transfer_littleO",
+      "SingularityAnalysis.transfer_sim_littleO",
+      "SingularityAnalysis.transfer_isEquivalent",
+      "SingularityAnalysis.transfer_sum",
+      "SingularityAnalysis.theorem2",
+      "SingularityAnalysis.corollary4",
+      "SingularityAnalysis.theorem3A",
+      "SingularityAnalysis.theorem3B",
+      "SingularityAnalysis.E3B_polynomial",
+      "SingularityAnalysis.corollary5",
+      "SingularityAnalysis.corollary6",
+      "SingularityAnalysis.transfer_large",
+      "SingularityAnalysis.theorem5_bigO",
+      "SingularityAnalysis.theorem5_littleO",
+      "SingularityAnalysis.theorem5_isEquivalent",
+      "SingularityAnalysis.theorem5_bigO_weak",
+      "SingularityAnalysis.theorem5_littleO_weak",
+      "SingularityAnalysis.theorem5_isEquivalent_weak",
+      "SingularityAnalysis.darboux_lemma",
+      "SingularityAnalysis.twoRegular_isEquivalent"
+    ]
+  },
+  "id": "PALOMAR-2026-12-20-000058",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-20T20:50:48Z",
+    "receipt_sha256": "0c408968db1aeabd79cd2ae3775cd0422b6349bc1b033d292f873a3e09c33ee1",
+    "repositories": [
+      {
+        "commit": "98d94e1e5e8dcd612a8519e3a48c2df4cfc28088",
+        "fork_repository": "PalomarArchive/dkrenn--singularity-analysis-lean--5d7e035f80f8",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000058-v2/98d94e1e5e8dcd612a8519e3a48c2df4cfc28088",
+        "source_repository": "dkrenn/singularity-analysis-lean"
+      },
+      {
+        "commit": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000058-v2/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000058-v2/b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000058-v2/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000058-v2/4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000058-v2/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000058-v2/054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000058-v2/2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000058-v2/ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "50810f72af7618bee62fe9800dc26e806c188703",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000058-v2/50810f72af7618bee62fe9800dc26e806c188703",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Philippe Flajolet"
+          },
+          {
+            "name": "Andrew Odlyzko"
+          }
+        ],
+        "identifier": "https://doi.org/10.1137/0403019",
+        "license": "unknown",
+        "location": "SIAM Journal on Discrete Mathematics 3 (1990), no. 2, 216–240",
+        "relationship": "formalizes",
+        "title": "Singularity analysis of generating functions",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Philippe Flajolet"
+          },
+          {
+            "name": "Robert Sedgewick"
+          }
+        ],
+        "license": "unknown",
+        "location": "Cambridge University Press, Cambridge, 2009",
+        "relationship": "background",
+        "title": "Analytic Combinatorics",
+        "type": "book"
+      },
+      {
+        "authors": [
+          {
+            "name": "Daniel Krenn"
+          }
+        ],
+        "identifier": "https://github.com/dkrenn/singularity-analysis-lean",
+        "license": "Apache-2.0",
+        "location": "GitHub",
+        "relationship": "other",
+        "title": "GitHub: singularity-analysis-lean",
+        "type": "repository"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Daniel Krenn"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-20T20:50:28Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "12dfdf712ddf2a51e3663b768ca4980a0a02583b",
+    "report": {
+      "sha256": "cbd645be3395a4bc6fc799f73f14207ad528ffad28f938b4d6dd07615e568094"
+    },
+    "reviewed_at": "2026-12-20T13:54:55Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": [
+      "The Challenge documentation says Comparator checks that the Challenge and library definitions are identical. The recorded configuration selects 25 theorems and leaves definition_names empty. Comparator verifies that the Solution proves the selected Challenge statements, which can require checking definitional equality within their types. Readers could take the documentation as evidence that each copied definition was separately compared. Revise the Challenge and README to describe the theorem comparison and present the claim that the definitions are verbatim copies as a source-level assertion.",
+      "The docstring for `twoRegular_isEquivalent` introduces the labelled graph count as equal to `n!` times the Taylor coefficient. The selected theorem starts from the explicit analytic function and proves the asymptotic for its coefficient. As written, the docstring can lead readers to take the graph-counting identity as part of the machine-checked result. Clarify in the docstring that the generating-function identity supplies the combinatorial interpretation and that Lean verifies the coefficient asymptotic."
+    ]
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "98d94e1e5e8dcd612a8519e3a48c2df4cfc28088",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "project_path": "lean",
+    "repository": "dkrenn/singularity-analysis-lean",
+    "repository_url": "https://github.com/dkrenn/singularity-analysis-lean",
+    "tree_url": "https://github.com/dkrenn/singularity-analysis-lean/tree/98d94e1e5e8dcd612a8519e3a48c2df4cfc28088/lean"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "u22a6409h6yk"
+  },
+  "title": "Lean formalization of “Singularity analysis of generating functions” (Flajolet–Odlyzko 1990)",
+  "trust": {
+    "challenge_bytes": 21824,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Analysis.Analytic.IsolatedZeros",
+      "Mathlib.Analysis.Calculus.FDeriv.Analytic",
+      "Mathlib.Analysis.Calculus.ParametricIntegral",
+      "Mathlib.Analysis.Calculus.ParametricIntervalIntegral",
+      "Mathlib.Analysis.Complex.CauchyIntegral",
+      "Mathlib.Analysis.Complex.Convex",
+      "Mathlib.Analysis.Complex.ExponentialBounds",
+      "Mathlib.Analysis.Complex.Liouville",
+      "Mathlib.Analysis.Complex.RemovableSingularity",
+      "Mathlib.Analysis.ODE.Gronwall",
+      "Mathlib.Analysis.SpecialFunctions.Complex.Analytic",
+      "Mathlib.Analysis.SpecialFunctions.Complex.Arg",
+      "Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv",
+      "Mathlib.Analysis.SpecialFunctions.Gamma.Beta",
+      "Mathlib.Analysis.SpecialFunctions.Gamma.Deriv",
+      "Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral",
+      "Mathlib.Analysis.SpecialFunctions.ImproperIntegrals",
+      "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+      "Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics",
+      "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+      "Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds",
+      "Mathlib.Analysis.SpecialFunctions.Trigonometric.Cotangent",
+      "Mathlib.NumberTheory.Harmonic.EulerMascheroni"
+    ],
+    "challenge_lines": 386,
+    "level": "high",
+    "reasons": [
+      "Challenge exceeds the preferred audit surface"
+    ]
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "dec7ef7964a2cfd2b38931c76cc1ec0acdd30f15ce2f31a8ee48f6ad52811f46",
+    "evidence_path": "evidence/PALOMAR-2026-12-20-000058-v2/a5466972804f6d17a57dcbffe90d24d36864dfe13c03329eeced0b581f2500c8/",
+    "evidence_tree_sha256": "a5466972804f6d17a57dcbffe90d24d36864dfe13c03329eeced0b581f2500c8",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "20d2104b220274ca5ed172aeb940f53647737da3b72196a85f268cb0891bc328",
+    "protected_config_sha256": "fc69f7b9ecfad2f8e96870e68131acc2b9fd0004bd19534a451db0c66b3abe71",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 50610400512,
+    "solution_sha256": "4f5833566b61ef0c03c80fe7fecbad2c757a8b0cd88499d0b5ef26e1a4458b41",
+    "tool_digests": {
+      "bwrap": "d4b26502ee8d76385e90baccf0ced49371fb8ebbef3c3025d46e383cc1bbae6b",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2",
+      "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "verified_at": "2026-12-20T10:03:31Z",
+    "workflow_commit": "c18d9ea8e9c24a9e334bc0e6c0900b241162ea92",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/50610400512"
+  },
+  "version": 2
+}

@@ -1,0 +1,345 @@
+{
+  "abstract": "Unconditional Lean 4.36.0 stock-Mathlib formalization of Erdős Problem #1012 (JSP-000842: Edge Thresholds Forcing Long Cycles and Pancyclic Ranges), resolving f(k) = 1 across all regimes and proving Woodall's full pancyclic-range theorem together with cut-vertex wedge sharpness. Matches SimpleGraph.cycleLengths (from FormalConjecturesForMathlib) and Erdos1012.edgeThreshold n k = binom(n - k - 1, 2) + binom(k + 2, 2) + 1 verbatim and proves unconditionally: (1) Erdos1012.erdos_1012.variants.woodall_pancyclic (Woodall 1972): for every k >= 0, n >= 2k + 3, every n-vertex simple graph G with at least binom(n - k - 1, 2) + binom(k + 2, 2) + 1 edges contains a cycle of length l for every 3 <= l <= n - k, established via a self-contained 2-connected spine-stepping Menger bridge engine (TwoConnectedStepping.lean), Kopylov's alpha-core disintegration circumference theorem (KopylovCircumference.lean), the Erdős–Gallai circumference bound 2 * e(G) <= c * (n - 1), and Bondy's Hamiltonian chord-bijection and outside-cycle edge pancyclicity theorems (BondyPancyclic.lean); (2) Erdos1012.erdos_1012 (Erdős 1962 / Woodall 1972): for every k >= 0, n >= 1, and every n-vertex simple graph G with at least edgeThreshold n k edges, n - k in G.cycleLengths (vacuously for n <= k + 2, via the k' = n - k - 3 threshold-symmetry duality from Woodall's theorem for k + 3 <= n <= 2k + 2, and directly for n >= 2k + 3); (3) Erdos1012.erdos_1012.variants.ore (Ore 1961, k = 0) and Erdos1012.erdos_1012.variants.bondy (Bondy 1971, k = 1); and (4) Erdos1012.erdos_1012.variants.sharpness: explicit cut-vertex wedge construction K_{n-k-1} wedge K_{k+2} on Fin n with binom(n - k - 1, 2) + binom(k + 2, 2) = edgeThreshold n k - 1 edges and no cycle of length n - k for every k >= 0 and n >= 2k + 3.",
+  "authors": [
+    {
+      "name": "Tyler Wildberger"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-20-000115-v1/57490135827a1ba9ce2bef143d4ab6c1d4aa3c4987f48666ead8c261308d039d/",
+    "artifact_tree_sha256": "57490135827a1ba9ce2bef143d4ab6c1d4aa3c4987f48666ead8c261308d039d",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-20T08:40:43Z",
+    "renderer_commit": "c18d9ea8e9c24a9e334bc0e6c0900b241162ea92",
+    "verso_commit": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO"
+    ],
+    "msc2020": [
+      "05C38",
+      "05C35",
+      "05C45",
+      "68V20"
+    ]
+  },
+  "first_registered_on": "2026-12-20",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "Erdos1012.erdos_1012.variants.woodall_pancyclic",
+      "Erdos1012.erdos_1012",
+      "Erdos1012.erdos_1012.variants.ore",
+      "Erdos1012.erdos_1012.variants.bondy",
+      "Erdos1012.erdos_1012.variants.sharpness"
+    ]
+  },
+  "id": "PALOMAR-2026-12-20-000115",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-20T16:11:58Z",
+    "receipt_sha256": "698cdaebe40738afe0127c22eea9a132c8be488a27c02dd02f97c51728dd4cec",
+    "repositories": [
+      {
+        "commit": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000115-v1/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000115-v1/b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000115-v1/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000115-v1/4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000115-v1/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000115-v1/054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000115-v1/2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000115-v1/ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "50810f72af7618bee62fe9800dc26e806c188703",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000115-v1/50810f72af7618bee62fe9800dc26e806c188703",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "b753da0fa134b37c65b59f2d6c24f14fd3e46366",
+        "fork_repository": "PalomarArchive/TWildberger--erdos-1012-woodall-cycle-thresholds--fc0cdee363ef",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000115-v1/b753da0fa134b37c65b59f2d6c24f14fd3e46366",
+        "source_repository": "TWildberger/erdos-1012-woodall-cycle-thresholds"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "name": "D. R. Woodall"
+          }
+        ],
+        "identifier": "https://doi.org/10.1112/plms/s3-24.4.739",
+        "location": "Proceedings of the London Mathematical Society (3) 24 (1972), 739-755",
+        "relationship": "formalizes",
+        "title": "Sufficient conditions for circuits in graphs",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Paul Erdős"
+          }
+        ],
+        "identifier": "https://www.erdosproblems.com/1012",
+        "location": "Magyar Tud. Akad. Mat. Kutató Int. Közl. 7 (1962), 227-229",
+        "relationship": "formalizes",
+        "title": "Remarks on a paper of Pósa",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Oystein Ore"
+          }
+        ],
+        "identifier": "https://doi.org/10.1007/BF02412090",
+        "location": "Annali di Matematica Pura ed Applicata (4) 55 (1961), 315-321",
+        "relationship": "formalizes",
+        "title": "Arc coverings of graphs",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "J. A. Bondy"
+          }
+        ],
+        "identifier": "https://doi.org/10.1016/0012-365X(71)90019-7",
+        "location": "Discrete Mathematics 1 (1971/72), 121-132",
+        "relationship": "formalizes",
+        "title": "Large cycles in graphs",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "J. A. Bondy"
+          }
+        ],
+        "identifier": "https://doi.org/10.1016/0095-8956(71)90016-5",
+        "location": "Journal of Combinatorial Theory, Series B 11 (1971), 80-84",
+        "relationship": "formalizes",
+        "title": "Pancyclic graphs I",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "G. N. Kopylov"
+          }
+        ],
+        "identifier": "https://mathscinet.ams.org/mathscinet-getitem?mr=465929",
+        "location": "Doklady Akademii Nauk SSSR 234 (1977), 19-21 (Soviet Math. Dokl. 18 (1977), 593-596)",
+        "relationship": "formalizes",
+        "title": "A theorem on paths in 2-connected graphs",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Tyler Wildberger"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-20T16:11:35Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "12dfdf712ddf2a51e3663b768ca4980a0a02583b",
+    "report": {
+      "sha256": "7dc1c13eeb18a8b8720c60fc0ff4f5b3473bb1315ff20404f4d2c7718d92a476"
+    },
+    "reviewed_at": "2026-12-20T09:30:06Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": [
+      "Section 1 defines f(k) as an offset in the minimum vertex-order cutoff n ≥ 2k + 2 + f(k), then describes the theorem for every n ≥ 1 as establishing f(k) = 1. Under that definition, f(k) = 0 already suffices by the stated theorem. Give the original problem's parameter explicitly and distinguish the +1 in the edge threshold, whose sharpness the clique construction establishes for n ≥ 2k + 3, from the vertex-order range in which Woodall's pancyclic conclusion is stated.",
+      "The abstract and Challenge credit Formal Conjectures for `SimpleGraph.cycleLengths`, but the structured provenance leaves out that relationship. Add a `related_formalizations` entry identifying the upstream project and use its note to specify that the reuse concerns the cycle-length definition."
+    ]
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "b753da0fa134b37c65b59f2d6c24f14fd3e46366",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "repository": "TWildberger/erdos-1012-woodall-cycle-thresholds",
+    "repository_url": "https://github.com/TWildberger/erdos-1012-woodall-cycle-thresholds",
+    "tree_url": "https://github.com/TWildberger/erdos-1012-woodall-cycle-thresholds/tree/b753da0fa134b37c65b59f2d6c24f14fd3e46366"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "7cukecyqpmvd"
+  },
+  "title": "Erdős Problem #1012 (JSP-000842): Edge Thresholds Forcing Long Cycles and Pancyclic Ranges — Ore (1961), Erdős (1962), Bondy (1971), and Woodall (1972)",
+  "trust": {
+    "challenge_bytes": 3954,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib"
+    ],
+    "challenge_lines": 98,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "14b9d4279e6c004e22fba9966b230dac1cc5598d0366310b71cd9e973f215269",
+    "evidence_path": "evidence/PALOMAR-2026-12-20-000115-v1/8fce4c0335fdec10e2efe4e55de4e67d097f07843fa577f9cfea375c8028659b/",
+    "evidence_tree_sha256": "8fce4c0335fdec10e2efe4e55de4e67d097f07843fa577f9cfea375c8028659b",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "eb8d69029536b7de2c525e665f2adf573d809bff7ca01229390392dfa9cea698",
+    "protected_config_sha256": "83c20de8575c134721e15fedc377c8837fe53e404e3f8fa9e64daba6f5ae07c8",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 50584441822,
+    "solution_sha256": "ed221583be1e6a8627f265c796f96038d9214df66f0e5c3c4584e3485c0c0a80",
+    "tool_digests": {
+      "bwrap": "d8bcef7074d71e2823709567c6e055cc036b733092b8ca38230c9d1bfb48ed52",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2",
+      "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "verified_at": "2026-12-20T05:13:47Z",
+    "workflow_commit": "c18d9ea8e9c24a9e334bc0e6c0900b241162ea92",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/50584441822"
+  },
+  "version": 1
+}

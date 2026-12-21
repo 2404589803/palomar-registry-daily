@@ -1,0 +1,478 @@
+{
+  "abstract": "Five compared statements. For a real beta > 1 let T x = beta x - floor(beta x) be the greedy beta-transformation on [0, 1) (Rényi 1957, Parry 1960), written in Lean with Int.fract, and write x (+) y for x + y mod 1. The tick is additive up to a carry: the carry D_K after K ticks is T^K x + T^K y - T^K (x (+) y), and the carry set of beta is the set of all carries over every K >= 0 and every pair of real numbers x, y in [0, 1). (1) If beta > 1 is real and some complex root sigma != beta of the minimal polynomial of beta over the rationals has |sigma| > 1, the carry set of beta is infinite; no integrality, unit or degree hypothesis is made. (2) For the plastic number rho, the real root of x^3 = x + 1 and the smallest Pisot number, the carry set is exactly the set of the values a + b rho + c rho^2 of 43 explicit integer triples, and has exactly 43 elements. (3) For Q, the real root > 1 of x^4 = x + 1, whose complex conjugates have modulus about 1.0633 > 1, the carry set is infinite. (4), (5) Non-vacuity: rho and Q exist. Each carry lies in Z[beta] whatever the reals x, y: D_0 = floor(x + y) and D_(K+1) = beta D_K - e_K with e_K = (digit of x) + (digit of y) - (digit of x (+) y). Statement 2's upper bound is a finite automaton (for each of x, y and x (+) y the ticks since its last digit 1, capped at 4, since in base rho a digit 1 is followed by at least four digits 0; and the carry as an integer triple): 1,110 reachable states, of which the 280 with no infinite continuation are shown to die within six steps, and the 830 others carry 43 values; the lower bound is 43 certified witnesses. All certificates are checked by decide +kernel (no native_decide). Statement 1 is proved by a finite telescoping estimate at sigma on the pairs (fract(k/beta), 1/beta); statement 3 is also its instance beta = Q, and its compared proof uses x = y = 1/2, whose orbit under the quartic tick is not eventually periodic. Not compared and not proved here: the finiteness of the carry set for a Pisot base, a consequence of Frougny's zero automaton (Frougny 1992; Frougny and Steiner 2008, Lemma 3.6). With it, for an algebraic integer beta > 1 with no conjugate on the unit circle, the greedy carry set is finite exactly when beta is a Pisot number. The word greedy matters: over a redundant digit set, every base with no conjugate on the unit circle, Q included, admits parallel addition with bounded carry propagation (Frougny, Pelantová and Svobodová 2011). The README's Scope section states the author's physical reading of the result, as an identification of the author's framework; no compared statement is a physical claim.",
+  "authors": [
+    {
+      "name": "Stephanie Alexander"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-20-000170-v1/390d1116a93214026497a5174334c9f6c0daac5f6f2eb962fb23c803db2c0bbc/",
+    "artifact_tree_sha256": "390d1116a93214026497a5174334c9f6c0daac5f6f2eb962fb23c803db2c0bbc",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-20T22:38:09Z",
+    "renderer_commit": "c18d9ea8e9c24a9e334bc0e6c0900b241162ea92",
+    "verso_commit": "9f8096e40b31715b1d8d5997f15a0bd832f7e37d"
+  },
+  "classification": {
+    "arxiv": [
+      "math.NT",
+      "math.DS"
+    ],
+    "msc2020": [
+      "11K16",
+      "11A63",
+      "11R06",
+      "37E05",
+      "68Q45"
+    ]
+  },
+  "first_registered_on": "2026-12-20",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0-rc2",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "065356127b1dc0016f66b7283ce0ce2c4055aa55"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "e50948299c4dc4a4c21b1c34b6a6a4fddc19f912"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "95e037bfdc31d3916ac615446847fb01960e2719"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "10930f8138f0462dbd744a91fc03a16fae0e046f"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "4c70ac059693669e5756e32a7a94b57ee1e99dc5"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "75d936c7af167cc93fac0d31237682fc2204591d"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "ed9b316aabe389fec1ef43c3326ab48c7e59be42"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "2842b9871b04862f944c032e34052cb9448ccb71"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "PlasticCarry.pisot_converse",
+      "PlasticCarry.plastic_carry_set",
+      "PlasticCarry.quartic_carry_set_infinite",
+      "PlasticCarry.exists_plastic",
+      "PlasticCarry.exists_quartic"
+    ]
+  },
+  "id": "PALOMAR-2026-12-20-000170",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-20T23:57:37Z",
+    "receipt_sha256": "f2d12968f919494ee262415fd2b1d2a5255d9d65f964ed89abad14a653bd293b",
+    "repositories": [
+      {
+        "commit": "75d936c7af167cc93fac0d31237682fc2204591d",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000170-v1/75d936c7af167cc93fac0d31237682fc2204591d",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "ed9b316aabe389fec1ef43c3326ab48c7e59be42",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000170-v1/ed9b316aabe389fec1ef43c3326ab48c7e59be42",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "10930f8138f0462dbd744a91fc03a16fae0e046f",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000170-v1/10930f8138f0462dbd744a91fc03a16fae0e046f",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "95e037bfdc31d3916ac615446847fb01960e2719",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000170-v1/95e037bfdc31d3916ac615446847fb01960e2719",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "065356127b1dc0016f66b7283ce0ce2c4055aa55",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000170-v1/065356127b1dc0016f66b7283ce0ce2c4055aa55",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "e50948299c4dc4a4c21b1c34b6a6a4fddc19f912",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000170-v1/e50948299c4dc4a4c21b1c34b6a6a4fddc19f912",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "4c70ac059693669e5756e32a7a94b57ee1e99dc5",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000170-v1/4c70ac059693669e5756e32a7a94b57ee1e99dc5",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000170-v1/786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "2842b9871b04862f944c032e34052cb9448ccb71",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000170-v1/2842b9871b04862f944c032e34052cb9448ccb71",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "fb80dbd77775292b5f37021c0496ae3ffc2ab82a",
+        "fork_repository": "PalomarArchive/stalex444--plastic-beta-expansion-carry-set--c2538d0b1b50",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-20-000170-v1/fb80dbd77775292b5f37021c0496ae3ffc2ab82a",
+        "source_repository": "stalex444/plastic-beta-expansion-carry-set"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Stephanie Alexander"
+          }
+        ],
+        "location": "README.md sections 1-3; Challenge.lean and Solution.lean",
+        "relationship": "other",
+        "title": "The carries of the greedy beta-transformation",
+        "type": "original-proof"
+      },
+      {
+        "authors": [
+          {
+            "name": "Christiane Frougny"
+          }
+        ],
+        "identifier": "Mathematical Systems Theory 25 (1992), 37-60; DOI 10.1007/BF01368783",
+        "location": "the theorem that, in a Pisot base, the representations of zero on a bounded alphabet are recognized by a finite automaton (as quoted by Frougny and Steiner 2008, Lemma 3.6); normalization and addition are then finite-state (zbMATH review)",
+        "relationship": "background",
+        "title": "Representations of numbers and finite automata",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Christiane Frougny"
+          },
+          {
+            "name": "Wolfgang Steiner"
+          }
+        ],
+        "identifier": "Journal of Mathematical Cryptology 2 (2008), 365-392; DOI 10.1515/JMC.2008.017; arXiv:0803.2874",
+        "location": "Lemma 3.6 and the paragraph after it; Section 6",
+        "relationship": "background",
+        "title": "Minimal weight expansions in Pisot bases",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Daniel Berend"
+          },
+          {
+            "name": "Christiane Frougny"
+          }
+        ],
+        "identifier": "Mathematical Systems Theory 27 (1994), 275-282; DOI 10.1007/BF01578846",
+        "location": "main theorem (as quoted in the zbMATH review)",
+        "relationship": "background",
+        "title": "Computability by finite automata and Pisot bases",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Émilie Charlier"
+          },
+          {
+            "name": "Célia Cisternino"
+          },
+          {
+            "name": "Savinien Kreczman"
+          }
+        ],
+        "identifier": "Journal of Number Theory 254 (2024), 184-198; DOI 10.1016/j.jnt.2023.07.008; arXiv:2206.01810",
+        "location": "Section 5 (new proof of Schmidt's theorems) and Lemma 7",
+        "relationship": "other",
+        "title": "On periodic alternate base expansions",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Shigeki Akiyama"
+          }
+        ],
+        "identifier": "Ergodic Theory and Dynamical Systems 36 (2016), 343-354; DOI 10.1017/etds.2014.60; arXiv:1401.6329",
+        "location": "Lemma 2.1 and Theorem 1.1",
+        "relationship": "other",
+        "title": "A family of non-sofic beta expansions",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Christiane Frougny"
+          },
+          {
+            "name": "Edita Pelantová"
+          },
+          {
+            "name": "Milena Svobodová"
+          }
+        ],
+        "identifier": "Theoretical Computer Science 412 (2011), 5714-5727; DOI 10.1016/j.tcs.2011.06.028; arXiv:1102.5683",
+        "location": "Theorems 3.2, 4.3 and 5.7 (Corollary 3.4)",
+        "relationship": "background",
+        "title": "Parallel addition in non-standard numeration systems",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Christiane Frougny"
+          },
+          {
+            "name": "Boris Solomyak"
+          }
+        ],
+        "identifier": "Ergodic Theory and Dynamical Systems 12 (1992), 713-723; DOI 10.1017/S0143385700007057",
+        "location": "finiteness of L-plus for Pisot beta (as quoted by Guimond, Masáková and Pelantová 2004, introduction)",
+        "relationship": "background",
+        "title": "Finite beta-expansions",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Louis-Sébastien Guimond"
+          },
+          {
+            "name": "Zuzana Masáková"
+          },
+          {
+            "name": "Edita Pelantová"
+          }
+        ],
+        "identifier": "Acta Arithmetica 112 (2004), 23-40; DOI 10.4064/aa112-1-2",
+        "location": "introduction; Section 3 (Theorem 3.1, Corollary 3.5)",
+        "relationship": "background",
+        "title": "Arithmetics of beta-expansions",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Alfréd Rényi"
+          }
+        ],
+        "identifier": "Acta Mathematica Academiae Scientiarum Hungaricae 8 (1957), 477-493; DOI 10.1007/BF02020331",
+        "location": "the definition of the beta-expansion",
+        "relationship": "background",
+        "title": "Representations for real numbers and their ergodic properties",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "William Parry"
+          }
+        ],
+        "identifier": "Acta Mathematica Academiae Scientiarum Hungaricae 11 (1960), 401-416; DOI 10.1007/BF02020954",
+        "location": "the characterization of admissible digit sequences",
+        "relationship": "background",
+        "title": "On the beta-expansions of real numbers",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Stephanie Alexander"
+          }
+        ],
+        "identifier": "Palomar registry PALOMAR-2026-12-20-000061 (version 1); https://github.com/stalex444/plastic-beta-expansion-clock-periods/tree/4a73ca511a7b953c93382dee7c9fb7632f254716",
+        "location": "PlasticClock/Basic.lean",
+        "relationship": "other",
+        "title": "The return time of 1/m under the beta-transformation of the plastic number is the order of the plastic number modulo m, for every m >= 2",
+        "type": "other"
+      },
+      {
+        "authors": [
+          {
+            "name": "Stephanie Alexander"
+          }
+        ],
+        "identifier": "https://github.com/stalex444/quartic-beta-expansion-never-periodic/tree/50072006ef798cedb21c769e9a3df35af5e3f6cd (Palomar entry pending)",
+        "location": "QuarticEscape/Basic.lean, QuarticEscape/Checker.lean and the case m = 2 of QuarticEscape/Main.lean",
+        "relationship": "other",
+        "title": "The greedy expansion of 1/m in base Q, the real root of x^4 = x + 1, is never eventually periodic",
+        "type": "other"
+      },
+      {
+        "authors": [
+          {
+            "name": "OpenAI"
+          }
+        ],
+        "identifier": "https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026",
+        "location": "Section 14, (14.5) and (14.7)",
+        "relationship": "background",
+        "title": "The extended Riemann hypothesis for Dedekind zeta functions",
+        "type": "other"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/stalex444/plastic-beta-expansion-clock-periods/tree/4a73ca511a7b953c93382dee7c9fb7632f254716",
+        "note": "The author's registered entry PALOMAR-2026-12-20-000061. PlasticCarry/ Tick.lean copies from its PlasticClock/Basic.lean the coordinates in Z[rho], the independence of 1, rho, rho^2, the tick, its digits and the digit rule after_one.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/stalex444/quartic-beta-expansion-never-periodic/tree/50072006ef798cedb21c769e9a3df35af5e3f6cd",
+        "note": "The author's entry on the quartic tick (Palomar entry pending). PlasticCarry/Quartic/ and PlasticCarry/QuarticCarry.lean carry its Basic and Checker modules and its certificate for m = 2, unchanged apart from one import path.",
+        "relationship": "builds-on"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Stephanie Alexander"
+      }
+    ],
+    "result_origin": "original"
+  },
+  "registered_at": "2026-12-20T23:57:10Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "12dfdf712ddf2a51e3663b768ca4980a0a02583b",
+    "report": {
+      "sha256": "d211a26372829037b6cc40f29fbb3e07a9f7e1bced040034818b8ef1c29476c1"
+    },
+    "reviewed_at": "2026-12-20T23:52:11Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "fb80dbd77775292b5f37021c0496ae3ffc2ab82a",
+    "license": {
+      "declared_identifier": "MIT",
+      "detected_identifier": "MIT",
+      "path": "LICENSE",
+      "sha256": "d32be532ae3b0129081943d5ba0140833d203720b69e21bc64c735160db351cb"
+    },
+    "repository": "stalex444/plastic-beta-expansion-carry-set",
+    "repository_url": "https://github.com/stalex444/plastic-beta-expansion-carry-set",
+    "tree_url": "https://github.com/stalex444/plastic-beta-expansion-carry-set/tree/fb80dbd77775292b5f37021c0496ae3ffc2ab82a"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "road1emd7yr4"
+  },
+  "title": "The carries of the greedy beta-transformation: exactly 43 for the plastic number, infinitely many when a conjugate lies outside the unit circle",
+  "trust": {
+    "challenge_bytes": 5505,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib"
+    ],
+    "challenge_lines": 102,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "ed8bda8955909259678b9f351d14850eab3ee8e66c67054f932e7b4916f6e054",
+    "evidence_path": "evidence/PALOMAR-2026-12-20-000170-v1/422921f6cffb95ab45df5e61efcaac9d077bcb0d45820a6c15ead56450a78f75/",
+    "evidence_tree_sha256": "422921f6cffb95ab45df5e61efcaac9d077bcb0d45820a6c15ead56450a78f75",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0-rc2/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "30bb6affb53a86d5084b6e10a23ec2d7787db9428219fffaf2c3cbc84df88218",
+    "protected_config_sha256": "267a67460d7b4435a5cb81a524a1211002f55cf342d1275c750bcb4e497a4f3b",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 50658132242,
+    "solution_sha256": "3dbb6f8ab29af353e819423a2a75fca9ef21fe88902363a74cf670259514823d",
+    "tool_digests": {
+      "bwrap": "99a3948e62b0de2d6ad3ee407efebcec1ca970c318c610ea87fbe5228b39e1a1",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "9e36e955a251b1313c8eb5b7fa101282d51df109d34d8bb7c1cfdf51985aba29",
+      "leanexport": "c5bc1a10a21e22cbb3671d65987cdef2076833b14182d823ccb2153adf2fa954",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "11acb17ec6b07a8f9e9173e6845197929540936b",
+    "verified_at": "2026-12-20T17:45:36Z",
+    "workflow_commit": "c18d9ea8e9c24a9e334bc0e6c0900b241162ea92",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/50658132242"
+  },
+  "version": 1
+}
