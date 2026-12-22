@@ -1,0 +1,463 @@
+{
+  "abstract": "For q in a commutative ring R, let F_q(X) = sum_{n >= 0} X^n prod_{i=1}^n (q^i - 1) / (1 + (q^i - 1) X) in R[[X]]. At q = 2, Greenough (1976) enumerated unlabeled interval orders without duplicated holdings (primitive (0, 1) Fishburn matrices, OEIS A005321, distinct from the Fishburn numbers OEIS A022493) and Jovovic (2008, OEIS A005321) gave the explicit q = 2 rational-product ordinary generating function; for all integers q >= 2, Jelinek (2012, doi:10.1016/j.jcta.2011.11.010, arXiv:1106.2261v1, Theorem 2.1 specialized at v = w = x = y = q - 1 with the n = 0 empty-matrix term 1 added, and Corollary 2.4 at q = 2; see also Hwang, Jin, and Schlosser 2023, doi:10.1002/rsa.21100, arXiv:2012.13570v1, Section 2.3 and Section 5.1, Table 1) proved that F_q(X) enumerates n x n upper-triangular matrices over {0, ..., q - 1} with no zero row or column ((q - 1)-colored primitive Fishburn matrices, OEIS A289314 at q = 3 and OEIS A289315 at q = 4). In July 2017, Peter Bala conjectured two Stieltjes continued fractions (CF1 and CF2) for F_q(X) at q = 4, 3, 2 on OEIS A289315, A289314, and A005321. Formulating the theory over an arbitrary commutative ring R without fraction-field localizations or Q = q^-1 inversions, this Lean 4 (v4.36.0, Mathlib v4.36.0) package proves a four-parameter Stieltjes continued fraction F(t; q, a, b, c) in the rational Newton basis, Jelinek's Lemma 2.8 diagonal functional equation, direct specializations to Zeng's q-Charlier q-Bell fraction, Simion and Stanton's q = 1 and (0, 1, 0) q-Laguerre fractions, and the (q, y)-Fubini Stieltjes continued fraction and Hankel determinant, Bala's CF1 and CF2 with unit-tail unfoldings, exact X^m-adic convergent remainders, and Filter.Tendsto convergence in PowerSeries.WithPiTopology, division-free Favard orthogonality, explicit Newton-basis expansions, and continuant reciprocity (identified over Q(q, y) with Koekoek and Swarttouw's q-Meixner polynomials M_n(1 + (q - 1)T; 1, y; q^-1)), closed unshifted and shifted Fishburn Hankel determinants, and named integer specializations settling all six 2017 OEIS continued-fraction conjectures.",
+  "authors": [
+    {
+      "name": "Lucas Flowers"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-22-000040-v1/a6b36a3b30829dda15acfab576837d46653131d15fbe08cde050f547228a2f81/",
+    "artifact_tree_sha256": "a6b36a3b30829dda15acfab576837d46653131d15fbe08cde050f547228a2f81",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-18T17:50:43Z",
+    "renderer_commit": "caa497978142027688f3644be6a876fc0a797180",
+    "verso_commit": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO",
+      "cs.LO"
+    ],
+    "msc2020": [
+      "05A15",
+      "05A30",
+      "30B70",
+      "33D45",
+      "68V20"
+    ]
+  },
+  "first_registered_on": "2026-12-22",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "OeisA289315.fishburnGF_hasSum",
+      "OeisA289315.bala_continuant_eval_bridge",
+      "OeisA289315.bala_cf1_cf2_contraction_eq",
+      "OeisA289315.bala_cf1_parametric",
+      "OeisA289315.bala_cf2_parametric",
+      "OeisA289315.bala_cf1_cf2_tendsto",
+      "OeisA289315.fishburn_hankel_det",
+      "OeisA289315.bala_oeis_a005321_a289314_a289315",
+      "OeisA289315.fishburn_initial_values_and_boundary_locks"
+    ]
+  },
+  "id": "PALOMAR-2026-12-22-000040",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-22T07:13:43Z",
+    "receipt_sha256": "4b2d1df8ff896c1ec44428f7718fc2a292efd58e6dca958f3b814a2920161a2f",
+    "repositories": [
+      {
+        "commit": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000040-v1/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000040-v1/b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000040-v1/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000040-v1/4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000040-v1/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000040-v1/054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000040-v1/2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000040-v1/ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "50810f72af7618bee62fe9800dc26e806c188703",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000040-v1/50810f72af7618bee62fe9800dc26e806c188703",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "6c2d369fc6d0c8bd4124f42305fd12858861b1d3",
+        "fork_repository": "PalomarArchive/lflowers01--oeis-a289315--4e540e03e98f",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000040-v1/6c2d369fc6d0c8bd4124f42305fd12858861b1d3",
+        "source_repository": "lflowers01/oeis-a289315"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Lucas Flowers"
+          }
+        ],
+        "identifier": "paper/paper.pdf",
+        "location": "paper/paper.pdf (LaTeX source paper/paper.tex, Markdown twin paper/paper.md): Theorems 1.1, 1.3, 1.5, Corollaries 1.2, 1.4, 1.6, Example 1.7, Lemmas 2.1-2.2, Propositions 3.1-3.2, Remark 3.3, Proposition 4.1, Tables 1-5, and Appendix A",
+        "relationship": "formalizes",
+        "title": "Stieltjes Continued Fractions, Weighted Motzkin Paths, and q-Meixner Polynomials for Generalized q-Fishburn Series",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Peter Bala"
+          }
+        ],
+        "identifier": "https://oeis.org/A289315",
+        "location": "FORMULA field (authored Jul 3, 2017; live revision 28, 2026-05-30; pinned https://github.com/oeis/oeisdata/blob/f2bf7df1b8db4aa91a1db6d8888f4c24ae095528/seq/A289/A289315.seq, blob a9edca13d2214ec6d749e221568965efd6c45af6)",
+        "relationship": "adapts",
+        "title": "Sequence A289315: Number of n X n Fishburn matrices with entries in the set {0,1,2,3}",
+        "type": "other"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Peter Bala"
+          }
+        ],
+        "identifier": "https://oeis.org/A289314",
+        "location": "FORMULA field (authored Jul 3, 2017; live revision 30, 2026-05-30; pinned https://github.com/oeis/oeisdata/blob/f2bf7df1b8db4aa91a1db6d8888f4c24ae095528/seq/A289/A289314.seq, blob 1f79589aa82df311b0e2db6799c61191c14bf09b)",
+        "relationship": "adapts",
+        "title": "Sequence A289314: Number of n X n Fishburn matrices with entries in the set {0,1,2}",
+        "type": "other"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "N. J. A. Sloane"
+          }
+        ],
+        "contributors": [
+          {
+            "name": "Vladeta Jovovic",
+            "role": "ordinary generating function formula (Mar 10, 2008)"
+          },
+          {
+            "name": "Peter Bala",
+            "role": "conjectured Stieltjes continued fractions CF1 and CF2 (Jul 6, 2017)"
+          },
+          {
+            "name": "Vladimir Kruchinin",
+            "role": "q-Stirling formula via OEIS A139382 (Oct 10, 2019)"
+          },
+          {
+            "name": "Vaclav Kotesovec",
+            "role": "squared q-Pochhammer asymptotic formula (Oct 23, 2026)"
+          }
+        ],
+        "identifier": "https://oeis.org/A005321",
+        "location": "FORMULA field (o.g.f. by V. Jovovic, Mar 10, 2008; continued-fraction conjectures by P. Bala, Jul 6, 2017; q-Stirling formula by V. Kruchinin, Oct 10, 2019; live revision 95, 2026-10-23; pinned https://github.com/oeis/oeisdata/blob/22f61a38082e35fa4d80f1b8c92d0874238bd522/seq/A005/A005321.seq, blob 6a356df88434346f7e85bcdac9da3b984d48ac6d)",
+        "relationship": "adapts",
+        "title": "Sequence A005321: Upper triangular n X n (0,1)-matrices with no zero rows or columns",
+        "type": "other"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Vit Jelinek"
+          }
+        ],
+        "identifier": "https://doi.org/10.1016/j.jcta.2011.11.010",
+        "location": "Journal of Combinatorial Theory, Series A 119 (3) (2012), 599-614 (preprint https://arxiv.org/abs/1106.2261v1): Theorem 2.1 (at v = w = x = y = q - 1 across the four primitive element classes plus empty matrix), Corollary 2.4 (q = 2), Lemma 2.8 (functional equation), and Section 3, Theorem 3.1 (self-dual interval orders)",
+        "relationship": "background",
+        "title": "Counting general and self-dual interval orders",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Roelof Koekoek"
+          },
+          {
+            "name": "Rene F. Swarttouw"
+          }
+        ],
+        "identifier": "https://tudelft.roelofkoekoek.nl/documents/as98.pdf",
+        "location": "Delft University of Technology, Report 98-17 (1998), Section 3.13 (q-Meixner), pp. 95-96, equations (3.13.1), (3.13.2), and (3.13.4)",
+        "relationship": "background",
+        "title": "The Askey-scheme of hypergeometric orthogonal polynomials and its q-analogue",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Hsien-Kuei Hwang"
+          },
+          {
+            "name": "Emma Yu Jin"
+          },
+          {
+            "name": "Michael J. Schlosser"
+          }
+        ],
+        "identifier": "https://doi.org/10.1002/rsa.21100",
+        "location": "Random Structures & Algorithms 62 (2) (2023), 479-518 (preprint https://arxiv.org/abs/2012.13570v1, 2020): Section 2.3 (p. 12) and Sections 5.1 (Table 1, p. 27), 5.2, and 5.3 (p. 30)",
+        "relationship": "background",
+        "title": "Asymptotics and statistics on Fishburn matrices: Dimension distribution and a conjecture of Stoimenow",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Hubert S. Wall"
+          }
+        ],
+        "identifier": "https://archive.org/details/analytictheoryof00wall",
+        "location": "D. Van Nostrand Co., Inc., New York (1948), Chapter I, Section 4, pp. 19-21, and Chapters IX and XI",
+        "relationship": "adapts",
+        "title": "Analytic Theory of Continued Fractions",
+        "type": "other"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Peter Bala"
+          }
+        ],
+        "identifier": "https://oeis.org/A002439/a002439.pdf",
+        "location": "OEIS electronic note (2015), Section 1 (retrieved 2026-12-13, 151575 bytes, SHA-256 6aaf11f2330503cabcc2e1750671178cd5533be7eb8e853307304b7253c1a3c7)",
+        "relationship": "adapts",
+        "title": "Some S-fractions related to the expansions of sin(ax)/cos(bx) and cos(ax)/cos(bx)",
+        "type": "other"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Jiang Zeng"
+          }
+        ],
+        "identifier": "https://doi.org/10.1016/0377-0427(93)e0211-4",
+        "location": "Journal of Computational and Applied Mathematics 57 (3) (1995), 413-424 (preprint Seminaire Lotharingien de Combinatoire B24e, 1990, https://www.mat.univie.ac.at/~slc/opapers/s24zeng.html): Theorem 1, eq. (1.4), and Lemma 3",
+        "relationship": "background",
+        "title": "The q-Stirling numbers, continued fractions and the q-Charlier and q-Laguerre polynomials",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Rodica Simion"
+          },
+          {
+            "name": "Dennis Stanton"
+          }
+        ],
+        "identifier": "https://doi.org/10.1016/0377-0427(95)00250-2",
+        "location": "Journal of Computational and Applied Mathematics 68 (1-2) (1996), 297-329 (and SIAM J. Math. Anal. 25 (2) (1994), 712-719, https://doi.org/10.1137/S003614109322854X)",
+        "relationship": "background",
+        "title": "Octabasic Laguerre polynomials and permutation statistics",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/lefttosolve2/open-math-agents/blob/4d0f6c3af2ad0b8104d4a34426cb8b849b543efd/proofs/oeis-a022493.lean",
+        "note": "Neighboring Lean 4 formalization in lefttosolve2/open-math-agents (Issue #125282) of S. Gladkovskii's Euler continued-fraction rewrite of partial sums sum prod (1 - (1 - x)^i) for the weight-counted Fishburn numbers OEIS A022493. Distinct from the dimension-counted Fishburn conjectures (OEIS A005321, A289314, A289315) and their supporting sources; this package neither imports nor adapts that file.",
+        "relationship": "other"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Lucas Flowers"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-22T07:13:18Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "948d98a183daabdf3936c9524d3900ebe896d790",
+    "report": {
+      "sha256": "5f4e08cc5db34d298671ebb833b9f7be6d52f435724efa2dc8624e027fbe51ad"
+    },
+    "reviewed_at": "2026-12-18T19:47:00Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "6c2d369fc6d0c8bd4124f42305fd12858861b1d3",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "8ad78cd9491e06368ff1122cecd6787513eed9b37b123c99b25a045252251862"
+    },
+    "repository": "lflowers01/oeis-a289315",
+    "repository_url": "https://github.com/lflowers01/oeis-a289315",
+    "tree_url": "https://github.com/lflowers01/oeis-a289315/tree/6c2d369fc6d0c8bd4124f42305fd12858861b1d3"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "pyg14qgn0lzr"
+  },
+  "title": "Stieltjes continued fractions, weighted Motzkin paths, and q-Meixner polynomials for generalized q-Fishburn series",
+  "trust": {
+    "challenge_bytes": 13465,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+      "Mathlib.Algebra.Polynomial.Basic",
+      "Mathlib.Data.Matrix.Basic",
+      "Mathlib.LinearAlgebra.Matrix.Determinant.Basic",
+      "Mathlib.RingTheory.PowerSeries.Basic",
+      "Mathlib.RingTheory.PowerSeries.Inverse",
+      "Mathlib.RingTheory.PowerSeries.Order",
+      "Mathlib.RingTheory.PowerSeries.PiTopology",
+      "Mathlib.Topology.Instances.Int"
+    ],
+    "challenge_lines": 261,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "8ef7b5de89d4bb0a86ac3214539a425ac1ec4b347fbf649ebfa7e7b9e51d9d4c",
+    "evidence_path": "evidence/PALOMAR-2026-12-22-000040-v1/0c8b9054d8f3977b46503111f08ee67fdd5498c220d40bb006a3906b501aaee0/",
+    "evidence_tree_sha256": "0c8b9054d8f3977b46503111f08ee67fdd5498c220d40bb006a3906b501aaee0",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "d90dabc8a5391a1c3f577eeebe0c8ee16a473eb576123b94167f88f4a2e67034",
+    "protected_config_sha256": "73132ad8e3eebed18e637c958a18d10db9e734cac2a5d2dc0c9449142e16c9d7",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 50165982103,
+    "solution_sha256": "6cc3ccce93fc3f6a09742e663a7ed334097a1934f08b7c59ebc5ced7e479dffb",
+    "tool_digests": {
+      "bwrap": "515aafeaa886fd8f2fc95eba22eaff3c90fe38cbabb1966ee5e81303978da5e4",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2",
+      "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "verified_at": "2026-12-17T21:53:41Z",
+    "workflow_commit": "371b10270cd842146ac1d535cfa756092da526ff",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/50165982103"
+  },
+  "version": 1
+}

@@ -1,0 +1,314 @@
+{
+  "abstract": "Imagine that you can keep just two parts of a quantum system and must give up access to everything else. Can you still tell that the two parts are entangled? Knowing that the whole system was entangled gives surprisingly little guidance. For example, take three qubits in an equal superposition of 000 and 111. If you lose the third qubit, the first two always agree when read in this basis. Yet a fair coin that tells you to prepare either 00 or 11 reproduces their entire remaining state. The remaining pair is separable.\n\nThe preceding result in §1.1.5 established entanglement across every division of a particular pure state built from prime numbers. We can now answer the harder question about the parts left behind.\n\n**Keep any two or more of the prime registers. Divide the ones you kept into two nonempty groups in any way you like. The groups are still entangled.** The theorem also gives a positive lower bound on the distance to states that pass a standard test for separability.\n\n**How the primes enter the state**\n\nThink of a clock with L positions. Moving forward one position is a cyclic translation. A mode of the clock has exact period d if d is the smallest positive number of steps after which the mode returns to itself. Several modes can have the same period. We retain all modes up to a chosen period, preserving their relative phases.\n\nFix an integer cutoff B and a set P of s ≥ 2 distinct primes at most B. Write Q for their product and L for the least common multiple of the integers from 1 through B. In the cyclic register of dimension L, project the basis vector at zero onto the direct sum of the translation sectors of exact periods at most B and normalize it. The Chinese remainder theorem splits the register into prime-power factors. Trace out all factors whose primes lie outside P to obtain the density matrix ρ_B.\n\nEach factor is a register. Tracing out a register means keeping precisely the information needed to predict measurements on the others, without selecting any particular outcome on the discarded register. The resulting state is called a marginal. Each retained period d has weight φ(d) divided by the sum of φ over the retained periods, where φ(d) counts the integers from 1 through d that are coprime to d.\n\n**A small example you can check**\n\nTake B = 5. The clock has 60 positions. A position is uniquely specified by its remainders modulo 4, 3 and 5. Keep the registers for 2 and 3 and discard the one for 5. The period labels tell us which local modes are present. For example, period 4 uses the second power of 2. Period 6 would combine the first powers of 2 and 3.\n\nPeriods 1 through 5 have weights 1/10, 1/10, 2/10, 2/10 and 4/10. After tracing out 5, periods 1 and 5 share the observed label 1. Their probabilities add to 1/2. Periods 2 and 3 have the same label in the discarded register. Their interference therefore survives. Its matrix entry is the product of their amplitudes, √2/10. The joint configuration for period 6 has probability zero because it lies beyond the cutoff.\n\nHere is how those two numbers reveal entanglement. Write the matrix of the state using one row label and one column label for each observed register. A partial transpose exchanges the row and column labels on just one side of a split. In the example it moves the entry between periods 2 and 3 to the position between 1 and 6. The diagonal entry at 6 stays zero. A positive semidefinite matrix cannot have a nonzero entry in a row whose diagonal entry is zero. The partial transpose therefore fails this positivity test.\n\nAny mixture of states that factor across the split passes the test. Transposing one factor preserves its positivity, and mixing preserves positivity too. This is the [partial transpose criterion](https://arxiv.org/abs/quant-ph/9604005). Failure proves entanglement even when the observed state is mixed.\n\n**How far from separability?**\n\nFor a nonempty proper subset A of P, let PPT(A) be the density matrices whose partial transpose on A is positive semidefinite. Let Sep(P) be the fully separable states on the same registers. Write d₁(ρ,K) for the infimum of ‖ρ − σ‖₁ over σ in K, using the full trace norm, the sum of the singular values. With natural logarithms the theorem gives\n\n> d₁(ρ_B,Sep(P)) ≥ d₁(ρ_B,PPT(A)) ≥ (log B)^(s−1) / (B · Q⁴ · (log(Q³))^(s−1)) > 0.\n\nA fully separable state can be prepared by drawing a shared random instruction and then preparing each register separately. Every such state belongs to PPT(A). Even if we allow the larger class of all states that pass the test, the displayed distance remains positive. The constant depends only on the chosen primes. The same bound works for every split of those primes.\n\n**Where the logarithm comes from**\n\nPick a prime p on one side and a larger prime q on the other, exchanging the names of the sides if necessary. Find a period m built from observed primes such that qm ≤ B < pqm. Once again three corners of a rectangle fit below the cutoff and the fourth is missing. The corners are now m, pm, qm and pqm.\n\nOne rectangle gives a signal of at least a constant times 1/B. To get more, the proof varies the powers of all the observed primes except p. For each choice it takes the largest power of p that still lets qm fit. Each free exponent has roughly log B choices for fixed primes and large B. Spacing the powers of q two steps apart keeps the rectangles from sharing corners. There are s−1 free exponents, which explains the power of the logarithm.\n\nBecause their supports are disjoint, the tests can be added without increasing the largest absolute eigenvalue of the combined test. One last step is essential. A competing state could put weight in directions outside the period vectors used in the calculation. Compression into the period coordinates preserves positivity of the partial transpose and cannot increase the trace norm, so the estimate applies to competitors on the entire physical space.\n\n**Why this matters**\n\nThe result distinguishes two ways in which information can survive loss. In the three-qubit example, a shared classical instruction explains everything the remaining observers can measure. Here no such explanation by a mixture of product states works, even if the observers retain just two prime registers. They can choose which pair to keep after the state has been prepared. The preparation does not have to be redesigned for the pair.\n\nThe size of the gap also has a practical mathematical meaning. Suppose the actual state of the retained registers differs from the ideal one by less than the displayed lower bound in full trace norm. By the triangle inequality it still fails the positivity test across every split. This gives a sufficient tolerance for errors in the reduced state. The estimate can be very small, especially when Q is large. It gives no guarantee that a particular device can meet that tolerance.\n\nThere is also a question about scale. For two fixed primes the guarantee is proportional to log B divided by B. For three it contains the square of log B. The extra factor records how many distinct tests the arithmetic construction can support. Since the coefficient also changes with the chosen primes, comparing these powers alone cannot tell us which group has more entanglement.\n\nThe bound concerns this preparation at finite cutoff. Its decay leaves open the limiting distance and the optimal rate. Entanglement across each split separately does not exclude mixtures of states separable across different splits.",
+  "authors": [
+    {
+      "name": "Alessandro Odasso"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-22-000045-v1/c0a4793447bdcb20f03a487b8e1db091b5a38a4d199d359a64acbadc032c3f33/",
+    "artifact_tree_sha256": "c0a4793447bdcb20f03a487b8e1db091b5a38a4d199d359a64acbadc032c3f33",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-22T03:36:20Z",
+    "renderer_commit": "d066dabad07f4926a9cc6e51c0a69424d3305af0",
+    "verso_commit": "9f8096e40b31715b1d8d5997f15a0bd832f7e37d"
+  },
+  "classification": {
+    "arxiv": [
+      "quant-ph",
+      "math.NT"
+    ],
+    "msc2020": [
+      "81P40",
+      "11N37",
+      "03B35"
+    ]
+  },
+  "first_registered_on": "2026-12-22",
+  "formalization": {
+    "challenge_path": "palomar/theorem-06/MarginalChallenge.lean",
+    "comparator_config_path": "palomar/theorem-06/comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "palomar/theorem-06/formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0-rc2",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "065356127b1dc0016f66b7283ce0ce2c4055aa55"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "e50948299c4dc4a4c21b1c34b6a6a4fddc19f912"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "95e037bfdc31d3916ac615446847fb01960e2719"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "10930f8138f0462dbd744a91fc03a16fae0e046f"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "4c70ac059693669e5756e32a7a94b57ee1e99dc5"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "75d936c7af167cc93fac0d31237682fc2204591d"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "ed9b316aabe389fec1ef43c3326ab48c7e59be42"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "2842b9871b04862f944c032e34052cb9448ccb71"
+      }
+    ],
+    "solution_path": "palomar/theorem-06/MarginalSolution.lean",
+    "theorem_names": [
+      "TruncatedSieveFluxMarginalComparator.physical_prime_marginal_bound"
+    ]
+  },
+  "id": "PALOMAR-2026-12-22-000045",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-22T08:23:05Z",
+    "receipt_sha256": "f3f92baea104fdfe403664ba051086ad382368aa94448ef24caa6d2f6e06e7a2",
+    "repositories": [
+      {
+        "commit": "d8e8567915d26e4457ede0fa8c8da038a40215dd",
+        "fork_repository": "PalomarArchive/alexodas--TruncatedSieveFlux--9954b7c05720",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000045-v1/d8e8567915d26e4457ede0fa8c8da038a40215dd",
+        "source_repository": "alexodas/TruncatedSieveFlux"
+      },
+      {
+        "commit": "75d936c7af167cc93fac0d31237682fc2204591d",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000045-v1/75d936c7af167cc93fac0d31237682fc2204591d",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "ed9b316aabe389fec1ef43c3326ab48c7e59be42",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000045-v1/ed9b316aabe389fec1ef43c3326ab48c7e59be42",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "10930f8138f0462dbd744a91fc03a16fae0e046f",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000045-v1/10930f8138f0462dbd744a91fc03a16fae0e046f",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "95e037bfdc31d3916ac615446847fb01960e2719",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000045-v1/95e037bfdc31d3916ac615446847fb01960e2719",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "065356127b1dc0016f66b7283ce0ce2c4055aa55",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000045-v1/065356127b1dc0016f66b7283ce0ce2c4055aa55",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "e50948299c4dc4a4c21b1c34b6a6a4fddc19f912",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000045-v1/e50948299c4dc4a4c21b1c34b6a6a4fddc19f912",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "4c70ac059693669e5756e32a7a94b57ee1e99dc5",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000045-v1/4c70ac059693669e5756e32a7a94b57ee1e99dc5",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000045-v1/786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "2842b9871b04862f944c032e34052cb9448ccb71",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000045-v1/2842b9871b04862f944c032e34052cb9448ccb71",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [],
+        "identifier": "https://github.com/alexodas/TruncatedSieveFlux/blob/fb35a6d705572014565c1061ad5c151fc12784ae/PrimeMarginalCRT.lean",
+        "relationship": "other",
+        "title": "Physical prime marginal bound and transfer from period coordinates",
+        "type": "original-proof"
+      },
+      {
+        "authors": [],
+        "identifier": "https://github.com/alexodas/TruncatedSieveFlux/blob/fb35a6d705572014565c1061ad5c151fc12784ae/PrimeMarginal.lean",
+        "relationship": "other",
+        "title": "Disjoint tests for the joint period marginal",
+        "type": "original-proof"
+      },
+      {
+        "authors": [],
+        "identifier": "https://github.com/alexodas/TruncatedSieveFlux/blob/fb35a6d705572014565c1061ad5c151fc12784ae/QuantumRegisterResearch.lean",
+        "relationship": "other",
+        "title": "Finite cyclic quantum register and physical cutoff state",
+        "type": "original-proof"
+      },
+      {
+        "authors": [],
+        "identifier": "https://arxiv.org/abs/quant-ph/9604005",
+        "relationship": "background",
+        "title": "Separability Criterion for Density Matrices"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-07-000028&version=1",
+        "note": "Positive linear variance law for periodic Möbius rounding errors. Earlier work in the same TruncatedSieveFlux project, included for project history. The proof uses no hypothesis from this theorem.",
+        "relationship": "other"
+      },
+      {
+        "identifier": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000034&version=1",
+        "note": "Unconditional two-sided quarter-power oscillations of averaged Möbius rounding variance. Earlier work in the same TruncatedSieveFlux project, included for project history. The proof uses no hypothesis from this theorem.",
+        "relationship": "other"
+      },
+      {
+        "identifier": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000034&version=1",
+        "note": "An Ideal Arithmetic Spectrometer for the Riemann Zeta Function. Earlier work in the same TruncatedSieveFlux project, included for project history. The proof uses no hypothesis from this theorem.",
+        "relationship": "other"
+      },
+      {
+        "identifier": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000250&version=1",
+        "note": "Correlation, Quantum Coherence, and Multipartite Entanglement in Truncated Möbius Systems. The present proof uses the same cyclic register, cutoff preparation and prime decomposition. It extends the study of the full pure state to the reduced states of arbitrary groups of at least two primes.",
+        "relationship": "builds-on"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Alessandro Odasso"
+      }
+    ],
+    "result_origin": "original"
+  },
+  "registered_at": "2026-12-22T08:22:47Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "0279e90576ebb1a4a1ab82c0530497b61694fbed",
+    "report": {
+      "sha256": "b330a93c593236ae8f4b743312c22b09e914e816f70db05e4d5a22d1370cb59e"
+    },
+    "reviewed_at": "2026-12-22T05:58:00Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "d8e8567915d26e4457ede0fa8c8da038a40215dd",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "repository": "alexodas/TruncatedSieveFlux",
+    "repository_url": "https://github.com/alexodas/TruncatedSieveFlux",
+    "tree_url": "https://github.com/alexodas/TruncatedSieveFlux/tree/d8e8567915d26e4457ede0fa8c8da038a40215dd"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "x4f8auh31j8g"
+  },
+  "title": "A Logarithmic Lower Bound for Entanglement in Prime Marginals",
+  "trust": {
+    "challenge_bytes": 12444,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib"
+    ],
+    "challenge_lines": 298,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "d44b70739d81c14e36871102daa93ea759528b605f440bff1e71f7d17e5817e2",
+    "evidence_path": "evidence/PALOMAR-2026-12-22-000045-v1/3c1a296988c727c3ce373bb53b5fef1e2e48175498533565da92e456653b40e7/",
+    "evidence_tree_sha256": "3c1a296988c727c3ce373bb53b5fef1e2e48175498533565da92e456653b40e7",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0-rc2/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "4fe477a4b9638d728a395d6c60abef9caf7dab08004f5dcac768d68cb7a14191",
+    "protected_config_sha256": "f6a93648d6f97a3216fb8f67d6fc3232f6f37f9376aef6c566e7f4cad1ad710b",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 50903009077,
+    "solution_sha256": "e77d4b3952112758475e2015636242c289eea5104d4b76d70291c5062523d7bb",
+    "tool_digests": {
+      "bwrap": "741396c6f037299195fd7fb19500681f6500c7bf40c6dbeed0918e1d02e28e85",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "9e36e955a251b1313c8eb5b7fa101282d51df109d34d8bb7c1cfdf51985aba29",
+      "leanexport": "c5bc1a10a21e22cbb3671d65987cdef2076833b14182d823ccb2153adf2fa954",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "11acb17ec6b07a8f9e9173e6845197929540936b",
+    "verified_at": "2026-12-21T21:31:04Z",
+    "workflow_commit": "d066dabad07f4926a9cc6e51c0a69424d3305af0",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/50903009077"
+  },
+  "version": 1
+}

@@ -1,0 +1,335 @@
+{
+  "abstract": "Lean 4.36.0 stock-Mathlib formalization for Erdős Problem #223 / JSP-000202 (maximum number of diameter-attaining pairs among n points of diameter 1 in d-dimensional Euclidean space), building on FormalConjectures/ErdosProblems/223.lean in google-deepmind/formal-conjectures (commit 3a898a4094da121ccba7064f37af069089eb483e). Direct source comparison against that commit verifies verbatim agreement on all nine upstream problem definitions (Space, unitPairs, pairCount, Configuration, attainable, extremal, coefficient, ceilDiv, exactValue) and four upstream theorem signatures (erdos_223.variants.planar, erdos_223.variants.spatial, erdos_223.variants.asymptotic, extremal_attained), while adding the spherical-cone predicate inSphericalDiamCone and six companion public theorems selected in comparator.json. Proves all ten selected declarations in Solution.lean and Erdos223Proofs/* with zero sorrys (excluding the deliberate Comparator challenge placeholders in Challenge.lean), zero custom axioms, and zero native_decide ([propext, Classical.choice, Quot.sound] only): (1) Erdos223.erdos_223.variants.planar (Hopf–Pannwitz 1934: extremal 2 n = n for all n >= 3), via signed 2D cross-product tournament bracketing of degree-1 ears paired with a Reuleaux-triangle rational-circle construction; (2) Erdos223.erdos_223.variants.spatial (Vázsonyi's conjecture; Grünbaum, Heppes, Straszewicz 1956–1957; Swanepoel 2008: extremal 3 n = 2 * n - 2 for all n >= 4), established without trigonometry or the topological Jordan Curve Theorem via extreme-ray degree-1 uniqueness, Swanepoel's disjoint red/blue spherical half-arcs on S^2, constructive moment-curve stereographic projection, a two-stage (t0, M) star-monotone chordal subdivision, a ZMod 2 vertical-ray-parity straight-line planar Euler formula (V - E + F = 2) with bipartite girth-4 bound (E0 + 4 <= 2 * V0), and Reuleaux-tetrahedron rational-arc realization; (3) Erdos223.erdos_223.variants.asymptotic (Erdős 1946/1960 & Lenz 1955: for all d >= 4, extremal d n / n^2 -> (floor(d/2) - 1) / (2 * floor(d/2)) = coefficient d as n -> infinity), via Lenz's orthogonal-circle Turán lower bound (Erdos223.turanNumber_le_extremal), 2D Gram–Schmidt K_{p+1}(3)-freeness of Euclidean unit-distance graphs, and Mathlib's Erdős–Stone–Simonovits theorem; (4) Erdos223.erdos_223_disproof and Erdos223.exactValue_seven_lt_extremal: refutes the literal all-d >= 4 statement Erdos223.erdos_223 (from Swanepoel 2009, arXiv:0707.0213 Corollary 3 & Lemma 6) by proving strict inequality exactValue 7 (3 * (2 * k + 1)) < extremal 7 (3 * (2 * k + 1)) for all k >= 2 (derived from the separate internal quantitative lemma Erdos223Proofs.extremal_seven_ge_three_sq_add_two_mul and Erdos223Proofs.exactValue_seven_three_mul in Erdos223Proofs/SevenDisproof.lean, which prove extremal 7 (3 * m) >= 3 * m^2 + 2 * m = exactValue 7 (3 * m) + (m - 2), i.e., a margin >= n / 3 - 2 along n = 3m = 3(2k + 1)); (5) Erdos223.erdos_223.variants.even: Swanepoel's eventual exact formula extremal d n = exactValue d n for all sufficiently large n across every even dimension d = 2p >= 4, via a self-contained Erdős–Simonovits stability theorem for K_{p+1}(3)-free graphs (Stability.lean), spherical/orthogonal circle diameter bounds (SphereCircleBounds.lean), and a two-step K_p(3) core-bootstrap and vertex-deletion argument (EvenExact.lean); (6) Erdos223.spatial_le_extremal_and_four and Erdos223.swanepoel_antipodal_cone_separation; and (7) Erdos223.extremal_attained (adapted from FormalConjectures/ErdosProblems/223.lean, proving existence of a maximizing diameter-1 configuration for all d >= 1, n >= 2 by constructing a collinear diameter-1 witness to prove attainable d n is nonempty and applying finiteness of attainable d n). Formalization priority beyond a December 2026 search of Mathlib, google-deepmind/formal-conjectures, the Palomar Registry, and public GitHub repositories is unknown.",
+  "authors": [
+    {
+      "name": "Tyler Wildberger"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-21-000088-v1/42041812240c50b9176bdee8531aa2e7cfb7db8f880a00db44e0234c14148863/",
+    "artifact_tree_sha256": "42041812240c50b9176bdee8531aa2e7cfb7db8f880a00db44e0234c14148863",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-20T22:28:35Z",
+    "renderer_commit": "c18d9ea8e9c24a9e334bc0e6c0900b241162ea92",
+    "verso_commit": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "classification": {
+    "arxiv": [
+      "math.MG",
+      "math.CO"
+    ],
+    "msc2020": [
+      "52C10",
+      "05C35",
+      "68V20"
+    ]
+  },
+  "first_registered_on": "2026-12-21",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "Erdos223.erdos_223.variants.planar",
+      "Erdos223.erdos_223.variants.spatial",
+      "Erdos223.erdos_223.variants.asymptotic",
+      "Erdos223.spatial_le_extremal_and_four",
+      "Erdos223.swanepoel_antipodal_cone_separation",
+      "Erdos223.turanNumber_le_extremal",
+      "Erdos223.extremal_attained",
+      "Erdos223.erdos_223_disproof",
+      "Erdos223.exactValue_seven_lt_extremal",
+      "Erdos223.erdos_223.variants.even"
+    ]
+  },
+  "id": "PALOMAR-2026-12-21-000088",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-21T15:40:14Z",
+    "receipt_sha256": "26c39de3e065b8de2cb76676d6b3b4018f86308bb6145358b139d0ae4cf7d838",
+    "repositories": [
+      {
+        "commit": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000088-v1/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000088-v1/b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000088-v1/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000088-v1/4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000088-v1/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000088-v1/054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000088-v1/2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000088-v1/ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "50810f72af7618bee62fe9800dc26e806c188703",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000088-v1/50810f72af7618bee62fe9800dc26e806c188703",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "a2aafcc0b34f8507469e84820038e89994075254",
+        "fork_repository": "PalomarArchive/TWildberger--erdos-223-diameter-pairs-lean--e4aa7828971f",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000088-v1/a2aafcc0b34f8507469e84820038e89994075254",
+        "source_repository": "TWildberger/erdos-223-diameter-pairs-lean"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "name": "Heinz Hopf"
+          },
+          {
+            "name": "Erika Pannwitz"
+          }
+        ],
+        "identifier": "https://www.erdosproblems.com/223",
+        "location": "Jahresbericht der Deutschen Mathematiker-Vereinigung 43 (1934), 114",
+        "relationship": "formalizes",
+        "title": "Aufgabe 167",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Paul Erdős"
+          }
+        ],
+        "identifier": "https://users.renyi.hu/~p_erdos/1960-05.pdf",
+        "location": "Magyar Tud. Akad. Mat. Kutató Int. Közl. 5 (1960), 165-169",
+        "relationship": "formalizes",
+        "title": "On sets of distances of n points in Euclidean space",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Konrad J. Swanepoel"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/0707.0213",
+        "location": "https://doi.org/10.1007/s00454-008-9082-9",
+        "relationship": "formalizes",
+        "title": "Unit distances and diameters in Euclidean spaces",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Konrad J. Swanepoel"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/0705.0606",
+        "location": "https://doi.org/10.1016/j.jcta.2007.10.004",
+        "relationship": "formalizes",
+        "title": "A new proof of Vázsonyi's conjecture",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/3a898a4094da121ccba7064f37af069089eb483e/FormalConjectures/ErdosProblems/223.lean",
+        "note": "Supplies the nine core problem definitions in namespace Erdos223 (Space, unitPairs, pairCount, Configuration, attainable, extremal, coefficient, ceilDiv, exactValue), the target theorem statements Erdos223.erdos_223 (negated here as Erdos223.erdos_223_disproof), Erdos223.erdos_223.variants.planar, Erdos223.erdos_223.variants.spatial, and Erdos223.erdos_223.variants.asymptotic, and the elementary sSup attainment API lemmas (pair_mem_iff through configuration_exists, attainable_nonempty, extremal_attained, and extremal_eq_iff) adapted to stock Mathlib v4.36.0 in Erdos223Proofs/Defs.lean. Formalization priority for the research problem statements beyond a December 2026 search of Mathlib, google-deepmind/formal-conjectures, the Palomar Registry, and public GitHub repositories is unknown.",
+        "relationship": "builds-on"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Tyler Wildberger"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-21T15:39:40Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "12dfdf712ddf2a51e3663b768ca4980a0a02583b",
+    "report": {
+      "sha256": "ef98c494408a9e32574de266b00c441c09083d12716079a47c3ea62dffccc633"
+    },
+    "reviewed_at": "2026-12-20T22:43:51Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "a2aafcc0b34f8507469e84820038e89994075254",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "repository": "TWildberger/erdos-223-diameter-pairs-lean",
+    "repository_url": "https://github.com/TWildberger/erdos-223-diameter-pairs-lean",
+    "tree_url": "https://github.com/TWildberger/erdos-223-diameter-pairs-lean/tree/a2aafcc0b34f8507469e84820038e89994075254"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "rxrfblfvx8ok"
+  },
+  "title": "Erdős Problem #223 (JSP-000202): Diameter Pairs in Euclidean Space — Exactness for d = 2, d = 3, and All Even d >= 4, Quadratic Asymptotic, and Counterexample at d = 7",
+  "trust": {
+    "challenge_bytes": 8921,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Analysis.InnerProductSpace.PiL2",
+      "Mathlib.Combinatorics.SimpleGraph.Extremal.Turan",
+      "Mathlib.Data.Finset.Powerset",
+      "Mathlib.Topology.MetricSpace.Bounded"
+    ],
+    "challenge_lines": 191,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "5d847c76ac1a790e8bb304191896dcf7eb4e50d7efa1b4c16d5eb30175c2a8a8",
+    "evidence_path": "evidence/PALOMAR-2026-12-21-000088-v1/081e79f5ee8763f453bd3a2388333a70059c77066f9485c153fbc7d05b078636/",
+    "evidence_tree_sha256": "081e79f5ee8763f453bd3a2388333a70059c77066f9485c153fbc7d05b078636",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "0f2b1d5bf41675754d05ffc0c78dc86c20b103205b27930a0dc4e80628b86fe7",
+    "protected_config_sha256": "93561b1db75f36351ff1986605aa82ece778865e00536f4eb102b85e6fafd9a6",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 50652996640,
+    "solution_sha256": "0a5b911327d7e35c8f9b3cbacf3bf04b549ea3d3df81506c9094af5e1a3828be",
+    "tool_digests": {
+      "bwrap": "8c76812c797d610e54ff20658093e0fcfcbeefa0c63d201ef58556ce373e4fac",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2",
+      "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "verified_at": "2026-12-20T16:56:50Z",
+    "workflow_commit": "c18d9ea8e9c24a9e334bc0e6c0900b241162ea92",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/50652996640"
+  },
+  "version": 1
+}

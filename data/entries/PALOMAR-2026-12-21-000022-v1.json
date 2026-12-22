@@ -1,0 +1,449 @@
+{
+  "abstract": "Standalone Lean 4.35.0 formalization over Mathlib refuting Pestov's conjecture (Contemp. Math. 215, 1998, Conjecture 11.5; Bartošová and Zucker, Comment. Math. Univ. Carolin. 60, 2019, Conjecture 1.1) that for a Hausdorff topological group G, the canonical morphism of pointed right G-flows S(G) → E(M(G)) from the greatest ambit to the enveloping ambit of the universal minimal flow is an isomorphism if and only if G is precompact. Challenge.lean specifies the textbook definitions of left-uniformity precompactness (`Precompact`), continuous right G-flows (`Action`), equivariant continuous maps (`Action.Hom`), minimality (`Action.IsMinimal`), greatest G-ambits (`Action.Greatest`), universal minimal flows (`Action.UniversalMinimal`), enveloping ambits (`Action.Envelope`, `Action.embed`, `Action.envelopeAction`), canonical pointed ambit morphisms (`Canonical`), and the level-preserving automorphism group `Tree` of the binary canopy tree on `Vertex = ℕ × ℕ` with parent map `(n, k) ↦ (n + 1, k / 2)` under pointwise convergence, and states four compared theorems: (1) `PestovCounterexample.tree_topological_properties`, establishing that `Tree` is a Hausdorff, locally compact, second countable, non-discrete, non-precompact topological group; (2) `PestovCounterexample.tree_has_greatest_ambit_and_universal_minimal_flow`, establishing that `Tree` admits a compact Hausdorff greatest `Tree`-ambit and a compact Hausdorff universal minimal flow (universal over compact Hausdorff test flows in any universe `v`); (3) `PestovCounterexample.tree_canonical_iso`, establishing that for every compact Hausdorff greatest `Tree`-ambit `(X, s)` and every compact Hausdorff universal minimal flow `(Y, b)` (with `Action.UniversalMinimal.{0} b`), there exists a unique canonical morphism `e : X → b.Envelope`, which is a homeomorphism `X ≃ₜ b.Envelope` sending `a.act s g` to `b.embed g` for all `g : Tree`; and (4) `PestovCounterexample.counterexample_to_pestov_conjecture`, the existential formulation combining (1)–(3) for a topological group `G`. The companion mathematical paper is deposited at Hexagon (`hexagon:2612.03748v1`). Scope boundary: two expository remarks in the companion preprint (the graph-theoretic identification of `Tree` with the full automorphism group of the unrooted canopy tree, and the point-separation corollary via Pestov 1998, Corollary 11.3) and standard topological equivalences (such as completion-based precompactness or Polishness) are outside the compared Lean declarations. All four theorems in Solution.lean match Challenge.lean in Lean 4.35.0 under the MIT license with zero `sorry` outside Challenge.lean, zero `native_decide`, zero `_private` constants in Challenge.lean, and only the three standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).",
+  "authors": [
+    {
+      "name": "Toru Tanaka"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-21-000022-v1/4853315d6e28370553668199063bd1b260b584c1b1032ac4f236187cf7006b30/",
+    "artifact_tree_sha256": "4853315d6e28370553668199063bd1b260b584c1b1032ac4f236187cf7006b30",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-20T12:00:38Z",
+    "renderer_commit": "c18d9ea8e9c24a9e334bc0e6c0900b241162ea92",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.DS",
+      "math.GR",
+      "math.GN"
+    ],
+    "msc2020": [
+      "37B05",
+      "22F50",
+      "22D05",
+      "20E08"
+    ]
+  },
+  "first_registered_on": "2026-12-21",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "PestovCounterexample.tree_topological_properties",
+      "PestovCounterexample.tree_has_greatest_ambit_and_universal_minimal_flow",
+      "PestovCounterexample.tree_canonical_iso",
+      "PestovCounterexample.counterexample_to_pestov_conjecture"
+    ]
+  },
+  "id": "PALOMAR-2026-12-21-000022",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-21T03:24:22Z",
+    "receipt_sha256": "b4dd545c0de8e0188b4c6054568a0588bcc4f386cbf20ba479fc1c7773ae51e8",
+    "repositories": [
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000022-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000022-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000022-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000022-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000022-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000022-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000022-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000022-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000022-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "70dcbf23007b71f735c92a5e7470bae3faebb6b5",
+        "fork_repository": "PalomarArchive/truth-mines--pestov-conjecture-counterexample--c327b83a45da",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000022-v1/70dcbf23007b71f735c92a5e7470bae3faebb6b5",
+        "source_repository": "truth-mines/pestov-conjecture-counterexample"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [],
+        "relationship": "other",
+        "title": "Original disproof of Pestov's conjecture via the level-preserving automorphism group of the binary canopy tree",
+        "type": "original-proof"
+      },
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Toru Tanaka"
+          }
+        ],
+        "identifier": "https://hexagonmath.org/2612.03748v1",
+        "location": "Hexagon preprint hexagon:2612.03748v1 (2026-12-18)",
+        "relationship": "other",
+        "title": "A Counterexample to Pestov's Conjecture via the Automorphism Group of the Binary Canopy Tree",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Vladimir G. Pestov"
+          }
+        ],
+        "identifier": "doi:10.1090/conm/215/02932",
+        "location": "Topological Dynamics and Applications, Contemporary Mathematics 215 (1998), 83-99, Conjecture 11.5 and Corollary 11.3",
+        "relationship": "background",
+        "title": "Some universal constructions in abstract topological dynamics",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Vladimir G. Pestov"
+          }
+        ],
+        "identifier": "doi:10.1090/S0002-9947-98-02329-0",
+        "location": "Transactions of the American Mathematical Society 350 (1998), no. 10, 4149-4165",
+        "relationship": "background",
+        "title": "On free actions, minimal flows, and a problem by Ellis",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Dana Bartošová"
+          },
+          {
+            "name": "Andy Zucker"
+          }
+        ],
+        "identifier": "doi:10.14712/1213-7243.2015.276",
+        "location": "Commentationes Mathematicae Universitatis Carolinae 60 (2019), no. 1, 1-24, pp. 1-3 and Conjecture 1.1",
+        "relationship": "background",
+        "title": "Fraïssé structures and a conjecture of Furstenberg",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Eli Glasner"
+          },
+          {
+            "name": "Todor Tsankov"
+          },
+          {
+            "name": "Benjamin Weiss"
+          },
+          {
+            "name": "Andy Zucker"
+          }
+        ],
+        "identifier": "doi:10.1215/00127094-2020-0093",
+        "location": "Duke Mathematical Journal 170 (2021), no. 4, 615-651",
+        "relationship": "background",
+        "title": "Bernoulli disjointness",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Anton Bernshteyn"
+          }
+        ],
+        "identifier": "doi:10.1090/proc/15151",
+        "location": "Proceedings of the American Mathematical Society 148 (2020), no. 12, 5235-5240",
+        "relationship": "background",
+        "title": "A short proof of Bernoulli disjointness via the local lemma",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Eli Glasner"
+          },
+          {
+            "name": "Benjamin Weiss"
+          }
+        ],
+        "identifier": "doi:10.1007/BF02761993",
+        "location": "Israel Journal of Mathematics 44 (1983), no. 4, 345-360",
+        "relationship": "background",
+        "title": "Interpolation sets for subalgebras of ℓ∞(ℤ)",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Alexander S. Kechris"
+          },
+          {
+            "name": "Vladimir G. Pestov"
+          },
+          {
+            "name": "Stevo Todorcevic"
+          }
+        ],
+        "identifier": "doi:10.1007/s00039-005-0503-1",
+        "location": "Geometric and Functional Analysis 15 (2005), no. 1, 106-189",
+        "relationship": "background",
+        "title": "Fraïssé limits, Ramsey theory, and topological dynamics of automorphism groups",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Robert B. Brook"
+          }
+        ],
+        "identifier": "doi:10.1007/BF01691107",
+        "location": "Mathematical Systems Theory 4 (1970), no. 2, 243-248",
+        "relationship": "background",
+        "title": "A construction of the greatest ambit",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Pierre Samuel"
+          }
+        ],
+        "identifier": "doi:10.1090/S0002-9947-1948-0025717-6",
+        "location": "Transactions of the American Mathematical Society 64 (1948), no. 1, 100-132",
+        "relationship": "background",
+        "title": "Ultrafilters and compactification of uniform spaces",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Harry Furstenberg"
+          }
+        ],
+        "identifier": "doi:10.1007/BF01692494",
+        "location": "Mathematical Systems Theory 1 (1967), no. 1, 1-49",
+        "relationship": "background",
+        "title": "Disjointness in ergodic theory, minimal sets, and a problem in Diophantine approximation",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Robert Ellis"
+          }
+        ],
+        "location": "W. A. Benjamin, New York, 1969",
+        "relationship": "background",
+        "title": "Lectures on Topological Dynamics",
+        "type": "book"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Toru Tanaka"
+      }
+    ],
+    "result_origin": "original"
+  },
+  "registered_at": "2026-12-21T03:23:54Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "12dfdf712ddf2a51e3663b768ca4980a0a02583b",
+    "report": {
+      "sha256": "7316cfbb2d5fee2c7022b230f24f7bab6203fab52555d308f352950cc8821458"
+    },
+    "reviewed_at": "2026-12-20T13:32:45Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "70dcbf23007b71f735c92a5e7470bae3faebb6b5",
+    "license": {
+      "declared_identifier": "MIT",
+      "detected_identifier": "MIT",
+      "path": "LICENSE",
+      "sha256": "fb33acb3d563cbe4ceaff79b78f7ee45f184a3ca64fcd52c2f9ec61e6c310169"
+    },
+    "repository": "truth-mines/pestov-conjecture-counterexample",
+    "repository_url": "https://github.com/truth-mines/pestov-conjecture-counterexample",
+    "tree_url": "https://github.com/truth-mines/pestov-conjecture-counterexample/tree/70dcbf23007b71f735c92a5e7470bae3faebb6b5"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "v5spcsmha9zv"
+  },
+  "title": "A Counterexample to Pestov's Conjecture via the Automorphism Group of the Binary Canopy Tree",
+  "trust": {
+    "challenge_bytes": 11771,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Algebra.Group.Pointwise.Set.Basic",
+      "Mathlib.GroupTheory.Perm.Basic",
+      "Mathlib.Topology.Algebra.Group.Basic",
+      "Mathlib.Topology.Compactness.Compact",
+      "Mathlib.Topology.Instances.Discrete",
+      "Mathlib.Topology.Instances.Nat",
+      "Mathlib.Topology.Order",
+      "Mathlib.Topology.Separation.Hausdorff"
+    ],
+    "challenge_lines": 238,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "d36408411febb2c9ee864b2e3c06045fc4da183ab29083dd7b40048bb071fde8",
+    "evidence_path": "evidence/PALOMAR-2026-12-21-000022-v1/ab8e35822ec323fb556881b76f5f031a4407a11ad91e9f907a7cf8545c6638d4/",
+    "evidence_tree_sha256": "ab8e35822ec323fb556881b76f5f031a4407a11ad91e9f907a7cf8545c6638d4",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "82538dfd3cc2dc27517ab12c5092ef03349e7601df50fd80b3ce3bcd9f5855e7",
+    "protected_config_sha256": "8fb880ca8b6f50836272f51ba5eaff5c2dc86f033ff2fbe66ba232c6f3701ced",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 50609655983,
+    "solution_sha256": "e13a906f31630db2383449f607b631a1046cba703702ab252c1a28a3544c5ff8",
+    "tool_digests": {
+      "bwrap": "0194d17cd4f84f73452e07312a2d07c76b4c4c1f44a5026a6fc1ccba204b5c34",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-20T09:52:20Z",
+    "workflow_commit": "c18d9ea8e9c24a9e334bc0e6c0900b241162ea92",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/50609655983"
+  },
+  "version": 1
+}

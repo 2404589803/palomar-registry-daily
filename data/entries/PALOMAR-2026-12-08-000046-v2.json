@@ -1,0 +1,385 @@
+{
+  "abstract": "Lean 4 + Mathlib formalization of unconditional theorems on the lonely runner conjecture (LRC): (1) first-principles proofs of LRC(0), LRC(1), LRC(2), LRC(3), and LRC(4) (1 to 5 runners, together with HypH 4 and HypH 5); (2) prime-reflection bounded-speed theorems proving LRC(n) on {1, ..., q - 1} whenever a prime q satisfies (3n + 4) / 2 <= q <= 2n + 1 (hasLR_of_prime_reflection), and in particular on {1, ..., 2n} whenever 2n + 1 is prime (hasLR_of_two_mul_add_one_prime); (3) the exact upper-half deletion loneliness formula ML([n] \\ {r}) = 1 / r for n >= 2 and n / 2 < r <= n (equivalently 2 <= r <= n and n < 2r) and an affirmative resolution of Zhang's Question 8.4 (ML([n] \\ {r}) > 1 / n for all n >= 3 and 1 <= r <= n - 1); and (4) the polynomial-method tight-orbit lifting theorem Tight K (K^2 + 1) for every K >= 1 with K + 1 prime (tight_of_succ_prime), together with the K = 16 instance Tight 16 257 (tight_16_257): for every modulus Q >= Q0 coprime to K + 1 (Q0 = K^2 + 1, or Q0 = 257 for K = 16) and every integer tuple x : Fin K -> Z with x_j = j + 1 (mod Q) for all j and at least one entry not divisible by K + 1, there exists a real time t at which every scaled entry t * x_j has distance at least 1 / (K + 1) from the nearest integer. The repository also includes the zero-sorry formal proof backbone for the prime-sieve, weighted-gain cover search (sbdd4), Schur-complement flag covolumes, and staged product-bound closure used to certify LRC(k) up to k = 17 (18 runners).",
+  "authors": [
+    {
+      "name": "David H. Silver",
+      "orcid": "0000-0002-3071-304X",
+      "orcid_record_checked_at": "2026-12-19T15:13:36Z"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-08-000046-v2/baac9479f3aba0183af2e8d92953a1237fdf1b0fd32b3473672b281793ecabb3/",
+    "artifact_tree_sha256": "baac9479f3aba0183af2e8d92953a1237fdf1b0fd32b3473672b281793ecabb3",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-19T19:37:19Z",
+    "renderer_commit": "376657d4d8127a301358b3f10bbcf535307ef954",
+    "verso_commit": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "classification": {
+    "arxiv": [
+      "math.NT",
+      "math.CO"
+    ],
+    "msc2020": [
+      "11J13",
+      "11B75",
+      "05D10"
+    ]
+  },
+  "first_registered_on": "2026-12-08",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "LonelyRunner.lrc_zero",
+      "LonelyRunner.lrc_one",
+      "LonelyRunner.lrc_two",
+      "LonelyRunner.lrc_three",
+      "LonelyRunner.lrc_four",
+      "LonelyRunner.hypH_four",
+      "LonelyRunner.hypH_five",
+      "LonelyRunner.hasLR_of_prime_reflection",
+      "LonelyRunner.hasLR_of_two_mul_add_one_prime",
+      "LonelyRunner.dist1_deletion_upper_half_ge",
+      "LonelyRunner.exists_mem_deletion_dist1_le_one_div",
+      "LonelyRunner.deletion_last_tight",
+      "LonelyRunner.zhang_question_8_4",
+      "LonelyRunner.tight_of_succ_prime",
+      "LonelyRunner.tight_16_257"
+    ]
+  },
+  "id": "PALOMAR-2026-12-08-000046",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-21T10:53:59Z",
+    "receipt_sha256": "839591e7e4c7d3dd891d87258abc6c545395a81b67cae7bdcc83b5d87a6470df",
+    "repositories": [
+      {
+        "commit": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-08-000046-v2/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-08-000046-v2/b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-08-000046-v2/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-08-000046-v2/4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-08-000046-v2/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-08-000046-v2/054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-08-000046-v2/2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-08-000046-v2/ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "50810f72af7618bee62fe9800dc26e806c188703",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-08-000046-v2/50810f72af7618bee62fe9800dc26e806c188703",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "e0a5b479e72f1cf93c473112453ec4bb01c4383c",
+        "fork_repository": "PalomarArchive/silverdavi--lonely-runner-palomar--6aa2734ff31f",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-08-000046-v2/e0a5b479e72f1cf93c473112453ec4bb01c4383c",
+        "source_repository": "silverdavi/lonely-runner-palomar"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "David H. Silver"
+          }
+        ],
+        "identifier": "https://doi.org/10.5281/zenodo.24641893",
+        "relationship": "formalizes",
+        "title": "Unconditional computer-assisted proofs and Lean 4 verification of the lonely runner conjecture up to 18 runners",
+        "type": "preprint"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Ulrich Betke"
+          },
+          {
+            "name": "Joerg M. Wills"
+          }
+        ],
+        "identifier": "https://doi.org/10.1007/BF01322924",
+        "location": "Monatsh. Math. 76 (1972), 214-217",
+        "relationship": "independently-proves",
+        "title": "Untere Schranken fuer zwei diophantische Approximations-Funktionen",
+        "type": "article"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Thomas W. Cusick"
+          }
+        ],
+        "identifier": "https://doi.org/10.1007/BF01832623",
+        "location": "Aequationes Math. 9 (1973), 165-170",
+        "relationship": "independently-proves",
+        "title": "View-obstruction problems",
+        "type": "article"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Wojciech Bienia"
+          },
+          {
+            "name": "Luis Goddyn"
+          },
+          {
+            "name": "Pavol Gvozdjak"
+          },
+          {
+            "name": "Andras Sebo"
+          },
+          {
+            "name": "Michael Tarsi"
+          }
+        ],
+        "identifier": "https://doi.org/10.1006/jctb.1997.1770",
+        "location": "J. Combin. Theory Ser. B 72 (1998), 1-9",
+        "relationship": "independently-proves",
+        "title": "Flows, view obstructions, and the lonely runner",
+        "type": "article"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Yuhan Zhang"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2608.13599",
+        "location": "Question 8.4",
+        "relationship": "background",
+        "title": "Tight instances of the lonely runner conjecture: one-entry modifications and the growth of speeds",
+        "type": "preprint"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "T. Sungkawichai"
+          },
+          {
+            "name": "T. Trakulthongchai"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2604.23906",
+        "location": "Proposition 4.4",
+        "relationship": "adapts",
+        "title": "Eleven, twelve, and thirteen lonely runners",
+        "type": "preprint"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/ElVec1o/lonely-runner-covering",
+        "note": "Vico Bonfioli's earlier Lean 4 formalization in ElVec1o/lonely-runner-covering: v1.0.0 (17 Oct 2026, https://doi.org/10.5281/zenodo.23435305) formalized Theorem D (dense_floor_of_prime in lean/LRSpectrumFull/Delta2DenseWindow.lean), stating the same 2m + 1 prime-window result as hasLR_of_two_mul_add_one_prime; v1.1.0 (9 Nov 2026, https://doi.org/10.5281/zenodo.24088074) also contains a Lean table proving the [1, 2m] bound for every 2 <= m <= 126. Zero code is shared.",
+        "relationship": "independent"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "David H. Silver"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-21T10:53:35Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "2b00c548f7876b418fef2527635f158a73c07948",
+    "report": {
+      "sha256": "6981a2946e99034b5f23135cb3b1a5aa10defb2a1b5c28ef060bcecaf430bf1d"
+    },
+    "reviewed_at": "2026-12-19T22:36:03Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": [
+      "The source entry labels Zhang's paper as background, although its note identifies Question 8.4 as the problem answered by a compared theorem. This obscures the paper's direct role in the provenance of that result. Use `relationship: other` and retain the note explaining that Zhang's paper poses the question and the formalization proves an affirmative answer."
+    ]
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "e0a5b479e72f1cf93c473112453ec4bb01c4383c",
+    "license": {
+      "declared_identifier": "MIT",
+      "detected_identifier": "MIT",
+      "path": "LICENSE",
+      "sha256": "ae813de398b233ddf3a4d20d8aad870e3480e6ffc9d2d0775c3c152bf55cd987"
+    },
+    "repository": "silverdavi/lonely-runner-palomar",
+    "repository_url": "https://github.com/silverdavi/lonely-runner-palomar",
+    "tree_url": "https://github.com/silverdavi/lonely-runner-palomar/tree/e0a5b479e72f1cf93c473112453ec4bb01c4383c"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "cs8tywc3dx9l"
+  },
+  "title": "Lonely runner conjecture: base cases up to five runners, prime reflection, deletion formula, and tight-orbit polynomial method",
+  "trust": {
+    "challenge_bytes": 5270,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib"
+    ],
+    "challenge_lines": 107,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "e5a186a81021f8ba130c23ee7a49552f77b3c8513a5858391382d02dc79d4e85",
+    "evidence_path": "evidence/PALOMAR-2026-12-08-000046-v2/cfa9294c83304f69a2e166408daf9b79525d9b8721d98c3b2eee6210471e4b69/",
+    "evidence_tree_sha256": "cfa9294c83304f69a2e166408daf9b79525d9b8721d98c3b2eee6210471e4b69",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "51bc82954d1fe552fbe91c5c888b7dd2e231b53aea8b9e766403f97ffe67f659",
+    "protected_config_sha256": "6b7012587ae91236b26280b97aa472d61b8baa47ca5dd977e0455beed739a86a",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 50503429828,
+    "solution_sha256": "1bdc58cc6dfd62a5c741e09fc283c8e0153fe6c7caa4a3364896c2df3aaa57cd",
+    "tool_digests": {
+      "bwrap": "a81ff1c0e5fb0a8758925d39cd289fab88b68b58a1087f52a380e114ddbcdbe3",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2",
+      "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "verified_at": "2026-12-19T15:16:07Z",
+    "workflow_commit": "376657d4d8127a301358b3f10bbcf535307ef954",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/50503429828"
+  },
+  "version": 2
+}

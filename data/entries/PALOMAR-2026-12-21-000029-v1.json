@@ -1,0 +1,364 @@
+{
+  "abstract": "Lean 4 / Mathlib formalization (126 main theorems plus 2 module/extensionality helper lemmas across three modules, with twelve principal statements audited in Challenge.lean) analyzing specification fidelity in two frontier-AI algebraic-complexity releases alongside algebraic permanent hardness boundaries. First, for the NS1 tree-evaluation machine of Anthropic's November 2026 VP != VNP preprint (hexagon:2611.00954v1), we prove that replacing Section I.1's strict unary formula-tag grammar with Appendix Q's right-spine length decoder (Fm.ofTree) under dynamic opcode 6 splits identical canonical programs in accepting-run count and scalar weight sum (1 versus 0 on a 31-node program-input pair and across all external input pairs on a 29-node fixed program) and in halting behavior (53-node self-application halting under StrictEv while admitting no finite Ev derivation). Second, for OpenAI's November 2026 matrix-exponent release (omega_F = 9/4), we prove that over every finite field F of order q and matrix order s > 0, nonzero polynomials X_v^q - X_v != 0 vanish across all of F^(2 s^2) (showing that regular ground-field evaluation points cannot be guaranteed for arbitrary formal division circuits, and separating pointwise matrix multiplication from MvPolynomial formal identity), for every finite index set I the ground-field Zariski topology on F^I is discrete so ground-field geometric border rank collapses to exact rank, bilinear tensor rank drops strictly under quadratic field extension on F_4 / F_2 multiplication (rank 2 over F_4 versus exact rank 3 over F_2), and charging +1 for scalar multiplications in productQuotientCount creates an unbounded 0-versus-m cost gap on explicit well-formed division-free literal-constant scalar-multiplication chains scalarMulChain(1, v, m) computing X_v (where every operand wire strictly precedes its instruction and both the literal-constant wire counter printedNonscalarCount and the printed nonconstant-operand rule charge 0). Third, over any integral domain R, any finite family of rational polynomial branches covering the n x n permanent on an infinite Cartesian grid forces one branch to equal the formal indeterminate permanent in Frac(R[X]), and universal degree-3 (at most 3 nonzeros per row and column) bipartite port-connector matrices E(X) of order 2 n^2 - n satisfy per(E(X)) = per(X) and [t^(2 n^2 - n)] per(B + t E(X)) = per(X) for every background matrix B.",
+  "authors": [
+    {
+      "name": "Shiva Meucci"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-21-000029-v1/e9ad1cf6879b9dd7939a03ae03a9f3d115bd80a08471395b557cabc1d70a73f7/",
+    "artifact_tree_sha256": "e9ad1cf6879b9dd7939a03ae03a9f3d115bd80a08471395b557cabc1d70a73f7",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-20T22:45:05Z",
+    "renderer_commit": "c18d9ea8e9c24a9e334bc0e6c0900b241162ea92",
+    "verso_commit": "df1f1b371ac1dddb9f817ac91e54f4745ab6e0df"
+  },
+  "classification": {
+    "arxiv": [
+      "cs.CC",
+      "cs.LO",
+      "math.RA"
+    ],
+    "msc2020": [
+      "68Q17",
+      "68V20",
+      "15A15"
+    ]
+  },
+  "first_registered_on": "2026-12-21",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.37.1",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "a8bf4891aaf66ddc65658bd750547a9bf92d24e9"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "b73b2425e20b658d63cd5ae2ed30be6348834470"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "18f91fdfbd847b5caa9f53cab0431d61a070bb7e"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "18769424d1fbdc9c879be31a1c59d2f3aa5622b1"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "34f029c3662d55f9d83b8231c636030769aaa555"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "PaperProofs.ClaudeRefutation.claude_31node_value_split",
+      "PaperProofs.ClaudeRefutation.claude_29node_input_independent_split",
+      "PaperProofs.ClaudeRefutation.claude_halting_promise_split",
+      "PaperProofs.OpenAIRefutation.lemma24_no_regular_point_over_finiteField",
+      "PaperProofs.OpenAIRefutation.f4MulTensor_rank3_over_f2",
+      "PaperProofs.OpenAIRefutation.extension_rank_bound_does_not_transfer_to_groundField",
+      "PaperProofs.OpenAIRefutation.unbounded_gap_printedNonscalar_vs_leanProductQuotientCount",
+      "PaperProofs.OpenAIRefutation.finiteField_groundField_borderRank_collapses_to_rank",
+      "PaperProofs.OpenAIRefutation.pointwise_matrixMul_without_formalCorrect_over_finiteField",
+      "PaperProofs.PermanentBoundaries.finite_branch_rational_cartesian_grid_forces_permanent",
+      "PaperProofs.PermanentBoundaries.portConnectorMatrix_order_and_degree_le_three",
+      "PaperProofs.PermanentBoundaries.degree3_port_connector_permanent_exact"
+    ]
+  },
+  "id": "PALOMAR-2026-12-21-000029",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-21T03:49:06Z",
+    "receipt_sha256": "e61e7501d3b0a015e09a0786cc51feeb61d78d448c439b0410c1af465a913ead",
+    "repositories": [
+      {
+        "commit": "ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000029-v1/ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "18769424d1fbdc9c879be31a1c59d2f3aa5622b1",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000029-v1/18769424d1fbdc9c879be31a1c59d2f3aa5622b1",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000029-v1/f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000029-v1/bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000029-v1/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "a8bf4891aaf66ddc65658bd750547a9bf92d24e9",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000029-v1/a8bf4891aaf66ddc65658bd750547a9bf92d24e9",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "b73b2425e20b658d63cd5ae2ed30be6348834470",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000029-v1/b73b2425e20b658d63cd5ae2ed30be6348834470",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "18f91fdfbd847b5caa9f53cab0431d61a070bb7e",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000029-v1/18f91fdfbd847b5caa9f53cab0431d61a070bb7e",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "34f029c3662d55f9d83b8231c636030769aaa555",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000029-v1/34f029c3662d55f9d83b8231c636030769aaa555",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "3e360bf10477051a35d5e57cb21160b80f7a57bc",
+        "fork_repository": "PalomarArchive/SteamPunkPhysics--The-Map-Is-Not-the-Territory-Lean--2c790a23343d",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000029-v1/3e360bf10477051a35d5e57cb21160b80f7a57bc",
+        "source_repository": "SteamPunkPhysics/The-Map-Is-Not-the-Territory-Lean"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Shiva Meucci"
+          }
+        ],
+        "identifier": "doi:10.5281/zenodo.25391003",
+        "location": "https://zenodo.org/records/25391003",
+        "relationship": "formalizes",
+        "title": "The Map Is Not the Territory: When Zero-sorry Lean Proofs Quietly Change the Theorem in Claude's VP != VNP and OpenAI's N^(9/4) Releases",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Claude (Anthropic)"
+          }
+        ],
+        "identifier": "hexagon:2611.00954v1",
+        "location": "https://hexagonmath.org/2611.00954v1",
+        "relationship": "background",
+        "title": "VP != VNP over every field",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "OpenAI"
+          }
+        ],
+        "location": "https://github.com/openai/math/tree/231fff3d84657fd4e36282e32c099d048bbe6b68/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026",
+        "relationship": "background",
+        "title": "The matrix multiplication exponent is nine fourths",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Leslie G. Valiant"
+          }
+        ],
+        "identifier": "doi:10.1145/800135.804419",
+        "relationship": "background",
+        "title": "Completeness classes in algebra",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Volker Strassen"
+          }
+        ],
+        "identifier": "doi:10.1515/crll.1973.264.184",
+        "relationship": "background",
+        "title": "Vermeidung von Divisionen",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/anthropics/formal-math/commit/11b6c7e3c927df2658f513b6b68ea7f8929c62c5",
+        "note": "Excerpts 10 minimal Apache-2.0 NS1 machine declarations (Tree, Fm, Run, Ev) from vp-vnp/NS1/Machine.lean to compare directly against Section I.1's strict unary decoder StrictEv.",
+        "relationship": "other"
+      },
+      {
+        "identifier": "https://github.com/openai/math/commit/231fff3d84657fd4e36282e32c099d048bbe6b68",
+        "note": "Independent clean-room formalization comparing printed nonscalar gate complexity against total product/quotient step counts and FormalCorrect MvPolynomial semantics.",
+        "relationship": "other"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Shiva Meucci"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-21T03:48:42Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "12dfdf712ddf2a51e3663b768ca4980a0a02583b",
+    "report": {
+      "sha256": "0730ddbeb78c890c7561e2fad0e1d70f8a54788879a692bdfb5386df76c10022"
+    },
+    "reviewed_at": "2026-12-21T01:28:16Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "3e360bf10477051a35d5e57cb21160b80f7a57bc",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "50e6751797c50dedd75ef1b8a0d9e42f5f8472e9fbce91f34718e9f97b0c780a"
+    },
+    "repository": "SteamPunkPhysics/The-Map-Is-Not-the-Territory-Lean",
+    "repository_url": "https://github.com/SteamPunkPhysics/The-Map-Is-Not-the-Territory-Lean",
+    "tree_url": "https://github.com/SteamPunkPhysics/The-Map-Is-Not-the-Territory-Lean/tree/3e360bf10477051a35d5e57cb21160b80f7a57bc"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "m2ti8h47r4rp"
+  },
+  "title": "Specification Fidelity and Permanent Boundaries in Formalized Algebraic Circuit Lower Bounds",
+  "trust": {
+    "challenge_bytes": 19743,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+      "Mathlib.Algebra.BigOperators.Ring.Finset",
+      "Mathlib.Algebra.MvPolynomial.Basic",
+      "Mathlib.Algebra.MvPolynomial.Coeff",
+      "Mathlib.Algebra.MvPolynomial.CommRing",
+      "Mathlib.Algebra.MvPolynomial.Equiv",
+      "Mathlib.Algebra.MvPolynomial.Eval",
+      "Mathlib.Algebra.Polynomial.Coeff",
+      "Mathlib.Algebra.Ring.Int.Defs",
+      "Mathlib.Data.Finset.Card",
+      "Mathlib.Data.Fintype.Card",
+      "Mathlib.Data.Fintype.EquivFin",
+      "Mathlib.Data.ZMod.Basic",
+      "Mathlib.FieldTheory.Finite.Basic",
+      "Mathlib.LinearAlgebra.Matrix.Permanent",
+      "Mathlib.Tactic"
+    ],
+    "challenge_lines": 298,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "f1ed7c7f828f6ea0d9a25e3e8da1ecbd25acb5d708fd31ee092717d56191ec6b",
+    "evidence_path": "evidence/PALOMAR-2026-12-21-000029-v1/15c008c187d3afda4a3db3b0876984ec94c52740a29c38cb57a395e0f9d14f20/",
+    "evidence_tree_sha256": "15c008c187d3afda4a3db3b0876984ec94c52740a29c38cb57a395e0f9d14f20",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.37.1/bin/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.37.1/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "ff444fc5c3557d10f8d6ce241d825df7dd82445568f23ea08e48cd01a2c5f836",
+    "protected_config_sha256": "7ed8c1afb6a2660ebb89f03813d4033587901d0fa265248c6b36920bf5d4f2d6",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 50667543982,
+    "solution_sha256": "c11ccdc8904e85fe8b970080377bb980534c115a65f6e5ac5c40152680d1f9f0",
+    "tool_digests": {
+      "bwrap": "4d28e42a3097ff920881df69b1895ff99a99f9231b4858bfbd4c93e356520356",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "2242a9c340f63af2aab8b8475030e2fcffaa3f24a46ce6851747a797e9e6b429",
+      "lean": "d42bdbe506509e88ecadfef183c0df6f55ddb4dd0c7a9933cb224000c0688490",
+      "leanchecker": "437c52be453b0bd769f2c9f852f4a8f1668888a8e7c50b063722e534c5993dd0",
+      "leanexport": "4f5226680a15811444273975284fcb78cf7f8e6af7afa6312ab41a5b945b8542",
+      "nanoda_bin": "5c34d6124b19dfd23c7d0377b520893cf8adec5c23fa0c809dde9e38eb201ffe"
+    },
+    "toolchain_commit": "6be762c4573d467cf3159beda61a8e74cc269a36",
+    "verified_at": "2026-12-20T19:11:18Z",
+    "workflow_commit": "c18d9ea8e9c24a9e334bc0e6c0900b241162ea92",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/50667543982"
+  },
+  "version": 1
+}

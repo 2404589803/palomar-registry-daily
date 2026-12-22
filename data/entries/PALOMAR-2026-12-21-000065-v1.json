@@ -1,0 +1,427 @@
+{
+  "abstract": "Self-contained Lean 4 (v4.36.0) + Mathlib formalization proving the lonely runner conjecture unconditionally up to ten runners (at most nine nonzero speeds) in two equivalent formulations, using only the three standard Lean axioms (propext, Classical.choice, Quot.sound), zero sorry, zero native_decide, and zero external certificate files: (1) the finite-set positive-integer formulation LonelyRunner.LRC m (lrc_five, lrc_six, lrc_seven, lrc_eight, lrc_nine, and hypH_ten : forall m < 10, LRC m), certifying that for every natural number m < 10 and every finite set s : Finset Nat of cardinality m consisting of positive integers (forall a in s, 0 < a), there exists a real time t such that 1 / (m + 1) <= |t * a - round (t * a)| for every a in s; and (2) the signed-velocity AddCircle (1 : R) gap-of-loneliness formulation LonelyRunnerConjecture.deltaGap n >= 1 / (n + 1) (up_to_five_runners for 1 <= n <= 4 and up_to_ten_runners for 1 <= n <= 9), reproduced verbatim from FormalConjectures/Wikipedia/LonelyRunnerConjecture.lean in google-deepmind/formal-conjectures, over all injective tuples v : Fin n -> Z of nonzero integer velocities. Cases m = 5, 6 are proved via Dirichlet-mediant coordinate bounds and static kernel-replayed branch-and-bound / dyadic-lifting certificates (decide +kernel). Case m = 7 (eight runners) combines the Dirichlet-mediant coordinate bound with 93 Init-only segmented 8-bit lane-packed Farkas and 2-adic lifting shards (LRC89/LRC7/). Cases m = 8, 9 (nine and ten runners) are proved via unconditional Korkine-Zolotarev projected-lattice rational collision covolume bounds (LRC89/KZBasis.lean), composite-N block-shift cylinder-mask tight-orbit refutations for N = 9 and N = 10 (LRC89/Tight89.lean), and 1,320 Init-only segmented 8-bit lane-packed Farkas and inline dyadic kernel shards (LRC89/LaneFarkasVM.lean, LRC89/LaneFarkasBridge.lean, LRC89/LRC8/, and LRC89/LRC9/). The general open lonely runner conjecture for arbitrary runner counts and computer-assisted bounds beyond ten runners are not claimed in this package.",
+  "authors": [
+    {
+      "name": "David H. Silver",
+      "orcid": "0000-0002-3071-304X",
+      "orcid_record_checked_at": "2026-12-20T16:08:06Z"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-21-000065-v1/9bdc380fdead5382f2a9c056e71adf166f96c5da9b0d67f79eafecde0dc70947/",
+    "artifact_tree_sha256": "9bdc380fdead5382f2a9c056e71adf166f96c5da9b0d67f79eafecde0dc70947",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-20T21:33:53Z",
+    "renderer_commit": "c18d9ea8e9c24a9e334bc0e6c0900b241162ea92",
+    "verso_commit": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "classification": {
+    "arxiv": [
+      "math.NT",
+      "math.CO"
+    ],
+    "msc2020": [
+      "11J13",
+      "11B75",
+      "05D10"
+    ]
+  },
+  "first_registered_on": "2026-12-21",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "LonelyRunner.lrc_five",
+      "LonelyRunner.lrc_six",
+      "LonelyRunner.lrc_seven",
+      "LonelyRunner.lrc_eight",
+      "LonelyRunner.lrc_nine",
+      "LonelyRunner.hypH_ten",
+      "LonelyRunnerConjecture.lonely_runner_conjecture.variants.up_to_five_runners",
+      "LonelyRunnerConjecture.lonely_runner_conjecture.variants.up_to_ten_runners"
+    ]
+  },
+  "id": "PALOMAR-2026-12-21-000065",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-21T10:50:36Z",
+    "receipt_sha256": "867d099a2bd410613fc3e51bb5a77b040a8a0a6e3919cefb7fe64f758a249672",
+    "repositories": [
+      {
+        "commit": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000065-v1/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000065-v1/b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000065-v1/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000065-v1/4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000065-v1/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000065-v1/054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000065-v1/2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000065-v1/ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "50810f72af7618bee62fe9800dc26e806c188703",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000065-v1/50810f72af7618bee62fe9800dc26e806c188703",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "13c844837c432cf6f706e4e501d9ff5ccc16113f",
+        "fork_repository": "PalomarArchive/silverdavi--lonely-runner-ten-palomar--1b85380f3bd1",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000065-v1/13c844837c432cf6f706e4e501d9ff5ccc16113f",
+        "source_repository": "silverdavi/lonely-runner-ten-palomar"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "David H. Silver"
+          }
+        ],
+        "identifier": "https://doi.org/10.5281/zenodo.24822931",
+        "relationship": "formalizes",
+        "title": "The lonely runner conjecture for 19 runners and unconditional Lean 4 companion theorems",
+        "type": "preprint"
+      },
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "David H. Silver"
+          }
+        ],
+        "identifier": "https://doi.org/10.5281/zenodo.25305946",
+        "relationship": "formalizes",
+        "title": "Subproblems, machinery, barriers, and new bounds across the lonely runner conjecture",
+        "type": "preprint"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Tanupat Trakulthongchai"
+          }
+        ],
+        "identifier": "https://doi.org/10.37236/14972",
+        "location": "Electron. J. Combin. 33 (2) (2026), P2.46; arXiv:2511.22427",
+        "relationship": "adapts",
+        "title": "Nine and ten lonely runners",
+        "type": "article"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Matthieu Rosenfeld"
+          }
+        ],
+        "identifier": "https://doi.org/10.1090/mcom/4243",
+        "location": "Math. Comp., S0025-5718-2026-04243-7 (2026); arXiv:2509.14111",
+        "relationship": "independently-proves",
+        "title": "The lonely runner conjecture holds for eight runners",
+        "type": "article"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Matthieu Rosenfeld"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2512.01912",
+        "relationship": "independently-proves",
+        "title": "The lonely runner conjecture holds for nine runners",
+        "type": "preprint"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Jaan Allikvere"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2609.02604",
+        "location": "Section 3",
+        "relationship": "adapts",
+        "title": "Fourteen and fifteen lonely runners",
+        "type": "preprint"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Javier Barajas"
+          },
+          {
+            "name": "Oriol Serra"
+          }
+        ],
+        "identifier": "https://doi.org/10.37236/772",
+        "location": "Electron. J. Combin. 15 (1) (2008), R48; arXiv:0710.4495",
+        "relationship": "independently-proves",
+        "title": "The lonely runner with seven runners",
+        "type": "article"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Tom Bohman"
+          },
+          {
+            "name": "Ron Holzman"
+          },
+          {
+            "name": "Dan Kleitman"
+          }
+        ],
+        "identifier": "https://doi.org/10.37236/1602",
+        "location": "Electron. J. Combin. 8 (2) (2001), R3",
+        "relationship": "independently-proves",
+        "title": "Six lonely runners",
+        "type": "article"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Wojciech Bienia"
+          },
+          {
+            "name": "Luis Goddyn"
+          },
+          {
+            "name": "Pavol Gvozdjak"
+          },
+          {
+            "name": "Andras Sebo"
+          },
+          {
+            "name": "Michael Tarsi"
+          }
+        ],
+        "identifier": "https://doi.org/10.1006/jctb.1997.1770",
+        "location": "J. Combin. Theory Ser. B 72 (1998), 1-9",
+        "relationship": "independently-proves",
+        "title": "Flows, view obstructions, and the lonely runner",
+        "type": "article"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/LonelyRunnerConjecture.lean",
+        "note": "Reproduces LonelyRunnerConjecture.deltaTuple, LonelyRunnerConjecture.deltaGap, and LonelyRunnerConjecture.lonely_runner_conjecture.variants.up_to_five_runners verbatim under Apache-2.0 attribution, and extends the same deltaGap formulation to 1 <= n <= 9 in LonelyRunnerConjecture.lonely_runner_conjecture.variants.up_to_ten_runners.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000046",
+        "note": "Reuses the same author's base LonelyRunner modules for m <= 4 from PALOMAR-2026-12-08-000046 and extends unconditional pure-kernel proofs to m = 5, 6, 7, 8, and 9 (six through ten total runners), together with the signed-velocity AddCircle (1 : R) deltaGap bridge.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/silverdavi/lonely-runner",
+        "note": "Standalone Comparator packaging of the author's own LonelyRunner modules (for m <= 6, with multi-line static certificate lists wrapped below 7,900 lines per file) and LRC89 modules (for m = 7, 8, 9), including all 1,413 generated Init-only segment modules LRC89/LRC7/Segs/P*.lean, LRC89/LRC8/Segs/P*.lean, and LRC89/LRC9/Segs/P*.lean omitted for repository size from lean_sota/LRC89_core in silverdavi/lonely-runner (doi:10.5281/zenodo.25305946).",
+        "relationship": "adapts"
+      },
+      {
+        "identifier": "https://github.com/ElVec1o/lonely-runner-eight-and-nine-runners",
+        "note": "Vico Bonfioli's independent Lean 4 formalization of the eight- and nine-runner cases (m = 7, 8; doi:10.5281/zenodo.24359604). Zero code is shared; this package provides an independent pure-kernel chain through m = 8 and extends pure-kernel verification to ten runners (m = 9).",
+        "relationship": "independent"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "David H. Silver"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-21T10:50:08Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "12dfdf712ddf2a51e3663b768ca4980a0a02583b",
+    "report": {
+      "sha256": "65e5acd3e67283b5dc6ff59d8602dd9a8ba1f818d4a1c541539eeb954d8ab12a"
+    },
+    "reviewed_at": "2026-12-20T21:55:21Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": [
+      "The Challenge includes `up_to_ten_runners` in its list of verbatim reproductions from Formal Conjectures, and the registry abstract leaves the same impression. This obscures which theorem statement the submission contributes. In both places, credit Formal Conjectures for `deltaTuple`, `deltaGap`, and the five-runner statement, and identify the ten-runner statement as this submission’s extension of that formulation, as the README already does."
+    ]
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "13c844837c432cf6f706e4e501d9ff5ccc16113f",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "repository": "silverdavi/lonely-runner-ten-palomar",
+    "repository_url": "https://github.com/silverdavi/lonely-runner-ten-palomar",
+    "tree_url": "https://github.com/silverdavi/lonely-runner-ten-palomar/tree/13c844837c432cf6f706e4e501d9ff5ccc16113f"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "76wer1of64yj"
+  },
+  "title": "Lonely runner conjecture: unconditional pure-kernel proofs up to ten runners",
+  "trust": {
+    "challenge_bytes": 4502,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib"
+    ],
+    "challenge_lines": 107,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "8d244cb27f8ffa6f9ad7a42616c22de7c2ea5ddfcab0743545252235488e083f",
+    "evidence_path": "evidence/PALOMAR-2026-12-21-000065-v1/a7ac862cf7d27b7f342399d1632563574b7ec11e90b05bf1ca87e28fc433d96e/",
+    "evidence_tree_sha256": "a7ac862cf7d27b7f342399d1632563574b7ec11e90b05bf1ca87e28fc433d96e",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      }
+    ],
+    "mechanical_report_sha256": "11ea2235875f6271cafc7e4896e501256f1a6c53dd3daef0a1d9f51e9928cc7f",
+    "protected_config_sha256": "0f8ef174ee93b34a759f45beea045306a86cc7eaa30bca0492b6a22648bcc0cc",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 50648120093,
+    "solution_sha256": "abc9de1801ba09661cfd9e4c95d7f5f9dcd04b5d978bc598c0d41bdf1db7a06e",
+    "tool_digests": {
+      "bwrap": "50149345ceb7d1cca5637e3b46862598e848cb714d05b592482a9860e7417f01",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2",
+      "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "verified_at": "2026-12-20T18:58:05Z",
+    "workflow_commit": "c18d9ea8e9c24a9e334bc0e6c0900b241162ea92",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/50648120093"
+  },
+  "version": 1
+}

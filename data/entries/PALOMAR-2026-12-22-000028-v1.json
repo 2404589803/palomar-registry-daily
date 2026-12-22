@@ -1,0 +1,437 @@
+{
+  "abstract": "Machine-checked Lean 4 (v4.36.0, Mathlib fc4f59e5, 361 module files, 91,208 lines) formalization unconditionally certifying 10 new matrix-level comparator theorems on Open Quantum Problem 15 (separability from spectrum: APPT vs. absolute separability) with zero declaration overlap against our v1 repository RoaminS/oqp15-separability-spectrum-lean4 (commit adb9eb35b73ed97aa45f2158b6495ff09cd5baf9, PALOMAR-2026-12-19-000121 v1, Zenodo 10.5281/zenodo.25416336, hexagon:2612.02322v2), built directly on the six verbatim definitions IsDensityMatrix, partialTranspose, IsPPT, IsSeparable, IsAbsolutelySeparable, and IsAbsolutelyPPT from google-deepmind/formal-conjectures (FormalConjectures/OpenQuantumProblems/15.lean): (T1) purity_beyond_gurvits_barnum_explicit proving in all bipartite dimensions N, M >= 2 that every APPT density matrix whose purity satisfies Tr(rho^2) <= 1/(N*M - 1) + 1/(40000 * min(N,M)^2 * (N*M - 1)^2) is absolutely separable (quantifying our v1 existential margin and strengthening Gurvits-Barnum 2002 / PALOMAR-2026-12-08-000017); (T2)-(T3) antisymmetric_flip_nbhd_max_as and antisymmetric_flip_nbhd_product_bound proving for every d >= 3 and Hermitian perturbation E with ||E||_F <= (d - 1)/(1600*(d + 1)^2) that every APPT maximizer of Re Tr((Pi_A + E) rho) is absolutely separable and that any upper bound on Re <a (x) b | Pi_A + E | a (x) b> over unit product vectors bounds Re Tr((Pi_A + E) rho) for every APPT density matrix rho; (T4)-(T8) complete universal sharp rank-3 theory for all N, M >= 3: bp_three_neg_sum_le_trace (Re Tr(W(I + P)) >= 0 for every product-positive W and positive contraction P with Tr P <= 3), rank_three_two_level_as_all_dims (absolute separability of (I + x P)/(N*M + 3*x) for every rank-3 orthogonal projector P and 0 <= x <= 1, exceeding Gurvits-Barnum purity at x = 1 whenever N*M > 9), rank_three_two_level_not_appt_gt_one (existential failure of IsAbsolutelyPPT for all x > 1: there exists a rank-3 orthogonal projector P such that (I + x P)/(N*M + 3*x) is not APPT; the concrete Lean proof instantiates P = localAntisym3 N M), bp_three_neg_equality_flip_rigidity (local unitary uniqueness of the contact witness localFlip3/3), and rank_three_critical_nbhd_as_all_dims (existence of an open spectral Frobenius neighborhood around the critical rank-3 orbit where APPT implies AS); and (T9)-(T10) non-uniform two-peak spectral families: two_peak_plateau_as_all_dims (sufficient determinant criterion in all 3 <= d <= M under d <= (u+l)/(u-l)) and two_peak_3x3_appt_iff_as (exact equivalence AS <-> APPT <-> quartic test in C^3 x C^3 for p >= q >= 1 with p - q <= 3/10). All 360 proof modules (90,946 lines) compile with zero warnings, zero sorry, zero native_decide, and exclusively Lean 4's three standard axioms [propext, Classical.choice, Quot.sound], accompanied by 11 kernel-checked NonVacuity declarations covering T1-T10. The general Open Quantum Problem 15 conjecture remains open.",
+  "authors": [
+    {
+      "name": "Romain Kocupyr"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-22-000028-v1/2168396d691d2b8e79968ed6e84676d866c0806c217691c8b714c1cd0a1502ea/",
+    "artifact_tree_sha256": "2168396d691d2b8e79968ed6e84676d866c0806c217691c8b714c1cd0a1502ea",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-21T20:22:04Z",
+    "renderer_commit": "3b141ab0924673aa660985e7c1b3ac51442e5663",
+    "verso_commit": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "classification": {
+    "arxiv": [
+      "quant-ph",
+      "math.FA",
+      "math.OC"
+    ],
+    "msc2020": [
+      "81P40",
+      "81P45",
+      "15B57",
+      "52A20"
+    ]
+  },
+  "first_registered_on": "2026-12-22",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "OpenQuantumProblem15.purity_beyond_gurvits_barnum_explicit",
+      "OpenQuantumProblem15.antisymmetric_flip_nbhd_max_as",
+      "OpenQuantumProblem15.antisymmetric_flip_nbhd_product_bound",
+      "OpenQuantumProblem15.bp_three_neg_sum_le_trace",
+      "OpenQuantumProblem15.rank_three_two_level_as_all_dims",
+      "OpenQuantumProblem15.rank_three_two_level_not_appt_gt_one",
+      "OpenQuantumProblem15.bp_three_neg_equality_flip_rigidity",
+      "OpenQuantumProblem15.rank_three_critical_nbhd_as_all_dims",
+      "OpenQuantumProblem15.two_peak_plateau_as_all_dims",
+      "OpenQuantumProblem15.two_peak_3x3_appt_iff_as"
+    ]
+  },
+  "id": "PALOMAR-2026-12-22-000028",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-22T05:03:57Z",
+    "receipt_sha256": "991612613266cf085e7097fc7ce8b4b690b4e4b6bf77c8b0882606ecce762d4a",
+    "repositories": [
+      {
+        "commit": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000028-v1/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000028-v1/b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000028-v1/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000028-v1/4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000028-v1/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000028-v1/054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000028-v1/2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000028-v1/ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "50810f72af7618bee62fe9800dc26e806c188703",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000028-v1/50810f72af7618bee62fe9800dc26e806c188703",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "2158497ad4e71bb18c4e1a6c4edd10a9201ca50e",
+        "fork_repository": "PalomarArchive/RoaminS--oqp15-universal-bounds-lean4--ce87ab664679",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000028-v1/2158497ad4e71bb18c4e1a6c4edd10a9201ca50e",
+        "source_repository": "RoaminS/oqp15-universal-bounds-lean4"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "name": "Romain Kocupyr"
+          }
+        ],
+        "relationship": "adapts",
+        "title": "Matrix-Level Results on Open Quantum Problem 15 (Separability from Spectrum) Certified in Lean 4",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Leonid Gurvits"
+          },
+          {
+            "name": "Howard Barnum"
+          }
+        ],
+        "relationship": "adapts",
+        "title": "Largest separable balls around the maximally mixed bipartite quantum state",
+        "type": "article"
+      },
+      {
+        "authors": [
+          {
+            "name": "Roland Hildebrand"
+          }
+        ],
+        "relationship": "adapts",
+        "title": "Positive partial transpose from spectra",
+        "type": "article"
+      },
+      {
+        "authors": [
+          {
+            "name": "Michal Horodecki"
+          },
+          {
+            "name": "Pawel Horodecki"
+          },
+          {
+            "name": "Ryszard Horodecki"
+          }
+        ],
+        "relationship": "background",
+        "title": "Separability of mixed states: necessary and sufficient conditions",
+        "type": "article"
+      },
+      {
+        "authors": [
+          {
+            "name": "B. Kraus"
+          },
+          {
+            "name": "J. I. Cirac"
+          },
+          {
+            "name": "S. Karnas"
+          },
+          {
+            "name": "M. Lewenstein"
+          }
+        ],
+        "relationship": "background",
+        "title": "Separability in 2 x N composite quantum systems",
+        "type": "article"
+      },
+      {
+        "authors": [
+          {
+            "name": "Nathaniel Johnston"
+          }
+        ],
+        "relationship": "background",
+        "title": "Separability from spectrum for qubit-qudit states",
+        "type": "article"
+      },
+      {
+        "authors": [
+          {
+            "name": "Srinivasan Arunachalam"
+          },
+          {
+            "name": "Nathaniel Johnston"
+          },
+          {
+            "name": "Vincent Russo"
+          }
+        ],
+        "relationship": "background",
+        "title": "Is absolute separability determined by the partial transpose?",
+        "type": "article"
+      },
+      {
+        "authors": [
+          {
+            "name": "Zhiwei Song"
+          },
+          {
+            "name": "Lin Chen"
+          }
+        ],
+        "relationship": "adapts",
+        "title": "Spectral characterizations of entanglement witnesses",
+        "type": "article"
+      },
+      {
+        "authors": [
+          {
+            "name": "Anh T. Tran"
+          }
+        ],
+        "relationship": "background",
+        "title": "Maximum purity of absolutely separable and absolutely PPT states in qutrit-qudit systems",
+        "type": "article"
+      },
+      {
+        "authors": [
+          {
+            "name": "The Formal Conjectures Authors"
+          }
+        ],
+        "license": "Apache-2.0",
+        "relationship": "adapts",
+        "title": "Formal Conjectures: OpenQuantumProblems/15.lean",
+        "type": "software"
+      },
+      {
+        "authors": [
+          {
+            "name": "Romain Kocupyr"
+          }
+        ],
+        "license": "Apache-2.0",
+        "relationship": "formalizes",
+        "title": "Universal Matrix-Level Bounds on Open Quantum Problem 15 (Explicit Purity Band, Antisymmetric Flip Neighborhood, Universal Rank-3 Sharp Theory, and Two-Peak Families) in Lean 4 (accompanying note paper/PAPER_NOTE.pdf)",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000121&version=1",
+        "note": "Disjoint Suite v2 companion to our 14-theorem Palomar-registered v1 formalization (RoaminS/oqp15-separability-spectrum-lean4, commit adb9eb35b73ed97aa45f2158b6495ff09cd5baf9, Zenodo 10.5281/zenodo.25416336, hexagon:2612.02322v2, Apache-2.0). Zero overlap among comparator declarations; adapts internal helper infrastructure (GB, compression, tangent classification, local alignment, and 48-sector Fan certificate) into OQP15V2 to certify 10 new universal-dimension and non-uniform two-peak theorems.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures",
+        "note": "The six core definitions IsDensityMatrix, partialTranspose, IsPPT, IsSeparable, IsAbsolutelySeparable, and IsAbsolutelyPPT are reproduced verbatim from FormalConjectures/OpenQuantumProblems/15.lean (Apache-2.0).",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000017&version=1",
+        "note": "Ported helper modules under OQP15V2/GB/ derive from Wentao Li's Palomar entry PALOMAR-2026-12-08-000017 (Apache-2.0). Theorem 1 (purity_beyond_gurvits_barnum_explicit) quantitatively strengthens the closed Gurvits-Barnum threshold 1/(NM-1) by the explicit universal margin 1/(40000 * min(N,M)^2 * (NM-1)^2) for all N, M >= 2.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/cmbant/ppt-gme-three-qubit",
+        "note": "Upstream MIT-licensed Lean 4 library by Antony Lewis (commit 256839d8edb9d5acd10131a3b71460b9986c3f87) providing the 12 MIT-derived modules under OQP15V2/GB/ with all MIT notices preserved verbatim in THIRD_PARTY_LICENSES.md.",
+        "relationship": "builds-on"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Romain Kocupyr"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-22T05:03:31Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "e82841006f41e7f9d7504869134b7989e3a73d07",
+    "report": {
+      "sha256": "b84c1332de7a1efad292d76b95132143bdaee89a05b19b0f532f9e6f0d415a08"
+    },
+    "reviewed_at": "2026-12-21T22:21:33Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "2158497ad4e71bb18c4e1a6c4edd10a9201ca50e",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "repository": "RoaminS/oqp15-universal-bounds-lean4",
+    "repository_url": "https://github.com/RoaminS/oqp15-universal-bounds-lean4",
+    "tree_url": "https://github.com/RoaminS/oqp15-universal-bounds-lean4/tree/2158497ad4e71bb18c4e1a6c4edd10a9201ca50e"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "4yz1opahpw1j"
+  },
+  "title": "Universal Matrix-Level Bounds on Open Quantum Problem 15 (Explicit Purity Band, Antisymmetric Flip Neighborhood, Universal Rank-3 Sharp Theory, and Two-Peak Families) in Lean 4",
+  "trust": {
+    "challenge_bytes": 13799,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib"
+    ],
+    "challenge_lines": 262,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "0de5b6fdb7f0368cfa4d889e9ae55f71ace3fdea32b252c7da883b528c3f2948",
+    "evidence_path": "evidence/PALOMAR-2026-12-22-000028-v1/741907ca5b33bb7038848cb53ead2e96ae39b9d0d5f75bfa64638daee5693619/",
+    "evidence_tree_sha256": "741907ca5b33bb7038848cb53ead2e96ae39b9d0d5f75bfa64638daee5693619",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "6bced3033863086f166d6b913ac4d23ecb69080ed14d1916d408a20538f40e82",
+    "protected_config_sha256": "17f0501ada96e4ebbb06720e45113bf8a857d0f12f87740c5734c9d92c4c26d2",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 50829205240,
+    "solution_sha256": "00532a3c269b43fec4ad814664fdaefd6bba30405d9fe397773255b4ac72f689",
+    "tool_digests": {
+      "bwrap": "0263dbfe21729dc9493d4defc528cf1084e66efd3eae12bd9a4cdc7bc1c10f6c",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2",
+      "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "verified_at": "2026-12-21T15:32:24Z",
+    "workflow_commit": "3b141ab0924673aa660985e7c1b3ac51442e5663",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/50829205240"
+  },
+  "version": 1
+}

@@ -1,0 +1,362 @@
+{
+  "abstract": "Standalone Lean 4.35.0 formalization over Mathlib combining an original unconditional upper bound on the asymptotic edge Turán density of the 10-cycle C10 in the n-dimensional hypercube Qn with a self-contained formalization of Marston Conder's 1993 C6-free lower bound, establishing pi_square(C10) <= 566231 / 2097152 < 27 / 100 < 1 / 3 <= pi_square(C6) and negatively resolving Marko Pejić's open question \"Is pi_square(C10) = pi_square(C6)?\" (arXiv:2608.12237, Section 4). For every n >= 4 and every C10-free subgraph G <= Qn, the original upper-bound proof establishes edgeDensity G <= 566231 / 2097152 + 123879 / (n - 3), yielding edgeDensity G < 1 / 3 for all n >= 1,955,987, edgeDensity G < 27 / 100 for all n >= 6,494,827,315,204, and the asymptotic bound pi_square(C10) <= 566231 / 2097152 (~0.2699999809) < 27 / 100. Numerically, 566231 / 2097152 is more than 0.1055 below Pejić's cited Q3 flag-algebra upper bound of 0.3755 (arXiv:2608.12237) and more than 0.0633 below Conder's cited 1 / 3 lower bound for C6 (doi:10.1002/jgt.3190170405); broader literature-wide priority beyond the cited benchmarks is unknown. The original C10 upper-bound proof combines: (1) two zero-density subcube obstruction lemmas bounding the fractions of P5-dirty Q3-subcubes by O(1/n) and B5-dirty Q4-subcubes by O(1/(n-3)) in any C10-free subgraph of Qn, so their contributions enter the finite-dimensional error terms and vanish in the limit; (2) an exact integer Q4 flag-algebra / Kronecker SDP certificate at scale S^2 = 65536 (DENOM = 6,291,456, TARGET_NUM = 1,698,693) with a rank-4 Q1 -> Q2 block and a rank-7 Q2 -> Q3 block across all 6 Q2 isomorphism classes (765 clean extension rows), certified purely inside Lean's kernel via decide +kernel on zero-Mathlib modules using single-multiplication Kronecker dot products; (3) exhaustive verification over all 74 canonical Aut(Q3) orbits covering the 1,969 P5-clean Q3 subgraphs, with 18 orbits pruned directly by the additive upper bound and 56 surviving canonical roots certified across 14 pure-kernel verification shards using depth-4 lookup tables, a pure-Nat B5 trie, and 2D (XMin, XMax) face bucketing; and (4) full Aut(Q4) symmetry, dirty-subcube slack lifting (G_DIRTY = 486,807,195), and oriented Q4 averaging over Qn. On the lower-bound side, ConderLowerBound.lean formalizes Conder's (1993) explicit edge 3-coloring of Qn for all n >= 1, proving that every color class is C6-free and extracting a C6-free subgraph of edge density >= 1 / 3, hence 1 / 3 <= pi_square(C6). Because these two selected lower-bound declarations formalize Conder's published theorem, repository provenance is source-based while the C10 upper bound and Pejić separation are original proofs developed directly in this Lean formalization without a prior paper source. All 10 headline theorems in Solution.lean match Challenge.lean with zero sorry outside Challenge.lean, zero native_decide, and only Lean's three standard axioms (propext, Classical.choice, Quot.sound).",
+  "authors": [
+    {
+      "name": "Toru Tanaka"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-13-000010-v2/4d6780434b48b64ea89cb4d04f5503c81c76ea111ccc8b6e7df49a7c97e327c4/",
+    "artifact_tree_sha256": "4d6780434b48b64ea89cb4d04f5503c81c76ea111ccc8b6e7df49a7c97e327c4",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-21T16:43:19Z",
+    "renderer_commit": "3b141ab0924673aa660985e7c1b3ac51442e5663",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO"
+    ],
+    "msc2020": [
+      "05C35",
+      "05C38",
+      "90C22"
+    ]
+  },
+  "first_registered_on": "2026-12-13",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "HypercubeC10Turan.hypercube_c10_edge_density_le_exact_const",
+      "HypercubeC10Turan.hypercube_c10_edge_density_lt_third",
+      "HypercubeC10Turan.hypercube_c10_edge_density_lt_twenty_seven_hundredths",
+      "HypercubeC10Turan.hypercube_c10_asymptotic_exact_bound",
+      "HypercubeC10Turan.hypercubeTuranDensity_c10_le",
+      "HypercubeC10Turan.hypercubeTuranDensity_c10_lt_twenty_seven_hundredths",
+      "HypercubeC10Turan.conder_c6_lower_bound",
+      "HypercubeC10Turan.hypercubeTuranDensity_c6_ge",
+      "HypercubeC10Turan.pejic_c10_lt_c6_turan_density",
+      "HypercubeC10Turan.pejic_c10_ne_c6_turan_density"
+    ]
+  },
+  "id": "PALOMAR-2026-12-13-000010",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-21T23:40:48Z",
+    "receipt_sha256": "bcd5e1269182ae8c9a2efc06d79290adbd36cce463ad967c1c33be6025b4099a",
+    "repositories": [
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-13-000010-v2/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-13-000010-v2/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-13-000010-v2/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-13-000010-v2/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-13-000010-v2/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-13-000010-v2/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-13-000010-v2/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-13-000010-v2/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-13-000010-v2/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "c379b254176784512d9f78f97262eba54996a147",
+        "fork_repository": "PalomarArchive/truth-mines--hypercube-c10-turan--76c8edbc8217",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-13-000010-v2/c379b254176784512d9f78f97262eba54996a147",
+        "source_repository": "truth-mines/hypercube-c10-turan"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "name": "Marston Conder"
+          }
+        ],
+        "identifier": "doi:10.1002/jgt.3190170405",
+        "location": "Journal of Graph Theory 17(4) (1993), 477-479",
+        "relationship": "formalizes",
+        "title": "Hexagon-free subgraphs of hypercubes",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Marko Pejić"
+          }
+        ],
+        "identifier": "arxiv:2608.12237",
+        "location": "arXiv:2608.12237 (2026-08-12), Section 4",
+        "relationship": "other",
+        "title": "On the Turán Density of C_10 in the Hypercube",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Alexandr Grebennikov"
+          },
+          {
+            "name": "João Pedro Marciano"
+          }
+        ],
+        "identifier": "doi:10.1002/jgt.23217",
+        "location": "Journal of Graph Theory 109(1) (2025), 31-34 (arXiv:2402.19409)",
+        "relationship": "background",
+        "title": "C10 Has Positive Turán Density in the Hypercube",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Maria Axenovich"
+          },
+          {
+            "name": "Ryan Martin"
+          }
+        ],
+        "identifier": "doi:10.1016/j.disc.2006.05.008",
+        "location": "Discrete Mathematics 306(18) (2006), 2212-2218",
+        "relationship": "background",
+        "title": "A note on short cycles in a hypercube",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Fan R. K. Chung"
+          }
+        ],
+        "identifier": "doi:10.1002/jgt.3190160311",
+        "location": "Journal of Graph Theory 16(3) (1992), 273-286",
+        "relationship": "background",
+        "title": "Subgraphs of a hypercube containing no small even cycles",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Rahil Baber"
+          }
+        ],
+        "identifier": "arxiv:1201.3587",
+        "location": "arXiv:1201.3587 (2012-01-17)",
+        "relationship": "background",
+        "title": "Turán densities of hypercubes",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/truth-mines/hypercube-c6-turan",
+        "note": "Companion Palomar Registry entry PALOMAR-2026-12-03-000065 proving pi_e(C6) <= 36037459 / 100663296 < 179 / 500. This repository adapts the QVert / hypercubeGraph / OrientedSubcube definitions and vendored KroneckerSDP infrastructure to establish an independent Q4 certificate for C10 (< 27 / 100) together with Conder's C6 lower bound (>= 1 / 3), settling Pejić's question pi_square(C10) != pi_square(C6).",
+        "relationship": "adapts"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Toru Tanaka"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-21T23:40:21Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "ba588aa3f76d500953a7430ebb5cc489ddd6efaf",
+    "report": {
+      "sha256": "204bef79490e5e43861f40e022d4cfd55daa96fdf3807fa5f57eb2b6004ca516"
+    },
+    "reviewed_at": "2026-12-21T19:15:19Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "c379b254176784512d9f78f97262eba54996a147",
+    "license": {
+      "declared_identifier": "MIT",
+      "detected_identifier": "MIT",
+      "path": "LICENSE",
+      "sha256": "fb33acb3d563cbe4ceaff79b78f7ee45f184a3ca64fcd52c2f9ec61e6c310169"
+    },
+    "repository": "truth-mines/hypercube-c10-turan",
+    "repository_url": "https://github.com/truth-mines/hypercube-c10-turan",
+    "tree_url": "https://github.com/truth-mines/hypercube-c10-turan/tree/c379b254176784512d9f78f97262eba54996a147"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "mp5g7drdo79f"
+  },
+  "title": "Upper Bound on the Hypercube C10 Edge Turán Density (< 27/100) and Negative Resolution of Pejić's Question",
+  "trust": {
+    "challenge_bytes": 7531,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Algebra.Order.Archimedean.Real.Basic",
+      "Mathlib.Combinatorics.SimpleGraph.Basic",
+      "Mathlib.Combinatorics.SimpleGraph.Finite",
+      "Mathlib.Data.Fintype.Pi",
+      "Mathlib.Order.LiminfLimsup"
+    ],
+    "challenge_lines": 157,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "5c2bf94d07df84260f4b9d86cadfbdc3f03b19bed97b55788711f340f4f2d6bf",
+    "evidence_path": "evidence/PALOMAR-2026-12-13-000010-v2/2a5090cd2b3c2e3bbbbfb582c6c82efb6b0672de5d3ed4ffb234e30fae711532/",
+    "evidence_tree_sha256": "2a5090cd2b3c2e3bbbbfb582c6c82efb6b0672de5d3ed4ffb234e30fae711532",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "954817f12edced8e9a7d44c1faa317f6e2507bab619d23356c595e4b6e86379b",
+    "protected_config_sha256": "54bc7bafcf1e790c211cbd79af7c78039edf3d7ddb35f36566e48f298fc11c09",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 50801545412,
+    "solution_sha256": "bae549786d3935e70934f7df12bfcf5381e8105211221d7344033020af51352b",
+    "tool_digests": {
+      "bwrap": "14fd881ce3b50a133ecca1c5f5751843096088ad4084291b2fc6093487213f91",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-21T15:36:45Z",
+    "workflow_commit": "3b141ab0924673aa660985e7c1b3ac51442e5663",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/50801545412"
+  },
+  "version": 2
+}

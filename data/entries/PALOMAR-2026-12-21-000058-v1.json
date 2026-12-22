@@ -1,0 +1,397 @@
+{
+  "abstract": "Machine-checked Lean 4.37.0 (Mathlib4) formalization establishing conditional matrix rank lower bounds and constructive rank-collapse witnesses for fixed-point matrices Z = p^(-b) * Z_int evaluated against complex target matrices Y under the two-error decomposition Y = p^(-b) * Z_int + p^q * G_int + L with frobNorm L <= eps and no upper bound on frobNorm G_int. Here q is the rescaled wraparound exponent; clearing p^(-b) yields p^b (Y - L) - Z_int = p^(b + q) G_int, so the congruence on encoded integers Z_int holds modulo p^(b + q). Under left-invertibility Yinv * Y = 1 and strict residual bound frobNorm (Yinv * L) < 1, unimodular Smith Normal Form row annihilation over Z and Hermitian B^H * B eigenvalue AM-GM determinant bounds yield a single-layer rank lower bound certifiedRankFloor with modular leakage coefficient beta_1 = b / (b + q) minus a logarithmic norm-ratio correction term. Conversely, when scale exponent b is uncapped, explicit rank-1 fixed-point matrices pass QuantizedModularCheck against identity targets I_d (d >= 2) for arbitrarily small eps > 0. Across depth-M sequential compositions matProd M Y, an unbounded-G-safe two-error expansion preserves the lower bound with coefficient beta_M = (M * b) / (b + q) whenever (M - 1) * b < q (equivalently M <= ceil(q / b) when b > 0; at b = 0 it holds for all M >= 1), a left inverse Yinv of matProd M Y exists, and frobNorm Yinv * eps_M < 1; positivity of the resulting bound also depends on the logarithmic correction term. Whenever q <= (M - 1) * b (1 <= b, 1 <= q, 2 <= M), zero-rank composed products can occur for some noiseless (L = 0) sequences whose target product is I_d, limiting any uniform rank lower bound beyond (M - 1) * b < q. Includes a joint non-vacuity witness on I_2 at p = 2, b = 8, q = 32 (encoded-integer modulus 2^40), eps = 0.",
+  "authors": [
+    {
+      "name": "Ian W. Smith"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-21-000058-v1/61fed254b535bb3735f7170b1a3a42b2717459cf13cdb3feb98ea541e1609772/",
+    "artifact_tree_sha256": "61fed254b535bb3735f7170b1a3a42b2717459cf13cdb3feb98ea541e1609772",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-21T05:13:36Z",
+    "renderer_commit": "c18d9ea8e9c24a9e334bc0e6c0900b241162ea92",
+    "verso_commit": "df1f1b371ac1dddb9f817ac91e54f4745ab6e0df"
+  },
+  "classification": {
+    "arxiv": [
+      "math.NA",
+      "cs.CR",
+      "cs.CC",
+      "cs.LG"
+    ],
+    "msc2020": [
+      "15A21",
+      "15A18",
+      "94A60",
+      "68Q17"
+    ]
+  },
+  "first_registered_on": "2026-12-21",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.37.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "a2f522ad061b4a3c78ead48cdd63c94c2e6c3ac3"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "a8bf4891aaf66ddc65658bd750547a9bf92d24e9"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "b73b2425e20b658d63cd5ae2ed30be6348834470"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "18f91fdfbd847b5caa9f53cab0431d61a070bb7e"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "18769424d1fbdc9c879be31a1c59d2f3aa5622b1"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "34f029c3662d55f9d83b8231c636030769aaa555"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "RankGuard.certified_rank_floor_single_layer",
+      "RankGuard.underconstrained_scale_rank_spoof",
+      "RankGuard.depth_M_certified_rank_floor",
+      "RankGuard.critical_depth_rank_zero_collapse",
+      "RankGuard.nonvacuity_single_layer_and_depth"
+    ]
+  },
+  "id": "PALOMAR-2026-12-21-000058",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-21T08:45:29Z",
+    "receipt_sha256": "1d245824d24a4062d003d68ce15c6807ab27e21626859d8c5638786a331807af",
+    "repositories": [
+      {
+        "commit": "ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000058-v1/ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "18769424d1fbdc9c879be31a1c59d2f3aa5622b1",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000058-v1/18769424d1fbdc9c879be31a1c59d2f3aa5622b1",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000058-v1/f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000058-v1/bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "a2f522ad061b4a3c78ead48cdd63c94c2e6c3ac3",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000058-v1/a2f522ad061b4a3c78ead48cdd63c94c2e6c3ac3",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "a8bf4891aaf66ddc65658bd750547a9bf92d24e9",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000058-v1/a8bf4891aaf66ddc65658bd750547a9bf92d24e9",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "b73b2425e20b658d63cd5ae2ed30be6348834470",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000058-v1/b73b2425e20b658d63cd5ae2ed30be6348834470",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "18f91fdfbd847b5caa9f53cab0431d61a070bb7e",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000058-v1/18f91fdfbd847b5caa9f53cab0431d61a070bb7e",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "34f029c3662d55f9d83b8231c636030769aaa555",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000058-v1/34f029c3662d55f9d83b8231c636030769aaa555",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "50e542e3a21c5e5e343a35e42f8075924277a588",
+        "fork_repository": "PalomarArchive/smithian--rankguard--a3a40614b93c",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000058-v1/50e542e3a21c5e5e343a35e42f8075924277a588",
+        "source_repository": "smithian/rankguard"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "endorsed",
+        "authors": [
+          {
+            "name": "Ian W. Smith"
+          }
+        ],
+        "identifier": "docs/rankguard_paper.tex",
+        "location": "Sections 2-4 (Theorems 3.2, 3.3, 4.1, 4.2, 4.3, 4.4)",
+        "relationship": "other",
+        "title": "RankGuard: Machine-Checked Bit-Budget Soundness and Depth-Collapse Barriers for Quantized Verifiable and Encrypted Linear Algebra",
+        "type": "original-proof"
+      },
+      {
+        "authors": [
+          {
+            "name": "Jung Hee Cheon"
+          },
+          {
+            "name": "Andrey Kim"
+          },
+          {
+            "name": "Miran Kim"
+          },
+          {
+            "name": "Yongsoo Song"
+          }
+        ],
+        "identifier": "ASIACRYPT 2017 (doi:10.1007/978-3-319-70694-8_15)",
+        "relationship": "background",
+        "title": "Homomorphic Encryption for Arithmetic of Approximate Numbers",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Jung Hee Cheon"
+          },
+          {
+            "name": "Kyoohyung Han"
+          },
+          {
+            "name": "Andrey Kim"
+          },
+          {
+            "name": "Miran Kim"
+          },
+          {
+            "name": "Yongsoo Song"
+          }
+        ],
+        "identifier": "SAC 2018 (doi:10.1007/978-3-030-10970-7_16)",
+        "relationship": "background",
+        "title": "A Full RNS Variant of Approximate Homomorphic Encryption",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Payman Mohassel"
+          },
+          {
+            "name": "Peter Rindal"
+          }
+        ],
+        "identifier": "ACM CCS 2018 (doi:10.1145/3243734.3243760)",
+        "relationship": "background",
+        "title": "ABY3: A Mixed Protocol Framework for Machine Learning",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Deevashwer Rathee"
+          },
+          {
+            "name": "Mayank Rathee"
+          },
+          {
+            "name": "Nishant Kumar"
+          },
+          {
+            "name": "Nishanth Chandran"
+          },
+          {
+            "name": "Divya Gupta"
+          },
+          {
+            "name": "Aseem Rastogi"
+          },
+          {
+            "name": "Rahul Sharma"
+          }
+        ],
+        "identifier": "ACM CCS 2020 (doi:10.1145/3372297.3417274)",
+        "relationship": "background",
+        "title": "CrypTFlow2: Practical 2-Party Secure Inference",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Daniel Kang"
+          },
+          {
+            "name": "Tatsunori Hashimoto"
+          },
+          {
+            "name": "Ion Stoica"
+          },
+          {
+            "name": "Yi Sun"
+          }
+        ],
+        "identifier": "arXiv:2210.08674",
+        "relationship": "background",
+        "title": "Scaling up Trustless DNN Inference with Zero-Knowledge Proofs",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Ian W. Smith"
+      }
+    ],
+    "result_origin": "original"
+  },
+  "registered_at": "2026-12-21T08:45:00Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "12dfdf712ddf2a51e3663b768ca4980a0a02583b",
+    "report": {
+      "sha256": "ce7b500bf6e981c16285eabcea140e2c389326cde69ef643979b6b3fa77cee96"
+    },
+    "reviewed_at": "2026-12-21T06:45:20Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": [
+      "The non-vacuity description presents an example on the 2×2 identity. The Solution uses that example, and the compared statement allows any 2×2 target satisfying the listed conditions. Its explicit positivity conclusion concerns the single-layer floor. Clarify these two points in the Challenge docstring and public abstract, or state the identity and any intended depth-two positivity conclusion explicitly in the compared theorem."
+    ]
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "50e542e3a21c5e5e343a35e42f8075924277a588",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "repository": "smithian/rankguard",
+    "repository_url": "https://github.com/smithian/rankguard",
+    "tree_url": "https://github.com/smithian/rankguard/tree/50e542e3a21c5e5e343a35e42f8075924277a588"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "xl3dgud8twk4"
+  },
+  "title": "RankGuard: Bit-Budget Rank Soundness and Depth-Collapse Barriers for Quantized Modular Linear Algebra",
+  "trust": {
+    "challenge_bytes": 7886,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+      "Mathlib.Analysis.Complex.Basic",
+      "Mathlib.Analysis.SpecialFunctions.Log.Base",
+      "Mathlib.LinearAlgebra.Matrix.Rank"
+    ],
+    "challenge_lines": 153,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "8bdf881516ef9bcf30cfdbf0d4446ea27a8c9e8ffc5da99fbf07a7333d8cfe78",
+    "evidence_path": "evidence/PALOMAR-2026-12-21-000058-v1/705d1d9ef29517720d265a46713dc906aea8a31b031f6f02c36b3495baf78ee2/",
+    "evidence_tree_sha256": "705d1d9ef29517720d265a46713dc906aea8a31b031f6f02c36b3495baf78ee2",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.37.0/bin/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.37.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "e1d6007a31c722d6b8c0e3c8e6ea7b6692e4deb0a612e86ede3a544227aceb82",
+    "protected_config_sha256": "7696c7858d921b95dab096d8659bebd37a9f57baef94b007c84ce800fb49be80",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 50707136216,
+    "solution_sha256": "6dd7466c74084338ba7327f7de365de6e5340ab4dba7b01c2e4274dca5d078cd",
+    "tool_digests": {
+      "bwrap": "920f85ed7d5faa4279b2d2c349e360ce547f150802b9da42ec99b1649c72a245",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "2242a9c340f63af2aab8b8475030e2fcffaa3f24a46ce6851747a797e9e6b429",
+      "lean": "d42bdbe506509e88ecadfef183c0df6f55ddb4dd0c7a9933cb224000c0688490",
+      "leanchecker": "437c52be453b0bd769f2c9f852f4a8f1668888a8e7c50b063722e534c5993dd0",
+      "leanexport": "4f5226680a15811444273975284fcb78cf7f8e6af7afa6312ab41a5b945b8542",
+      "nanoda_bin": "5c34d6124b19dfd23c7d0377b520893cf8adec5c23fa0c809dde9e38eb201ffe"
+    },
+    "toolchain_commit": "8ace68f13a4e75a6379035dc8cb6366221ca8c1d",
+    "verified_at": "2026-12-21T01:26:33Z",
+    "workflow_commit": "c18d9ea8e9c24a9e334bc0e6c0900b241162ea92",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/50707136216"
+  },
+  "version": 1
+}

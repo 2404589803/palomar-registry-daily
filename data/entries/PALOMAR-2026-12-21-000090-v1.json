@@ -1,0 +1,317 @@
+{
+  "abstract": "Lean 4.36.0 stock-Mathlib formalization of the Polak–Schrijver fifth-power lower bound Theta(C_7) >= 367^(1/5) on the Shannon capacity of the 7-cycle C_7 (Ben Green's Open Problem 38, Polak–Schrijver variant Green38.green_38.variants.best_lower). To avoid importing FormalConjecturesUtil, F_7 n := Fin n -> ZMod 7 is definitionally inlined from FormalConjecturesForMathlib/Data/ZMod/Fp.lean, while Green38.IntersectsOnlyAtZero, Green38.ValidCardinalities, Green38.LargestAdmissibleCardinality, Green38.C_1, Green38.green_38.test_zero_mem_validCardinalities, Green38.green_38.test_bound_above, and Green38.green_38.variants.best_lower match FormalConjectures/GreensOpenProblems/38.lean in google-deepmind/formal-conjectures (commit 6a5b92145f554e549ed442c6643794b8ecf62431) verbatim. All nine declarations selected in comparator.json are proved in Solution.lean and Green38Proofs/* with zero sorrys (excluding the deliberate Comparator challenge placeholders in Challenge.lean), zero custom axioms, and zero native_decide ([propext, Classical.choice, Quot.sound] only): (1) Green38.green_38.test_zero_mem_validCardinalities and Green38.green_38.test_bound_above (non-emptiness 0 in ValidCardinalities n and upper bound BddAbove (ValidCardinalities n)); (2) Green38.card_367_mem_validCardinalities_five (367 in ValidCardinalities 5, witnessed by an explicit 367-element independent set Green38Proofs.witnessFinset367 in C_7^{boxtimes 5} subset F_7^5 found via a 65,536-shift CUDA Kronecker sweep and certified in 23 WHNF-sliced top-level := rfl chunks without constructing A - A in kernel WHNF); (3) Green38.validCardinalities_mul and Green38.validCardinalities_succ (strong-product supermultiplicativity and zero-coordinate embedding monotonicity); (4) Green38.pow_367_div_five_mem_validCardinalities and Green38.pow_367_div_five_le_largestAdmissible (non-asymptotic fifth-power bound 367^(n / 5) <= LargestAdmissibleCardinality n for all n in N); and (5) Green38.green_38.variants.best_lower and its flat-name alias Green38.green_38_variants_best_lower (Polak & Schrijver 2019 / Polak 2020 Section 9.1 asymptotic lower bound: for every epsilon in (0, C_1) where C_1 = 367^(1/5), eventually (C_1 - epsilon)^n <= LargestAdmissibleCardinality n). The exact Shannon capacity of C_7 and subsequent 2026 lower-bound improvements (green_38.lower) are outside the scope of this development. Formalization priority for Green38.green_38.variants.best_lower beyond a December 2026 search of Mathlib, google-deepmind/formal-conjectures, the Palomar Registry, and GitHub is unknown.",
+  "authors": [
+    {
+      "name": "Tyler Wildberger"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-21-000090-v1/4c3f68556df1b32d71902a7cde4d1d1b21541f262624c9cf58d844970adb57b6/",
+    "artifact_tree_sha256": "4c3f68556df1b32d71902a7cde4d1d1b21541f262624c9cf58d844970adb57b6",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-20T22:29:33Z",
+    "renderer_commit": "c18d9ea8e9c24a9e334bc0e6c0900b241162ea92",
+    "verso_commit": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO",
+      "cs.IT"
+    ],
+    "msc2020": [
+      "05C69",
+      "94A24",
+      "68V20"
+    ]
+  },
+  "first_registered_on": "2026-12-21",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "Green38.green_38.test_zero_mem_validCardinalities",
+      "Green38.green_38.test_bound_above",
+      "Green38.card_367_mem_validCardinalities_five",
+      "Green38.validCardinalities_mul",
+      "Green38.validCardinalities_succ",
+      "Green38.pow_367_div_five_mem_validCardinalities",
+      "Green38.pow_367_div_five_le_largestAdmissible",
+      "Green38.green_38.variants.best_lower",
+      "Green38.green_38_variants_best_lower"
+    ]
+  },
+  "id": "PALOMAR-2026-12-21-000090",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-21T15:47:28Z",
+    "receipt_sha256": "c23e6f8bf5a0392a60fb91132475a765e7376713c8ef5e04256aa6c0fc312da8",
+    "repositories": [
+      {
+        "commit": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000090-v1/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000090-v1/b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000090-v1/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000090-v1/4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000090-v1/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000090-v1/054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000090-v1/2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000090-v1/ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "50810f72af7618bee62fe9800dc26e806c188703",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000090-v1/50810f72af7618bee62fe9800dc26e806c188703",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "f8b8a56fc4b486c23255324385b8cc13c20c7a71",
+        "fork_repository": "PalomarArchive/TWildberger--green38-shannon-c7-lean--5b8e32f51915",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000090-v1/f8b8a56fc4b486c23255324385b8cc13c20c7a71",
+        "source_repository": "TWildberger/green38-shannon-c7-lean"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "name": "Sven Polak"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2005.02945",
+        "location": "arXiv:2005.02945 (2020), Section 9.1 (joint construction with Alexander Schrijver)",
+        "relationship": "formalizes",
+        "title": "New methods in coding theory: Error-correcting codes and the Shannon capacity",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Ben Green"
+          }
+        ],
+        "identifier": "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.38",
+        "location": "Problem 38",
+        "relationship": "background",
+        "title": "100 open problems (Problem 38: Shannon capacity of C_7)",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/6a5b92145f554e549ed442c6643794b8ecf62431/FormalConjectures/GreensOpenProblems/38.lean",
+        "note": "Supplies the Lean problem definitions Green38.IntersectsOnlyAtZero, Green38.ValidCardinalities, Green38.LargestAdmissibleCardinality, and Green38.C_1, the sanity-check statements Green38.green_38.test_zero_mem_validCardinalities and Green38.green_38.test_bound_above, and the target theorem statement Green38.green_38.variants.best_lower (with F_7 n := Fin n -> ZMod 7 inlined from FormalConjecturesForMathlib/Data/ZMod/Fp.lean at the same commit).",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/spectra-research/shannon-capacity-lean",
+        "note": "Independent Lean formalization by Buys, Polak, and Zuiddam (2026, arXiv:2607.29681) of stronger recursive Shannon-capacity lower bounds for odd cycles (including Theta(C_7) > 3.2588); see also PALOMAR-2026-12-04-000055 for Lovasz's upper bound Green38.green_38.variants.best_upper. Formalization priority for the specific fifth-power declaration Green38.green_38.variants.best_lower beyond a December 2026 search of Mathlib, google-deepmind/formal-conjectures, the Palomar Registry, and GitHub is unknown.",
+        "relationship": "independent"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Tyler Wildberger"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-21T15:46:56Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "12dfdf712ddf2a51e3663b768ca4980a0a02583b",
+    "report": {
+      "sha256": "d15b7670bf5d6658671215f7322db737d04acd07f7987bdae3dfd2ec2bafc958"
+    },
+    "reviewed_at": "2026-12-20T23:12:11Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": [
+      "The public abstract writes `367^(n / 5)` for the bound at every natural dimension. Under ordinary real division, this would give a lower bound of about 3.258 at dimension 1, where the independence number of the 7-cycle is 3. Write `367^⌊n/5⌋` in the abstract to match the natural-number exponent in Lean and the formula already given in the README."
+    ]
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "f8b8a56fc4b486c23255324385b8cc13c20c7a71",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "repository": "TWildberger/green38-shannon-c7-lean",
+    "repository_url": "https://github.com/TWildberger/green38-shannon-c7-lean",
+    "tree_url": "https://github.com/TWildberger/green38-shannon-c7-lean/tree/f8b8a56fc4b486c23255324385b8cc13c20c7a71"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "kewlhato4272"
+  },
+  "title": "Ben Green's Open Problem 38: Polak–Schrijver 367^(1/5) Shannon Capacity Lower Bound for C_7",
+  "trust": {
+    "challenge_bytes": 5316,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Algebra.Group.Pointwise.Finset.Basic",
+      "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+      "Mathlib.Analysis.SpecificLimits.Basic",
+      "Mathlib.Data.Fintype.BigOperators",
+      "Mathlib.Data.Fintype.Pi",
+      "Mathlib.Data.ZMod.Basic",
+      "Mathlib.Order.Lattice.Nat"
+    ],
+    "challenge_lines": 122,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "bc2f6c82d00161a5ed461d66a2b62f487cbf8e3531ed570b80de21ab8a13505a",
+    "evidence_path": "evidence/PALOMAR-2026-12-21-000090-v1/3c544331516eaf8cf9170dbca42b35c00e94851a7604612bed9381a50a02f32e/",
+    "evidence_tree_sha256": "3c544331516eaf8cf9170dbca42b35c00e94851a7604612bed9381a50a02f32e",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "82096603cdc5ce29d4deb3e00ac64de7d8ccab29c8a46cbdeabadbb72ec04cdc",
+    "protected_config_sha256": "0e0c5b434a5ec7141300547b873a8219c25efe102d4071d8b431d8e052b28b0a",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 50654432959,
+    "solution_sha256": "e0cd2ce26631bdabeb737c50e6fc318d956982a2b38f3803a4f95499ab49f087",
+    "tool_digests": {
+      "bwrap": "e0950c1b15b118c488373b3b140d97b614de45be395d480e4864dadf005dafdf",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2",
+      "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "verified_at": "2026-12-20T17:09:12Z",
+    "workflow_commit": "c18d9ea8e9c24a9e334bc0e6c0900b241162ea92",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/50654432959"
+  },
+  "version": 1
+}

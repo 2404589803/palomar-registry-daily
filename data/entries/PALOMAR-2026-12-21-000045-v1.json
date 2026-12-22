@@ -1,0 +1,452 @@
+{
+  "abstract": "Source-based Lean 4.36.0 + Mathlib4 formalization adapting and extending Bariffi, Cohen, Wachter-Zeh, and Yaakobi (arXiv:2612.27023v1) on the extremal capacity of coloring channels over exact real arithmetic R. The seven individual headline theorems verified in comparator.json establish: (1) unconditional resolution of Conjecture VII.14 for t = 4 and all integer c >= 2 (conquering the entire previously open infinite family c >= 11 plus self-contained proofs for c in [2, 10] without invoking Gubarev 2018) together with exact strict uniqueness of optimal integer-core uniform sunflowers (Conjecture VII.14 for t >= 5, c >= 3 and continuous t = 4 real-core optimality remain open); (2) a sharpened (k - 1) single-coloring-deletion Coloring-Telescoping Split-Shearer lemma improving Lemma D.4 from (1 - zeta)^(-k) to (1 - zeta)^(-(k - 1)), resolving Section VIII Open Problem #2 (lim_{t -> infinity} Theta(t, c) / Theta_sun(t, c) = 1 for every fixed c >= 2 with explicit non-asymptotic rates) and tightening Theorem VII.9 from 1.695 to 1.461 (and the t >= 25 exponent from -(1 + ln t) to -ln t), plus uniform integer-core factors 1.473 (t >= 3, c >= 3) and self-contained 1.542 (t >= 3, c = 2); (3) derivative-free spectral theory of general uniform paths (Section VI / Table I open row, all t >= 3 and 0 < x <= c/2): unique secular angle in [pi/(t+3), pi/(t+1)), exact closed-form two-sided sandwich theta_path = Psi(pi/(t+1)) < theta_unip <= Psi(pi/(t+3)) <= theta_cyc = Psi(pi/(2t)) (with asymptotic Theta(1/t^3) gap width as an analytic Taylor corollary outside Lean), and exact limit (sqrt(x) + sqrt(c - x))^2; and (4) universal strict local optimality of real uniform sunflowers across the (2^t - t - 1)-coordinate shared-weight feasible polytope for all t >= 3 (proved algebraically without Lean HasDerivAt calculus) and a strict non-sunflower inequality upgrade of Theorem VII.12 under a 3-disjunct boundary criterion for all t >= 3, c >= 3 (preserving the degenerate boundary corner open). Outside comparator.json, the full repository (ColoringChannels/) also contains primary-source baseline recovery and root non-degeneracy checks (FoundationSpec), five constructive non-vacuity kernel witnesses NV1-NV5, and repository-wide summary bundles.",
+  "authors": [
+    {
+      "name": "Yoon-Jong Lee"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-21-000045-v1/66de3e0346208876c8f0964f8a90adf5bd46da88e955dfd7cdace68cd9b30a80/",
+    "artifact_tree_sha256": "66de3e0346208876c8f0964f8a90adf5bd46da88e955dfd7cdace68cd9b30a80",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-20T12:18:02Z",
+    "renderer_commit": "c18d9ea8e9c24a9e334bc0e6c0900b241162ea92",
+    "verso_commit": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "classification": {
+    "arxiv": [
+      "cs.IT",
+      "math.CO",
+      "cs.DM"
+    ],
+    "msc2020": [
+      "94A24",
+      "05C31",
+      "05C35",
+      "05D05",
+      "68Q45"
+    ]
+  },
+  "first_registered_on": "2026-12-21",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "ColoringChannels.coloringChannels_mainTheorem1",
+      "ColoringChannels.coloringChannels_mainTheorem2A",
+      "ColoringChannels.coloringChannels_mainTheorem2B",
+      "ColoringChannels.coloringChannels_mainTheorem2C",
+      "ColoringChannels.coloringChannels_mainTheorem3",
+      "ColoringChannels.coloringChannels_mainTheorem4A",
+      "ColoringChannels.coloringChannels_mainTheorem4B"
+    ]
+  },
+  "id": "PALOMAR-2026-12-21-000045",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-21T06:56:55Z",
+    "receipt_sha256": "48ecb9b8828cd039a4b8b8dfce9df1d9d7ad708903411e9ec28577779e4f859e",
+    "repositories": [
+      {
+        "commit": "6453d591259405d5969fe5109fafd2cbdb42fd1e",
+        "fork_repository": "PalomarArchive/kpcpark--coloring-channel-capacity--7db9873211db",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000045-v1/6453d591259405d5969fe5109fafd2cbdb42fd1e",
+        "source_repository": "kpcpark/coloring-channel-capacity"
+      },
+      {
+        "commit": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000045-v1/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000045-v1/b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000045-v1/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000045-v1/4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000045-v1/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000045-v1/054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000045-v1/2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000045-v1/ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "50810f72af7618bee62fe9800dc26e806c188703",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000045-v1/50810f72af7618bee62fe9800dc26e806c188703",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "name": "Yoon-Jong Lee"
+          }
+        ],
+        "identifier": "doi:10.5281/zenodo.25445471",
+        "license": "MIT",
+        "relationship": "other",
+        "title": "Extremal Capacity of Coloring Channels: Full Resolution of the t = 4 Sunflower Conjecture, Fixed-c Asymptotic Optimality via Coloring-Telescoping Split-Shearer, and Exact Uniform-Path Spectral Theory",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Jessica Bariffi"
+          },
+          {
+            "name": "Tomer Cohen"
+          },
+          {
+            "name": "Antonia Wachter-Zeh"
+          },
+          {
+            "name": "Eitan Yaakobi"
+          }
+        ],
+        "identifier": "arXiv:2612.27023v1",
+        "location": "Sec. II, Def. II.12, Thm. IV.13, Lem. V.3, Cor. V.5, Prop. VI.4, Thm. VI.7, Thm. VI.9, Cor. VI.10, Lems. VII.4-VII.5, Thms. VII.6/VII.8/VII.9/VII.10/VII.12/VII.13, Conj. VII.14, Sec. VIII, App. D (Lems. D.1-D.5)",
+        "relationship": "adapts",
+        "title": "Capacity and Reconstructibility of Coloring Channels",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Jessica Bariffi"
+          },
+          {
+            "name": "Antonia Wachter-Zeh"
+          },
+          {
+            "name": "Eitan Yaakobi"
+          }
+        ],
+        "identifier": "doi:10.1109/ISIT63088.2025.11195624",
+        "location": "2025 IEEE International Symposium on Information Theory (ISIT 2025)",
+        "relationship": "background",
+        "title": "Sequence Reconstruction over Coloring Channels for Protein Identification",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Wenjun Yu"
+          },
+          {
+            "name": "Moshe Schwartz"
+          }
+        ],
+        "identifier": "arXiv:2604.08234",
+        "location": "Independent study of coloring-channel capacity (sunflowers, pairs, paths, cycle bounds)",
+        "relationship": "background",
+        "title": "On the Capacity of Sequences of Coloring Channels",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Vsevolod Gubarev"
+          }
+        ],
+        "identifier": "arXiv:1808.03932",
+        "location": "Theorem 8.1 and Corollary 9.1 (extremal c = 2 stars)",
+        "relationship": "background",
+        "title": "PC-polynomial of graph",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Pierre Cartier"
+          },
+          {
+            "name": "Dominique Foata"
+          }
+        ],
+        "identifier": "doi:10.1007/BFb0079468",
+        "location": "Lecture Notes in Mathematics 85, Springer (1969)",
+        "relationship": "background",
+        "title": "Problèmes combinatoires de commutation et réarrangements",
+        "type": "book"
+      },
+      {
+        "authors": [
+          {
+            "name": "Ole J. Heilmann"
+          },
+          {
+            "name": "Elliott H. Lieb"
+          }
+        ],
+        "identifier": "doi:10.1007/BF01877590",
+        "location": "Communications in Mathematical Physics 25(3), pp. 190-232 (1972)",
+        "relationship": "background",
+        "title": "Theory of monomer-dimer systems",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "James B. Shearer"
+          }
+        ],
+        "identifier": "doi:10.1007/BF02579368",
+        "location": "Combinatorica 5(3), pp. 241-245 (1985)",
+        "relationship": "background",
+        "title": "On a problem of Spencer",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Alexander D. Scott"
+          },
+          {
+            "name": "Alan D. Sokal"
+          }
+        ],
+        "identifier": "doi:10.1007/s10955-004-2055-4",
+        "location": "Journal of Statistical Physics 118(5-6), pp. 1151-1261 (2005)",
+        "relationship": "background",
+        "title": "The repulsive lattice gas, the independent-set polynomial, and the Lovász local lemma",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "David Handelman"
+          }
+        ],
+        "identifier": "doi:10.2140/pjm.1988.132.35",
+        "location": "Pacific Journal of Mathematics 132(1), pp. 35-62 (1988)",
+        "relationship": "background",
+        "title": "Representing polynomials by positive linear functions on compact convex polyhedra",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "doi:10.5281/zenodo.24854627",
+        "note": "Companion Lean 4 formalization of real-rootedness of combinatorial polynomials, sharing polynomial-root formalization methodology on an independent problem.",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "doi:10.5281/zenodo.25052676",
+        "note": "Companion Lean 4 formalization of explicit Putinar Positivstellensatz degree bounds, sharing exact algebraic certificate methodology on an independent problem.",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "doi:10.5281/zenodo.24773722",
+        "note": "Companion Lean 4 formalization of algebraic spectral eigenvalue bounds on an independent combinatorial problem.",
+        "relationship": "independent"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Yoon-Jong Lee"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-21T06:56:30Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "12dfdf712ddf2a51e3663b768ca4980a0a02583b",
+    "report": {
+      "sha256": "b7568efc497453edec88b2359b1a075beac868cc56f8484c4d2031418db6fc11"
+    },
+    "reviewed_at": "2026-12-20T14:43:20Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": [
+      "The README says that Lean checks every theorem in the paper and all mathematical claims, while its transparency section identifies the uniform-path Θ(1/t³) sandwich width as an informal Taylor corollary. The blanket claims can lead readers to attribute kernel verification to that asymptotic estimate. Qualify both claims to distinguish the machine-checked endpoints and limit from the informal estimate for the width.",
+      "The descriptions call the bounds in Main Theorem 2C sharp. Lean proves upper bounds without establishing that any factor or exponent is best possible. The manuscript’s own comparison table gives a factor of 1 for c = 2 from prior work, so the self-contained factor 1.542 cannot be sharp for the stated inequality. Describe the results as improved explicit bounds and retain the qualification that the c = 2 proof is self-contained."
+    ]
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "6453d591259405d5969fe5109fafd2cbdb42fd1e",
+    "license": {
+      "declared_identifier": "MIT",
+      "detected_identifier": "MIT",
+      "path": "LICENSE",
+      "sha256": "7234215341b00ecc5f55bb61adf4669f92bed9b53e8664f8e99708c7671c7d1f"
+    },
+    "repository": "kpcpark/coloring-channel-capacity",
+    "repository_url": "https://github.com/kpcpark/coloring-channel-capacity",
+    "tree_url": "https://github.com/kpcpark/coloring-channel-capacity/tree/6453d591259405d5969fe5109fafd2cbdb42fd1e"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "6p0nw0ah1rye"
+  },
+  "title": "coloring-channel-capacity",
+  "trust": {
+    "challenge_bytes": 21057,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Algebra.Order.Floor.Defs",
+      "Mathlib.Analysis.Real.Sqrt",
+      "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+      "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+      "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
+      "Mathlib.Analysis.SpecificLimits.Basic",
+      "Mathlib.Data.Finset.Card",
+      "Mathlib.Data.Finset.Powerset",
+      "Mathlib.Data.Fintype.BigOperators"
+    ],
+    "challenge_lines": 337,
+    "level": "high",
+    "reasons": [
+      "Challenge exceeds the preferred audit surface"
+    ]
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "b9a5801198f760ee71353eb0f1338681afa06a68d51bbda12261483a9b15ecf7",
+    "evidence_path": "evidence/PALOMAR-2026-12-21-000045-v1/4b949f74759a03c47949915c78909b602b4d59213fcba7b2ddcd6bec0693d4d5/",
+    "evidence_tree_sha256": "4b949f74759a03c47949915c78909b602b4d59213fcba7b2ddcd6bec0693d4d5",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "51e6a97c14847e41811296aa06c0aceb6dab00a8be8cf1d3ac6964e467e56e03",
+    "protected_config_sha256": "6e818ee316cbc938a60cecf6bda7672821f764c40d12869a0de2ca2db5c7b599",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 50614420707,
+    "solution_sha256": "ac05a60db17b67efcbba8c6dbaa6d953e0f9c972426d6c00d3d090ca5e3beded",
+    "tool_digests": {
+      "bwrap": "15276ec7a885283d7f73f98a387d4c6da2ae03155f5a15771719b12efb60a62b",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2",
+      "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "verified_at": "2026-12-20T10:44:07Z",
+    "workflow_commit": "c18d9ea8e9c24a9e334bc0e6c0900b241162ea92",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/50614420707"
+  },
+  "version": 1
+}

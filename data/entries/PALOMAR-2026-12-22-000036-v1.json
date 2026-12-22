@@ -1,0 +1,469 @@
+{
+  "abstract": "Lean 4 and Mathlib formalization of the algebraic and coding-theoretic foundations of Cheetah-RS (https://github.com/catid/cheetah, commit e70bb5d5b989eddc2833a723b8f2aa3ac6fef21c): nested F_2-subspace vanishing polynomials, Artin-Schreier Cantor chains, LCH novel polynomial basis degree grading and formal-derivative coefficient identities, radix-2 forward/inverse butterfly inverse pair and involutive shear matrices (U(h)^2 = I_2 and Depth-1 GF(4) shear S(mu_0)^2 = I_4), deferred-shear hypercube commutation, block-sum top-coefficient extraction, and zero-virtual-padding HighRate Alg 5 erasure recovery; quadratic and quartic Artin-Schreier tower extensions (GF(2^8) -> GF(2^16) -> GF(2^32)) with single-subfield-collapsed PhiLCH16, double-subfield-collapsed PhiLCH32 on W_24 subset F_{32}, canonical 0x11D / alpha = 0x20 / beta = 0x2000 Frobenius identities, Pascal shift 0x11D <-> 0x11B ring conjugation, and 7-point Toom-2.5 over F_{32} (5 constant multiplications for forward evaluation of one operand, 7 pointwise base-field products uniquely determining the product; total multiplication cost is not formalized); Schechter closed-form normalized-Cauchy inversion, merged single-pass repair, stack_syn Schur equivalence, closed-form GRS dual weights, shortened/punctured MDS preservation, and algebraic equality of sparse delta-RMW parity updates with full recomputation; transposed spectral Cauchy U^T uniform weighted target recovery (determining tf(i) * E(i); recovering E(i) requires tf(i) != 0), 1-column characteristic-2 squaring derivative normalization, coupled-projection check-overlap dimension ceilings, and binary additive-subspace group-loss rank reduction via (I + tau_g)^2 = 0; narrow-prefix annihilated power-sum moments and multi-column stacked Vandermonde-Hankel uniqueness, multi-lane zero-silent-miscorrection with conditional adversarial fallback progress (when a candidate matching any solution on proposed_support union known_erasures fails verification) and verified-prefix retention, scaled-Cauchy single-error Moebius ratio inversion, zero-point-unified shifted Forney key equations, high-rate zero-tail degree equivalence, characteristic-2 Frobenius squaring coefficient identities and Newton reciprocal precision doubling (asymptotic runtime analysis is informal; no cost model is formalized), F_{32}/F_{16} subfield-GCD root isolation, and basis-escape binary trace root splitting; plus purely symbolic non-vacuity witnesses over GF(256).",
+  "authors": [
+    {
+      "name": "Christopher Taylor"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-22-000036-v1/3ee8dc8a68b1bec2cc0e358fd1a112d130ad3545d4f9d0fb16ac897520d733f3/",
+    "artifact_tree_sha256": "3ee8dc8a68b1bec2cc0e358fd1a112d130ad3545d4f9d0fb16ac897520d733f3",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-22T00:10:05Z",
+    "renderer_commit": "d066dabad07f4926a9cc6e51c0a69424d3305af0",
+    "verso_commit": "9f8096e40b31715b1d8d5997f15a0bd832f7e37d"
+  },
+  "classification": {
+    "arxiv": [
+      "cs.IT",
+      "math.CO",
+      "math.NT"
+    ],
+    "msc2020": [
+      "94B05",
+      "94B35",
+      "11T71",
+      "12E20",
+      "15A15"
+    ]
+  },
+  "first_registered_on": "2026-12-22",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0-rc2",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "065356127b1dc0016f66b7283ce0ce2c4055aa55"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "e50948299c4dc4a4c21b1c34b6a6a4fddc19f912"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "95e037bfdc31d3916ac615446847fb01960e2719"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "10930f8138f0462dbd744a91fc03a16fae0e046f"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "4c70ac059693669e5756e32a7a94b57ee1e99dc5"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "75d936c7af167cc93fac0d31237682fc2204591d"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "ed9b316aabe389fec1ef43c3326ab48c7e59be42"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "2842b9871b04862f944c032e34052cb9448ccb71"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "TowerLchShardEc.subspacePoly_monic_additive_and_deriv",
+      "TowerLchShardEc.subspacePoly_ker_and_prod",
+      "TowerLchShardEc.cantorChain_unit_normalized_and_independent",
+      "TowerLchShardEc.novelBasisPoly_degree_and_monic",
+      "TowerLchShardEc.subspace_stage_collapse_finrank_bound",
+      "TowerLchShardEc.artinSchreier_irreducible_and_frobenius",
+      "TowerLchShardEc.phiLCH16_seam_and_subfield_collapse",
+      "TowerLchShardEc.phiLCH32_quartic_frobenius_and_W24_maps",
+      "TowerLchShardEc.phiLCH32_seam_and_double_subfield_collapse",
+      "TowerLchShardEc.canonical_0x11D_0x20_0x2000_tower_frobenius",
+      "TowerLchShardEc.mdsParityCheck_minWeight_iff",
+      "TowerLchShardEc.bounded_distance_mds_unique",
+      "TowerLchShardEc.multiLane_zero_silent_miscorrection",
+      "TowerLchShardEc.syndrome_only_equivalence",
+      "TowerLchShardEc.grs_dual_orthogonality_and_mds",
+      "TowerLchShardEc.scaled_cauchy_single_error_moebius_inversion",
+      "TowerLchShardEc.shifted_forney_modified_syndrome_identity",
+      "TowerLchShardEc.shifted_forney_key_equation_and_forward_locator",
+      "TowerLchShardEc.degreeGradedBasis_top_coeffs_zero_iff",
+      "TowerLchShardEc.highRate_zero_tail_degree_iff",
+      "TowerLchShardEc.nonvacuous_tower_phiLCH16_and_phiLCH32",
+      "TowerLchShardEc.nonvacuous_shard_ec_moebius_and_zero_tail_gf256",
+      "TowerLchShardEc.schechter_normalizedCauchy_inv_and_merged_repair",
+      "TowerLchShardEc.normalizedCauchy_row0_col0_mds_and_dual_weights",
+      "TowerLchShardEc.shortened_punctured_mds_and_schur_rmw",
+      "TowerLchShardEc.lch_butterflies_f4_radix4_and_deferred_shear",
+      "TowerLchShardEc.novelBasis_zeroMul_formal_derivative",
+      "TowerLchShardEc.lch_block_sum_and_zero_padding_alg5_recovery",
+      "TowerLchShardEc.pascal_shift_0x11D_0x11B_and_toom25_gf32",
+      "TowerLchShardEc.transposed_cauchy_recovery_and_char2_sq_norm",
+      "TowerLchShardEc.coupled_projection_check_overlap_ceiling",
+      "TowerLchShardEc.binary_subspace_group_loss_rank_reduction",
+      "TowerLchShardEc.narrow_prefix_annihilated_moments_and_hankel",
+      "TowerLchShardEc.multiLane_adversarial_fallback_step_and_prefix_retention",
+      "TowerLchShardEc.char2_frobenius_newton_and_subfield_gcd_split"
+    ]
+  },
+  "id": "PALOMAR-2026-12-22-000036",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-22T06:06:12Z",
+    "receipt_sha256": "a223c048955a531aaee91d5763d629556ca88e7f2340ea1dbff8ebf9d41ed9d9",
+    "repositories": [
+      {
+        "commit": "77188e0df5692a565835fb81bd0b9defc3c1145f",
+        "fork_repository": "PalomarArchive/catid--cheetah--0c2bbb497233",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000036-v1/77188e0df5692a565835fb81bd0b9defc3c1145f",
+        "source_repository": "catid/cheetah"
+      },
+      {
+        "commit": "75d936c7af167cc93fac0d31237682fc2204591d",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000036-v1/75d936c7af167cc93fac0d31237682fc2204591d",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "ed9b316aabe389fec1ef43c3326ab48c7e59be42",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000036-v1/ed9b316aabe389fec1ef43c3326ab48c7e59be42",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "10930f8138f0462dbd744a91fc03a16fae0e046f",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000036-v1/10930f8138f0462dbd744a91fc03a16fae0e046f",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "95e037bfdc31d3916ac615446847fb01960e2719",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000036-v1/95e037bfdc31d3916ac615446847fb01960e2719",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "065356127b1dc0016f66b7283ce0ce2c4055aa55",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000036-v1/065356127b1dc0016f66b7283ce0ce2c4055aa55",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "e50948299c4dc4a4c21b1c34b6a6a4fddc19f912",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000036-v1/e50948299c4dc4a4c21b1c34b6a6a4fddc19f912",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "4c70ac059693669e5756e32a7a94b57ee1e99dc5",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000036-v1/4c70ac059693669e5756e32a7a94b57ee1e99dc5",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000036-v1/786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "2842b9871b04862f944c032e34052cb9448ccb71",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000036-v1/2842b9871b04862f944c032e34052cb9448ccb71",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Christopher Taylor"
+          }
+        ],
+        "identifier": "https://github.com/catid/cheetah/tree/e70bb5d5b989eddc2833a723b8f2aa3ac6fef21c",
+        "license": "BSD-3-Clause",
+        "location": "https://github.com/catid/cheetah @ commit e70bb5d5b989eddc2833a723b8f2aa3ac6fef21c: math.md, math_details.md, docs/math/01-reed-solomon-and-towers.md, docs/math/01b-cauchy-and-tower-proofs.md, docs/math/02-additive-fft-lch-basis.md, docs/math/03-lch-layouts-and-quotient.md, docs/math/03b-lch-decoding-proofs.md, docs/math/04-tower-lch-philch16.md, docs/math/05-tower-lch-philch32.md, docs/math/05b-philch32-transposed-cauchy-proof.md, docs/math/06-shard-ec-syndromes.md, docs/math/07-shard-ec-solvers-and-repair.md, docs/math/07b-shard-ec-solvers-and-roots-proofs.md, docs/math/08-references.md",
+        "relationship": "adapts",
+        "title": "Mathematical & Algorithmic Foundations of Cheetah-RS",
+        "type": "other"
+      },
+      {
+        "authors": [
+          {
+            "name": "Sian-Jheng Lin"
+          },
+          {
+            "name": "Wei-Ho Chung"
+          },
+          {
+            "name": "Yunghsiang S. Han"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/1404.3458",
+        "location": "IEEE 55th Annual Symposium on Foundations of Computer Science (FOCS 2014), pp. 316-325",
+        "relationship": "background",
+        "title": "Novel Polynomial Basis and Its Application to Reed-Solomon Erasure Codes",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Sian-Jheng Lin"
+          },
+          {
+            "name": "Tareq Y. Al-Naffouri"
+          },
+          {
+            "name": "Yunghsiang S. Han"
+          },
+          {
+            "name": "Wei-Ho Chung"
+          }
+        ],
+        "identifier": "https://doi.org/10.1109/TIT.2016.2608892",
+        "location": "IEEE Transactions on Information Theory, vol. 62, no. 11, pp. 6284-6299, 2016",
+        "relationship": "background",
+        "title": "Novel Polynomial Basis With Fast Fourier Transform and Its Application to Reed-Solomon Erasure Codes",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Nianqi Chen"
+          },
+          {
+            "name": "Sian-Jheng Lin"
+          },
+          {
+            "name": "Hsin-Po Wang"
+          }
+        ],
+        "identifier": "https://doi.org/10.1109/TIT.2026.3685291",
+        "location": "IEEE Transactions on Information Theory, 2026",
+        "relationship": "background",
+        "title": "4-Way Additive FFT for Reed-Solomon Codes",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Samuel Schechter"
+          }
+        ],
+        "identifier": "https://doi.org/10.1090/S0025-5718-1959-0105798-2",
+        "location": "Mathematical Tables and Other Aids to Computation, vol. 13, no. 66, pp. 73-77, 1959",
+        "relationship": "background",
+        "title": "On the Inversion of Certain Matrices",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "David G. Cantor"
+          }
+        ],
+        "identifier": "https://doi.org/10.1016/0097-3165(89)90020-4",
+        "location": "Journal of Combinatorial Theory, Series A, vol. 50, no. 2, pp. 285-300, 1989",
+        "relationship": "background",
+        "title": "On Arithmetical Algorithms over Finite Fields",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "David G. Cantor"
+          },
+          {
+            "name": "Hans Zassenhaus"
+          }
+        ],
+        "identifier": "https://doi.org/10.1090/S0025-5718-1981-0606517-5",
+        "location": "Mathematics of Computation, vol. 36, no. 154, pp. 587-592, 1981",
+        "relationship": "background",
+        "title": "A New Algorithm for Factoring Polynomials Over Finite Fields",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Emil Artin"
+          },
+          {
+            "name": "Otto Schreier"
+          }
+        ],
+        "identifier": "https://doi.org/10.1007/BF02952522",
+        "location": "Abhandlungen aus dem Mathematischen Seminar der Universität Hamburg, vol. 5, pp. 225-231, 1927",
+        "relationship": "background",
+        "title": "Eine Kennzeichnung der reell abgeschlossenen Körper",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Irving S. Reed"
+          },
+          {
+            "name": "Gustave Solomon"
+          }
+        ],
+        "identifier": "https://doi.org/10.1137/0108018",
+        "location": "Journal of the Society for Industrial and Applied Mathematics, vol. 8, no. 2, pp. 300-304, 1960",
+        "relationship": "background",
+        "title": "Polynomial Codes over Certain Finite Fields",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "G. David Forney, Jr."
+          }
+        ],
+        "identifier": "https://doi.org/10.1109/TIT.1965.1053825",
+        "location": "IEEE Transactions on Information Theory, vol. 11, no. 4, pp. 549-557, 1965",
+        "relationship": "background",
+        "title": "On Decoding BCH Codes",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Christopher Taylor"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-22T06:05:50Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "e82841006f41e7f9d7504869134b7989e3a73d07",
+    "report": {
+      "sha256": "52a61c8135acbdf883af9f61fbdcf8d2dda05b1166eb6e4182c4bc6872eec710"
+    },
+    "reviewed_at": "2026-12-22T01:35:37Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": [
+      "The phrase “column-spanning amplitudes” can be read as a full-rank assumption on the amplitude matrix. The theorem applies even to a single column that has a nonzero amplitude at every active root. Replace the phrase in the docstring with the exact hypothesis that each active root has a nonzero amplitude in at least one column.",
+      "The metadata calls the result “fallback convergence,” which suggests a guarantee for a complete iterative decoder. The declaration proves strict support progress on a lane after a qualifying verification failure and preserves verified lanes under budgeted support enlargement. Use “conditional fallback progress” in the metadata heading and review narrative, as in the public abstract."
+    ]
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "77188e0df5692a565835fb81bd0b9defc3c1145f",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "repository": "catid/cheetah",
+    "repository_url": "https://github.com/catid/cheetah",
+    "tree_url": "https://github.com/catid/cheetah/tree/77188e0df5692a565835fb81bd0b9defc3c1145f"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "g5i253gt0x2h"
+  },
+  "title": "TowerLchShardEc",
+  "trust": {
+    "challenge_bytes": 76555,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Algebra.CharP.Basic",
+      "Mathlib.Algebra.Polynomial.Derivative",
+      "Mathlib.Algebra.Polynomial.Eval.Defs",
+      "Mathlib.Data.Finset.Card",
+      "Mathlib.Data.Matrix.Basic",
+      "Mathlib.Data.ZMod.Basic",
+      "Mathlib.FieldTheory.Finite.GaloisField",
+      "Mathlib.LinearAlgebra.Dimension.Finrank",
+      "Mathlib.LinearAlgebra.Matrix.Determinant.Basic",
+      "Mathlib.SetTheory.Cardinal.Finite"
+    ],
+    "challenge_lines": 972,
+    "level": "high",
+    "reasons": [
+      "Challenge exceeds the preferred audit surface"
+    ]
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "0bdd22a35c31947831d722b8d732339475c8aaf5b56a5acbe1f9750a05d70fea",
+    "evidence_path": "evidence/PALOMAR-2026-12-22-000036-v1/6202ce8b7b361e8842d8c787b4d97079eda6a225c08693c9aec39d1fff18228a/",
+    "evidence_tree_sha256": "6202ce8b7b361e8842d8c787b4d97079eda6a225c08693c9aec39d1fff18228a",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0-rc2/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "b35b47799ca792756b6ef398cbeaa33e80ceaf188d238fbfdaa1d9c0e0c8ddbb",
+    "protected_config_sha256": "c114c1af4699d40749576d8a13b042557f7e19765b8d9f5d88945f916939be96",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 50854388195,
+    "solution_sha256": "622f60e56acd2132b2dd31ec4c02879e5331de460f139c24198a883ff9aecb29",
+    "tool_digests": {
+      "bwrap": "593b79e6d6ba9e195c5d2bcec7512efb4313c3ba1b1fa4567aef3862b69cae11",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "9e36e955a251b1313c8eb5b7fa101282d51df109d34d8bb7c1cfdf51985aba29",
+      "leanexport": "c5bc1a10a21e22cbb3671d65987cdef2076833b14182d823ccb2153adf2fa954",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "11acb17ec6b07a8f9e9173e6845197929540936b",
+    "verified_at": "2026-12-21T17:24:39Z",
+    "workflow_commit": "3b141ab0924673aa660985e7c1b3ac51442e5663",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/50854388195"
+  },
+  "version": 1
+}
