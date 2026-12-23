@@ -1,0 +1,490 @@
+{
+  "abstract": "For a field K, let R_K(<n,p,m>) denote the tensor rank of multiplying an n x p matrix by a p x m matrix over K, that is, the least number of products in a bilinear algorithm for this multiplication. This entry registers a Lean 4 proof, using Mathlib, that R_K(<3,2,9>) = 45 for every field K, with no condition on the characteristic. The upper bound 45 follows Hopcroft and Kerr (1971); its tables are partly verbatim from Lacelle (arXiv:2606.13408v3), partly found here (METHODS). The contribution is the lower bound 45. The strongest lower bound we found in the literature for this format is 44, from Yang's general bound R_K(<3,2,m>) >= ceil((24m + 2)/5) over every field (arXiv:2609.14393). Hopcroft and Kerr conjectured that their construction is optimal, which predicts the value 45 at m = 9; we found no earlier proof of this value. The conjecture fails for every m >= 16 (OPEN QUESTIONS). These findings rest on literature checks of 20 and 21 December 2026, subject to the limitations stated under RELATION TO PREVIOUS WORK. The research and the formalization for this entry were carried out by AI systems; the work was coordinated by Justus Jeserigk. According to the project's records, no human wrote or reviewed the mathematical arguments of this entry or its Lean proofs. SETTING. For a field K, R_K(<n,p,m>) is the least number r of products in a bilinear algorithm A*B = sum_{t<r} alpha_t(A) beta_t(B) C_t. Here A is an n x p matrix, B is a p x m matrix, alpha_t and beta_t are K-linear forms, and the C_t are fixed n x m matrices. Only the products alpha_t(A) beta_t(B) are counted; linear operations, including multiplication by fixed scalars, are free. The statement says nothing about border rank, symmetric rank or non-bilinear (for example commutative) algorithms. In Lean the rank is MatMulRank.tensorRank K n p m, the infimum of the lengths of bilinear algorithms over [Field K]. In the registered statement, 2 is the inner dimension: a 3 x 2 matrix is multiplied by a 2 x 9 matrix. The definition block of the statement file is identical to the one in MatMulRank/Definitions.lean, which the Solution imports (compared in every CI build); the earlier entries of this repository use the same definitions. By the standard symmetry of tensor rank under permutations of the format, which is not formalized in this entry, the same value holds for <2,3,9>, <9,2,3> and the other orientations. Only <3,2,9> is registered. THE REGISTERED STATEMENT (in lean/MatMulRank/ChallengeRankNine.lean, proof in lean/MatMulRank/SolutionRankNine.lean): MatMulRank.rank_three_two_nine_eq_45_all: for every field K, R_K(<3,2,9>) = 45. An overview of the statement, with links to the proof and to the lemmas that carry it, is in lean/palomarRankNine/OVERVIEW.md. METHODS (summary, not checked by Lean). The lemmas in OVERVIEW.md are kernel-checked but not registered. No self-contained, reviewed prose proof accompanies this entry; the prose drafts in the repository are working notes without review status. The lower bound assumes an algorithm with fewer than 45 products and derives a contradiction; the proof is uniform in K and enumerates neither fields nor algorithms over finite fields. Upper bound: a 30-product algorithm for <3,2,6> after Hopcroft and Kerr (two blocks of 15 products, three columns each) and its first block as a 15-product algorithm for <3,2,3>, on disjoint columns. In each block the three diagonal methods (two products each; 12 of the 30) are taken verbatim from Lacelle, Section 7.1(i); the three products for each pair of rows (Hopcroft-Kerr Lemma 2; 18 of the 30) were found here by exhaustive search over linear forms with coefficients -1, 0, 1; the completion matrix was chosen here, the output coefficients solved exactly over Q. Lean checks both identities over Z by kernel computation (decide +kernel), maps them into K and joins the blocks; a separate program checks the combined identity. Lower bound when 2 != 0: over the field of rational functions K(t), which is infinite, Yang's bound (formalized here, not assumed) leaves exactly 44 products; in Yang's normal form and a moving frame over a further field of rational functions, a kernel inequality, dimension identities and two defect estimates leave two parameter profiles with vanishing defect, and a quadratic bound (all second-order Brent errors vanish) excludes both. The hypothesis 2 != 0 enters through second derivatives, in the budget of the moving frame, the kernel inequality and the quadratic bound; this case does not use the rigidity argument. Lower bound without 2 != 0, and characteristic 2: for every field, a second Hasse derivative replaces the second ordinary derivative and excludes one profile; the remaining profile (case A) is excluded over fields of characteristic 2 by a rigidity argument formalized in fifteen Lean packages, the last of which also contains the combination (frame dimensions and ten distinguished normals; a 17-dimensional row model with a one-dimensional defect space; global rank statements and a deformation argument; the geometry of two exceptional lines with three outer blocks and at least five defective lines; and coordinate cubics, which have at most three common torus zeros when their linear parts are independent and are excluded by a quadric through eight normals otherwise). Combination: the proof splits on (2 : K) = 0; with the upper bound this gives the registered equality. Details: section I.3 of erkundung/stufe18/eintragstext-a9-fassung4.md. RELATION TO PREVIOUS WORK. A literature check of 20 December 2026, recorded in lit/WACHE.md with its sources, search terms, databases and registry queries, found no prior result that proves R_K(<3,2,9>) >= 45, over every field or over any particular field; repeated on 21 December 2026 without a new finding (erkundung/stufe18/chatgpt-s18-literaturwache-nachtrag.md). The check has limits: Bläser's papers (1999, 2001, 2003) and Hopcroft-Kerr 1971 were read only as publisher abstracts (the 1969 report of Hopcroft and Kerr in the original scan); the formulas of JaJa-Takche and of Nazarov were taken at second hand. The search was not exhaustive and cannot exclude results outside the sources it examined. Upper bound: Hopcroft and Kerr (SIAM J. Appl. Math. 20, 1971) give R(<a,2,b>) <= ceil((3ab + max(a,b))/2), independently of the field, which is 45 at (a,b) = (3,9); their 1969 technical report conjectures that this is optimal. Lower bounds: Yang (arXiv:2609.14393v3, Theorem 1) proves R(<3,2,m>) >= ceil((24m + 2)/5) over every field for m >= 3, which is 44 at m = 9; the bound R(<3,2,m>) > 24m/5 of Tsyganov, Parkina, Samsonov and Rakhuba (arXiv:2609.22054v1) also gives 44. Bläser's rectangular bound (Comput. Complexity 8, 1999) gives lower-bound values of at most 38 for this format in any orientation; his other bounds need a square format or two equal dimensions of at least 3. Shitov's R(<2,2,m>) = ceil(7m/2) over every field gives 32 at m = 9, and one substitution step adds 9, which gives 41. Over GF(2), JaJa and Takche (1985) give 42 and Ivanov (PALOMAR-2026-12-19-000146) gives 43; over larger finite fields Ivanov's bound is weaker, and Nazarov's bound for finite fields (2023) gives at most 41. Stapleton's general bounds (Zenodo 24732045) do not apply to this format. In the sources examined we found no result that implies a lower bound of 45 for this format. Our earlier entries: the lower bounds of all eight earlier entries (PALOMAR-2026-11-26-000064 to PALOMAR-2026-12-19-000180) give at most 44 at m = 9: two concern other formats (<4,2,4> in PALOMAR-2026-11-26-000064; no statement of PALOMAR-2026-12-19-000180 applies to an orientation of <3,2,9>), the families for m = 5k + 2 and m = 5k + 3 do not contain m = 9, the exact values at m = 7 and m = 8 give 41 and 43 after substitution, and the slope bounds of PALOMAR-2026-12-10-000009 and PALOMAR-2026-12-16-000056 give 44. AI PROVENANCE AND HUMAN INVOLVEMENT. The mathematical arguments and all Lean proofs of this entry were produced by AI systems: Claude (Opus 5.5 in Claude Code; Fable 5.2), OpenAI ChatGPT (dot assistant; exact model version not verified) and OpenAI Codex (the project log names the model Sol, without version), with a Lean plan by GPT 6.2 Astra (OpenAI, in Codex). Claude Fable 5.2 and Gemini 4 Neon cross-read the rigidity argument. Contributions by part are listed under sources and automation. Modules of earlier entries: provenance in those entries. The literature check was done by OpenAI ChatGPT (dot assistant; exact model version not verified). A Claude companion session (Claude Opus 5.5, in the Claude app) drafted this text and coordinated the tasks for this entry. Statement checks (a fresh Claude Code session, GPT 6.2 Sol) and red-team readings (Gemini 4 Helium, Claude Fable, GPT 6.2 Sol): review.notes. Justus Jeserigk (a physician, not a mathematician) coordinated the work and made the decisions about scope and submission. In the structured metadata, Justus Jeserigk is listed under authors as the human project coordinator and responsible maintainer, not as the author of the mathematical arguments or Lean proofs. According to the project's records, no human wrote or checked the mathematical arguments of this entry or its Lean proofs; this does not concern the external results and libraries cited here. OPEN QUESTIONS. For which m does R_K(<3,2,m>) equal the Hopcroft-Kerr value 5m over every field? For 3 <= m <= 6 it does by Yang's bound and the Hopcroft-Kerr construction, and for m = 7, 8 and 9 by registry entries of this repository (PALOMAR-2026-11-29-000120, PALOMAR-2026-12-03-000032 and this entry). It fails over every field for every m >= 16: PALOMAR-2026-12-16-000056 proves R_K(<3,2,m>) <= 5m - floor(m/16) over every field for m >= 3, and R_K(<3,2,16>) = 79 over every field. For 13 <= m <= 15 it fails over every field with at least three elements, where the same entry proves the ranks 64, 69 and 74. For 10 <= m <= 12 the question is open.",
+  "authors": [
+    {
+      "github": "Justus42",
+      "name": "Justus Jeserigk",
+      "orcid": "0000-0002-4796-075X",
+      "orcid_record_checked_at": "2026-12-22T21:12:03Z"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-23-000068-v1/29193948cfd111fff40f4833b9d98d0aa428c799c3325418ebd3b84bff321493/",
+    "artifact_tree_sha256": "29193948cfd111fff40f4833b9d98d0aa428c799c3325418ebd3b84bff321493",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-23T00:53:48Z",
+    "renderer_commit": "44e9b92236abf993fa0e97c7d01046bd661a8d61",
+    "verso_commit": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "classification": {
+    "arxiv": [
+      "cs.CC",
+      "math.RA"
+    ],
+    "msc2020": [
+      "68Q17",
+      "15A69"
+    ]
+  },
+  "first_registered_on": "2026-12-23",
+  "formalization": {
+    "challenge_path": "lean/MatMulRank/ChallengeRankNine.lean",
+    "comparator_config_path": "lean/comparatorRankNine.json",
+    "definition_names": [],
+    "formalization_metadata_path": "lean/palomarRankNine/formalization.yaml",
+    "lakefile_path": "lean/lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+      }
+    ],
+    "solution_path": "lean/MatMulRank/SolutionRankNine.lean",
+    "theorem_names": [
+      "MatMulRank.rank_three_two_nine_eq_45_all"
+    ]
+  },
+  "id": "PALOMAR-2026-12-23-000068",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-23T04:57:36Z",
+    "receipt_sha256": "15ea4bca292a9f1ec3c18a4bba007e3a8e2e7c43e541604aaf37c18a38abcf83",
+    "repositories": [
+      {
+        "commit": "2f2a8f121d6b264390a49ac47a5ba4f5f27ed435",
+        "fork_repository": "PalomarArchive/Justus42--matmul-rank-n2m--2ed839fcfc64",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000068-v1/2f2a8f121d6b264390a49ac47a5ba4f5f27ed435",
+        "source_repository": "Justus42/matmul-rank-n2m"
+      },
+      {
+        "commit": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000068-v1/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000068-v1/b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000068-v1/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000068-v1/4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000068-v1/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000068-v1/054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000068-v1/2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000068-v1/ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "50810f72af7618bee62fe9800dc26e806c188703",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000068-v1/50810f72af7618bee62fe9800dc26e806c188703",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [],
+        "contributors": [
+          {
+            "name": "Claude Code (Claude Opus 5.5, Anthropic, claude-opus-5-5)",
+            "role": "Lean proofs of the reduction to case A (paket-11) and of the exclusion of case A in characteristic 2 with the combination (paket-a9-a to paket-a9-o); Challenge and Solution of this entry."
+          },
+          {
+            "name": "OpenAI ChatGPT (dot assistant; exact model version not verified)",
+            "role": "Proof drafts and Lean plan for the lower bound when 2 != 0; proof drafts and step plan of the rigidity argument for case A in characteristic 2; literature checks of 20 and 21 December 2026."
+          },
+          {
+            "name": "Claude Fable (Anthropic, claude-fable-5-2)",
+            "role": "Proof draft of the reduction to case A without 2 != 0 (second Hasse derivative); cross-readings of the rigidity argument and of the plan for its Lean proof."
+          },
+          {
+            "name": "GPT 6.2 Astra (OpenAI, in Codex)",
+            "role": "Lean plan for the exclusion of case A in characteristic 2 (fifteen packages)."
+          },
+          {
+            "name": "Codex (OpenAI; the research log names the model Sol, without version)",
+            "role": "Lean proofs of the lower bound for 2 != 0 (paket-5, paket-7) and of the upper bound (lean/YangBounds/Upper3x2x9.lean, in the main Lean tree before this entry)."
+          },
+          {
+            "name": "Verfahrenssucher, A-10 (a Claude Code session of task A-10; model unknown)",
+            "role": "Data search for verfahren/3x2x6-r30-hk71.json: the 18 products for pairs of rows (exhaustive search, coefficients -1, 0, 1), completion matrix, exact output coefficients over Q; script not kept."
+          },
+          {
+            "name": "Gemini 4 Neon (Google, gemini-4-neon, in the Gemini app)",
+            "role": "Cross-readings of the rigidity argument."
+          },
+          {
+            "name": "Claude companion session (Claude Opus 5.5, Anthropic, in the Claude app)",
+            "role": "Drafting of the entry text and coordination of the tasks for this entry."
+          },
+          {
+            "name": "Justus Jeserigk",
+            "role": "Coordination of the project and merging of changes."
+          }
+        ],
+        "relationship": "other",
+        "title": "The tensor rank of 3x2 by 2x9 matrix multiplication is 45 over every field",
+        "type": "original-proof"
+      },
+      {
+        "authors": [
+          {
+            "name": "Jason Yang"
+          }
+        ],
+        "identifier": "arXiv:2609.14393",
+        "location": "version 3 of 12 October 2026; Theorem 1",
+        "relationship": "other",
+        "title": "New lower bounds on tensor rank of (n,2,m) matrix multiplication with GPT-6",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "J. E. Hopcroft"
+          },
+          {
+            "name": "L. R. Kerr"
+          }
+        ],
+        "identifier": "doi:10.1137/0120004",
+        "location": "SIAM J. Appl. Math. 20(1) (1971), 30-36; technical report TR 69-44, Cornell University (1969)",
+        "relationship": "other",
+        "title": "On minimizing the number of multiplications necessary for matrix multiplication",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "B. Lacelle"
+          }
+        ],
+        "identifier": "arXiv:2606.13408",
+        "location": "version 3 of 14 August 2026; Section 7.1(i), building blocks in Section 7.1 (i) to (v)",
+        "relationship": "other",
+        "title": "A catalog of fast matrix multiplication algorithms with exhaustive derivations",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "M. Bläser"
+          }
+        ],
+        "identifier": "doi:10.1007/s000370050028",
+        "location": "Comput. Complexity 8 (1999), 203-226",
+        "relationship": "background",
+        "title": "Lower bounds for the multiplicative complexity of matrix multiplication",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Y. Shitov"
+          }
+        ],
+        "identifier": "doi:10.13140/RG.2.2.29432.61441",
+        "location": "preprint, 30 August 2026",
+        "relationship": "background",
+        "title": "Determining the tensor rank of 2x2xm matrix multiplication",
+        "type": "other"
+      },
+      {
+        "authors": [
+          {
+            "name": "A. Ivanov"
+          }
+        ],
+        "location": "github.com/AIV5/mmfield; Palomar entry PALOMAR-2026-12-19-000146",
+        "relationship": "background",
+        "title": "Distinguishing fields by matrix multiplication rank",
+        "type": "other"
+      },
+      {
+        "authors": [
+          {
+            "name": "A. Tsyganov"
+          },
+          {
+            "name": "U. Parkina"
+          },
+          {
+            "name": "S. Samsonov"
+          },
+          {
+            "name": "M. Rakhuba"
+          }
+        ],
+        "identifier": "arXiv:2609.22054",
+        "location": "version 1 of 18 September 2026, Theorem 1",
+        "relationship": "background",
+        "title": "A lower bound for <3,2,m> matrix multiplication",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "A. A. Nazarov"
+          }
+        ],
+        "identifier": "doi:10.3103/S0278641923040155",
+        "location": "Vestnik Moskov. Univ. Ser. 15 (2023), no. 4, 41-53",
+        "relationship": "background",
+        "title": "On a lower bound for the bilinear complexity of matrix multiplication over a finite field",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "M. Drake Stapleton"
+          }
+        ],
+        "identifier": "doi:10.5281/zenodo.24732045",
+        "location": "1 December 2026; Theorems A and B",
+        "relationship": "background",
+        "title": "Universal Arbitrary-Field Matrix Multiplication Tensor Rank Lower Bounds: R_K(<3,3,m>) >= 6m + 1 and R_K(<n,l,m>) >= (n+l)m + n - 2",
+        "type": "other"
+      },
+      {
+        "authors": [
+          {
+            "name": "A. Sedoglavic"
+          }
+        ],
+        "location": "fmm.univ-lille.fr, entry 2x3x9 (accessed December 2026)",
+        "relationship": "background",
+        "title": "Collection of fast matrix multiplication algorithms",
+        "type": "other"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "PALOMAR-2026-11-26-000064",
+        "note": "Entry of the same repository: the tensor rank of <4,2,4> is 26 over every field. Same definitions MatMulRank.BilinearAlgorithm and MatMulRank.tensorRank. The Solution of this entry uses the bridge MatMulRank.tensorRank_eq_yangBounds from MatMulRank/Solution.lean, the Solution of that entry. The block of shared definitions of MatMulRank/ChallengeRankNine.lean is character-for-character identical to that of MatMulRank/Definitions.lean (checked in every build).",
+        "relationship": "other"
+      },
+      {
+        "identifier": "PALOMAR-2026-11-29-000120",
+        "note": "Entry of the same repository: the tensor rank of <3,2,7> is 35 over every field. Same definitions and shared library.",
+        "relationship": "other"
+      },
+      {
+        "identifier": "PALOMAR-2026-11-30-000043",
+        "note": "Entry of the same repository: 24k+11 <= R(<3,2,5k+2>) for k >= 1 over every field. Same definitions and shared library.",
+        "relationship": "other"
+      },
+      {
+        "identifier": "PALOMAR-2026-12-03-000032",
+        "note": "Entry of the same repository: the tensor rank of <3,2,8> is 40 over every field. Same definitions and shared library.",
+        "relationship": "other"
+      },
+      {
+        "identifier": "PALOMAR-2026-12-03-000060",
+        "note": "Entry of the same repository: 24k+16 <= R(<3,2,5k+3>) for k >= 2 over every field. Same definitions and shared library.",
+        "relationship": "other"
+      },
+      {
+        "identifier": "PALOMAR-2026-12-10-000009",
+        "note": "Entry of the same repository: 24m + 7 <= 5 R(<3,2,m>) for m >= 12 and 63m <= 13 R(<3,2,m>) over every field. Same definitions and shared library.",
+        "relationship": "other"
+      },
+      {
+        "identifier": "PALOMAR-2026-12-16-000056",
+        "note": "Entry of the same repository: bilinear algorithms below 5m products and tensor-rank bounds for <3,2,m>. Same definitions and shared library.",
+        "relationship": "other"
+      },
+      {
+        "identifier": "PALOMAR-2026-12-19-000180",
+        "note": "Entry of the same repository: lower bounds for rectangular matrix multiplication over every field, exceeding the general bounds of Yang and Stapleton by one, and R(<4,2,5>) = 32 when 2 != 0. Same definitions.",
+        "relationship": "other"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "github": "Justus42",
+        "name": "Justus Jeserigk",
+        "orcid": "0000-0002-4796-075X",
+        "orcid_record_checked_at": "2026-12-22T21:12:03Z"
+      }
+    ],
+    "result_origin": "original"
+  },
+  "registered_at": "2026-12-23T04:57:17Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "c5f30d384cf361d671d8379d7c3a06fafd10d806",
+    "report": {
+      "sha256": "6d8229a65dd6a25625422c5a9eb22df6ae0875e500fbf889ee98f4e521efa708"
+    },
+    "reviewed_at": "2026-12-23T02:09:18Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "2f2a8f121d6b264390a49ac47a5ba4f5f27ed435",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "project_path": "lean",
+    "repository": "Justus42/matmul-rank-n2m",
+    "repository_url": "https://github.com/Justus42/matmul-rank-n2m",
+    "tree_url": "https://github.com/Justus42/matmul-rank-n2m/tree/2f2a8f121d6b264390a49ac47a5ba4f5f27ed435/lean"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "e55tyz75xlob"
+  },
+  "title": "The tensor rank of 3x2 by 2x9 matrix multiplication is 45 over every field",
+  "trust": {
+    "challenge_bytes": 4016,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Algebra.Field.Defs",
+      "Mathlib.Algebra.Module.LinearMap.Defs",
+      "Mathlib.Data.Matrix.Mul",
+      "Mathlib.Order.Lattice.Nat"
+    ],
+    "challenge_lines": 95,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "138f0a641819f5a5d28b9e368e58586fff84a1773bf8c5bd49d6c905f8c8ca63",
+    "evidence_path": "evidence/PALOMAR-2026-12-23-000068-v1/c601b4e683d277c28d582f7642fb58855547c972e91c0f72885d12266be23c52/",
+    "evidence_tree_sha256": "c601b4e683d277c28d582f7642fb58855547c972e91c0f72885d12266be23c52",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "8cc6ec00cf72996eba0ebdcfc3e93c8010162aa7e1b6922fafb9935427f5edb8",
+    "protected_config_sha256": "3b876a86aa32220725181a5b77b3676e81db61115f9ddee165a2573380ab9474",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 51170961719,
+    "solution_sha256": "1ab8e8512924495e0b618e5f3164d3b1d22c4aa978ff20bd112fe5749d047fc6",
+    "tool_digests": {
+      "bwrap": "12939e5014865abe1c885d696c515d9f686437d91515cb624cfacf4e7bbfca57",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2",
+      "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "verified_at": "2026-12-22T21:20:32Z",
+    "workflow_commit": "44e9b92236abf993fa0e97c7d01046bd661a8d61",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51170961719"
+  },
+  "version": 1
+}

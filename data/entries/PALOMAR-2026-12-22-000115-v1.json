@@ -1,0 +1,329 @@
+{
+  "abstract": "Lean 4 formalization of Theorem 2, and of the non-asymptotic part of the proof of Theorem 1, of the December 2026 revision of Alaa and van der Schaar, \"Validating Causal Inference Models via Influence Functions\" (ICML 2019). Setting: an observation is Z = (X, W, Y) with features X in an arbitrary measurable space, a binary treatment W and a real outcome Y, and the data distribution is a probability measure Q on such triples. Its nuisance functions are defined from Q by conditional expectations given X: the propensity score pi = E[W | X], the outcome regressions mu_w = E[1{W = w} Y | X] / E[1{W = w} | X], and T = mu_1 - mu_0. The PEHE of a fixed measurable bounded model That is l(Q) = E[(That(X) - T(X))^2], a functional of the observed-data law; the causal reading of T under unconfoundedness is not formalized. Assumptions of the influence-function statements: |Y| <= C almost surely, strong overlap eps <= pi(X) <= 1 - eps almost surely with eps > 0, and That measurable and bounded. A score is a bounded measurable function h with E[h] = 0, and its submodel is dP_t = (1 + t h) dQ. With phi = W (Y - mu_1) / pi - (1 - W) (Y - mu_0) / (1 - pi) and IF1 = (That - T)^2 - 2 (That - T) phi - l(Q), the following are proved. (a) Pathwise derivative: along every such submodel the PEHE is differentiable at t = 0 with derivative E[IF1 h]. (b) Unknown propensity score: a square-integrable mean-zero function D satisfies the derivative identity along every submodel if and only if D = IF1 almost surely. (c) Known propensity score: the submodel of a score h leaves the propensity score unchanged for all small t if and only if E[(W - pi) h | X] = 0, and D satisfies the derivative identity along all such submodels if and only if D = IF1 + c(X) (W - pi) almost surely for a measurable c with E[c(X)^2] finite. (d) Each member of this family is square integrable with mean zero, Var[IF1 + c (W - pi)] = Var[IF1] + E[pi (1 - pi) c^2], so IF1 has the smallest variance in the family, attained only when c(X) = 0 almost surely. (e) Exact expansion: for any measurable plug-in nuisance functions of X with regressions bounded by C and propensity in [delta, 1 - delta], the PEHE equals the expectation under Q of the plug-in corrected integrand plus a remainder E[(T - Tplug)^2] - 2 E[(That - Tplug) (piplug - pi) g]; and if |That| <= C and delta = eps the absolute value of the remainder is at most (N_1 + N_0)^2 + (6 C / eps) N_pi (N_1 + N_0), with N_w and N_pi the L2(Q) errors of the plug-in regressions and propensity. Also proved: the regression used here equals E[Y | X, W = w] where the arm has positive probability, and a law satisfying the assumptions exists on every nonempty feature space. Not formalized: the asymptotic statements of Theorem 1 (rates, consistency, asymptotic normality, the efficiency bound for regular estimators), the sample estimator, higher-order influence functions, and the experiments. The word efficient is used in the paper in the semiparametric sense; the formal content here is uniqueness in (b) and minimal variance among all influence functions in (c) and (d). The statement of Theorem 2 formalized is that of the revision, which differs from the expression printed in the published version. Lean statements and proofs were written by an AI agent and machine-checked; see automation and review. Licence: Apache-2.0.",
+  "authors": [
+    {
+      "name": "Ahmed Alaa"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-22-000115-v1/1c41447a902cd7b2aa28e94a6c543657de310e200c3479d218deae79f296001b/",
+    "artifact_tree_sha256": "1c41447a902cd7b2aa28e94a6c543657de310e200c3479d218deae79f296001b",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-22T12:28:47Z",
+    "renderer_commit": "44e9b92236abf993fa0e97c7d01046bd661a8d61",
+    "verso_commit": "9f8096e40b31715b1d8d5997f15a0bd832f7e37d"
+  },
+  "classification": {
+    "arxiv": [
+      "stat.ML",
+      "math.ST",
+      "cs.LG"
+    ],
+    "msc2020": [
+      "62G05",
+      "62G20",
+      "62D20",
+      "62H12",
+      "68V20"
+    ]
+  },
+  "first_registered_on": "2026-12-22",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0-rc2",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "065356127b1dc0016f66b7283ce0ce2c4055aa55"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "e50948299c4dc4a4c21b1c34b6a6a4fddc19f912"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "95e037bfdc31d3916ac615446847fb01960e2719"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "10930f8138f0462dbd744a91fc03a16fae0e046f"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "4c70ac059693669e5756e32a7a94b57ee1e99dc5"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "75d936c7af167cc93fac0d31237682fc2204591d"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "ed9b316aabe389fec1ef43c3326ab48c7e59be42"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "2842b9871b04862f944c032e34052cb9448ccb71"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "PEHE.regularLaw_exists",
+      "PEHE.reg_eq_conditionalMean",
+      "PEHE.vonMises_expansion",
+      "PEHE.vonMises_remainder_bound",
+      "PEHE.theorem2_meanZero",
+      "PEHE.theorem2_gradient",
+      "PEHE.preservesPropensity_iff",
+      "PEHE.theorem2_unknownPropensity",
+      "PEHE.theorem2_knownPropensity",
+      "PEHE.theorem2_variance",
+      "PEHE.theorem2_efficient",
+      "PEHE.theorem2_efficient_unique"
+    ]
+  },
+  "id": "PALOMAR-2026-12-22-000115",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-22T16:17:17Z",
+    "receipt_sha256": "4ef4ba7b64a1073fa27980186568b128aba7c6d5783f46ca929db4134936ab39",
+    "repositories": [
+      {
+        "commit": "215e3e4cb9aa1e723ad4073b396b272bd7ab9cbe",
+        "fork_repository": "PalomarArchive/ahmedmalaa--causal-influence-functions-lean--506e4ff5d259",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000115-v1/215e3e4cb9aa1e723ad4073b396b272bd7ab9cbe",
+        "source_repository": "ahmedmalaa/causal-influence-functions-lean"
+      },
+      {
+        "commit": "75d936c7af167cc93fac0d31237682fc2204591d",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000115-v1/75d936c7af167cc93fac0d31237682fc2204591d",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "ed9b316aabe389fec1ef43c3326ab48c7e59be42",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000115-v1/ed9b316aabe389fec1ef43c3326ab48c7e59be42",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "10930f8138f0462dbd744a91fc03a16fae0e046f",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000115-v1/10930f8138f0462dbd744a91fc03a16fae0e046f",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "95e037bfdc31d3916ac615446847fb01960e2719",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000115-v1/95e037bfdc31d3916ac615446847fb01960e2719",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "065356127b1dc0016f66b7283ce0ce2c4055aa55",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000115-v1/065356127b1dc0016f66b7283ce0ce2c4055aa55",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "e50948299c4dc4a4c21b1c34b6a6a4fddc19f912",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000115-v1/e50948299c4dc4a4c21b1c34b6a6a4fddc19f912",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "4c70ac059693669e5756e32a7a94b57ee1e99dc5",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000115-v1/4c70ac059693669e5756e32a7a94b57ee1e99dc5",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000115-v1/786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "2842b9871b04862f944c032e34052cb9448ccb71",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000115-v1/2842b9871b04862f944c032e34052cb9448ccb71",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Ahmed M. Alaa"
+          },
+          {
+            "name": "Mihaela van der Schaar"
+          }
+        ],
+        "identifier": "PMLR 97:191-201",
+        "license": "unknown",
+        "location": "https://proceedings.mlr.press/v97/alaa19a.html",
+        "relationship": "adapts",
+        "title": "Validating Causal Inference Models via Influence Functions",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "James Robins"
+          },
+          {
+            "name": "Lingling Li"
+          },
+          {
+            "name": "Eric Tchetgen Tchetgen"
+          },
+          {
+            "name": "Aad van der Vaart"
+          }
+        ],
+        "identifier": "arXiv:0805.3040",
+        "location": "https://arxiv.org/abs/0805.3040",
+        "relationship": "background",
+        "title": "Higher order influence functions and minimax estimation of nonlinear functionals",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Ahmed Alaa"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-22T16:16:49Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "c5f30d384cf361d671d8379d7c3a06fafd10d806",
+    "report": {
+      "sha256": "105a06c58d90a49955646af4f5f8e30560366a4d73662c5fc60d361b1044cd63"
+    },
+    "reviewed_at": "2026-12-22T14:48:48Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": [
+      "The README’s opening leads readers to expect that the checked influence-function formula is the one printed in the 2019 proceedings. The metadata identifies the December 2026 revision as the source of the checked formula and reports that the published expression differs. Name the December 2026 revision in the README’s opening and identify the 2019 proceedings citation as the publication reference.",
+      "Lean requires δ > 0 for the exact expansion. The advertised interval [δ, 1 − δ] can be read as allowing δ = 0, which admits plug-in propensities of 0 or 1 where the inverse-propensity terms are undefined in ordinary arithmetic. State δ > 0 explicitly in the expansion prose. This restriction applies to the plug-in propensity.",
+      "The remainder bound assumes the model T̂ is bounded but permits it to be nonmeasurable. In that case the cross-term integrand can fail to be integrable, and Mathlib assigns its integral zero. The bound applies to the ordinary expansion remainder for measurable bounded models. Add a measurability hypothesis to the Lean bound or qualify the prose to explain the convention on the additional inputs."
+    ]
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "215e3e4cb9aa1e723ad4073b396b272bd7ab9cbe",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "repository": "ahmedmalaa/causal-influence-functions-lean",
+    "repository_url": "https://github.com/ahmedmalaa/causal-influence-functions-lean",
+    "tree_url": "https://github.com/ahmedmalaa/causal-influence-functions-lean/tree/215e3e4cb9aa1e723ad4073b396b272bd7ab9cbe"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "rdomralciwxn"
+  },
+  "title": "Influence functions of the PEHE of a treatment effect model: pathwise derivative, characterization with unknown and known propensity score, and an exact von Mises expansion",
+  "trust": {
+    "challenge_bytes": 18180,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Analysis.Calculus.Deriv.Basic",
+      "Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut",
+      "Mathlib.MeasureTheory.Function.ConditionalExpectation.Real",
+      "Mathlib.MeasureTheory.Function.FactorsThrough",
+      "Mathlib.MeasureTheory.Function.L2Space",
+      "Mathlib.Probability.Moments.Variance"
+    ],
+    "challenge_lines": 315,
+    "level": "high",
+    "reasons": [
+      "Challenge exceeds the preferred audit surface"
+    ]
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "44873d23477e4b93de9afde6026036b68f47bccece22c4a836ee6b25e56038a2",
+    "evidence_path": "evidence/PALOMAR-2026-12-22-000115-v1/8cbfbea25f70bff9b279c2cff3c747130436e6ecdb9f413a3c1f06bcabbd397a/",
+    "evidence_tree_sha256": "8cbfbea25f70bff9b279c2cff3c747130436e6ecdb9f413a3c1f06bcabbd397a",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0-rc2/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "2bb162afcea8bef6cf8a6b213b0d51bbf985aa64f6a81bb889922de8b04e63d8",
+    "protected_config_sha256": "34eb4a986126700af61d9e2b5e45c46c93b2a95f9502223cf8180101a92df9dd",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 51035857126,
+    "solution_sha256": "e29b6ed1ab75f0c082b014017de908deec6167a064de5c2ededb3d3caae00e85",
+    "tool_digests": {
+      "bwrap": "51e2fc32afd6afea152ad1d9be5b446e181eefb75801570fda5b95ec48356489",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "9e36e955a251b1313c8eb5b7fa101282d51df109d34d8bb7c1cfdf51985aba29",
+      "leanexport": "c5bc1a10a21e22cbb3671d65987cdef2076833b14182d823ccb2153adf2fa954",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "11acb17ec6b07a8f9e9173e6845197929540936b",
+    "verified_at": "2026-12-22T10:40:33Z",
+    "workflow_commit": "44e9b92236abf993fa0e97c7d01046bd661a8d61",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51035857126"
+  },
+  "version": 1
+}

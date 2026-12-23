@@ -1,0 +1,403 @@
+{
+  "abstract": "Self-contained Lean 4 (v4.36.0) formalization of 10 comparator-checked theorems under namespace OpenQuantumProblem40, using verbatim definitions wordTraceSum and wordTraceAverage from google-deepmind/formal-conjectures (FormalConjectures/OpenQuantumProblems/40.lean). Establishes: (1) the general power Golden-Thompson / Araki-Lieb-Thirring inequality tr(exp(k(X + Y))) <= tr((exp X exp Y)^k) for all dimensions d and integers k >= 1 via reflection positivity on 2k-words and a derivative-matched Lie-Trotter limit, together with its fractional positive-definite form tr(exp(n log A + m log B)) <= tr((A^(n/m) B)^m); (2) both complete infinite slices of OpenQuantumProblem40.refined_bmv.parts.lower—namely min(n, m) <= 2 for arbitrary dimension d (including the stronger word-by-word bound for every (n, 2) word and wordTraceAverage_comm) and d <= 2 for arbitrary n, m—plus the general-dimension eigenbasis-nonnegative slice, all unified through a closed-path tangent inequality (exp(u) >= 1 + u) in an eigenbasis of A; and (3) the sharp boundary obstruction at the first case outside both slices (d = 3, n = m = 3), witnessed by explicit integer positive definite 3x3 matrices A, B at t = 13 with Re tr(A^2 B^2 A B) = -133 < 0 < tr(exp(3 log A + 3 log B)) and Re tr((AB)^3) = 36 > 0. The general lower bound for d >= 3 and min(n, m) >= 3 remains open, and Daniel Hagele's d = 3 rational Bernstein certificates (arXiv:2611.00129) are not formalized here; no claim of informal mathematical priority is made.",
+  "authors": [
+    {
+      "name": "Romain Kocupyr"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-23-000067-v1/ff728debce608efeb9a916fcbdb4f62de9e95906d4334272117989da9a023c49/",
+    "artifact_tree_sha256": "ff728debce608efeb9a916fcbdb4f62de9e95906d4334272117989da9a023c49",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-23T00:55:31Z",
+    "renderer_commit": "44e9b92236abf993fa0e97c7d01046bd661a8d61",
+    "verso_commit": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "classification": {
+    "arxiv": [
+      "math-ph",
+      "math.FA",
+      "quant-ph"
+    ],
+    "msc2020": [
+      "15A42",
+      "15A45",
+      "81P45"
+    ]
+  },
+  "first_registered_on": "2026-12-23",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "OpenQuantumProblem40.golden_thompson_pow",
+      "OpenQuantumProblem40.alt_golden_thompson",
+      "OpenQuantumProblem40.wordTraceAverage_comm",
+      "OpenQuantumProblem40.refined_bmv_lower_zero_right",
+      "OpenQuantumProblem40.refined_bmv_lower_one_right",
+      "OpenQuantumProblem40.refined_bmv_lower_two_right_word",
+      "OpenQuantumProblem40.refined_bmv_lower_min_le_two",
+      "OpenQuantumProblem40.refined_bmv_lower_nonneg_eigenbasis",
+      "OpenQuantumProblem40.refined_bmv_lower_dim_le_two",
+      "OpenQuantumProblem40.word_lower_bound_fails_dim3_three_three"
+    ]
+  },
+  "id": "PALOMAR-2026-12-23-000067",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-23T04:53:44Z",
+    "receipt_sha256": "fb61a3a049a0e4072e1ff5247fb331236182f9c6386e64cb18771eec901350fc",
+    "repositories": [
+      {
+        "commit": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000067-v1/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000067-v1/b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000067-v1/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000067-v1/4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000067-v1/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000067-v1/054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000067-v1/2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000067-v1/ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "50810f72af7618bee62fe9800dc26e806c188703",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000067-v1/50810f72af7618bee62fe9800dc26e806c188703",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "b2cdd152a8ee749dc853f43f9af42febdf15e06b",
+        "fork_repository": "PalomarArchive/RoaminS--oqp40-bmv-lower-lean4--c96409f8c8bc",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000067-v1/b2cdd152a8ee749dc853f43f9af42febdf15e06b",
+        "source_repository": "RoaminS/oqp40-bmv-lower-lean4"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "name": "Daniel Bessis"
+          },
+          {
+            "name": "Pierre Moussa"
+          },
+          {
+            "name": "Marcel Villani"
+          }
+        ],
+        "relationship": "background",
+        "title": "Monotonic converging variational approximations to the functional integrals in quantum statistical mechanics",
+        "type": "article"
+      },
+      {
+        "authors": [
+          {
+            "name": "Sidney Golden"
+          }
+        ],
+        "relationship": "formalizes",
+        "title": "Lower bounds for the Helmholtz function",
+        "type": "article"
+      },
+      {
+        "authors": [
+          {
+            "name": "Colin J. Thompson"
+          }
+        ],
+        "relationship": "formalizes",
+        "title": "Inequality with applications in statistical mechanics",
+        "type": "article"
+      },
+      {
+        "authors": [
+          {
+            "name": "Elliott H. Lieb"
+          },
+          {
+            "name": "Robert Seiringer"
+          }
+        ],
+        "relationship": "adapts",
+        "title": "Equivalent forms of a conjecture of Bessis, Moussa, and Villani",
+        "type": "article"
+      },
+      {
+        "authors": [
+          {
+            "name": "Herbert R. Stahl"
+          }
+        ],
+        "relationship": "background",
+        "title": "Proof of the BMV conjecture",
+        "type": "article"
+      },
+      {
+        "authors": [
+          {
+            "name": "Hyunho Cha"
+          },
+          {
+            "name": "Jungwoo Lee"
+          }
+        ],
+        "relationship": "background",
+        "title": "One-parameter counterexamples to the refined Bessis-Moussa-Villani conjecture",
+        "type": "article"
+      },
+      {
+        "authors": [
+          {
+            "name": "Daniel Hägele"
+          }
+        ],
+        "relationship": "background",
+        "title": "On the lower bound of the refined Bessis-Moussa-Villani conjecture: proof of the cases S_{6,3} and S_{7,3} for 3x3 matrices",
+        "type": "article"
+      },
+      {
+        "authors": [
+          {
+            "name": "The Formal Conjectures Authors"
+          }
+        ],
+        "license": "Apache-2.0",
+        "relationship": "adapts",
+        "title": "Formal Conjectures: OpenQuantumProblems/40.lean",
+        "type": "software"
+      },
+      {
+        "authors": [
+          {
+            "name": "Romain Kocupyr"
+          }
+        ],
+        "license": "Apache-2.0",
+        "relationship": "formalizes",
+        "title": "Open Quantum Problem 40 (Refined BMV Lower Bound): Power Golden-Thompson, Infinite Slices, and Sharp 3x3 Obstruction in Lean 4 (accompanying note paper/PAPER_NOTE.pdf)",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000018&version=1",
+        "note": "Earlier Palomar-registered Lean 4 formalization by Wentao Li of the n = m = 1 Golden-Thompson variant OpenQuantumProblem40.refined_bmv.variants.golden_thompson. Our repository proves golden_thompson_pow for arbitrary integer k >= 1 independently (without importing that formalization) via reflection positivity on 2k-words and derivative-matched Lie-Trotter, and establishes alt_golden_thompson, both infinite slices min(n, m) <= 2 and d <= 2, the eigenbasis-nonnegative slice, and the 3x3 boundary obstruction separately.",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000009&version=1",
+        "note": "Companion Palomar entry refuting the upper-bound half OpenQuantumProblem40.refined_bmv.parts.upper. Our repository addresses the complementary lower-bound half refined_bmv.parts.lower.",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures",
+        "note": "Definitions OpenQuantumProblem40.wordTraceSum and OpenQuantumProblem40.wordTraceAverage are copied verbatim from FormalConjectures/OpenQuantumProblems/40.lean (Apache-2.0).",
+        "relationship": "builds-on"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Romain Kocupyr"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-23T04:53:20Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "c5f30d384cf361d671d8379d7c3a06fafd10d806",
+    "report": {
+      "sha256": "ec7c11322f300f566f5ffcc0158aed68f0f53623985c41020a9a27c384ba78d7"
+    },
+    "reviewed_at": "2026-12-23T02:29:14Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": [
+      "The account omits Hillar and Johnson’s negative-trace example for the same six-letter word in two positive definite 3×3 matrices. The prior example already gives the obstruction at the same dimension and multiplicities, and its matrices arise from the displayed triangular construction at parameter 20 up to simultaneous diagonal sign conjugation. Cite the prior example and explain how the parameter-13 witness relates to it.",
+      "The certified-declarations table attributes the parameter-13 witness and the exact trace value −133 to the selected declaration. The compared statement quantifies existentially over complex positive-definite matrices and asserts strict inequalities. It does not specify an integer witness, the parameter, or either exact trace value. State the existential conclusion in the table and describe the exact values in the account of the witness used in the proof.",
+      "The structured citation labels Hägele’s paper as background, while the README identifies its Theorems 1–2 as proving both infinite slices certified here. Record the substantive relationship to those two results using the category that reflects how the Lean proofs were produced, and retain the distinction that Hägele’s rational Bernstein certificates are outside this formalization.",
+      "The phrase “and indeed word-by-word” attributes a stronger conclusion to the compared eigenbasis-nonnegative theorem. Its conclusion allows some individual word traces to fall below the lower bound provided the average meets it. Revise the docstring to state the average bound and credit the individual-word estimate to the proof development, or select a theorem that states the individual-word bound under the same hypotheses.",
+      "The note restricts the general predicate good_C(m, i, j, z) to walks returning to their starting vertex. Lean checks all walks from i to the prescribed endpoint j, and both the tangent induction and the two-vertex induction use this predicate with i ≠ j. Define the predicate for arbitrary endpoints, state the nonnegativity assumption on the accumulator a in the two-vertex invariant, and use i = j when specializing the result to the trace.",
+      "The note attributes the full chain of inequalities for the obstruction to exact arithmetic. Exact arithmetic supplies the two word-trace values. The strict comparison with the exponential trace also uses a spectral argument that expresses this trace as a nonempty sum of positive scalar exponentials. State that argument alongside the arithmetic so the account explains how Lean proves the strict comparison."
+    ]
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "b2cdd152a8ee749dc853f43f9af42febdf15e06b",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "repository": "RoaminS/oqp40-bmv-lower-lean4",
+    "repository_url": "https://github.com/RoaminS/oqp40-bmv-lower-lean4",
+    "tree_url": "https://github.com/RoaminS/oqp40-bmv-lower-lean4/tree/b2cdd152a8ee749dc853f43f9af42febdf15e06b"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "vc8pvcxesukj"
+  },
+  "title": "Open Quantum Problem 40 (Refined BMV Lower Bound): Power Golden-Thompson, Infinite Slices min(n,m) <= 2 and d <= 2, and 3x3 Word Obstruction in Lean 4",
+  "trust": {
+    "challenge_bytes": 7547,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib"
+    ],
+    "challenge_lines": 131,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "fada74f19b8eea2679c06a5fd55e709abd53b8d484fc3201edb3107f6df2f846",
+    "evidence_path": "evidence/PALOMAR-2026-12-23-000067-v1/c1790fe1b090a493602045d406eba36d1c6738af3bd232d688b3fd1c305a572b/",
+    "evidence_tree_sha256": "c1790fe1b090a493602045d406eba36d1c6738af3bd232d688b3fd1c305a572b",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "5c5d8d3153b22e49a40bb6f7c9aae89001fdb7aaa50f3957c1c6a7f3c37d0cc8",
+    "protected_config_sha256": "36ee7fea154f1c86c9c04efcefe4955d30246f785dea60e52d7b6e64aad79122",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 51174884088,
+    "solution_sha256": "6da3bc4ef80a489ca31f9d380117c44c5ddfe801d588d5e5875d99ad9abfd19b",
+    "tool_digests": {
+      "bwrap": "3f383d921fd297f0c026b549153436cfbda6472b6fe971e5fbf10606d65070f7",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2",
+      "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "verified_at": "2026-12-22T22:00:51Z",
+    "workflow_commit": "44e9b92236abf993fa0e97c7d01046bd661a8d61",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51174884088"
+  },
+  "version": 1
+}

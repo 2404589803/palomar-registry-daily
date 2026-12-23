@@ -1,0 +1,526 @@
+{
+  "abstract": "Standalone Lean 4.35.0 formalization over Mathlib resolving in the negative the local vacuum uniqueness question posed by J. Lucietti (*Gen. Relativ. Gravit.* 58(7), Paper No. 79, July 2026: \"is the extremal Kerr black hole solution the unique vacuum spacetime that contains an extremal Kerr Killing horizon?\") and establishing the four-dimensional pure-vacuum (`Ric(g) = 0`, `Λ = 0`) failure of finite-order `C^k` horizon-jet determination across a compact `S²` extremal Kerr Killing horizon (contrasting with the `Λ > 0` finite-jet determination and local rigidity theorems of Katona–Lucietti 2024 and Zhou, `arXiv:2611.11495v2`, Dec 2026). The single compared theorem `ExtremalKerrHorizonNonuniqueness.extremal_kerr_horizon_local_vacuum_nonuniqueness` in Challenge.lean depends exclusively on Lean 4 core and Mathlib and states: for every extremal Kerr rotation scale `a₀ > 0`, jet order `k : ℕ`, and family dimension `d : ℕ`, there exists a `d`-parameter family `g : (Fin d → ℝ) → Bool → Sym2Field4` on two-sided stereographic polar collars `{|z 1| < r_star p}` (`r_star p > 0`) covering `ℝ × (-r_star p, r_star p) × S²` (including both poles) such that: (1) every member satisfies the `C^∞` 4D pure-vacuum Einstein equations (`SatisfiesEinsteinVacuum4`), admits `{z 1 = 0}` as a smooth embedded degenerate (`κ = 0`) Killing horizon with generator `∂_v` (`IsDegenerateKillingHorizon4`), and glues across North/South charts via `stereoTransition4`; (2) the basepoint `p = 0` pulls back textbook ingoing Eddington–Finkelstein extremal Kerr (`M = a = a₀`) away from the poles (which in turn pulls back to exterior Boyer–Lindquist extremal Kerr); (3) every member agrees with extremal Kerr (`p = 0`) in all 4D spacetime Fréchet derivatives `iteratedFDeriv ℝ j` (`0 ≤ j ≤ k`) of all 16 metric components at every horizon point of `S²`; and (4) for all distinct `p₁ ≠ p₂`, no unmarked local `C^m` (`2 ≤ m ≤ ∞`, oriented or unoriented) diffeomorphism-isometry exists from any open neighborhood of any horizon point of `S²` in the collar of `p₁` into any open subset of the collar of `p₂`. Scope boundary: this theorem establishes local two-sided `C^∞` pure-vacuum collars (`Λ = 0`) around an extremal Kerr Killing horizon; it does not assert global asymptotic flatness (global asymptotically flat black hole uniqueness is outside scope), does not cover `Λ ≠ 0`, and does not classify all local vacuum extensions. `Solution.lean` matches `Challenge.lean` in Lean 4.35.0 under the MIT license across 19 internal modules under `ExtremalKerrHorizonNonuniquenessImpl/` with zero `sorry` outside Challenge.lean, zero `native_decide`, zero `_private` constants in Challenge.lean, and strictly the three standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).",
+  "authors": [
+    {
+      "name": "Toru Tanaka"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-22-000188-v1/588302e98991a600db3223ab91bab9bada0489eeb24dc9033f2b3c74fdef882e/",
+    "artifact_tree_sha256": "588302e98991a600db3223ab91bab9bada0489eeb24dc9033f2b3c74fdef882e",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-22T18:30:17Z",
+    "renderer_commit": "44e9b92236abf993fa0e97c7d01046bd661a8d61",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "gr-qc",
+      "math.DG",
+      "math-ph"
+    ],
+    "msc2020": [
+      "83C57",
+      "83C20",
+      "83C15",
+      "53C50"
+    ]
+  },
+  "first_registered_on": "2026-12-22",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "ExtremalKerrHorizonNonuniqueness.extremal_kerr_horizon_local_vacuum_nonuniqueness"
+    ]
+  },
+  "id": "PALOMAR-2026-12-22-000188",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-22T22:24:44Z",
+    "receipt_sha256": "9d9ccf292afdac92a4696f0647d49017d57c28049ede61bf6131c07291266061",
+    "repositories": [
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000188-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000188-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000188-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000188-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000188-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000188-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000188-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000188-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000188-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "e1818441adabf3d179487a0aec4f98442c39a57b",
+        "fork_repository": "PalomarArchive/truth-mines--extremal-kerr-horizon-nonuniqueness--c688e6b57e42",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000188-v1/e1818441adabf3d179487a0aec4f98442c39a57b",
+        "source_repository": "truth-mines/extremal-kerr-horizon-nonuniqueness"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Toru Tanaka"
+          }
+        ],
+        "identifier": "https://github.com/tomato414941/truth-mines/tree/5ee8f34b7f5d74dcbf1f24db78ceb82ca61d43db/TruthMines/BlackHoleUniqueness",
+        "location": "GitHub repository tomato414941/truth-mines, commit 5ee8f34b7f5d74dcbf1f24db78ceb82ca61d43db (2026-12-22)",
+        "relationship": "adapts",
+        "title": "Local non-uniqueness and finite-jet non-determination of 4D pure-vacuum spacetimes containing an extremal Kerr Killing horizon (TruthMines/BlackHoleUniqueness)",
+        "type": "other"
+      },
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Toru Tanaka"
+          }
+        ],
+        "identifier": "https://github.com/tomato414941/truth-mines/tree/0cb06683e527c672dba89e79d06aa287dd3045a2/papers/black-hole-uniqueness",
+        "location": "Companion LaTeX manuscript in tomato414941/truth-mines, commit 0cb06683e527c672dba89e79d06aa287dd3045a2 (2026-12-22)",
+        "relationship": "other",
+        "title": "Local Non-Uniqueness and Finite-Jet Non-Determination of Four-Dimensional Vacuum Spacetimes Containing an Extremal Kerr Killing Horizon",
+        "type": "other"
+      },
+      {
+        "authors": [
+          {
+            "name": "James Lucietti"
+          }
+        ],
+        "identifier": "doi:10.1007/s10714-026-03584-5",
+        "location": "General Relativity and Gravitation 58(7) (July 2026), Paper No. 79, p. 4, closing paragraph",
+        "relationship": "background",
+        "title": "Intrinsic rigidity of extremal horizons and black hole uniqueness",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Ye Zhou"
+          }
+        ],
+        "identifier": "arXiv:2611.11495",
+        "location": "arXiv:2611.11495v2 [gr-qc] (December 2026), Theorems 1.1, 5.1, and 6.1",
+        "relationship": "background",
+        "title": "Finite Determination of Einstein Metrics near Degenerate Killing Horizons",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "David Katona"
+          },
+          {
+            "name": "James Lucietti"
+          }
+        ],
+        "identifier": "doi:10.1007/s11005-023-01761-0",
+        "location": "Letters in Mathematical Physics 114 (2024), Paper No. 18 (arXiv:2309.04238)",
+        "relationship": "background",
+        "title": "Uniqueness of the extremal Schwarzschild de Sitter spacetime",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Maciej Dunajski"
+          },
+          {
+            "name": "James Lucietti"
+          }
+        ],
+        "identifier": "doi:10.4310/jdg/1766434274",
+        "location": "Journal of Differential Geometry 132 (2026), 179-201 (arXiv:2306.17512)",
+        "relationship": "background",
+        "title": "Intrinsic rigidity of extremal horizons",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Carmen Li"
+          },
+          {
+            "name": "James Lucietti"
+          }
+        ],
+        "identifier": "doi:10.1088/0264-9381/33/7/075015",
+        "location": "Classical and Quantum Gravity 33(7) (2016), 075015 (arXiv:1509.03469)",
+        "relationship": "background",
+        "title": "Transverse deformations of extreme horizons",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Jan Gutowski"
+          },
+          {
+            "name": "Chettha Saelim"
+          },
+          {
+            "name": "Martin Wolf"
+          }
+        ],
+        "identifier": "doi:10.1088/1361-6382/ae3046",
+        "location": "Classical and Quantum Gravity 43(2) (2026), 025002 (arXiv:2508.08886v2)",
+        "relationship": "background",
+        "title": "Extremal black holes from homotopy algebras",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Yishen Huang"
+          },
+          {
+            "name": "Junbin Li"
+          },
+          {
+            "name": "Xi-Ping Zhu"
+          }
+        ],
+        "identifier": "arXiv:2611.03766",
+        "location": "arXiv:2611.03766v1 [gr-qc] (November 2026), §3",
+        "relationship": "background",
+        "title": "Nonexistence of Multiple Black Holes in Stationary Analytic Vacuum spacetimes",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Alexandru Ionescu"
+          },
+          {
+            "name": "Sergiu Klainerman"
+          }
+        ],
+        "identifier": "doi:10.1090/S0894-0347-2012-00754-1",
+        "location": "Journal of the American Mathematical Society 26 (2013), 563-593 (arXiv:1108.3575)",
+        "relationship": "background",
+        "title": "On the local extension of Killing vector-fields in Ricci flat manifolds",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Eugenio Calabi"
+          },
+          {
+            "name": "Philip Hartman"
+          }
+        ],
+        "identifier": "doi:10.1215/S0012-7094-70-03789-0",
+        "location": "Duke Mathematical Journal 37 (1970), 741-750",
+        "relationship": "background",
+        "title": "On the smoothness of isometries",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Frederick J. Ernst"
+          }
+        ],
+        "identifier": "doi:10.1103/PhysRev.167.1175",
+        "location": "Physical Review 167 (1968), 1175-1177",
+        "relationship": "background",
+        "title": "New Formulation of the Axially Symmetric Gravitational Field Problem",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Akira Tomimatsu"
+          }
+        ],
+        "identifier": "doi:10.1016/0375-9601(84)90134-8",
+        "location": "Physics Letters A 103 (1984), 374-376",
+        "relationship": "background",
+        "title": "Distorted rotating black holes",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Nora Bretón"
+          },
+          {
+            "name": "Tatiana E. Denisova"
+          },
+          {
+            "name": "Vladimir S. Manko"
+          }
+        ],
+        "identifier": "doi:10.1016/S0375-9601(97)00227-2",
+        "location": "Physics Letters A 230 (1997), 7-11",
+        "relationship": "background",
+        "title": "A Kerr black hole in the external gravitational field",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "N. Bretón"
+          },
+          {
+            "name": "A. A. García"
+          },
+          {
+            "name": "V. S. Manko"
+          },
+          {
+            "name": "T. E. Denisova"
+          }
+        ],
+        "identifier": "doi:10.1103/PhysRevD.57.3382",
+        "location": "Physical Review D 57 (1998), 3382-3388",
+        "relationship": "background",
+        "title": "Arbitrarily deformed Kerr-Newman black hole in an external gravitational field",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Shohreh Abdolrahimi"
+          },
+          {
+            "name": "Jutta Kunz"
+          },
+          {
+            "name": "Petya Nedkova"
+          },
+          {
+            "name": "Christos Tzounis"
+          }
+        ],
+        "identifier": "doi:10.1088/1475-7516/2015/12/009",
+        "location": "Journal of Cosmology and Astroparticle Physics 12 (2015), 009 (arXiv:1509.01665)",
+        "relationship": "background",
+        "title": "Properties of the distorted Kerr black hole",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/tomato414941/truth-mines/tree/5ee8f34b7f5d74dcbf1f24db78ceb82ca61d43db/TruthMines/BlackHoleUniqueness",
+        "note": "Upstream Lean 4.35.0 development in tomato414941/truth-mines (commit 5ee8f34b7f5d74dcbf1f24db78ceb82ca61d43db), carrying forward all 18 modules in the transitive import closure of `TruthMines.BlackHoleUniqueness.Main` into the standalone `ExtremalKerrHorizonNonuniquenessImpl` namespace under MIT licensing and isolating an existential Mathlib-only specification in `Challenge.lean` for Palomar Comparator verification.",
+        "relationship": "adapts"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Toru Tanaka"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-22T22:24:15Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "c5f30d384cf361d671d8379d7c3a06fafd10d806",
+    "report": {
+      "sha256": "369c070d1bc4b503656b6352753db079e58fa6e73f36fa677830d68e472c0e5e"
+    },
+    "reviewed_at": "2026-12-22T21:07:27Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "e1818441adabf3d179487a0aec4f98442c39a57b",
+    "license": {
+      "declared_identifier": "MIT",
+      "detected_identifier": "MIT",
+      "path": "LICENSE",
+      "sha256": "fb33acb3d563cbe4ceaff79b78f7ee45f184a3ca64fcd52c2f9ec61e6c310169"
+    },
+    "repository": "truth-mines/extremal-kerr-horizon-nonuniqueness",
+    "repository_url": "https://github.com/truth-mines/extremal-kerr-horizon-nonuniqueness",
+    "tree_url": "https://github.com/truth-mines/extremal-kerr-horizon-nonuniqueness/tree/e1818441adabf3d179487a0aec4f98442c39a57b"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "ovkne4tdwf1e"
+  },
+  "title": "Local Non-Uniqueness and Finite-Jet Non-Determination of 4D Pure-Vacuum Spacetimes Containing an Extremal Kerr Killing Horizon",
+  "trust": {
+    "challenge_bytes": 14845,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Analysis.Calculus.ContDiff.Basic",
+      "Mathlib.Analysis.Calculus.FDeriv.Basic",
+      "Mathlib.Analysis.InnerProductSpace.PiL2",
+      "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+      "Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan",
+      "Mathlib.LinearAlgebra.Matrix.Determinant.Basic",
+      "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+      "Mathlib.LinearAlgebra.Matrix.Symmetric"
+    ],
+    "challenge_lines": 293,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "8407963af19a9ff1b6581ad7f612fd042a09c41e216825fd73ad5f1b493a3543",
+    "evidence_path": "evidence/PALOMAR-2026-12-22-000188-v1/2c00451999534382bac7364e298b70869e0b825e4c3039995ab86d6ef17e93ce/",
+    "evidence_tree_sha256": "2c00451999534382bac7364e298b70869e0b825e4c3039995ab86d6ef17e93ce",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "9092081c32ac483985f0fd7a372f5ca114ad0ce4b8a662e0e3686e69f9572ba3",
+    "protected_config_sha256": "0a3951a6b34a629a5b250a5d8ff99955b68a719866c64a8f536bf8f412e88f08",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 51106220621,
+    "solution_sha256": "040afd27e8e7c98383ebd5efd85cba1907ee164e19f92439c0ced44adf7feb1a",
+    "tool_digests": {
+      "bwrap": "3fb5ec04f57da656506db2703a7eab7528693978946ee19d8745dc0d11109120",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-22T16:33:43Z",
+    "workflow_commit": "44e9b92236abf993fa0e97c7d01046bd661a8d61",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51106220621"
+  },
+  "version": 1
+}

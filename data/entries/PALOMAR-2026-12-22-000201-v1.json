@@ -1,0 +1,860 @@
+{
+  "abstract": "Unconditional pure-kernel Lean 4 formalization proving 8 compared declarations (C1-C4 main theorems and L5-L8 core lemmas) for exact-mass Gaussian Adaptive Greedy Rejection Sampling (AGRS) across all dimensions d >= 1, addressing the two Sections IV-V questions of Flamich and Theis (arXiv:2304.10407v1, IEEE ISIT 2023). C1 and L5-L6 prove smooth spherical MGF Riccati concavity, exact radius flow, rearrangement transfer convexity, strict radial monotonicity, nested equal-mass spherical bounds in R^d, existence of continuous covering equal-mass 1D shifted-CDF bounds (midpoint witness in library proof), and exact sampling. C2 proves contraction rate gamma_d = (d/2) ln(1 + 2/d), global affine runtime bounds (uniform multiplicative KL bounds on {D_KL >= D_0} and at fixed (sigma, rho)), and sharp slope 1/gamma_d. C3 and L7-L8 prove the uniform 1D iterated-log runtime law and the small-KL obstruction ruling out a uniform 1 + C D_KL bound. C4 proves uniform L^1 concentration, sup H[K] < 4.3 nats, three-term fixed-mean and four-term Gaussian-prior excess decompositions, and 1D cost bounds. https://mathdiscoveries.org/results/arxiv-2304-10407-adaptive-greedy-rejection-sampl-synthesis",
+  "authors": [
+    {
+      "name": "Tyler B. Hughes"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-22-000201-v1/c3f2b0a7b2ebc1398808a9e0e7dd23abdeffe3b72a1d6d6f65681587ed044e2c/",
+    "artifact_tree_sha256": "c3f2b0a7b2ebc1398808a9e0e7dd23abdeffe3b72a1d6d6f65681587ed044e2c",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-22T22:14:46Z",
+    "renderer_commit": "44e9b92236abf993fa0e97c7d01046bd661a8d61",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "cs.IT",
+      "math.IT",
+      "math.PR"
+    ],
+    "msc2020": [
+      "94A15",
+      "65C05",
+      "60E15"
+    ]
+  },
+  "first_registered_on": "2026-12-22",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "GaussianAGRS.theorem_1_rearrangement_and_correctness",
+      "GaussianAGRS.theorem_2_contraction_and_slope",
+      "GaussianAGRS.theorem_3_iterated_log_law",
+      "GaussianAGRS.theorem_4_entropy_and_excess_decomposition",
+      "GaussianAGRS.lemma_5_spherical_mgf_riccati",
+      "GaussianAGRS.lemma_6_radius_flow_and_concavity",
+      "GaussianAGRS.lemma_7_post_crossover_mass_bounds",
+      "GaussianAGRS.lemma_8_coupling_and_level_bounds"
+    ]
+  },
+  "id": "PALOMAR-2026-12-22-000201",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-22T23:21:15Z",
+    "receipt_sha256": "46a648896f1ee8b4285c39d738ad8f667d5e275f329e6264b2873c6759128763",
+    "repositories": [
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000201-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000201-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000201-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000201-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000201-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000201-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000201-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000201-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000201-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "44cdb387e8f1bd7aa51efd999f837a50e502a634",
+        "fork_repository": "PalomarArchive/mathdiscoveries--arxiv-2304-10407-adaptive-greedy-rejection-sampl-synthesis--f6cf050f9704",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000201-v1/44cdb387e8f1bd7aa51efd999f837a50e502a634",
+        "source_repository": "mathdiscoveries/arxiv-2304-10407-adaptive-greedy-rejection-sampl-synthesis"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Tyler B. Hughes"
+          }
+        ],
+        "identifier": "https://doi.org/10.5281/zenodo.25517408",
+        "location": "https://doi.org/10.5281/zenodo.25517408",
+        "relationship": "formalizes",
+        "title": "Exact-Mass Gaussian Adaptive Greedy Rejection Sampling: Multivariate Runtime and One-Dimensional Iterated-Logarithm and Entropy Bounds",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Gergely Flamich"
+          },
+          {
+            "name": "Lucas Theis"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2304.10407",
+        "location": "arXiv:2304.10407v1 (2023), IEEE International Symposium on Information Theory (ISIT 2023), Sections IV-V",
+        "relationship": "adapts",
+        "title": "Adaptive Greedy Rejection Sampling",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "P. Cuff"
+          }
+        ],
+        "identifier": "arXiv:0805.0065",
+        "location": "https://arxiv.org/abs/0805.0065",
+        "relationship": "background",
+        "title": "Communication Requirements for Generating Correlated Random Variables",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "C. T. Li"
+          },
+          {
+            "name": "A. El Gamal"
+          }
+        ],
+        "identifier": "arXiv:1701.02827",
+        "location": "https://arxiv.org/abs/1701.02827",
+        "relationship": "background",
+        "title": "Strong Functional Representation Lemma and Applications to Coding Theorems",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "M. Havasi"
+          },
+          {
+            "name": "R. Peharz"
+          },
+          {
+            "name": "J. M. Hernández-Lobato"
+          }
+        ],
+        "identifier": "arXiv:1810.00440",
+        "location": "https://arxiv.org/abs/1810.00440",
+        "relationship": "background",
+        "title": "Minimal Random Code Learning: Getting Bits Back from Compressed Model Parameters",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "E. Agustsson"
+          },
+          {
+            "name": "L. Theis"
+          }
+        ],
+        "identifier": "arXiv:2006.09952",
+        "location": "https://arxiv.org/abs/2006.09952",
+        "relationship": "background",
+        "title": "Universally Quantized Neural Compression",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "G. Flamich"
+          },
+          {
+            "name": "M. Havasi"
+          },
+          {
+            "name": "J. M. Hernández-Lobato"
+          }
+        ],
+        "identifier": "arXiv:2010.01185",
+        "location": "https://arxiv.org/abs/2010.01185",
+        "relationship": "background",
+        "title": "Compressing Images by Encoding Their Latent Representations with Relative Entropy Coding",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "L. Theis"
+          },
+          {
+            "name": "N. Yosri"
+          }
+        ],
+        "identifier": "arXiv:2110.12805",
+        "location": "https://arxiv.org/abs/2110.12805",
+        "relationship": "background",
+        "title": "Algorithms for the Communication of Samples",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Abhin Shah"
+          },
+          {
+            "name": "Wei-Ning Chen"
+          },
+          {
+            "name": "Johannes Balle"
+          },
+          {
+            "name": "Peter Kairouz"
+          },
+          {
+            "name": "Lucas Theis"
+          }
+        ],
+        "identifier": "arXiv:2111.00092",
+        "location": "https://arxiv.org/abs/2111.00092",
+        "relationship": "background",
+        "title": "Optimal Compression of Locally Differentially Private Mechanisms",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "G. Flamich"
+          },
+          {
+            "name": "S. Markou"
+          },
+          {
+            "name": "J. M. Hernández-Lobato"
+          }
+        ],
+        "identifier": "arXiv:2201.12857",
+        "location": "https://arxiv.org/abs/2201.12857",
+        "relationship": "background",
+        "title": "Fast Relative Entropy Coding with A* Coding",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Lucas Theis"
+          },
+          {
+            "name": "Tim Salimans"
+          },
+          {
+            "name": "Matthew D. Hoffman"
+          },
+          {
+            "name": "Fabian Mentzer"
+          }
+        ],
+        "identifier": "arXiv:2206.08889",
+        "location": "https://arxiv.org/abs/2206.08889",
+        "relationship": "background",
+        "title": "Lossy Compression with Gaussian Diffusion",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "G. Flamich"
+          }
+        ],
+        "identifier": "arXiv:2305.15313",
+        "location": "https://arxiv.org/abs/2305.15313",
+        "relationship": "background",
+        "title": "Greedy Poisson Rejection Sampling",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Ali Moradi Shahmiri"
+          },
+          {
+            "name": "Chih Wei Ling"
+          },
+          {
+            "name": "Cheuk Ting Li"
+          }
+        ],
+        "identifier": "arXiv:2309.06982",
+        "location": "https://arxiv.org/abs/2309.06982",
+        "relationship": "background",
+        "title": "Communication-Efficient Laplace Mechanism for Differential Privacy via Random Quantization",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "G. Flamich"
+          },
+          {
+            "name": "S. Markou"
+          },
+          {
+            "name": "J. M. Hernández-Lobato"
+          }
+        ],
+        "identifier": "arXiv:2309.15746",
+        "location": "https://arxiv.org/abs/2309.15746",
+        "relationship": "background",
+        "title": "Faster Relative Entropy Coding with Greedy Rejection Coding",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "D. Goc"
+          },
+          {
+            "name": "G. Flamich"
+          }
+        ],
+        "identifier": "arXiv:2401.16579",
+        "location": "https://arxiv.org/abs/2401.16579",
+        "relationship": "background",
+        "title": "On Channel Simulation with Causal Rejection Samplers",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "S. M. Sriramu"
+          },
+          {
+            "name": "A. B. Wagner"
+          }
+        ],
+        "identifier": "arXiv:2401.16707",
+        "location": "https://arxiv.org/abs/2401.16707",
+        "relationship": "background",
+        "title": "Optimal Redundancy in Exact Channel Synthesis",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "C. W. Ling"
+          },
+          {
+            "name": "C. T. Li"
+          }
+        ],
+        "identifier": "arXiv:2402.03030",
+        "location": "https://arxiv.org/abs/2402.03030",
+        "relationship": "background",
+        "title": "Rejection-Sampled Universal Quantization for Smaller Quantization Errors",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "G. Flamich"
+          },
+          {
+            "name": "L. Wells"
+          }
+        ],
+        "identifier": "arXiv:2405.04363",
+        "location": "https://arxiv.org/abs/2405.04363",
+        "relationship": "background",
+        "title": "Some Notes on the Sample Complexity of Approximate Channel Simulation",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Jiajun He"
+          },
+          {
+            "name": "Gergely Flamich"
+          },
+          {
+            "name": "José Miguel Hernández-Lobato"
+          }
+        ],
+        "identifier": "arXiv:2405.12203",
+        "location": "https://arxiv.org/abs/2405.12203",
+        "relationship": "background",
+        "title": "Accelerating Relative Entropy Coding with Space Partitioning",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "S. Kobus"
+          },
+          {
+            "name": "L. Theis"
+          },
+          {
+            "name": "D. Gündüz"
+          }
+        ],
+        "identifier": "arXiv:2407.12970",
+        "location": "https://arxiv.org/abs/2407.12970",
+        "relationship": "background",
+        "title": "Gaussian Channel Simulation with Rotated Dithered Quantization",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "G. Flamich"
+          },
+          {
+            "name": "S. M. Sriramu"
+          },
+          {
+            "name": "A. B. Wagner"
+          }
+        ],
+        "identifier": "arXiv:2501.14053",
+        "location": "https://arxiv.org/abs/2501.14053",
+        "relationship": "background",
+        "title": "The Redundancy of Non-Singular Channel Simulation",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Yassine Hamdi"
+          },
+          {
+            "name": "Deniz Gündüz"
+          }
+        ],
+        "identifier": "arXiv:2507.15757",
+        "location": "https://arxiv.org/abs/2507.15757",
+        "relationship": "background",
+        "title": "Remote Channel Synthesis",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Gergely Flamich"
+          },
+          {
+            "name": "Deniz Gündüz"
+          }
+        ],
+        "identifier": "arXiv:2602.07635",
+        "location": "https://arxiv.org/abs/2602.07635",
+        "relationship": "background",
+        "title": "Data Compression with Stochastic Codes",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Gergely Flamich"
+          },
+          {
+            "name": "Spencer Hill"
+          }
+        ],
+        "identifier": "arXiv:2604.06055",
+        "location": "https://arxiv.org/abs/2604.06055",
+        "relationship": "background",
+        "title": "Singular Relative Entropy Coding with Bits-Back Rejection Sampling",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Spencer Hill"
+          },
+          {
+            "name": "Fady Alajaji"
+          },
+          {
+            "name": "Tamás Linder"
+          },
+          {
+            "name": "Gergely Flamich"
+          }
+        ],
+        "identifier": "arXiv:2604.23076",
+        "location": "https://arxiv.org/abs/2604.23076",
+        "relationship": "background",
+        "title": "Rejection Sampling is Optimal for Relative Entropy Coding",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Domingos S. P. Salazar"
+          }
+        ],
+        "identifier": "arXiv:2607.05538",
+        "location": "https://arxiv.org/abs/2607.05538",
+        "relationship": "background",
+        "title": "Riccati Reductions for Modified Bessel Ratios: Bernstein Positivity, Exact Certificates, and Transfer Obstructions",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Gergely Flamich"
+          }
+        ],
+        "identifier": "arXiv:2506.16309",
+        "location": "https://arxiv.org/abs/2506.16309",
+        "relationship": "background",
+        "title": "Data Compression with Relative Entropy Coding",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Gergely Flamich"
+          },
+          {
+            "name": "Spencer Hill"
+          },
+          {
+            "name": "Fady Alajaji"
+          },
+          {
+            "name": "Tamás Linder"
+          }
+        ],
+        "identifier": "arXiv:2611.20279",
+        "location": "https://arxiv.org/abs/2611.20279",
+        "relationship": "background",
+        "title": "Functional Information, Optimal Channel Simulation and Lossy Source Coding",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "C. H. Bennett"
+          },
+          {
+            "name": "P. W. Shor"
+          },
+          {
+            "name": "J. A. Smolin"
+          },
+          {
+            "name": "A. V. Thapliyal"
+          }
+        ],
+        "identifier": "arXiv:quant-ph/0106052",
+        "location": "https://arxiv.org/abs/quant-ph/0106052",
+        "relationship": "background",
+        "title": "Entanglement-Assisted Capacity of a Quantum Channel and the Reverse Shannon Theorem",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "J. Ziv"
+          }
+        ],
+        "identifier": "doi:10.1109/TIT.1985.1057034",
+        "location": "https://doi.org/10.1109/TIT.1985.1057034",
+        "relationship": "background",
+        "title": "On Universal Quantization",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "P. Harsha"
+          },
+          {
+            "name": "R. Jain"
+          },
+          {
+            "name": "D. McAllester"
+          },
+          {
+            "name": "J. Radhakrishnan"
+          }
+        ],
+        "identifier": "doi:10.1109/TIT.2009.2034824",
+        "location": "https://doi.org/10.1109/TIT.2009.2034824",
+        "relationship": "background",
+        "title": "The Communication Complexity of Correlation",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "C. T. Li"
+          }
+        ],
+        "identifier": "doi:10.1561/0100000141",
+        "location": "https://doi.org/10.1561/0100000141",
+        "relationship": "background",
+        "title": "Channel Simulation: Theory and Applications to Lossy Compression and Differential Privacy",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Szymon Kobus"
+          },
+          {
+            "name": "Deniz Gunduz"
+          }
+        ],
+        "identifier": "doi:10.18653/v1/2025.findings-acl.936",
+        "location": "https://doi.org/10.18653/v1/2025.findings-acl.936",
+        "relationship": "background",
+        "title": "Speculative Sampling via Exponential Races",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Tyler B. Hughes"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-22T23:20:46Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "c5f30d384cf361d671d8379d7c3a06fafd10d806",
+    "report": {
+      "sha256": "3c9fdad2aab40ede4162b98835f09eff03ddd059df68654044d91c59bb89fe9f"
+    },
+    "reviewed_at": "2026-12-22T23:10:02Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "44cdb387e8f1bd7aa51efd999f837a50e502a634",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "repository": "mathdiscoveries/arxiv-2304-10407-adaptive-greedy-rejection-sampl-synthesis",
+    "repository_url": "https://github.com/mathdiscoveries/arxiv-2304-10407-adaptive-greedy-rejection-sampl-synthesis",
+    "tree_url": "https://github.com/mathdiscoveries/arxiv-2304-10407-adaptive-greedy-rejection-sampl-synthesis/tree/44cdb387e8f1bd7aa51efd999f837a50e502a634"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "gz3t5har5tg1"
+  },
+  "title": "Exact-Mass Gaussian Adaptive Greedy Rejection Sampling: Multivariate Runtime and One-Dimensional Iterated-Logarithm and Entropy Bounds",
+  "trust": {
+    "challenge_bytes": 41180,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Analysis.Calculus.ContDiff.Defs",
+      "Mathlib.Analysis.Calculus.Deriv.Basic",
+      "Mathlib.Analysis.Convex.Basic",
+      "Mathlib.Analysis.SpecialFunctions.Gamma.Basic",
+      "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+      "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+      "Mathlib.Data.ENat.Lattice",
+      "Mathlib.MeasureTheory.Constructions.Pi",
+      "Mathlib.MeasureTheory.Integral.Bochner.Basic",
+      "Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic",
+      "Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.Probability.ConditionalProbability",
+      "Mathlib.Probability.Distributions.Gaussian.Real",
+      "Mathlib.Probability.ProductMeasure"
+    ],
+    "challenge_lines": 720,
+    "level": "high",
+    "reasons": [
+      "Challenge exceeds the preferred audit surface"
+    ]
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "00c7b63c5ed8e4baacfdc9f20b2b931df35f0361f726c547a785840b987ab107",
+    "evidence_path": "evidence/PALOMAR-2026-12-22-000201-v1/5d4f86cf3f3c82c40d34a0acfc8a3cc23c6a98f94be3fd811668d20d448361b1/",
+    "evidence_tree_sha256": "5d4f86cf3f3c82c40d34a0acfc8a3cc23c6a98f94be3fd811668d20d448361b1",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "d78936aed70fb1d92ff4c01344e91721ad23b49178e072ca1b3f9b84788a5310",
+    "protected_config_sha256": "db65462c6ba972af2cda97ebfea60b67e4183fdf08f71f2b30a238274f2e231c",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 51153264130,
+    "solution_sha256": "c52245de46e69aa32df34ea9c702ed115124d83a79fa9dfd1b4bf59ed8e0ca93",
+    "tool_digests": {
+      "bwrap": "d1eea2babc04dbb5675e4f6d4b241cbede1a8ac4d497c825546b072fc7e6e3b8",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-22T19:53:58Z",
+    "workflow_commit": "44e9b92236abf993fa0e97c7d01046bd661a8d61",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51153264130"
+  },
+  "version": 1
+}

@@ -1,0 +1,485 @@
+{
+  "abstract": "Standalone Lean 4.35.0 formalization over Mathlib proving almost-everywhere global classical existence for the Newtonian five-body problem in ℝ³ (Barry Simon's Problem 1A, 1984; Xue, Curr. Dev. Math. 2020, Conjecture 1.1; AIM Open Problem 131, for N = 5). The single compared theorem `FiveBodyGlobalMotion.almost_everywhere_global` in Challenge.lean contains zero custom definitions and uses Lean 4 core and Mathlib primitives exclusively: for every fixed vector of five positive masses `m : Fin 5 → ℝ` (`∀ i, 0 < m i`), with gravitational constant normalized to `G = 1`, for Lebesgue almost every initial state `z : (Fin 5 → EuclideanSpace ℝ (Fin 3)) × (Fin 5 → EuclideanSpace ℝ (Fin 3))`, there exist trajectories `q u : ℝ → Fin 5 → EuclideanSpace ℝ (Fin 3)` with `(q 0, u 0) = z` such that for every `t : ℝ`, `q t` is injective (collision-free) and `(q, u)` satisfies the Newtonian five-body differential equations `q̇ᵢ(t) = uᵢ(t)` and `u̇ᵢ(t) = ∑_{j ≠ i} (mⱼ / ‖qⱼ(t) - qᵢ(t)‖³) • (qⱼ(t) - qᵢ(t))` for every `i : Fin 5`. Both collision singularities and finite-time noncollision singularities lie inside the exceptional Lebesgue null set, with no randomness hypothesis on the masses and no assumption on final cluster decompositions or asymptotic scattering behavior. The companion mathematical paper is deposited at Hexagon (`hexagon:2612.03496v1`). Scope boundary: gravitational constant rescaling `G ≠ 1`, general arbitrary-interval uniqueness (`Proposition 1.2` in `hexagon:2612.03496v1`), particle counts `N ≥ 6`, and Hausdorff-dimension estimates on the singular null set are outside the compared Lean theorem. `Solution.lean` matches `Challenge.lean` in Lean 4.35.0 under the MIT license across 181 internal modules with zero `sorry` outside Challenge.lean, zero `native_decide`, zero `_private` constants in Challenge.lean, and strictly the three standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).",
+  "authors": [
+    {
+      "name": "Toru Tanaka"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-22-000059-v1/51b6662e5e14c316cf8688370fcf97e785a7074e8f73074f903f892fc427def3/",
+    "artifact_tree_sha256": "51b6662e5e14c316cf8688370fcf97e785a7074e8f73074f903f892fc427def3",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-21T20:30:56Z",
+    "renderer_commit": "3b141ab0924673aa660985e7c1b3ac51442e5663",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.DS",
+      "math-ph",
+      "math.CA"
+    ],
+    "msc2020": [
+      "70F10",
+      "37N05",
+      "70F16",
+      "34A12"
+    ]
+  },
+  "first_registered_on": "2026-12-22",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "FiveBodyGlobalMotion.almost_everywhere_global"
+    ]
+  },
+  "id": "PALOMAR-2026-12-22-000059",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-22T10:18:39Z",
+    "receipt_sha256": "51317a14c377a40fc748bdc1c9a1af0a29eae4a7d4be04dc0e8fb19da8d7ced1",
+    "repositories": [
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000059-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000059-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000059-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000059-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000059-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000059-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000059-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000059-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000059-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "43d3e78ee59b3d6f149a3f48da02b8c474c96ae8",
+        "fork_repository": "PalomarArchive/truth-mines--five-body-global-motion--7a0f5cb8e981",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000059-v1/43d3e78ee59b3d6f149a3f48da02b8c474c96ae8",
+        "source_repository": "truth-mines/five-body-global-motion"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Toru Tanaka"
+          }
+        ],
+        "identifier": "https://github.com/tomato414941/truth-mines/tree/9286830d8ae2cda28bc87ec04a8d87cb0a7729ca/TruthMines/FiveBody",
+        "location": "GitHub repository tomato414941/truth-mines, commit 9286830d8ae2cda28bc87ec04a8d87cb0a7729ca (PR #759, 2026-12-17)",
+        "relationship": "adapts",
+        "title": "Almost-everywhere global motion for five Newtonian bodies (TruthMines/FiveBody)",
+        "type": "other"
+      },
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Toru Tanaka"
+          }
+        ],
+        "identifier": "https://hexagonmath.org/2612.03496v1",
+        "location": "Hexagon preprint hexagon:2612.03496v1 (2026-12-18)",
+        "relationship": "other",
+        "title": "Almost-Everywhere Global Classical Motion for Five Newtonian Bodies",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Barry Simon"
+          }
+        ],
+        "location": "Perspectives in Mathematics: Anniversary of Oberwolfach 1984 (Birkhäuser, Basel, 1984), pp. 423-454, Problem 1A",
+        "relationship": "background",
+        "title": "Fifteen problems in mathematical physics",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Jinxin Xue"
+          }
+        ],
+        "identifier": "doi:10.4310/CDM.2020.v2020.n1.a4",
+        "location": "Current Developments in Mathematics 2020 (2022), no. 1, 157-206, Conjecture 1.1",
+        "relationship": "background",
+        "title": "On the Painlevé conjecture",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "AIM Problem List (MColbrook/AIM)"
+          }
+        ],
+        "identifier": "https://github.com/MColbrook/AIM/blob/6a6d38b421740201df117e607c6d61630beb0a4d/problems/131-almost-sure-global-newtonian-motion.md",
+        "location": "MColbrook/AIM Open Applied Problems collection, Problem 131 (pinned commit 6a6d38b4)",
+        "relationship": "background",
+        "title": "Problem 131: Almost-everywhere global existence for Newtonian gravitation",
+        "type": "other"
+      },
+      {
+        "authors": [
+          {
+            "name": "Donald G. Saari"
+          }
+        ],
+        "identifier": "doi:10.1090/S0002-9947-1971-0295648-8",
+        "location": "Transactions of the American Mathematical Society 162 (1971), 267-271 (Erratum: vol. 168, 1972, 521)",
+        "relationship": "background",
+        "title": "Improbability of collisions in Newtonian gravitational systems",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Donald G. Saari"
+          }
+        ],
+        "identifier": "doi:10.1090/S0002-9947-1973-0321386-0",
+        "location": "Transactions of the American Mathematical Society 181 (1973), 351-368",
+        "relationship": "background",
+        "title": "Improbability of collisions in Newtonian gravitational systems. II",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Donald G. Saari"
+          }
+        ],
+        "identifier": "doi:10.1016/0022-0396(77)90100-0",
+        "location": "Journal of Differential Equations 26 (1977), no. 1, 80-111",
+        "relationship": "background",
+        "title": "A global existence theorem for the four-body problem of Newtonian mechanics",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Zhihong Xia"
+          }
+        ],
+        "identifier": "doi:10.2307/2946572",
+        "location": "Annals of Mathematics (2) 135 (1992), no. 3, 411-468",
+        "relationship": "background",
+        "title": "The existence of noncollision singularities in Newtonian systems",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Jinxin Xue"
+          }
+        ],
+        "identifier": "doi:10.4310/ACTA.2020.v224.n2.a2",
+        "location": "Acta Mathematica 224 (2020), no. 2, 253-388",
+        "relationship": "background",
+        "title": "Non-collision singularities in a planar 4-body problem",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "John N. Mather"
+          },
+          {
+            "name": "Richard McGehee"
+          }
+        ],
+        "identifier": "doi:10.1007/3-540-07171-7_18",
+        "location": "Dynamical Systems, Theory and Applications, Lecture Notes in Physics 38 (Springer, 1975), 573-597",
+        "relationship": "background",
+        "title": "Solutions of the collinear four body problem which become unbounded in finite time",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Joseph L. Gerver"
+          }
+        ],
+        "identifier": "doi:10.1016/0022-0396(91)90110-U",
+        "location": "Journal of Differential Equations 89 (1991), no. 1, 1-68",
+        "relationship": "background",
+        "title": "The existence of pseudocollisions in the plane",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Manuel Quaschner"
+          }
+        ],
+        "identifier": "doi:10.4064/dm231110-23-1",
+        "location": "Dissertationes Mathematicae 601 (2025), 1-88",
+        "relationship": "background",
+        "title": "Improbability results for non-collision orbits of Xia type",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Nathan Duignan"
+          },
+          {
+            "name": "Manuel Quaschner"
+          }
+        ],
+        "identifier": "arXiv:2609.00793",
+        "location": "arXiv:2609.00793v1 [math.DS] (September 2026)",
+        "relationship": "background",
+        "title": "Blow-Up, Asymptotics, and Improbability of Collision Singularities in the n-Body Problem",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Manuel Quaschner"
+          }
+        ],
+        "identifier": "arXiv:2609.00876",
+        "location": "arXiv:2609.00876v1 [math.DS] (September 2026)",
+        "relationship": "background",
+        "title": "A general improbability result for non-collision singularities as subsystems with at most four particles",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Paul Painlevé"
+          }
+        ],
+        "location": "A. Hermann, Paris, 1897",
+        "relationship": "background",
+        "title": "Leçons sur la théorie analytique des équations différentielles, professées à Stockholm (septembre, octobre, novembre 1895)",
+        "type": "book"
+      },
+      {
+        "authors": [
+          {
+            "name": "Hugo von Zeipel"
+          }
+        ],
+        "location": "Arkiv för Matematik, Astronomi och Fysik 4 (1908), no. 32, 1-4",
+        "relationship": "background",
+        "title": "Sur les singularités du problème des n corps",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/tomato414941/truth-mines/tree/9286830d8ae2cda28bc87ec04a8d87cb0a7729ca/TruthMines/FiveBody",
+        "note": "Upstream Lean 4.35.0 development in tomato414941/truth-mines (commit 9286830d8ae2cda28bc87ec04a8d87cb0a7729ca, PR #759), carrying forward all 181 Lean modules from TruthMines/FiveBody into the standalone FiveBodyGlobalMotion namespace under MIT licensing, porting them to Lean 4.35.0 module syntax (public imports, @[expose] public noncomputable sections, two direct Mathlib imports, and five previously private helper defs referenced by public defs), and isolating FiveBodyGlobalMotion.almost_everywhere_global into a zero-custom-definition Challenge.lean for Palomar Comparator verification.",
+        "relationship": "adapts"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Toru Tanaka"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-22T10:18:13Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "e82841006f41e7f9d7504869134b7989e3a73d07",
+    "report": {
+      "sha256": "f6da87ff87633dd2348414bef935f051c2822246b31ef054c7925b1eeb20bf38"
+    },
+    "reviewed_at": "2026-12-21T22:53:33Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "43d3e78ee59b3d6f149a3f48da02b8c474c96ae8",
+    "license": {
+      "declared_identifier": "MIT",
+      "detected_identifier": "MIT",
+      "path": "LICENSE",
+      "sha256": "fb33acb3d563cbe4ceaff79b78f7ee45f184a3ca64fcd52c2f9ec61e6c310169"
+    },
+    "repository": "truth-mines/five-body-global-motion",
+    "repository_url": "https://github.com/truth-mines/five-body-global-motion",
+    "tree_url": "https://github.com/truth-mines/five-body-global-motion/tree/43d3e78ee59b3d6f149a3f48da02b8c474c96ae8"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "0hvc54h40wb8"
+  },
+  "title": "Almost-Everywhere Global Classical Motion for Five Newtonian Bodies",
+  "trust": {
+    "challenge_bytes": 2648,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Analysis.Calculus.Deriv.Basic",
+      "Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace",
+      "Mathlib.MeasureTheory.Measure.Prod"
+    ],
+    "challenge_lines": 56,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "f1eb2e34c88fba40c362ac2d0754cd11f1583a1e4dddd4fdd70cea39a295486f",
+    "evidence_path": "evidence/PALOMAR-2026-12-22-000059-v1/d02e6739c90c8aea71632d35e8d38db3a86d40494650eaab02f16de67dada229/",
+    "evidence_tree_sha256": "d02e6739c90c8aea71632d35e8d38db3a86d40494650eaab02f16de67dada229",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "77127d60b8c1ece81e3c8530d22ef70318ff2087653c9fa6b292cfd02afe5c80",
+    "protected_config_sha256": "784654024c9e0fea6148f2c3817b07a6a36cfd905c2eb08eadebd682d656a141",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 50836411265,
+    "solution_sha256": "f310c08a11230b84b4f3ced10bf458f632d38490a5d4dab08fbb966728cb939b",
+    "tool_digests": {
+      "bwrap": "d74696439954167d3df13a25de512e4f9b098752b4e8f200af26e57360000894",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-21T15:59:38Z",
+    "workflow_commit": "3b141ab0924673aa660985e7c1b3ac51442e5663",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/50836411265"
+  },
+  "version": 1
+}

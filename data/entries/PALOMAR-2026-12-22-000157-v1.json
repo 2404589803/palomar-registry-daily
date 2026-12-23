@@ -1,0 +1,335 @@
+{
+  "abstract": "Machine-checked Lean 4 (v4.36.0, Mathlib fc4f59e5, 27 P1 module files, 2,996 lines total; 26 checked proof, definition, and witness modules totaling 2,753 lines with zero sorry, zero native_decide, and zero proof warnings) certifying 10 unconditional (ansatz-free) comparator theorems (Challenge.lean / Solution.lean) under namespace OpenQuantumProblem35 over the 13 definitions from google-deepmind/formal-conjectures (FormalConjectures/OpenQuantumProblems/35.lean, Apache-2.0; with a single proof-irrelevant term-mode proof `(fun _ => Nat.sub_lt_sub_right (Nat.le_of_not_gt hi) i.2) hm` in place of `by have him := ...; omega` inside `combineFirst` so `Challenge.lean` stays 100% self-contained with `public import Mathlib` only and avoids module-qualified `_private.*` names in Lean 4.36 comparator checks while remaining definitionally identical to upstream `35.lean`) plus 11 auxiliary partition and statistic definitions mirrored byte-for-byte between `Challenge.lean` and `OQP35Universal/Defs.lean`, accompanied by 19 separately axiom-audited non-vacuity witnesses and core support lemmas (29 audited declarations in total, all strictly on [propext, Classical.choice, Quot.sound]). Part 1 (T1-T4, OQP35Universal/TernarySupport.lean) certifies universal computational-basis bounds for every AME(11, 3) state with zero affine, symmetry, or phase ansatz: (T1) every computational-basis probability satisfies ||psi z||^2 <= 1/729 (via the degree-5 nonnegative polynomial f(d) = (5-d)(6-d)(8-d)(9-d)(11-d) expanded in the falling-binomial basis with coefficients (0, 40, -80, 120, -144, 120)); (T2) support cardinality is at least 729; (T3) support cardinality is either 729 or at least 761 (excluding all sizes 730..760 via depth-5 integer marginal deficit splitting); and (T4) around any saturated word z attaining ||psi z||^2 = 1/729, the five nontrivial Hamming shells have exact masses (132, 132, 330, 110, 24)/729 at distances 5, 6, 8, 9, 11 while all other nonzero shells vanish. Note that T1-T3 use solely the upstream definitions of OpenQuantumProblems/35.lean with zero auxiliary definitions. Part 2 (T5-T8, OQP35Universal/ShadowPurity.lean, BinaryShadow.lean, Composite.lean, CompositeRank.lean) builds a coordinate-free Hermitian orthonormal-basis Shor-Laflamme and Rains quantum shadow engine over finite local dimensions and certifies for EVERY positive integer p >= 1 and every composite AME(n, 2p) state universal upper bounds on the n-qubit register purity Tr(sigma^2) and lower bounds on the inter-register Schmidt rank across (Fin 2)^n | (Fin p)^n: (T5) n = 8: purity <= 3/16 and rank >= 6; (T6) n = 10: purity <= 1/4 and rank >= 4; (T7) n = 11: purity <= 1/2 and rank >= 2; (T8) n = 12: purity <= 5/64 and rank >= 13. Instantiating T5-T8 at p = 1 immediately yields the four classical qubit non-existence corollaries not ExistsAME {8, 10, 11, 12} 2 (certified in NonVacuity.lean). Part 3 (T9-T10, OQP35Universal/JointShadow.lean, Conditioned.lean, QuhexBounds.lean) certifies two universal bounds for every AME(11, 6) state: (T9) across the fixed partition separating (10 qubits x 1 full 6-level 11th site) from the 10 qutrits, the reduced density matrix purity is at most 101/420 (equivalently for the complementary 10-qutrit marginal), forcing Schmidt rank >= 5 across that partition; and (T10) for every trit outcome s : Fin 3 on the 11th site (exact Born probability 1/3, audited separately in born_third), the rescaled 11-qubit conditioned density matrix has trace 1, purity <= 1/2, and rank >= 2. Open existence questions (including ExistsAME 11 3 and ExistsAME 11 6) remain open: these universal implications establish necessary conditions without asserting existence or attainability at the open parameter pairs.",
+  "authors": [
+    {
+      "name": "Romain Kocupyr"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-22-000157-v1/e321f5d8adb4ff032a3444aeb21755361521c2a55039bded86948ae0c345a376/",
+    "artifact_tree_sha256": "e321f5d8adb4ff032a3444aeb21755361521c2a55039bded86948ae0c345a376",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-22T15:30:38Z",
+    "renderer_commit": "44e9b92236abf993fa0e97c7d01046bd661a8d61",
+    "verso_commit": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "classification": {
+    "arxiv": [
+      "quant-ph",
+      "math-ph",
+      "math.CO"
+    ],
+    "msc2020": [
+      "81P40",
+      "81P70",
+      "94B65",
+      "15A18"
+    ]
+  },
+  "first_registered_on": "2026-12-22",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "OpenQuantumProblem35.ame_11_3_point_prob_le",
+      "OpenQuantumProblem35.ame_11_3_support_ge_729",
+      "OpenQuantumProblem35.ame_11_3_support_gap_729_761",
+      "OpenQuantumProblem35.ame_11_3_saturation_shell_masses",
+      "OpenQuantumProblem35.ame_composite_binary_purity_and_rank_8",
+      "OpenQuantumProblem35.ame_composite_binary_purity_and_rank_10",
+      "OpenQuantumProblem35.ame_composite_binary_purity_and_rank_11",
+      "OpenQuantumProblem35.ame_composite_binary_purity_and_rank_12",
+      "OpenQuantumProblem35.ame_11_6_ten_qutrit_purity_and_rank",
+      "OpenQuantumProblem35.ame_11_6_conditioned_trit_purity_and_rank"
+    ]
+  },
+  "id": "PALOMAR-2026-12-22-000157",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-22T19:51:05Z",
+    "receipt_sha256": "a4fadeb0ca4bae1d97f111ccfabd1475051501fb81d9d2a82b908d79f589ab0a",
+    "repositories": [
+      {
+        "commit": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000157-v1/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000157-v1/b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000157-v1/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000157-v1/4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000157-v1/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000157-v1/054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000157-v1/2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000157-v1/ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "50810f72af7618bee62fe9800dc26e806c188703",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000157-v1/50810f72af7618bee62fe9800dc26e806c188703",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "04b7261ad26ed701fb0149f09bacefb2cab22c71",
+        "fork_repository": "PalomarArchive/RoaminS--oqp35-universal-bounds-lean4--31b79a94a4f1",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000157-v1/04b7261ad26ed701fb0149f09bacefb2cab22c71",
+        "source_repository": "RoaminS/oqp35-universal-bounds-lean4"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "name": "The Formal Conjectures Authors"
+          }
+        ],
+        "license": "Apache-2.0",
+        "relationship": "adapts",
+        "title": "Formal Conjectures: OpenQuantumProblems/35.lean",
+        "type": "software"
+      },
+      {
+        "authors": [
+          {
+            "name": "Eric M. Rains"
+          }
+        ],
+        "relationship": "adapts",
+        "title": "Quantum shadow enumerators",
+        "type": "article"
+      },
+      {
+        "authors": [
+          {
+            "name": "Felix Huber"
+          },
+          {
+            "name": "Otfried Gühne"
+          },
+          {
+            "name": "Jens Siewert"
+          }
+        ],
+        "relationship": "adapts",
+        "title": "Absolutely maximally entangled states of seven qubits do not exist",
+        "type": "article"
+      },
+      {
+        "authors": [
+          {
+            "name": "Felix Huber"
+          },
+          {
+            "name": "Christopher Eltschka"
+          },
+          {
+            "name": "Jens Siewert"
+          },
+          {
+            "name": "Otfried Gühne"
+          }
+        ],
+        "relationship": "adapts",
+        "title": "Bounds on absolutely maximally entangled states from shadow inequalities, and the quantum MacWilliams identity",
+        "type": "article"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Romain Kocupyr"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-22T19:50:32Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "c5f30d384cf361d671d8379d7c3a06fafd10d806",
+    "report": {
+      "sha256": "edca26dd244c4c7b86023130ed071ece589f35a4eccbe81768046aff98e4abac"
+    },
+    "reviewed_at": "2026-12-22T19:16:48Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": [
+      "The submission credits Google DeepMind’s Formal Conjectures for the Lean definitions it reuses, but the structured record contains no related-formalization entry. Add the upstream project under related_formalizations and note that it supplies the AME definitions and problem formulation used by the submitted bounds."
+    ]
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "04b7261ad26ed701fb0149f09bacefb2cab22c71",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "repository": "RoaminS/oqp35-universal-bounds-lean4",
+    "repository_url": "https://github.com/RoaminS/oqp35-universal-bounds-lean4",
+    "tree_url": "https://github.com/RoaminS/oqp35-universal-bounds-lean4/tree/04b7261ad26ed701fb0149f09bacefb2cab22c71"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "jyykvdb4ul60"
+  },
+  "title": "Universal Support, Purity, and Inter-Register Schmidt Rank Bounds on Open Quantum Problem 35 (AME States) in Lean 4",
+  "trust": {
+    "challenge_bytes": 11576,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib"
+    ],
+    "challenge_lines": 243,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "b901a8d4c2b96e18934af0a3b983666441a2326c43b2ee4e1b47cbdb76654fe5",
+    "evidence_path": "evidence/PALOMAR-2026-12-22-000157-v1/0863e03714dce94a61138ec185da01f3c48f9fdc251af257b53761b38f628316/",
+    "evidence_tree_sha256": "0863e03714dce94a61138ec185da01f3c48f9fdc251af257b53761b38f628316",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "6ded1dd303c10e81e183b9e9ed9eb3e56d4ceedb0fc0584a5f2074ba932e259a",
+    "protected_config_sha256": "ad898a9c147cb7dd2cbb04dcda9097a51dda83b089602d14f28d86c66524f1af",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 51081190475,
+    "solution_sha256": "cc032634a1212e7dcd9c3127afaeebdc86e4a32c4dfc58ba51539fb85d0d1158",
+    "tool_digests": {
+      "bwrap": "38258d6dfb341a020035e37a375b490d641ba75ce8c9043813462057800222e1",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2",
+      "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "verified_at": "2026-12-22T14:26:42Z",
+    "workflow_commit": "44e9b92236abf993fa0e97c7d01046bd661a8d61",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51081190475"
+  },
+  "version": 1
+}

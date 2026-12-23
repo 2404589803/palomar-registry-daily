@@ -1,0 +1,472 @@
+{
+  "abstract": "A self-contained Lean 4 and Mathlib formalization of 25 theorems in multipartite quantum information theory on regularized Crofton-weighted von Neumann cut entanglement functionals over finite Euclidean geometries. Built entirely from scratch on Mathlib's Hermitian matrix spectrum (Matrix.IsHermitian.eigenvalues) with zero custom axioms and zero external Lean dependencies, this repository establishes four groups of results under namespace QTE: (Group I, Theorems 1.1-1.8) Strict single-copy crossing-cut superadditivity on the 4-corner unit square via the crossing-Bell superposition Bmix = |Phi+>_01 |Phi+>_23 + |Phi+>_12 |Phi+>_30 (squareCroftonSup Bmix <= 221/100 and squareCroftonSup (Bmix tensorProd Bmix) > 444/100, refuting single-copy tensor-product additivity), strict phase sensitivity between Bmix and BmixI = H + i V, zero-gap cross-tensor catalysis between W4 and Bmix, the exact regularized unit-square Crofton value of the non-rank-tight 4-qubit W state W4, a strict regularized entanglement hierarchy 0 < W4 < GHZ_4 < Bmix and GHZ_4 < Cluster4 < AME43, and a certified benchmark table covering GHZ_4, Cluster4, AME43, W4, and Bmix; (Group II, Theorems 2.1-2.8) Existence of the regularized limit regSquareCroftonSup via Fekete's lemma for all nonzero 4-partite tensors, exact diagonal evaluation 2 log_2 q for q >= 1, SLOCC monotonicity under nonzero-preserving local linear filters, power homogeneity for m >= 1, superadditivity under tensor products, exact regularized additivity on cut-rank-tight tensors and with diagonal right factors, and log-sum-exp super-additivity under direct sums; (Group III, Theorems 3.1-3.6) Beyond-rank-tight regularized additivity for W4 tensorProd U whenever nonzero U is 1-body full-dimension-tight and 2-body cut-rank-tight (admitting cut-rank factorizations r01, r12 >= 1 whose ambient 1-body-dimension and 2-body-cut-rank bound is saturated by regSquareCroftonSup U), exact direct-sum additivity of regZeta on crossing diagonal Bell pairs D02 directSum D13 and its general qudit family D02q q directSum D13q q for all q >= 1, and a non-trivial sub-naive regularized upper bound (approx. 3.020615, 0.020615 bits above the numerical target 3.000000) on the crossing adjacent-edge direct sum E01 directSum E12 strictly beating the naive cut-rank bound; (Group IV, Theorems 4.1-4.3) A Crofton-vs-Ryu-Takayanagi min-cut upper bound on arbitrary finite 4-boundary tensor networks with injective boundary map and nonzero contraction (with exact saturation on ame43Net and strict bulk bottleneck separation on hbridgeNet), general R^d regularized Crofton capacity over arbitrary finite placements x : Fin N -> (Fin d -> R) and finite nonnegative direction measures (dirs, mu) for nonzero tensors T, U (existence, cut-rank upper bound, power homogeneity, superadditivity, exact additivity on cut-rank-tight tensors (Part 3) and on full-dimension-tight tensors (Part 4, using prod_{s in L} d(s) rather than min, hence non-trivial on balanced-cut geometries such as N = 2 Bell pairs and collapsing to d = (1, ..., 1) on convex N >= 3 placements with positive singleton weights), diagonal evaluation, and unit-square segment-normalized mean width 2), and explicit SVD-whitening zero-gap / single-copy additivity benchmarks for arbitrary nonzero 4-partite tensors on any single cut (c >= 0) and for nonzero bipartite products bipartiteProd M01 M23 on any nonnegative weight function w supported on the 5-cut laminar tree laminarTreeCuts (noting that bipartite products also saturate the crossing-cut square at single copy). Universal regularized tensor-product additivity for arbitrary non-rank-tight crossing-cut tensors and universal direct-sum additivity of regZeta remain open conjectures and are not proved or claimed in this repository.",
+  "authors": [
+    {
+      "name": "Edwin Jongsma"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-22-000047-v1/f50fa8e9d1b7d3cdb359d4900639792c847ad7ee1c5dda5e540ee4e3cae768cb/",
+    "artifact_tree_sha256": "f50fa8e9d1b7d3cdb359d4900639792c847ad7ee1c5dda5e540ee4e3cae768cb",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-21T23:49:53Z",
+    "renderer_commit": "d066dabad07f4926a9cc6e51c0a69424d3305af0",
+    "verso_commit": "9f8096e40b31715b1d8d5997f15a0bd832f7e37d"
+  },
+  "classification": {
+    "arxiv": [
+      "quant-ph",
+      "math-ph",
+      "math.CO"
+    ],
+    "msc2020": [
+      "81P45",
+      "81P42",
+      "15A69",
+      "52A22",
+      "68V20"
+    ]
+  },
+  "first_registered_on": "2026-12-22",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [
+      "QTE.Tensor",
+      "QTE.diagonal",
+      "QTE.reducedDensityMatrix",
+      "QTE.cutEntropy",
+      "QTE.localFilterAct",
+      "QTE.localInvertible",
+      "QTE.tensorProd",
+      "QTE.directSum",
+      "QTE.squareCroftonEntropy",
+      "QTE.squareCroftonSup",
+      "QTE.regSquareCroftonSup",
+      "QTE.regZeta",
+      "QTE.cutRank",
+      "QTE.squareCutRankBound",
+      "QTE.HasCutRank",
+      "QTE.Bmix",
+      "QTE.BmixI",
+      "QTE.Cluster4",
+      "QTE.AME43",
+      "QTE.W4",
+      "QTE.tnContract",
+      "QTE.rtMinCutArea",
+      "QTE.rtCroftonBound",
+      "QTE.weightedCutSup",
+      "QTE.regWeightedCutSup",
+      "QTE.croftonWeightRd",
+      "QTE.croftonSupRd",
+      "QTE.regCroftonSupRd",
+      "QTE.cutRankBoundRd"
+    ],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0-rc2",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "065356127b1dc0016f66b7283ce0ce2c4055aa55"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "e50948299c4dc4a4c21b1c34b6a6a4fddc19f912"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "95e037bfdc31d3916ac615446847fb01960e2719"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "10930f8138f0462dbd744a91fc03a16fae0e046f"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "4c70ac059693669e5756e32a7a94b57ee1e99dc5"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "75d936c7af167cc93fac0d31237682fc2204591d"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "ed9b316aabe389fec1ef43c3326ab48c7e59be42"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "2842b9871b04862f944c032e34052cb9448ccb71"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "QTE.bmix_single_copy_upper",
+      "QTE.bmix_two_copy_lower",
+      "QTE.bmix_refutes_single_copy_additivity",
+      "QTE.bmixI_phase_sensitivity",
+      "QTE.w4_bmix_catalysis",
+      "QTE.w4_reg_exact",
+      "QTE.w4_reg_strict_hierarchy",
+      "QTE.qit_benchmark_table",
+      "QTE.reg_exists",
+      "QTE.reg_diagonal",
+      "QTE.reg_mono",
+      "QTE.reg_pow",
+      "QTE.reg_superadd",
+      "QTE.reg_add_of_rank_tight",
+      "QTE.reg_add_diagonal_right",
+      "QTE.reg_directSum_lse",
+      "QTE.w4_tensorProd_le",
+      "QTE.w4_tensorProd_add_of_rank_tight",
+      "QTE.regZeta_D02_directSum_D13",
+      "QTE.regZeta_D02q_directSum_D13q",
+      "QTE.regCrofton_E01_directSum_E12_le",
+      "QTE.regCrofton_E01_directSum_E12_lt_naive",
+      "QTE.crofton_le_rt_mincut",
+      "QTE.general_Rd_reg_additive",
+      "QTE.laminar_zero_gap"
+    ]
+  },
+  "id": "PALOMAR-2026-12-22-000047",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-22T08:38:06Z",
+    "receipt_sha256": "930f5a1e826bc89019afb0aaf09e93f9178671ce7840881d4a1097d3fbf95e80",
+    "repositories": [
+      {
+        "commit": "00a49f972445babb780a476810d051a8cb98930d",
+        "fork_repository": "PalomarArchive/dionyziuz--quantum-tensor-entropy-palomar--cdbad5f1f7a4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000047-v1/00a49f972445babb780a476810d051a8cb98930d",
+        "source_repository": "dionyziuz/quantum-tensor-entropy-palomar"
+      },
+      {
+        "commit": "75d936c7af167cc93fac0d31237682fc2204591d",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000047-v1/75d936c7af167cc93fac0d31237682fc2204591d",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "ed9b316aabe389fec1ef43c3326ab48c7e59be42",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000047-v1/ed9b316aabe389fec1ef43c3326ab48c7e59be42",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "10930f8138f0462dbd744a91fc03a16fae0e046f",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000047-v1/10930f8138f0462dbd744a91fc03a16fae0e046f",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "95e037bfdc31d3916ac615446847fb01960e2719",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000047-v1/95e037bfdc31d3916ac615446847fb01960e2719",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "065356127b1dc0016f66b7283ce0ce2c4055aa55",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000047-v1/065356127b1dc0016f66b7283ce0ce2c4055aa55",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "e50948299c4dc4a4c21b1c34b6a6a4fddc19f912",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000047-v1/e50948299c4dc4a4c21b1c34b6a6a4fddc19f912",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "4c70ac059693669e5756e32a7a94b57ee1e99dc5",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000047-v1/4c70ac059693669e5756e32a7a94b57ee1e99dc5",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000047-v1/786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "2842b9871b04862f944c032e34052cb9448ccb71",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-22-000047-v1/2842b9871b04862f944c032e34052cb9448ccb71",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "name": "Edwin Jongsma"
+          }
+        ],
+        "identifier": "https://github.com/dionyziuz/quantum-tensor-entropy-palomar",
+        "relationship": "formalizes",
+        "title": "Quantum Tensor Entropy: Regularized Crofton Entanglement, Geometric Superadditivity, and Finite Holographic Bounds",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Volker Strassen"
+          }
+        ],
+        "identifier": "https://doi.org/10.1515/crll.1988.384.102",
+        "relationship": "background",
+        "title": "The asymptotic spectrum of tensors",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Matthias Christandl"
+          },
+          {
+            "name": "Peter Vrana"
+          },
+          {
+            "name": "Jeroen Zuiddam"
+          }
+        ],
+        "identifier": "https://doi.org/10.1090/jams/996",
+        "relationship": "adapts",
+        "title": "Universal points in the asymptotic spectrum of tensors",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Shinsei Ryu"
+          },
+          {
+            "name": "Tadashi Takayanagi"
+          }
+        ],
+        "identifier": "https://doi.org/10.1103/PhysRevLett.96.181602",
+        "relationship": "background",
+        "title": "Holographic Derivation of Entanglement Entropy from the anti-de Sitter Space/Conformal Field Theory Correspondence",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Bartlomiej Czech"
+          },
+          {
+            "name": "Lampros Lamprou"
+          },
+          {
+            "name": "Samuel McCandlish"
+          },
+          {
+            "name": "James Sully"
+          }
+        ],
+        "identifier": "https://doi.org/10.1007/JHEP10(2015)175",
+        "relationship": "background",
+        "title": "Integral geometry and holography",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Fernando Pastawski"
+          },
+          {
+            "name": "Beni Yoshida"
+          },
+          {
+            "name": "Daniel Harlow"
+          },
+          {
+            "name": "John Preskill"
+          }
+        ],
+        "identifier": "https://doi.org/10.1007/JHEP06(2015)149",
+        "relationship": "adapts",
+        "title": "Holographic quantum error-correcting codes: Toy models for the bulk/boundary correspondence",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Patrick Hayden"
+          },
+          {
+            "name": "Sepehr Nezami"
+          },
+          {
+            "name": "Xiao-Liang Qi"
+          },
+          {
+            "name": "Nathaniel Thomas"
+          },
+          {
+            "name": "Michael Walter"
+          },
+          {
+            "name": "Zhao Yang"
+          }
+        ],
+        "identifier": "https://doi.org/10.1007/JHEP11(2016)009",
+        "relationship": "adapts",
+        "title": "Holographic duality from random tensor networks",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "OpenAI"
+          }
+        ],
+        "identifier": "https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026",
+        "relationship": "independently-proves",
+        "title": "Euclidean Geometry in the Asymptotic Spectrum of Tensors",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/dionyziuz/proof_harness",
+        "note": "Author's MIT-licensed human-in-the-loop Lean 4 proving-harness repository (commit d46729e10d4217ec554d3232f2b4b431b5e56893) used during exploratory proof engineering; this standalone repository hosts the tree-shaken minimal transitive closure (internal helpers reside in privately imported Solution.Part1..4 submodules and are not re-exported by Solution.lean, while Solution.Defs is publicly imported) and clean public QTE interface.",
+        "relationship": "adapts"
+      },
+      {
+        "identifier": "https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026",
+        "note": "Apache-2.0-licensed Lean 4 formalization accompanying OpenAI's November 24, 2026 preprint on Euclidean tensor prices and mean-width functionals (cataloged via lean/formalization.yaml in that directory). Independent formalization in pure quantum information theory terms: zero Lean code, definitions, or proof scripts were copied or imported from openai/math.",
+        "relationship": "independent"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Edwin Jongsma"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-22T08:37:43Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "e82841006f41e7f9d7504869134b7989e3a73d07",
+    "report": {
+      "sha256": "5412d31ffc79cfd3e905f51435d8d43722ec71bb8da419ba987e00ac0437e288"
+    },
+    "reviewed_at": "2026-12-22T00:07:50Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": [
+      "The account describes Christandl, Vrana, and Zuiddam's contribution through commuting one-body marginals. Their upper quantum functional is defined for distributions on bipartitions, including the crossing cuts used here. Dividing the six square weights by their sum of two gives the distribution for which the upper quantum functional is 2^(squareCroftonSup(T)/2) on nonzero tensors. State this identity and identify regZeta as its tensor-power regularization so readers can place the crossing-cut results in the existing framework.",
+      "The public abstract and scope note describe Theorem 4.3 as covering arbitrary nonzero four-party tensors on any single cut. The theorem’s first part assigns weight only to a cut that separates one party from the other three. Its second part allows the cut {0, 1} only within the stated bipartite product family. Use “any singleton cut” where the prose describes the result for arbitrary tensors.",
+      "The companion manuscript uses upper-bound inequalities for optimized quantities in Part B, including the value for W4 tensored with Bmix. The reported filter evaluations give attained values and therefore lower bounds on the supremum. Present these inequalities as comparisons between sampled values and numerical targets, and label any certified upper bound separately.",
+      "The preprint’s `independently-proves` label indicates that the submission proves the same result. The source note describes analogous evaluations in a quantum-information setting, and the manuscript identifies the preprint as motivation and cites its normalization convention. Use a relationship that reflects the disclosed connection, or identify the exact earlier result and explain how the compared Lean statement reproduces it.",
+      "The table lists ≤ 3.020615 as a certified upper bound. The exact bound in the selected Lean statement is approximately 3.0206153596, so that statement does not imply the displayed inequality. Use the exact expression, label 3.020615 as its rounded approximation, or round the certified upper bound upward to 3.020616."
+    ]
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "00a49f972445babb780a476810d051a8cb98930d",
+    "license": {
+      "declared_identifier": "MIT",
+      "detected_identifier": "MIT",
+      "path": "LICENSE",
+      "sha256": "1b2e46da91fd33de0b9d8d512f9dfdfae7365c3fc02d18ec950306edb5f18322"
+    },
+    "repository": "dionyziuz/quantum-tensor-entropy-palomar",
+    "repository_url": "https://github.com/dionyziuz/quantum-tensor-entropy-palomar",
+    "tree_url": "https://github.com/dionyziuz/quantum-tensor-entropy-palomar/tree/00a49f972445babb780a476810d051a8cb98930d"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "drk6b0eqwxcc"
+  },
+  "title": "Quantum Tensor Entropy: Regularized Crofton Entanglement, Geometric Superadditivity, and Finite Holographic Bounds",
+  "trust": {
+    "challenge_bytes": 43316,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib"
+    ],
+    "challenge_lines": 769,
+    "level": "high",
+    "reasons": [
+      "Challenge exceeds the preferred audit surface"
+    ]
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "cc2e3a30a1e107060a6900789974c04d33d1c322c5f39fe18b91a719795ee9f6",
+    "evidence_path": "evidence/PALOMAR-2026-12-22-000047-v1/a2c048db971556764dbb62f001167eb39467c1025fd1e08c7e29812133db41c5/",
+    "evidence_tree_sha256": "a2c048db971556764dbb62f001167eb39467c1025fd1e08c7e29812133db41c5",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0-rc2/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "21ba2531da803a889f8afcef58de0df5832d19247b03aa297cca8b84dfc74051",
+    "protected_config_sha256": "098b03c41835a7392baf6b47608723c7e2ade07bb50ea3bb8f2741362e37663c",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 50842200068,
+    "solution_sha256": "146b289737de6258d4e2a8c65cb0867731cab64c2678b2805cc11d51ca2649dd",
+    "tool_digests": {
+      "bwrap": "7632366643272baeb39501ab39c17e753bd1d693799ca222162748e0df43bafa",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "9e36e955a251b1313c8eb5b7fa101282d51df109d34d8bb7c1cfdf51985aba29",
+      "leanexport": "c5bc1a10a21e22cbb3671d65987cdef2076833b14182d823ccb2153adf2fa954",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "11acb17ec6b07a8f9e9173e6845197929540936b",
+    "verified_at": "2026-12-21T16:26:52Z",
+    "workflow_commit": "3b141ab0924673aa660985e7c1b3ac51442e5663",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/50842200068"
+  },
+  "version": 1
+}
