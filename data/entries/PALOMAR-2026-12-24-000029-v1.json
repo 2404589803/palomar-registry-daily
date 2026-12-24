@@ -1,0 +1,344 @@
+{
+  "abstract": "Self-contained Lean 4.36.0 and Mathlib v4.36.0 formalization by Anders Houlberg certifying global epsilon-optimality brackets via exact rational Chordal-Sparse Lasserre Level-2 Putinar Sum-of-Squares (SOS) decompositions alongside machine-checked relaxation embeddings and strict Level-1 relaxation failure proofs on two synthetic, canonically parameterized looped energy-fluid network benchmarks inspired by published AAU/Grundfos hydraulic and DTU/Danfoss 4GDH governing equations (implying no corporate endorsement or proprietary dataset use). Three flagship theorems are exposed in Challenge.lean and proved in Solution.lean: (1) Benchmark A (DK11SOS.hydraulic_2loop_certified_global_opt: 5-node, 5-pipe, 2-loop meshed hydraulic pump network with nonsmooth Darcy-Weisbach friction h_i - h_j = r_e q_e |q_e| over all real flow directions, two variable-speed centrifugal pumps, and competing pressure-zone bounds h_3 <= 5, h_4 >= 7.5), proving that every physically feasible state satisfies the global lower bound 7577/1000 = 7.577 and unique flow-sign regime q_1 >= 0, q_2 >= 0, q_3 < 0, q_4 >= 0, q_5 < 0 (eliminating all 31 alternative flow-direction orthants), and proving existence of a physically feasible state with power <= 7579/1000 (0.026% certified bracket; proved in BenchmarkA.lean via two 10x10 chordal clique Gram blocks plus Putinar multipliers and an explicit closed-form Real.sqrt witness); (2) Benchmark B (DK11SOS.dh4g_looped_certified_global_opt: looped coupled thermo-hydraulic 4GDH network with c_p = 4.18 kJ/(kg*K), P_load = 313.5 kW, 55-75 C CHP supply, 48 C waste-heat prosumer, 30 C return, hydraulic heads in 10 m units, fixed per-pipe temperature drops, return-pipe hydraulics omitted, and bilinear thermal mixing at Nodes 2 and 3), proving that every physically feasible state satisfies the global lower bound 511/25 = 20.44 and proving existence of a physically feasible state with cost <= 4089/200 = 20.445 (0.024% certified bracket; proved in BenchmarkB.lean via two 15x15 chordal clique Gram blocks plus Putinar multipliers and an explicit closed-form Real.sqrt witness); and (3) Level-1 relaxation embeddings and strict failure (DK11SOS.level1_relaxation_strict_failure), proving that every physically feasible Benchmark A state satisfies the one-sided Darcy-Weisbach friction relaxation and admits an objective-preserving 5x5 moment matrix in the box-strengthened Level-1 Shor SDP (single-variable degree-2 box products, without cross-variable McCormick/RLT cuts), that every physically feasible Benchmark B state admits an objective-preserving 6x6 moment matrix in the corresponding box-strengthened Level-1 Shor SDP (proved via rank-1 outer products in ShorFailure.lean), and that there exist relaxation-feasible points/moment matrices with objectives <= 237/50 = 4.74 (>= 37.4% below 7.577), <= 101/20 = 5.05 (>= 33.35% below 7.577), and <= 393/20 = 19.65 (>= 3.86% below 20.44) (proved in ShorFailure.lean via an explicit rational state and CholeskyNat-certified 5x5 and 6x6 rational PSD moment matrices). All six rational PSD matrices (two 10x10, two 15x15, one 5x5, and one 6x6) are certified positive semidefinite in pure exact natural-number arithmetic in DK11SOS/CholeskyNat.lean via a scaled Cholesky approximation (S = 2^30, S^2 = 2^60, DEN = 1) combined with an exact integer symmetric diagonal-dominance check on the residual E = 2^60 W - R R^T, paired with explicit rational SOS multipliers and canonical normalized pure-Nat polynomial identity checks in DK11SOS/Poly5.lean. Zero sorry in Solution, zero native_decide, zero floating-point arithmetic, and standard axioms only.",
+  "authors": [
+    {
+      "name": "Anders Houlberg"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-24-000029-v1/4649ca6ccb4d11670255c502647a41a582d12edd8709bb0caec3cbe7cad40646/",
+    "artifact_tree_sha256": "4649ca6ccb4d11670255c502647a41a582d12edd8709bb0caec3cbe7cad40646",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-23T12:30:55Z",
+    "renderer_commit": "da3848c7ad9afbcc0b500209447885d2578bd38a",
+    "verso_commit": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "classification": {
+    "arxiv": [
+      "math.OC",
+      "eess.SY",
+      "cs.LO"
+    ],
+    "msc2020": [
+      "90C22",
+      "90C26",
+      "90C35",
+      "68V20"
+    ]
+  },
+  "first_registered_on": "2026-12-24",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "DK11SOS.hydraulic_2loop_certified_global_opt",
+      "DK11SOS.dh4g_looped_certified_global_opt",
+      "DK11SOS.level1_relaxation_strict_failure"
+    ]
+  },
+  "id": "PALOMAR-2026-12-24-000029",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-24T01:47:27Z",
+    "receipt_sha256": "6e991659723df99078ad8c9a06e8c19a9f16e56fd7b93711b2732a496fa9fafd",
+    "repositories": [
+      {
+        "commit": "71feca1994a15fb20c4a760bf689303abb4a8398",
+        "fork_repository": "PalomarArchive/joangorting--ainders-hydraulic-dh-sos-lean4--314af0ed9cd7",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000029-v1/71feca1994a15fb20c4a760bf689303abb4a8398",
+        "source_repository": "joangorting/ainders-hydraulic-dh-sos-lean4"
+      },
+      {
+        "commit": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000029-v1/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000029-v1/b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000029-v1/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000029-v1/4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000029-v1/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000029-v1/054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000029-v1/2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000029-v1/ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "50810f72af7618bee62fe9800dc26e806c188703",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000029-v1/50810f72af7618bee62fe9800dc26e806c188703",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Anders Houlberg"
+          }
+        ],
+        "identifier": "dk11-grundfos-danfoss-sos-v1",
+        "location": "https://github.com/joangorting/ainders-hydraulic-dh-sos-lean4",
+        "relationship": "formalizes",
+        "title": "Exact Chordal-Sparse Lasserre Level-2 Moment-SOS and Lean 4 Certified ε-Optimality Brackets for Looped Hydraulic and 4th-Generation District Heating Networks",
+        "type": "other"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Manish Kumar Singh"
+          },
+          {
+            "name": "Vassilis Kekatos"
+          }
+        ],
+        "identifier": "10.1109/TCNS.2019.2939651",
+        "location": "https://doi.org/10.1109/tcns.2019.2939651",
+        "relationship": "background",
+        "title": "Optimal Scheduling of Water Distribution Systems",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Felix Agner"
+          },
+          {
+            "name": "Christian Møller Jensen"
+          },
+          {
+            "name": "Anders Rantzer"
+          },
+          {
+            "name": "Carsten Skovmose Kallesøe"
+          },
+          {
+            "name": "Rafal Wisniewski"
+          }
+        ],
+        "identifier": "10.1016/j.energy.2024.133462",
+        "location": "https://doi.org/10.1016/j.energy.2024.133462",
+        "relationship": "background",
+        "title": "Hydraulic Parameter Estimation for District Heating Based on Laboratory Experiments",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Jie Wang"
+          },
+          {
+            "name": "Victor Magron"
+          },
+          {
+            "name": "Jean Bernard Lasserre"
+          }
+        ],
+        "identifier": "10.1137/20M1323564",
+        "location": "https://doi.org/10.1137/20m1323564",
+        "relationship": "background",
+        "title": "Chordal-TSSOS: A Moment-SOS Hierarchy That Exploits Term Sparsity with Chordal Extension",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Anders Houlberg"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-24T01:47:03Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "47eb9e891fe247d781b4a554a10f2160c7e6845a",
+    "report": {
+      "sha256": "ca94a445a90f5014a7df2c9f8a65757145fc8a65afaada74e5c647467a0b3b05"
+    },
+    "reviewed_at": "2026-12-23T13:17:22Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "71feca1994a15fb20c4a760bf689303abb4a8398",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "6ab4efde8b85534a7d80930bfa1a52fe3e4ab3ef7a2503000bb3c580b03a3af9"
+    },
+    "repository": "joangorting/ainders-hydraulic-dh-sos-lean4",
+    "repository_url": "https://github.com/joangorting/ainders-hydraulic-dh-sos-lean4",
+    "tree_url": "https://github.com/joangorting/ainders-hydraulic-dh-sos-lean4/tree/71feca1994a15fb20c4a760bf689303abb4a8398"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "3fyk20b7jcz6"
+  },
+  "title": "Exact Chordal-Sparse Lasserre Level-2 Moment-SOS & Lean 4.36.0 Certified ε-Optimality Brackets for Looped Hydraulic and 4th-Generation District Heating Networks",
+  "trust": {
+    "challenge_bytes": 13757,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Algebra.BigOperators.Fin",
+      "Mathlib.Basic.Real.Basic"
+    ],
+    "challenge_lines": 288,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "0fafa1d02f4b805887f4cf95876d52f54ec558e5d360a0799b77648df2d891a8",
+    "evidence_path": "evidence/PALOMAR-2026-12-24-000029-v1/ef22c2917ac12f59e1bfa66a6d65f90fb64df1760c533ff2ef38807d1708731c/",
+    "evidence_tree_sha256": "ef22c2917ac12f59e1bfa66a6d65f90fb64df1760c533ff2ef38807d1708731c",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "a2989889c88bab94a5385ad4104a4c28d5bdd78ca13ff28a0d0e70ecd595569d",
+    "protected_config_sha256": "737ed6a207a70edf24deed74efc95ad1703103d29cd4d0f2804fc81adcec635a",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 51309499004,
+    "solution_sha256": "f3bd0761eb5864fe10f712b2d954d6b1bdca381de6d83bda971f0cffe3848c6b",
+    "tool_digests": {
+      "bwrap": "456625a9d0a5df1f3946965005fc5566f12604f9ac34a48458699ea1b2b39df9",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2",
+      "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "verified_at": "2026-12-23T10:33:15Z",
+    "workflow_commit": "da3848c7ad9afbcc0b500209447885d2578bd38a",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51309499004"
+  },
+  "version": 1
+}

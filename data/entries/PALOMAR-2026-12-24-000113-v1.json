@@ -1,0 +1,420 @@
+{
+  "abstract": "For generalized (p, q)-Collatz maps and the classical 3x + 1 map, this formalization proves 15 algebraic, matrix-theoretic, and cyclotomic obstructions to integer cycles in structured parity-word families without using Baker's theory of linear forms in logarithms or finite computational cutoffs. Exact hypotheses, ranges, and scope limitations are stated in Challenge.lean and the README.\n\nStern-Brocot rigidity and Christoffel cycles. For coprime p >= 2, q >= 1 and balanced (Christoffel) words a_j = floor((j + 1)k/o) - floor(jk/o), the cycle numerator B_0(p, q, o, k) = sum_{r=0}^{o-1} q^{o - 1 - r} p^{floor(rk/o)} satisfies a mediant recurrence and exact 2 x 2 determinant identity on every Farey edge k_2 o_1 - k_1 o_2 = 1, yielding gcd(p^k - q^o, B_0(p, q, o, k)) | (p - 1) for all primitive (o, k) with q^o < p^k. Consequently (reproving by a different route the positive-integer case of Knight's 2026 theorem for 3x + 1), for p = 2 and any odd q >= 3, no positive integer Christoffel (2, q)-Collatz cycle with o >= 2 odd steps exists when gcd(o, k) = 1 and k >= 1 (with no parity restriction on o); for 3x + 1 without coprimality, only the trivial cycle x_i = 1 (k = 2o) occurs; and among all signed primitive integer Christoffel 3x + 1 cycles, |2^k - 3^o| | B_0(2, 3, o, k) holds if and only if (o, k) in {(1, 2), (1, 1), (2, 3)}.\n\nCompanion-matrix defect determinants and bounded-block swap exclusions. Letting C(o, p) be the companion matrix of X^o - p, for any prefix-sum defect vector delta : Fin o -> N perturbing a Christoffel word, gcd(p^k - q^o, B_0(delta)) divides det((p - 1)I + (C(o, p) - I) sum_r (p^{delta_r} - 1) C(o, p)^{o - 1 - (rk) mod o}). Diagonal equilibration by diag(1, p^{1/o}, ..., p^{(o-1)/o}) and Hadamard's inequality bound |det(sum c_j C(o, p)^j)|^2 <= (sum c_j^2 p^{2j/o})^o, while reduction modulo 2 shows nonvanishing for p = 2 whenever c_0 is odd. Together these yield explicit upper bounds on (2^k - 3^o)^2 and non-existence in the non-minimal-k regime 2 q^o <= 2^k for two-block positive defects, single-block negative defects, and general B-block binary defects under an explicit degree-and-block-count inequality.\n\nCyclotomic prime-power m-circuits and equal-valley 2-circuits. For coprime 2 <= p_0 < q_0 and any prime power m = p^a (a >= 1, d = (p - 1)p^{a-1}), a companion-matrix divisibility and Hadamard argument rules out general (p_0, q_0)-Collatz m-circuits with varying valley lengths rv and jump excesses sv whenever rv_j + sv_{j-1} is not p^{a-1}-periodic and the cumulative spreads (E_r, E_s) satisfy (4d)^d q_0^{2d E_r} p_0^{2d E_s} <= p_0^{2d r'}. For equal-valley 2-circuits, exact gcd divisibility rules out all even-k circuits for coprime 2 <= p < q < p^2 and all non-minimal-k circuits (2^k >= 2 * 3^{2r}) for 3x + 1, and yields the lower bound 16^r < 3 * 9^r * x_0 (sharpened to 4^r < 6 x_0 when s_1 = s_0 + 1) on the minimum element x_0.",
+  "authors": [
+    {
+      "name": "Tristan Hearn"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-24-000113-v1/c76d49861b1501300a93f9550a62fd05116f43e5b91243ef4341530f9c3fb8a3/",
+    "artifact_tree_sha256": "c76d49861b1501300a93f9550a62fd05116f43e5b91243ef4341530f9c3fb8a3",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-23T17:55:56Z",
+    "renderer_commit": "da3848c7ad9afbcc0b500209447885d2578bd38a",
+    "verso_commit": "ab16cf436be3799d6b2680647e9bb8c0d606e845"
+  },
+  "classification": {
+    "arxiv": [
+      "math.NT",
+      "math.CO"
+    ],
+    "msc2020": [
+      "11B83",
+      "11A05",
+      "15A15"
+    ]
+  },
+  "first_registered_on": "2026-12-24",
+  "formalization": {
+    "challenge_path": "CollatzAlgebraicCycleObstructions/Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.38.0-rc2",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "TauCeti",
+        "repository": "TauCetiProject/TauCeti",
+        "revision": "a89e8dee919c3d813e559c1cd243b57ec80cfd5d"
+      },
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "3b556f815b813d7d43e156c4ffc2c07abb413ce0"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "727982a6e4429c9700b7922891dc1cc912858e55"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "a80446b3b976e4057d01185d727bfe095cdd2ee5"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "f056aa77bfb9d33973444dc50bde42e58afbdc39"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "1e899575261fdacba2dfae571817964af264aee9"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "f87ccd51e281863b9c2122609584fed4e6146ead"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "8fd9207ab2d145907fc9e34d772fe56a188c195f"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "208461cbfb241b1a1c2bcb0b3f8e5d8f26a0d5a4"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "176e4337311004b244d9b1ff6574406153a40960"
+      }
+    ],
+    "solution_path": "CollatzAlgebraicCycleObstructions/Solution.lean",
+    "theorem_names": [
+      "CollatzAlgebraicCycleObstructions.collatz_christoffel_stern_brocot_determinant",
+      "CollatzAlgebraicCycleObstructions.collatz_christoffel_universal_gcd_rigidity",
+      "CollatzAlgebraicCycleObstructions.collatz_no_nontrivial_integer_christoffel_cycle",
+      "CollatzAlgebraicCycleObstructions.collatz_complete_signed_christoffel_3x1_classification",
+      "CollatzAlgebraicCycleObstructions.collatz_companion_defect_det_dvd",
+      "CollatzAlgebraicCycleObstructions.collatz_companion_circulant_equilibrated_hadamard",
+      "CollatzAlgebraicCycleObstructions.collatz_mod2_defect_det_nonvanishing",
+      "CollatzAlgebraicCycleObstructions.collatz_two_block_linear_swap_exclusion",
+      "CollatzAlgebraicCycleObstructions.collatz_negative_defect_linear_swap_exclusion",
+      "CollatzAlgebraicCycleObstructions.collatz_universal_b_block_linear_swap_exclusion",
+      "CollatzAlgebraicCycleObstructions.collatz_no_prime_pow_pq_general_m_circuit",
+      "CollatzAlgebraicCycleObstructions.collatz_equal_valley_two_circuit_divisibility",
+      "CollatzAlgebraicCycleObstructions.collatz_general_pq_no_even_k_equal_valley_two_circuit",
+      "CollatzAlgebraicCycleObstructions.collatz_no_nonminimal_k_equal_valley_two_circuit",
+      "CollatzAlgebraicCycleObstructions.collatz_equal_valley_two_circuit_exp_xmin_lower_bound"
+    ]
+  },
+  "id": "PALOMAR-2026-12-24-000113",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-24T07:02:40Z",
+    "receipt_sha256": "14d780580a576405a138f52ac3c278260ede6dc7fc775faab5b1a24bf0d01bed",
+    "repositories": [
+      {
+        "commit": "f87ccd51e281863b9c2122609584fed4e6146ead",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000113-v1/f87ccd51e281863b9c2122609584fed4e6146ead",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "208461cbfb241b1a1c2bcb0b3f8e5d8f26a0d5a4",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000113-v1/208461cbfb241b1a1c2bcb0b3f8e5d8f26a0d5a4",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "f056aa77bfb9d33973444dc50bde42e58afbdc39",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000113-v1/f056aa77bfb9d33973444dc50bde42e58afbdc39",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "a80446b3b976e4057d01185d727bfe095cdd2ee5",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000113-v1/a80446b3b976e4057d01185d727bfe095cdd2ee5",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "3b556f815b813d7d43e156c4ffc2c07abb413ce0",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000113-v1/3b556f815b813d7d43e156c4ffc2c07abb413ce0",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "727982a6e4429c9700b7922891dc1cc912858e55",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000113-v1/727982a6e4429c9700b7922891dc1cc912858e55",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "1e899575261fdacba2dfae571817964af264aee9",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000113-v1/1e899575261fdacba2dfae571817964af264aee9",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "8fd9207ab2d145907fc9e34d772fe56a188c195f",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000113-v1/8fd9207ab2d145907fc9e34d772fe56a188c195f",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "176e4337311004b244d9b1ff6574406153a40960",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000113-v1/176e4337311004b244d9b1ff6574406153a40960",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "a89e8dee919c3d813e559c1cd243b57ec80cfd5d",
+        "fork_repository": "PalomarArchive/TauCetiProject--TauCeti--19ea3a09e7a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000113-v1/a89e8dee919c3d813e559c1cd243b57ec80cfd5d",
+        "source_repository": "TauCetiProject/TauCeti"
+      },
+      {
+        "commit": "0c9886676d62bf3fe620d4cf181456bdf9c3b744",
+        "fork_repository": "PalomarArchive/thearn--collatz-algebraic-cycle-obstructions--fb8aeba9a53f",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000113-v1/0c9886676d62bf3fe620d4cf181456bdf9c3b744",
+        "source_repository": "thearn/collatz-algebraic-cycle-obstructions"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "name": "Ray P. Steiner"
+          }
+        ],
+        "relationship": "background",
+        "title": "A theorem on the Syracuse problem",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Jeffrey C. Lagarias"
+          }
+        ],
+        "identifier": "10.1080/00029890.1985.11971528",
+        "relationship": "background",
+        "title": "The 3x + 1 problem and its generalizations",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Shalom Eliahou"
+          }
+        ],
+        "identifier": "10.1016/0012-365X(93)90052-U",
+        "relationship": "background",
+        "title": "The 3x + 1 problem: new lower bounds on nontrivial cycle lengths",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "John Simons"
+          },
+          {
+            "name": "Benne de Weger"
+          }
+        ],
+        "identifier": "10.4064/aa117-1-3",
+        "relationship": "background",
+        "title": "Theoretical and computational bounds for m-cycles of the 3n + 1 problem",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Christian Hercher"
+          }
+        ],
+        "identifier": "arXiv:2201.00406",
+        "relationship": "background",
+        "title": "There are no Collatz m-cycles with m <= 91",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Carlos Fernández"
+          },
+          {
+            "name": "Santiago Ibáñez"
+          }
+        ],
+        "identifier": "arXiv:2607.24844",
+        "relationship": "background",
+        "title": "Christoffel words as extremal structures in Collatz dynamics",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Kevin Knight"
+          }
+        ],
+        "identifier": "10.1016/j.disc.2025.114812",
+        "relationship": "adapts",
+        "title": "Collatz high cycles do not exist",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Lorenz Halbeisen"
+          },
+          {
+            "name": "Norbert Hungerbühler"
+          }
+        ],
+        "identifier": "10.4064/aa-78-3-227-239",
+        "relationship": "background",
+        "title": "Optimal bounds for the length of rational Collatz cycles",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "John L. Simons"
+          }
+        ],
+        "identifier": "10.1090/S0025-5718-04-01728-4",
+        "relationship": "background",
+        "title": "On the nonexistence of 2-cycles for the 3x+1 problem",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "John L. Simons"
+          }
+        ],
+        "identifier": "10.4064/aa131-3-2",
+        "relationship": "background",
+        "title": "On the (non-)existence of m-cycles for generalized Syracuse sequences",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "David Barina"
+          }
+        ],
+        "identifier": "10.1007/s11227-025-07337-0",
+        "relationship": "background",
+        "title": "Improved verification limit for the convergence of the Collatz conjecture",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Tristan Hearn"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-24T07:02:14Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "47eb9e891fe247d781b4a554a10f2160c7e6845a",
+    "report": {
+      "sha256": "c6da60a670c44c60562409d0ce6712c40f6ff146d5c66ac218540c6430b9450e"
+    },
+    "reviewed_at": "2026-12-23T18:19:18Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "0c9886676d62bf3fe620d4cf181456bdf9c3b744",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+    },
+    "repository": "thearn/collatz-algebraic-cycle-obstructions",
+    "repository_url": "https://github.com/thearn/collatz-algebraic-cycle-obstructions",
+    "tree_url": "https://github.com/thearn/collatz-algebraic-cycle-obstructions/tree/0c9886676d62bf3fe620d4cf181456bdf9c3b744"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "hg7k26g3ybnn"
+  },
+  "title": "Algebraic, companion-matrix, and cyclotomic obstructions to integer cycles of (p, q)-Collatz maps",
+  "trust": {
+    "challenge_bytes": 16285,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Algebra.BigOperators.Fin",
+      "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+      "Mathlib.Basic.Real.Basic",
+      "Mathlib.Data.Fin.Basic",
+      "Mathlib.Data.Int.Basic",
+      "Mathlib.Data.Nat.Prime.Basic",
+      "Mathlib.LinearAlgebra.Matrix.Determinant.Basic",
+      "Mathlib.Logic.Equiv.Fin.Rotate"
+    ],
+    "challenge_lines": 274,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "5a9fc5054c7f36d14a14640600463cef4dc4b2e01fdc2787a8d88045c463294b",
+    "evidence_path": "evidence/PALOMAR-2026-12-24-000113-v1/61e3c68f8d6cacd16415f793693d2e4a53685fabace61e7d1fda10cbdbe88747/",
+    "evidence_tree_sha256": "61e3c68f8d6cacd16415f793693d2e4a53685fabace61e7d1fda10cbdbe88747",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.38.0-rc2/bin/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      }
+    ],
+    "mechanical_report_sha256": "de2aadf72aefaed5019e700d30f3a72e546b532e57bb168f7facaf74143c1294",
+    "protected_config_sha256": "ddd12c403faf18efd772d649654b28ccdddadd9bcfefc8f2fe3b3d8606ba4cc3",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 51392490108,
+    "solution_sha256": "75470e3d125221bdcca497578be5033032c4cdca7e380105adcbe692b804f8b6",
+    "tool_digests": {
+      "bwrap": "08124bcf9f293e5cb4dbf5e653a71a93d9ff5d2e1fb05cde8b5625ac26e1b536",
+      "con-ron": "8612b5b98e21d4db0a5606b47dfc39e970afdde8fd8f365e2ee681821affa0f0",
+      "lake": "0f4bb64655d443417cb7fe7c59a373483f1e0d695cff79133c7cbc5c91773f11",
+      "lean": "f79edd623480783806074fe59bb1713856f94dccf1d82adad37f3204185f3c3a",
+      "leanchecker": "4d5df67358af6052249b3a5d175e4db3677ccf120b950d2ebf3749bb664f91bc",
+      "leanexport": "4b73e75ecbfcb2e0909768b75e1a86bd4e6e28f01e01c203f032b1e197e86e3f"
+    },
+    "toolchain_commit": "f0762daa887268d43a6198ba4c4eed7f8e3ad59b",
+    "verified_at": "2026-12-23T17:29:13Z",
+    "workflow_commit": "da3848c7ad9afbcc0b500209447885d2578bd38a",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51392490108"
+  },
+  "version": 1
+}

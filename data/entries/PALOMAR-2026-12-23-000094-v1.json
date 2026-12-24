@@ -1,0 +1,477 @@
+{
+  "abstract": "Self-contained Lean 4.36.0 and Mathlib v4.36.0 formalization led by Anders Houlberg (Ainders Math Lab, Copenhagen) establishing machine-checked universal degree-optimal Markov-basis fiber connectivity, exact Markov degrees, explicit naive-move disconnection witnesses, and sharp positive-margin connectivity thresholds (finite threshold N0 = 1 vs unbounded anti-threshold N0 = inf) across four foundational algebraic-statistics models used in stratified clinical trials (no-three-way interaction / homogeneity of association across strata, structural-zero crossover tables, and common diagonal effect goodness-of-fit) and diploid genetic epistasis (inclusion-minimality and per-move indispensability modulo sign are not separately formalized in Lean): (1) stratified 2 x 3 x K no-three-way interaction tables for arbitrary K (including 3 x 3 x 2 biallelic diploid SNP-SNP-phenotype epistasis), formalizing exact Markov degree 6 for K >= 3, universal connectivity of degree-4 swaps plus degree-6 cycles, the positive-margin threshold N0 = 1 (sharp for K >= 3, formalizing Bunea-Besag 2000 and Rapallo-Yoshida 2010), and a sufficient no-zero-transversal condition under which degree-4 swaps alone connect every fiber; (2) 3 x 3 x 3 no-three-way interaction tables, giving a complete machine-checked proof of the exact Markov degree D_3(3) = 6 (independently proving the classical Aoki-Takemura 2003 upper bound D_3(3) <= 6 via a 5,152-node pure-kernel combinatorial sign-pattern certificate and pairing it with the lower bound D_3(3) >= 6 previously formalized in Houlberg 2026) together with an unbounded positive-margin anti-threshold barrier certifying that for every M0, there exist two distinct tables in the same fiber with all 27 two-way line sums >= M0 that cannot reach each other under degree-4 basic moves (yet are connected by MinBasis333), proved via scaled Latin-square incidence-tensor witnesses; (3) n x n structural-zero quasi-independence (u(i,i) = 0) for arbitrary n, formalizing exact Markov degree 3 for n >= 3 under off-diagonal degree-2 swaps and degree-3 cycles (for n >= 4, cycles with distinct row/column 3-sets factor into two swaps) and making explicit the sharp row-only positive-margin threshold N0 = 1 at n = 4 (building on the square I >= 4 positive row-and-column margin theorem of Aoki-Takemura 2005 (restated in rectangular I, J >= 4 form by Rapallo-Yoshida 2010 Prop. 2)); and (4) 3 x 3 common diagonal effect / diagonal subtable-sum tables (fixed row, column, and diagonal sums), formalizing zero nonzero degree < 3 kernel moves, exact Markov degree 4 via the degree <= 4 kernel ball, and an unbounded positive-margin anti-threshold barrier certifying that for every M0, there exist two distinct tables in the same fiber with all row, column, and diagonal sums >= M0 that cannot reach each other under degree-3 kernel moves (yet are connected by MinBasisDiag33), proved via a parametric U(m) witness family. Zero sorry in Solution, zero native_decide, zero floating-point arithmetic, and standard axioms only [propext, Classical.choice, Quot.sound].",
+  "authors": [
+    {
+      "name": "Anders Houlberg"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-23-000094-v1/e400df8efd08ea929a66f9623cf6daa648ee6d5527bb76e322ac3d1ac17401b0/",
+    "artifact_tree_sha256": "e400df8efd08ea929a66f9623cf6daa648ee6d5527bb76e322ac3d1ac17401b0",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-23T06:09:30Z",
+    "renderer_commit": "7bed2344ec58b90a2dd1e6afc738daaee4c937f5",
+    "verso_commit": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "classification": {
+    "arxiv": [
+      "math.ST",
+      "math.CO",
+      "math.AC"
+    ],
+    "msc2020": [
+      "62R01",
+      "13P25",
+      "05B20",
+      "68V15"
+    ]
+  },
+  "first_registered_on": "2026-12-23",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "MarkovClinical.stratified_2x3xK_minimal_basis_connected",
+      "MarkovClinical.stratified_2x3xK_deg4_disconnected",
+      "MarkovClinical.stratified_2x3xK_positive_margin_threshold",
+      "MarkovClinical.cube3_minimal_basis_connected",
+      "MarkovClinical.cube3_markov_degree_lower_six",
+      "MarkovClinical.cube3_no_positive_margin_threshold",
+      "MarkovClinical.quasi_indep_minimal_basis_connected",
+      "MarkovClinical.quasi_indep_4x4_positive_margin_threshold",
+      "MarkovClinical.diag_subtable_3x3_minimal_basis_connected",
+      "MarkovClinical.diag_subtable_3x3_no_positive_margin_threshold"
+    ]
+  },
+  "id": "PALOMAR-2026-12-23-000094",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-23T07:08:19Z",
+    "receipt_sha256": "d29b4b970511a047457ea8c8d76fba96b02a156f4dc3d8c39382ea0ca5e845b8",
+    "repositories": [
+      {
+        "commit": "de1491be3030144ae3331a7465bbf2b90bc3d3f0",
+        "fork_repository": "PalomarArchive/joangorting--ainders-markov-clinical-epistasis-lean4--889c30e41672",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000094-v1/de1491be3030144ae3331a7465bbf2b90bc3d3f0",
+        "source_repository": "joangorting/ainders-markov-clinical-epistasis-lean4"
+      },
+      {
+        "commit": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000094-v1/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000094-v1/b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000094-v1/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000094-v1/4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000094-v1/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000094-v1/054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000094-v1/2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000094-v1/ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "50810f72af7618bee62fe9800dc26e806c188703",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000094-v1/50810f72af7618bee62fe9800dc26e806c188703",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Satoshi Aoki"
+          },
+          {
+            "name": "Akimichi Takemura"
+          }
+        ],
+        "identifier": "doi:10.1111/1467-842x.00278",
+        "location": "https://doi.org/10.1111/1467-842x.00278",
+        "relationship": "independently-proves",
+        "title": "Minimal Basis for a Connected Markov Chain over 3 x 3 x K Contingency Tables with Fixed Two-Dimensional Marginals",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Satoshi Aoki"
+          },
+          {
+            "name": "Akimichi Takemura"
+          }
+        ],
+        "identifier": "doi:10.1080/00949650410001690079",
+        "location": "https://doi.org/10.1080/00949650410001690079",
+        "relationship": "formalizes",
+        "title": "Markov chain Monte Carlo exact tests for incomplete two-way contingency tables",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Hisayuki Hara"
+          },
+          {
+            "name": "Akimichi Takemura"
+          },
+          {
+            "name": "Ruriko Yoshida"
+          }
+        ],
+        "identifier": "arXiv:0802.2603",
+        "location": "https://doi.org/10.1016/j.csda.2008.11.030",
+        "relationship": "formalizes",
+        "title": "A Markov basis for conditional test of common diagonal effect in quasi-independence model for square contingency tables",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Hisayuki Hara"
+          },
+          {
+            "name": "Akimichi Takemura"
+          },
+          {
+            "name": "Ruriko Yoshida"
+          }
+        ],
+        "identifier": "arXiv:0708.2312",
+        "location": "https://doi.org/10.1016/j.jpaa.2008.11.019",
+        "relationship": "background",
+        "title": "Markov bases for two-way subtable sum problems",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Fabio Rapallo"
+          },
+          {
+            "name": "Ruriko Yoshida"
+          }
+        ],
+        "identifier": "doi:10.1007/s10463-010-0289-2",
+        "location": "https://doi.org/10.1007/s10463-010-0289-2",
+        "relationship": "adapts",
+        "title": "Markov bases and subbases for bounded contingency tables",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Florentina Bunea"
+          },
+          {
+            "name": "Julian Besag"
+          }
+        ],
+        "location": "Fields Institute Communications, Vol. 26 (Monte Carlo Methods, ed. N. Madras), pp. 25-36 (2000)",
+        "relationship": "adapts",
+        "title": "MCMC in I x J x K contingency tables",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Thomas Kahle"
+          },
+          {
+            "name": "Johannes Rauh"
+          },
+          {
+            "name": "Seth Sullivant"
+          }
+        ],
+        "identifier": "arXiv:1201.2591",
+        "location": "https://doi.org/10.1216/jca-2014-6-2-173",
+        "relationship": "adapts",
+        "title": "Positive margins and primary decomposition",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Anders Houlberg"
+          }
+        ],
+        "identifier": "aiXiv:2612.07830",
+        "location": "https://doi.org/10.5281/zenodo.25303631",
+        "relationship": "adapts",
+        "title": "The Markov degree of multiway tables with fixed line sums and fixed alphabet size",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Persi Diaconis"
+          },
+          {
+            "name": "Bernd Sturmfels"
+          }
+        ],
+        "identifier": "doi:10.1214/aos/1030563990",
+        "location": "https://doi.org/10.1214/aos/1030563990",
+        "relationship": "background",
+        "title": "Algebraic algorithms for sampling from conditional distributions",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Anna-Sapfo Malaspinas"
+          },
+          {
+            "name": "Caroline Uhler"
+          }
+        ],
+        "identifier": "arXiv:1006.4929",
+        "location": "https://doi.org/10.18409/jas.v2i1.27",
+        "relationship": "background",
+        "title": "Detecting epistasis via Markov bases",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Alan Agresti"
+          }
+        ],
+        "identifier": "doi:10.1214/ss/1177011454",
+        "location": "https://doi.org/10.1214/ss/1177011454",
+        "relationship": "background",
+        "title": "A Survey of Exact Inference for Contingency Tables",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Anders Houlberg"
+          }
+        ],
+        "relationship": "other",
+        "title": "Certified Degree-Optimal Markov Bases and Sharp Fiber-Connectivity Thresholds in Lean 4 for Stratified Clinical Trials and Diploid Genetic Epistasis",
+        "type": "preprint"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/joangorting/ainders-markov-degree-multiway-tables",
+        "note": "Prior Lean 4.34.1 formalization by Anders Houlberg (aiXiv:2612.07830, DOI: 10.5281/zenodo.25303631) containing Blind.ternary_cube (D_3(3) >= 6) and QLift.lean (paired lifting whose empty-third-layer restriction matches the K = 3 obstruction in Model23K.lean). This repository independently reproves D_3(3) >= 6 in a self-contained Lean 4.36.0 development and formalizes the upper bound D_3(3) <= 6 that was left unformalized in that prior work, alongside Models 1, 3, and 4.",
+        "relationship": "builds-on"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Anders Houlberg"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-23T07:07:55Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "47eb9e891fe247d781b4a554a10f2160c7e6845a",
+    "report": {
+      "sha256": "1937e17844d47e55d92f8ec0e709e3a61fd18569882741adc45214f90613f4e1"
+    },
+    "reviewed_at": "2026-12-23T06:55:41Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "de1491be3030144ae3331a7465bbf2b90bc3d3f0",
+    "license": {
+      "declared_identifier": "MIT",
+      "detected_identifier": "MIT",
+      "path": "LICENSE",
+      "sha256": "2470fa568bc8ef65e4b268408726c563b5288c5223f189ef0ba1649ddaa7ef80"
+    },
+    "repository": "joangorting/ainders-markov-clinical-epistasis-lean4",
+    "repository_url": "https://github.com/joangorting/ainders-markov-clinical-epistasis-lean4",
+    "tree_url": "https://github.com/joangorting/ainders-markov-clinical-epistasis-lean4/tree/de1491be3030144ae3331a7465bbf2b90bc3d3f0"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "qy7ys9hw00kj"
+  },
+  "title": "DK10 MarkovClinical: Certified Degree-Optimal Markov Bases, Exact Markov Degrees, and Sharp Positive-Margin Fiber-Connectivity Thresholds for Stratified Clinical Trials and Diploid Genetic Epistasis",
+  "trust": {
+    "challenge_bytes": 19664,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+      "Mathlib.Data.Fintype.BigOperators",
+      "Mathlib.Data.Fintype.Fin",
+      "Mathlib.Data.Fintype.Prod"
+    ],
+    "challenge_lines": 392,
+    "level": "high",
+    "reasons": [
+      "Challenge exceeds the preferred audit surface"
+    ]
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "3063c2730a24bb4a55c5690aa12ba4717bd7af79e077e32be9727a191f97dfe7",
+    "evidence_path": "evidence/PALOMAR-2026-12-23-000094-v1/a2a2ebfcc5e0388750f29dd6c345747e33b6e058dd26ea3f936959523fe9f101/",
+    "evidence_tree_sha256": "a2a2ebfcc5e0388750f29dd6c345747e33b6e058dd26ea3f936959523fe9f101",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "71c259447257a9245fac30525173762b35a015fc57d04de858fd0ee10ab82a4f",
+    "protected_config_sha256": "e94212879aab4f14707221286bfc2d0a53fb63bacb5617d57b42bebad9e0b774",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 51257581709,
+    "solution_sha256": "35b855af0df2f2385f0ca0bc8113c1626b0532c5715c32bb99d7ea30e1f4fb88",
+    "tool_digests": {
+      "bwrap": "547c03f531eb7c07c07254f0bb3fae661ba73cf8d7d4aebfbcd0dec9ca017892",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2",
+      "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "verified_at": "2026-12-23T05:38:23Z",
+    "workflow_commit": "7bed2344ec58b90a2dd1e6afc738daaee4c937f5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51257581709"
+  },
+  "version": 1
+}

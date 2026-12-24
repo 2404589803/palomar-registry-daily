@@ -1,0 +1,445 @@
+{
+  "abstract": "Erdős Problem #307 (Barbeau 1976; equivalent to proper two-cycles n'' = n of the arithmetic derivative, Ufnarovski–Åhlander 2003) asks whether there exist finite sets of primes P, Q satisfying 1 = (∑_{p ∈ P} 1/p)(∑_{q ∈ Q} 1/q), formalized as Erdos307.erdos_307 in google-deepmind/formal-conjectures at commit c92e9b90b5f9d2f433d49516ab938480f6260764 (FormalConjectures/ErdosProblems/307.lean, SHA-256 226b9308d37e2c12bcdf89e306aeb0ede3a3ef3b201d70afdb9bc9d419a0fabf, 4,899 bytes). The full conjecture remains open and is not claimed. This entry proves eight compared partial theorems in pure-kernel Lean 4 (zero sorry in Solution.lean and all proof modules, zero native_decide, standard axioms {propext, Classical.choice, Quot.sound} only). First, Erdos307.erdos307_four_odd_side_ge_145 (for |P| = 4, 2 ∉ P) and symmetric Erdos307.erdos307_four_odd_side_ge_145_symm (for |Q| = 4, 2 ∉ Q) prove unconditionally that whenever one side of a prime solution consists of four odd primes, the union satisfies |P ∪ Q| ≥ 145 and ∏(P ∪ Q) ≥ 10^671, the side opposite the four odd primes has at least 141 elements and product at least 3·10^335, while the four-prime side has product at least 4·10^335, via five exact reciprocal-mass reductions and a 3-level continued-fraction Diophantine cascade against the 138-prime reference set R_138. This strictly improves Vico Bonfioli's sorry-free Lean 4 theorem giant_b (ElVec1o/erdos307 v1.78.4, |P ∪ Q| ≥ 132) and D. Phillips' refereed non-Lean C116 bound (|P ∪ Q| ≥ 142) while unconditionally kernel-certifying Phillips' uncertified conditional corollary |P ∪ Q| ≥ 145 in pure-kernel Lean 4. Second, combining an independent proof of the global mod-4 law (erdos307_mod4_law, crediting Bonfioli OneModFour.lean and Phillips C57) with a self-contained port adapting Yicheng Qiao's norm_character (twoTail_norm_character, commit 658eb1e6, which already covers both k ≡ 3 and k ≡ 1 mod 4), we prove the unified core exclusion erdos307_twoTail_mod4_exclusion, the 7-line height-independent exclusion erdos307_twoTail_b1_mod4_ne_three of every b1 ≡ 3 (mod 4) prime core S ∋ 2 with two additional primes u, v ∉ S, and the 3-line independent proof erdos307_first59_twoTail_impossible ruling out the first 59 primes without big-integer Jacobi arithmetic. Third, erdos307_barrier_59 reproduces the exact signature of upstream Erdos307.erdos_307.barrier (59 ≤ #(P ∪ Q) and 4·10^112 ≤ (∏ P)^2, originally due to Bonfioli). What is not claimed: the open existence conjecture erdos_307; any general cardinality record (Qiao and Bonfioli already prove |P ∪ Q| ≥ 61 in Lean 4); any general max-prime or product record (Zi Ye & Weiqi Tao establish max ≥ 617, min(A,B) > 9.35·10^62, AB > 10^126, and general 4-prime four_force_68); or any improvement to the even 4-prime side (bounded at 68 by Sancar and Ye–Tao). Release v0.1.1 is a metadata- and documentation-only revision over v0.1.0; all Lean files, comparator.json, toolchain, manifest, and scripts are byte-identical to v0.1.0.",
+  "authors": [
+    {
+      "name": "Nicolas Fernando Martini"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-24-000117-v1/7c41d385beb07b623075c033ed493623c877939433f753b600bd1046892657f3/",
+    "artifact_tree_sha256": "7c41d385beb07b623075c033ed493623c877939433f753b600bd1046892657f3",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-23T18:28:09Z",
+    "renderer_commit": "da3848c7ad9afbcc0b500209447885d2578bd38a",
+    "verso_commit": "df1f1b371ac1dddb9f817ac91e54f4745ab6e0df"
+  },
+  "classification": {
+    "arxiv": [
+      "math.NT"
+    ],
+    "msc2020": [
+      "11D68",
+      "11A41",
+      "68V20"
+    ]
+  },
+  "first_registered_on": "2026-12-24",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.37.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "a8bf4891aaf66ddc65658bd750547a9bf92d24e9"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "b73b2425e20b658d63cd5ae2ed30be6348834470"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "18f91fdfbd847b5caa9f53cab0431d61a070bb7e"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "18769424d1fbdc9c879be31a1c59d2f3aa5622b1"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "34f029c3662d55f9d83b8231c636030769aaa555"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "Erdos307.erdos307_four_odd_side_ge_145",
+      "Erdos307.erdos307_four_odd_side_ge_145_symm",
+      "Erdos307.erdos307_mod4_law",
+      "Erdos307.twoTail_norm_character",
+      "Erdos307.erdos307_twoTail_mod4_exclusion",
+      "Erdos307.erdos307_twoTail_b1_mod4_ne_three",
+      "Erdos307.erdos307_first59_twoTail_impossible",
+      "Erdos307.erdos307_barrier_59"
+    ]
+  },
+  "id": "PALOMAR-2026-12-24-000117",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-24T07:18:52Z",
+    "receipt_sha256": "873ab9881d87b8b06d3a6526c6d4278e3d6c7b8540176d22e14c3363952bf103",
+    "repositories": [
+      {
+        "commit": "ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000117-v1/ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "18769424d1fbdc9c879be31a1c59d2f3aa5622b1",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000117-v1/18769424d1fbdc9c879be31a1c59d2f3aa5622b1",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000117-v1/f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000117-v1/bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000117-v1/b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "a8bf4891aaf66ddc65658bd750547a9bf92d24e9",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000117-v1/a8bf4891aaf66ddc65658bd750547a9bf92d24e9",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "b73b2425e20b658d63cd5ae2ed30be6348834470",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000117-v1/b73b2425e20b658d63cd5ae2ed30be6348834470",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "18f91fdfbd847b5caa9f53cab0431d61a070bb7e",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000117-v1/18f91fdfbd847b5caa9f53cab0431d61a070bb7e",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "34f029c3662d55f9d83b8231c636030769aaa555",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000117-v1/34f029c3662d55f9d83b8231c636030769aaa555",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "3b72ed0810bd952bb3e39a7787807c7b5697c774",
+        "fork_repository": "PalomarArchive/rolottr--erdos-307-four-odd-side--7dd6d24cd7c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000117-v1/3b72ed0810bd952bb3e39a7787807c7b5697c774",
+        "source_repository": "rolottr/erdos-307-four-odd-side"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [],
+        "contributors": [
+          {
+            "name": "Vico Bonfioli",
+            "role": "author"
+          }
+        ],
+        "location": "https://github.com/ElVec1o/erdos307 (v1.78.4, commit a46fe878); https://zenodo.org/records/25340481",
+        "relationship": "independently-proves",
+        "title": "On the equation n'' = n and a problem of Erdős and Barbeau on products of prime-reciprocal sums (v1.78.4)",
+        "type": "other"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [],
+        "contributors": [
+          {
+            "name": "D. Phillips",
+            "role": "author"
+          }
+        ],
+        "location": "https://github.com/duggiephresh/erdos-307; https://zenodo.org/records/25167882",
+        "relationship": "independently-proves",
+        "title": "Erdős Problem #307 for primes: barriers, variants, tools (CLAIMS.md: C56, C57, C116)",
+        "type": "other"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [],
+        "contributors": [
+          {
+            "name": "Yicheng Qiao",
+            "role": "author"
+          }
+        ],
+        "location": "https://github.com/YichengQiao/erdos307-lean (commit 658eb1e6)",
+        "relationship": "adapts",
+        "title": "Lean 4 proof that any solution of Erdős problem 307 uses at least 61 distinct primes (erdos307-lean: norm_character)",
+        "type": "other"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [],
+        "contributors": [
+          {
+            "name": "Yicheng Qiao",
+            "role": "author"
+          }
+        ],
+        "location": "https://github.com/YichengQiao/erdos307-lean (commit 658eb1e6)",
+        "relationship": "independently-proves",
+        "title": "Lean 4 proof that any solution of Erdős problem 307 uses at least 61 distinct primes (erdos307-lean: First59.lean)",
+        "type": "other"
+      },
+      {
+        "authors": [
+          {
+            "name": "Nicolas Fernando Martini"
+          }
+        ],
+        "location": "Erdos307/FourOddSide.lean (erdos307_four_odd_side_ge_145_thm), Erdos307/Main.lean (erdos307_four_odd_side_ge_145_symm_thm), Erdos307/TwoTail.lean (erdos307_twoTail_mod4_exclusion_thm, erdos307_twoTail_b1_mod4_ne_three_thm), Solution.lean, README.md",
+        "relationship": "other",
+        "title": "Unconditional pure-kernel Lean 4 four-prime odd side barrier (|P ∪ Q| ≥ 145, ∏ ≥ 10^671) and unified two-tail + mod-4 core exclusion (b1 ≡ 3 mod 4): provenance of the new Lean 4 results of this formalization",
+        "type": "other"
+      },
+      {
+        "authors": [],
+        "contributors": [
+          {
+            "name": "The Formal Conjectures Authors",
+            "role": "formal-statement-author"
+          }
+        ],
+        "license": "Apache-2.0",
+        "location": "https://github.com/google-deepmind/formal-conjectures/blob/c92e9b90b5f9d2f433d49516ab938480f6260764/FormalConjectures/ErdosProblems/307.lean",
+        "relationship": "other",
+        "title": "Formal Conjectures: FormalConjectures/ErdosProblems/307.lean",
+        "type": "other"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [],
+        "contributors": [
+          {
+            "name": "E. J. Barbeau",
+            "role": "problem-proposer"
+          },
+          {
+            "name": "Paul Erdős",
+            "role": "problem-proposer"
+          }
+        ],
+        "location": "https://www.erdosproblems.com/307",
+        "relationship": "background",
+        "title": "Erdős Problem #307",
+        "type": "web discussion"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [],
+        "contributors": [
+          {
+            "name": "Victor Ufnarovski",
+            "role": "author"
+          },
+          {
+            "name": "Bo Åhlander",
+            "role": "author"
+          }
+        ],
+        "location": "Journal of Integer Sequences 6 (2003), Article 03.3.4",
+        "relationship": "background",
+        "title": "How to differentiate a number",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [],
+        "contributors": [
+          {
+            "name": "Zi Ye",
+            "role": "author"
+          },
+          {
+            "name": "Weiqi Tao",
+            "role": "author"
+          }
+        ],
+        "location": "https://github.com/yeezy888/erdos307-lean (commit ed54d9ad); https://zenodo.org/records/25437792",
+        "relationship": "background",
+        "title": "Erdős problem 307 and two-cycles of the arithmetic derivative (v1.0.0)",
+        "type": "other"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [],
+        "contributors": [
+          {
+            "name": "Semih Sancar",
+            "role": "author"
+          }
+        ],
+        "location": "https://github.com/SemihSancarLabs/erdos307-four-primes (commit fb3b8875)",
+        "relationship": "background",
+        "title": "Erdős Problem #307: if one side has exactly four primes, |P ∪ Q| >= 68",
+        "type": "other"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/c92e9b90b5f9d2f433d49516ab938480f6260764/FormalConjectures/ErdosProblems/307.lean",
+        "note": "Targets the exact equation of Erdos307.erdos_307 and reproduces Erdos307.erdos_307.barrier verbatim as erdos307_barrier_59; vendored for byte/SHA-256 checking without importing FormalConjectures.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/ElVec1o/erdos307",
+        "note": "Bonfioli v1.78.4 formalizes the 59/61-prime barriers, OneModFour.lean, Four.lean, and giant_b (odd 4-prime >= 132). Not imported; our FourOddSide strictly improves giant_b from 132 to 145.",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "https://github.com/YichengQiao/erdos307-lean",
+        "note": "Qiao formalizes 61 <= #(P ∪ Q), First59.lean, and norm_character (commit 658eb1e6). Not imported; twoTail_norm_character is a self-contained Lean 4 port adapting Qiao's norm_character, while erdos307_first59_twoTail_impossible is an independent 3-line proof of the First59.lean exclusion via the global mod-4 law.",
+        "relationship": "adapts"
+      },
+      {
+        "identifier": "https://github.com/yeezy888/erdos307-lean",
+        "note": "Ye & Tao v1.0.0 formalizes 120 terminal supports for max >= 617, 3-prime >= 211, and general 4-prime four_force_68. Not imported; independent and orthogonal to odd 4-prime >= 145.",
+        "relationship": "independent"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Nicolas Fernando Martini"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-24T07:18:27Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "47eb9e891fe247d781b4a554a10f2160c7e6845a",
+    "report": {
+      "sha256": "4146cf8007f4b7e27b587614d730650a9aa9a42e0edaa2d7d3e85ae45c15eba4"
+    },
+    "reviewed_at": "2026-12-23T18:57:01Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": [
+      "The provenance account groups the exclusion of cores with a count congruent to 3 modulo 4 and its first-59-primes corollary with the result that combines Qiao’s norm character and the global mod-4 law. This overstates the role of the norm character in those two exclusions. The core exclusion follows directly from the global law because adding two primes can increase the count by at most two, and the first-59-primes exclusion specializes that argument. Attribute the combination of both ingredients to the unified Jacobi-symbol obstruction and describe the two exclusions as consequences of the global law.",
+      "The verification instructions overstate the script’s coverage and make the independent checks difficult to distinguish. The script verifies the vendored file’s bytes by digest, compares all eight Challenge and Solution signatures after normalizing whitespace, and compares the 59-prime barrier against the vendored upstream signature. Its checks against the backing files cover three definitions. Update the metadata and README to describe those checks separately from Comparator’s verification of the Solution proofs."
+    ]
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "3b72ed0810bd952bb3e39a7787807c7b5697c774",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "repository": "rolottr/erdos-307-four-odd-side",
+    "repository_url": "https://github.com/rolottr/erdos-307-four-odd-side",
+    "tree_url": "https://github.com/rolottr/erdos-307-four-odd-side/tree/3b72ed0810bd952bb3e39a7787807c7b5697c774"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "v2xfcim56zpa"
+  },
+  "title": "Erdős Problem #307: Pure-Kernel Lean 4 Four-Prime Odd Side Barrier (|P ∪ Q| ≥ 145, ∏ ≥ 10^671) and Two-Tail Mod-4 Exclusion",
+  "trust": {
+    "challenge_bytes": 5786,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib"
+    ],
+    "challenge_lines": 120,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "a865a4e26efc7f6727cee8bd5ff54aecbe643f60bff781495f88490bde450238",
+    "evidence_path": "evidence/PALOMAR-2026-12-24-000117-v1/fddb0838d0ae89cea09de8cc2fc66307dee39b7d6d4fb3270f0c9588ab9a2b07/",
+    "evidence_tree_sha256": "fddb0838d0ae89cea09de8cc2fc66307dee39b7d6d4fb3270f0c9588ab9a2b07",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.37.0/bin/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.37.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "c09f3def69d65f1444d5e3a5cb57f3098b2c00ed39478369fdb8cf76fe3e30bc",
+    "protected_config_sha256": "c743ccd59251f14250a9ccb6fc7eee29be1a48bceaaf47ed88458d8d19358ab8",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 51392226429,
+    "solution_sha256": "4683d3e67a959f4fa123e60e88cace4b421880eedf05028e9a5cd5467b7511e4",
+    "tool_digests": {
+      "bwrap": "579325af8a4451b0996aa132c7655beb8f78b5ea8694f97c5bd97b1452c22b3b",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "2242a9c340f63af2aab8b8475030e2fcffaa3f24a46ce6851747a797e9e6b429",
+      "lean": "d42bdbe506509e88ecadfef183c0df6f55ddb4dd0c7a9933cb224000c0688490",
+      "leanchecker": "437c52be453b0bd769f2c9f852f4a8f1668888a8e7c50b063722e534c5993dd0",
+      "leanexport": "4f5226680a15811444273975284fcb78cf7f8e6af7afa6312ab41a5b945b8542",
+      "nanoda_bin": "5c34d6124b19dfd23c7d0377b520893cf8adec5c23fa0c809dde9e38eb201ffe"
+    },
+    "toolchain_commit": "8ace68f13a4e75a6379035dc8cb6366221ca8c1d",
+    "verified_at": "2026-12-23T17:41:09Z",
+    "workflow_commit": "da3848c7ad9afbcc0b500209447885d2578bd38a",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51392226429"
+  },
+  "version": 1
+}

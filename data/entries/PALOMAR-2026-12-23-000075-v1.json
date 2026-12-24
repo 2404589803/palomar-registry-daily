@@ -1,0 +1,363 @@
+{
+  "abstract": "Self-contained Lean 4.36.0 and Mathlib v4.36.0 formalization by Anders Houlberg establishing exact rational Sum-of-Squares (SOS) and proof-assistant kernel-verified C-IRIS certification for the canonical 6-DOF Universal Robots UR5e manipulator, simultaneously certifying both quantitative 3D capsule collision clearance and uniform kinematic singularity-freeness over a non-axis-aligned coupled 6-DOF stereographic configuration-space polytope P (numerical angular volume 2.6144 rad^6, +50.9% larger than the largest inscribed axis-aligned box, computed outside Lean). The formalization defines the official nominal UR5e Denavit-Hartenberg 4x4 homogeneous transformations, an idealized 8-capsule link envelope model incorporating official ROS ur_description lateral shoulder/forearm offsets (0.1380 m and 0.0070 m) with representative link radii (75/60/55/45 mm), and the exact 6x6 geometric Jacobian directly via Mathlib Matrix.det; proves the exact 3-factor UR5e Jacobian determinant identity; verifies 9 sparse exact-integer Putinar/Schmuedgen SOS certificates (up to 5 variables, 32x32 Gram blocks) inside the Lean kernel via a scaled integer Cholesky approximation with an exact integer diagonal-dominance check on the symmetric residual (E = S2 * W - DEN * R * R^T) in CholeskyNat and multivariate Kronecker substitution (KroneckerMV); certifies quantitative Euclidean clearance against a workbench table (>= 0.10 m for all 7 mobile capsules k != 0), rear operator safety screen (>= 0.01 m for all 8 capsules), and 3D overhead vision-camera box (>= 0.01 m for all 8 capsules via a configuration-dependent rotating C-IRIS plane) together with |det J_UR5e(theta)| >= 26/1000 = 0.026 m^3; proves formally via an explicit 2-point rational witness that no single configuration-independent hyperplane separates the swept tool flange from the 3D overhead camera box over all of P. Zero sorry in Solution, zero native_decide, zero floating-point arithmetic, and standard axioms only.",
+  "authors": [
+    {
+      "name": "Anders Houlberg"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-23-000075-v1/164529e1703247ddda62416ad2916952ae036dc3322137812130419d6855748d/",
+    "artifact_tree_sha256": "164529e1703247ddda62416ad2916952ae036dc3322137812130419d6855748d",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-23T03:51:37Z",
+    "renderer_commit": "7bed2344ec58b90a2dd1e6afc738daaee4c937f5",
+    "verso_commit": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "classification": {
+    "arxiv": [
+      "cs.RO",
+      "math.OC",
+      "cs.LO"
+    ],
+    "msc2020": [
+      "70B15",
+      "90C22",
+      "68V15"
+    ]
+  },
+  "first_registered_on": "2026-12-23",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "SoundCIRIS.ur5e_sound_ciris_certified",
+      "SoundCIRIS.no_static_plane_for_cam"
+    ]
+  },
+  "id": "PALOMAR-2026-12-23-000075",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-23T05:31:51Z",
+    "receipt_sha256": "bf51cbf50b83783ac02c4e6270c57bafecf1eb5d0fbb96ac96c57192dc4094d4",
+    "repositories": [
+      {
+        "commit": "3bdd461e444e9a918fa8bdf97b84681972aa9d49",
+        "fork_repository": "PalomarArchive/joangorting--ainders-sound-ciris-ur5e-palomar--d9d1aeb3b4f8",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000075-v1/3bdd461e444e9a918fa8bdf97b84681972aa9d49",
+        "source_repository": "joangorting/ainders-sound-ciris-ur5e-palomar"
+      },
+      {
+        "commit": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000075-v1/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000075-v1/b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000075-v1/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000075-v1/4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000075-v1/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000075-v1/054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000075-v1/2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000075-v1/ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "50810f72af7618bee62fe9800dc26e806c188703",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000075-v1/50810f72af7618bee62fe9800dc26e806c188703",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Anders Houlberg"
+          }
+        ],
+        "relationship": "other",
+        "title": "Sound C-IRIS: Exact Rational-SOS and Lean 4.36.0 Kernel-Verified Joint Collision-Free and Singularity-Free 6-DOF Robot Motion Polytopes",
+        "type": "original-proof"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Alexandre Amice"
+          },
+          {
+            "name": "Hongkai Dai"
+          },
+          {
+            "name": "Peter Werner"
+          },
+          {
+            "name": "Annan Zhang"
+          },
+          {
+            "name": "Russ Tedrake"
+          }
+        ],
+        "identifier": "arXiv:2205.03690",
+        "location": "https://arxiv.org/abs/2205.03690",
+        "relationship": "background",
+        "title": "Finding and Optimizing Certified, Collision-Free Regions in Configuration Space for Robot Manipulators",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Hongkai Dai"
+          },
+          {
+            "name": "Alexandre Amice"
+          },
+          {
+            "name": "Peter Werner"
+          },
+          {
+            "name": "Annan Zhang"
+          },
+          {
+            "name": "Russ Tedrake"
+          }
+        ],
+        "identifier": "arXiv:2302.12219",
+        "location": "https://arxiv.org/abs/2302.12219",
+        "relationship": "background",
+        "title": "Certified polyhedral decompositions of collision-free configuration space",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Universal Robots A/S"
+          }
+        ],
+        "identifier": "https://www.universal-robots.com/articles/ur/application-installation/dh-parameters-for-calculations-of-kinematics-and-dynamics/",
+        "location": "https://www.universal-robots.com/articles/ur/application-installation/dh-parameters-for-calculations-of-kinematics-and-dynamics/",
+        "relationship": "background",
+        "title": "DH parameters for calculations of kinematics and dynamics (UR5e nominal parameters)",
+        "type": "other"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Universal Robots A/S"
+          }
+        ],
+        "identifier": "https://github.com/UniversalRobots/Universal_Robots_ROS2_Description/blob/humble/config/ur5e/physical_parameters.yaml",
+        "location": "https://github.com/UniversalRobots/Universal_Robots_ROS2_Description/blob/humble/config/ur5e/physical_parameters.yaml",
+        "relationship": "background",
+        "title": "Universal_Robots_ROS2_Description (UR5e physical_parameters.yaml)",
+        "type": "other"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/joangorting/ainders-tetrahedron-translative-palomar/commit/ddef4fb033bf03bdf1c40950f9eba33886c5857e",
+        "note": "Adapts Tet/CholeskyNat.lean (pure-Nat signed-magnitude PSD checker via scaled integer Cholesky approximation with exact integer diagonal-dominance check on the symmetric residual E = S2 * W - DEN * R * R^T, namespace substituted from Tet to SoundCIRIS) from the author's earlier Lean 4.36.0 formalization of 3D regular tetrahedron translative packing bounds (Anders Houlberg, 2026). All UR5e kinematics, Jacobian determinant, multivariate Kronecker substitution, separating-plane geometry, and SOS certificate modules were developed freshly for this repository.",
+        "relationship": "adapts"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Anders Houlberg"
+      }
+    ],
+    "result_origin": "original"
+  },
+  "registered_at": "2026-12-23T05:31:31Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "dcb96ba4f50df4d103ea8d87269c828550e4b7e4",
+    "report": {
+      "sha256": "1c15fa6404e06d3faaddac62ac3f54cc07ef52fbb2f9b99745e426f12360fdbc"
+    },
+    "reviewed_at": "2026-12-23T05:26:34Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "3bdd461e444e9a918fa8bdf97b84681972aa9d49",
+    "license": {
+      "declared_identifier": "CC-BY-NC-SA-4.0",
+      "detected_identifier": "CC-BY-NC-SA-4.0",
+      "path": "LICENSE",
+      "sha256": "e66c269d4819aaab34b49ef5220c4ddab6756f21bb5180761a4eb8561f2b7bbd"
+    },
+    "repository": "joangorting/ainders-sound-ciris-ur5e-palomar",
+    "repository_url": "https://github.com/joangorting/ainders-sound-ciris-ur5e-palomar",
+    "tree_url": "https://github.com/joangorting/ainders-sound-ciris-ur5e-palomar/tree/3bdd461e444e9a918fa8bdf97b84681972aa9d49"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "ud2wadee364r"
+  },
+  "title": "Sound C-IRIS: Exact Rational-SOS and Lean 4.36.0 Certified Joint Collision-Free and Singularity-Free 6-DOF UR5e Motion Polytopes",
+  "trust": {
+    "challenge_bytes": 9450,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Analysis.InnerProductSpace.PiL2",
+      "Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan",
+      "Mathlib.LinearAlgebra.Matrix.Determinant.Basic"
+    ],
+    "challenge_lines": 197,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "4fe9063c616f11e2741f89a75d4d0c8f87ef21dfe086096c69c46a20109e2c9e",
+    "evidence_path": "evidence/PALOMAR-2026-12-23-000075-v1/3b03fec1f9a210ea3affc787362a7ea7db9965f97e1ad2e6e9fedf41401e4452/",
+    "evidence_tree_sha256": "3b03fec1f9a210ea3affc787362a7ea7db9965f97e1ad2e6e9fedf41401e4452",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "c2988bdea328fef0de97d8600b7d9522cd668cc34a323511942bbce2459a0b58",
+    "protected_config_sha256": "b52fbcafc92acdd5e8953b5910ac6274d35a6b38eb761ac0dae7436b33246849",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 51223415694,
+    "solution_sha256": "1415f1966b45c79d524628cdc6a28b006244ce1de33f3b1943c74b65726a145f",
+    "tool_digests": {
+      "bwrap": "1ad1bba4d05ce3399f113816e5fa9daa44ca58b74ddea41ca04885aca25deb0c",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2",
+      "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "verified_at": "2026-12-23T02:08:48Z",
+    "workflow_commit": "44e9b92236abf993fa0e97c7d01046bd661a8d61",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51223415694"
+  },
+  "version": 1
+}

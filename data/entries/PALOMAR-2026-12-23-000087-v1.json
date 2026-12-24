@@ -1,0 +1,324 @@
+{
+  "abstract": "Self-contained Lean 4.36.0 and Mathlib v4.36.0 formalization by Anders Houlberg providing machine-checked exact rational Sum-of-Squares (Putinar SOS) transient stability certificates directly on exact transcendental Real.sin/Real.cos nonlinear ODE benchmarks of Grid-Forming (GFM) inverter power grids (illustrative exact-rational Bornholm/North Sea-class per-unit parameters; lossless networks; no post-fault line trip). Building on the exact algebraic circle recasting (u, v) = (sin theta, 1 - cos theta) with u^2 + v^2 = 2v of Anghel, Milano, and Papachristodoulou (IEEE TCAS-I 2013) and introducing exact half-angle lifting for globally Lipschitz 3-mode circular current saturation, the repository proves three purely physical theorems in Challenge.lean / Solution.lean with zero certificate artifacts in the statements: (1) Single-GFM-to-Infinite-Bus (SMIB) VSM swing system (M = 2/125, D = 9/50, P_max = 4/3, P_m = 4/5) with >3x physical-window (|omega| <= 5*pi rad/s) and >4x full-strip Lebesgue RoA expansion over the Classical Energy Function (CEF) and certified 430 ms bolted 3-phase Critical Clearing Time (vs CEF failure at 375 ms); (2) SMIB 3-mode circular current-saturated GFM inverter (M = 2/125, D = 9/50, X = 3/4, I_max = 6/5, P_m = 448/625) with >5x physical-window Lebesgue RoA expansion over the Saturated CEF and certified 328 ms CCT (vs Saturated CEF failure at 235 ms, +39.6% verified gain); (3) irreducible 3D coupled 2-bus unequal-damping 100% GFM network (Bus 1 exporting +4/5 with D_1/M_1 = 15; Bus 2 receiving -4/5 with D_2/M_2 = 5; no current limiting or CCT) with >4x 3D Lebesgue volume expansion over the Classical Network Energy Function (NEF). Certified exponential convergence rates alpha > 0 are qualitative (10^-9 to 10^-7 s^-1) rather than practical settling-time bounds. All 20 rational SOS Gram blocks (136 rows total, max dimension 16x16) are certified positive semidefinite in pure exact natural-number arithmetic via a scaled Cholesky approximation (S = 2^30, S^2 = 2^60, DEN = 1) with an exact integer diagonal-dominance check on the symmetric residual (E = 2^60 W - R R^T) in GFMGrid/CholeskyNat.lean; exact circle-lifted polynomial identities, global Picard-Lindelof ODE solution existence proofs, rigorous Taylor-with-remainder centered-form CCT enclosures, and disjoint Lebesgue-volume strip packings are verified inside the Lean 4.36.0 kernel with zero sorry in Solution, zero native_decide, zero floating-point arithmetic, and standard axioms only.",
+  "authors": [
+    {
+      "name": "Anders Houlberg"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-23-000087-v1/84b0f996ef891261053130fea3fa5c96fda5f8aab35045ef5909768db0f4b0e7/",
+    "artifact_tree_sha256": "84b0f996ef891261053130fea3fa5c96fda5f8aab35045ef5909768db0f4b0e7",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-23T06:08:04Z",
+    "renderer_commit": "7bed2344ec58b90a2dd1e6afc738daaee4c937f5",
+    "verso_commit": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "classification": {
+    "arxiv": [
+      "eess.SY",
+      "math.OC",
+      "math.DS"
+    ],
+    "msc2020": [
+      "93D05",
+      "93D30",
+      "90C22",
+      "34D20"
+    ]
+  },
+  "first_registered_on": "2026-12-23",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "GFMGrid.single_gfm_roa_and_cct",
+      "GFMGrid.hybrid_sat_gfm_roa_and_cct",
+      "GFMGrid.twobus_3d_gfm_roa_expansion"
+    ]
+  },
+  "id": "PALOMAR-2026-12-23-000087",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-23T06:30:37Z",
+    "receipt_sha256": "5d7dda8201644441918d0554b91ec0c48409ca4699d1e3ee21cfd15af4a7cd7b",
+    "repositories": [
+      {
+        "commit": "024428b2c8089b3f2974ad76115a334b3e2330b3",
+        "fork_repository": "PalomarArchive/joangorting--ainders-gfm-inverter-stability-lean4--5ab52ccd66f3",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000087-v1/024428b2c8089b3f2974ad76115a334b3e2330b3",
+        "source_repository": "joangorting/ainders-gfm-inverter-stability-lean4"
+      },
+      {
+        "commit": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000087-v1/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000087-v1/b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000087-v1/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000087-v1/4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000087-v1/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000087-v1/054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000087-v1/2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000087-v1/ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "50810f72af7618bee62fe9800dc26e806c188703",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000087-v1/50810f72af7618bee62fe9800dc26e806c188703",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Anders Houlberg"
+          }
+        ],
+        "identifier": "dk6-energinet-gfm-sos-v1",
+        "location": "https://github.com/joangorting/ainders-gfm-inverter-stability-lean4",
+        "relationship": "formalizes",
+        "title": "Exact Rational Sum-of-Squares Transient Stability Certificates for Grid-Forming Inverter Power Grids Verified in Lean 4",
+        "type": "other"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Marian Anghel"
+          },
+          {
+            "name": "Federico Milano"
+          },
+          {
+            "name": "Antonis Papachristodoulou"
+          }
+        ],
+        "identifier": "10.1109/TCSI.2013.2246233",
+        "location": "https://doi.org/10.1109/TCSI.2013.2246233",
+        "relationship": "background",
+        "title": "Algorithmic Construction of Lyapunov Functions for Power System Stability Analysis",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "George S. Misyris"
+          },
+          {
+            "name": "Andreas Venzke"
+          },
+          {
+            "name": "Spyros Chatzivasileiadis"
+          }
+        ],
+        "identifier": "arXiv:1911.03737",
+        "location": "https://arxiv.org/abs/1911.03737",
+        "relationship": "background",
+        "title": "Physics-Informed Neural Networks for Power Systems",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Anders Houlberg"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-23T06:30:15Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "47eb9e891fe247d781b4a554a10f2160c7e6845a",
+    "report": {
+      "sha256": "cfe5cf18a9369bddbd88aa7b78237c4b0a2f3e61d4fa924eb1eb82e408f4c964"
+    },
+    "reviewed_at": "2026-12-23T06:25:57Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "024428b2c8089b3f2974ad76115a334b3e2330b3",
+    "license": {
+      "declared_identifier": "CC-BY-NC-SA-4.0",
+      "detected_identifier": "CC-BY-NC-SA-4.0",
+      "path": "LICENSE",
+      "sha256": "e66c269d4819aaab34b49ef5220c4ddab6756f21bb5180761a4eb8561f2b7bbd"
+    },
+    "repository": "joangorting/ainders-gfm-inverter-stability-lean4",
+    "repository_url": "https://github.com/joangorting/ainders-gfm-inverter-stability-lean4",
+    "tree_url": "https://github.com/joangorting/ainders-gfm-inverter-stability-lean4/tree/024428b2c8089b3f2974ad76115a334b3e2330b3"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "ksvy9rduxyyn"
+  },
+  "title": "Lean 4.36.0 Verified Exact Rational-SOS Stability Certificates (RoA & Critical Clearing Time) for Grid-Forming Inverter Power Grids",
+  "trust": {
+    "challenge_bytes": 12543,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Analysis.Calculus.Deriv.Basic",
+      "Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.Prod"
+    ],
+    "challenge_lines": 213,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "598fcce838a3bbd0857298ce2032cfd9d04a9ccb22c8f5f6066893dea321db3c",
+    "evidence_path": "evidence/PALOMAR-2026-12-23-000087-v1/77c01b78b1eedef5b82feefee505927ceae50a85fa5d37896796def4f3e302a4/",
+    "evidence_tree_sha256": "77c01b78b1eedef5b82feefee505927ceae50a85fa5d37896796def4f3e302a4",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "6b3a8002b03de8f232cddc1316f074a83ec078d309b7629b67137855bd957d56",
+    "protected_config_sha256": "0d7a32c7b254e40ddb3a2392533210b7de63653632e90f5e798d4737225b4365",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 51254125439,
+    "solution_sha256": "fa38dca8bbf04f05499b021faf002b4b0f302334d44e87c15573dd19394bc208",
+    "tool_digests": {
+      "bwrap": "3ccbb62c3c591dec06004bf67cf73480358f2c041a748672f07c5584bfdea798",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2",
+      "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "verified_at": "2026-12-23T05:24:14Z",
+    "workflow_commit": "7bed2344ec58b90a2dd1e6afc738daaee4c937f5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51254125439"
+  },
+  "version": 1
+}

@@ -1,0 +1,444 @@
+{
+  "abstract": "Standalone Lean 4.35.0 formalization over Mathlib proving that every real or complex normed space with a convex-transitive norm (and in particular every almost transitive normed space) admitting a surjective linear isometry `T ≠ 1` such that `T - 1` has finite rank satisfies the parallelogram law (`InnerProductSpaceable X`, hence is an inner product space, and isometrically a Hilbert space when complete). Neither completeness nor separability is assumed. This resolves Cabello Sánchez's problem on almost transitive spaces with a nontrivial finite-dimensional isometry (Problem 8.9 of V. Ferenczi and C. Rosendal, *Duke Math. J.* 162 (2013), 1771–1831; Problem 5.4 of F. Cabello Sánchez, V. Ferenczi, and B. Randrianantoanina, *São Paulo J. Math. Sci.* 16 (2022), 406–458), settles the real convex-transitive isometric-reflection question noted by J. Talponen (*Proc. Roy. Soc. Edinburgh Sect. A* 139 (2009), 633–659), and removes the nontrivial-identity-component hypothesis (`G₀ ≠ {I}`) from both reflection theorems of J. Becerra Guerrero and A. Rodríguez-Palacios (*Rocky Mountain J. Math.* 30 (2000), 63–83, Corollaries 3.6 and 3.7; *Extracta Math.* 17 (2002), 1–58, Corollary 3.8 and p. 30). Specifically, Becerra Guerrero and Rodríguez-Palacios assumed an isometric reflection and `G₀ ≠ {I}` on a real Banach space together with either (a) a convex-transitive norm (2000 Corollary 3.7; 2002 Corollary 3.8) or (b) a maximal norm satisfying the uniform orbit-ball condition `∃ δ > 0, ∀ x ∈ S_X, δ B_X ⊆ clco(G · x)` (2000 Corollary 3.6). Thus Theorem 1 and Theorem 2 retain the exact remaining hypotheses of Corollaries 3.7 and 3.6 respectively (and Theorem 2 makes no claim for maximal norms without that uniform orbit-ball condition), remove `G₀ ≠ {I}` from both, and extend from rank-one reflections on Banach spaces to arbitrary nontrivial finite-rank isometries on not necessarily complete normed spaces. The four compared theorems in Challenge.lean contain zero custom definitions and use Lean 4 core and Mathlib primitives exclusively: (1) `innerProductSpaceable_of_convexTransitive_of_finiteRank_isometry` for real or complex convex-transitive norms; (2) `innerProductSpaceable_of_almostTransitive_of_finiteRank_isometry` for real or complex almost transitive norms; (3) `innerProductSpaceable_of_maximalNorm_of_finiteRank_isometry` for real maximal norms whose unit-vector orbit closed convex hulls uniformly contain a positive ball `closedBall 0 δ`; and (4) `innerProductSpaceable_iff_convexTransitive_and_finiteRank_isometry`, characterizing nonzero real inner product spaces. Scope boundary: the Banach–Mazur rotation problem in full generality (without assuming a nontrivial finite-rank isometry) remains open and is outside the scope of these theorems. `Solution.lean` matches `Challenge.lean` in Lean 4.35.0 under the MIT license across 5 internal modules under `MazurRotationFiniteRankIsometryImpl/` with zero `sorry` outside Challenge.lean, zero `native_decide`, zero `_private` constants in Challenge.lean, and strictly the three standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).",
+  "authors": [
+    {
+      "name": "Toru Tanaka"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-24-000118-v1/0f50945b06d9d8e813e204b22621f89c9f4b3a77db0f2ea4e9bd715475c05d77/",
+    "artifact_tree_sha256": "0f50945b06d9d8e813e204b22621f89c9f4b3a77db0f2ea4e9bd715475c05d77",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-23T16:53:35Z",
+    "renderer_commit": "da3848c7ad9afbcc0b500209447885d2578bd38a",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.FA"
+    ],
+    "msc2020": [
+      "46B04",
+      "46C15",
+      "46B20"
+    ]
+  },
+  "first_registered_on": "2026-12-24",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "MazurRotationFiniteRankIsometry.innerProductSpaceable_of_convexTransitive_of_finiteRank_isometry",
+      "MazurRotationFiniteRankIsometry.innerProductSpaceable_of_almostTransitive_of_finiteRank_isometry",
+      "MazurRotationFiniteRankIsometry.innerProductSpaceable_of_maximalNorm_of_finiteRank_isometry",
+      "MazurRotationFiniteRankIsometry.innerProductSpaceable_iff_convexTransitive_and_finiteRank_isometry"
+    ]
+  },
+  "id": "PALOMAR-2026-12-24-000118",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-24T07:22:51Z",
+    "receipt_sha256": "1429350c93997c84c448f0085c1539d6dab5f8117e4dfa9dc2887d4205ce87ff",
+    "repositories": [
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000118-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000118-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000118-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000118-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000118-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000118-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000118-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000118-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000118-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "568d448e7cabf4b34403271e9b5c74c67b2a6558",
+        "fork_repository": "PalomarArchive/truth-mines--mazur-rotation-finite-rank-isometry--bc80855a9207",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000118-v1/568d448e7cabf4b34403271e9b5c74c67b2a6558",
+        "source_repository": "truth-mines/mazur-rotation-finite-rank-isometry"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Toru Tanaka"
+          }
+        ],
+        "identifier": "https://github.com/tomato414941/truth-mines/tree/8928427efa298ba831ed01ffa45edcc835f7313c/TruthMines/MazurRotationFiniteRankIsometry",
+        "location": "GitHub repository tomato414941/truth-mines, commit 8928427efa298ba831ed01ffa45edcc835f7313c (2026-12-22)",
+        "relationship": "adapts",
+        "title": "Convex-transitive spaces with a nontrivial finite-rank isometry are inner product spaces (TruthMines/MazurRotationFiniteRankIsometry)",
+        "type": "other"
+      },
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Toru Tanaka"
+          }
+        ],
+        "identifier": "https://github.com/tomato414941/truth-mines/tree/00e3c7efb33b0d19404cf3517e93c0f9936b62bf/papers/mazur-rotation-finite-rank-isometry",
+        "location": "Companion LaTeX manuscript in tomato414941/truth-mines, commit 00e3c7efb33b0d19404cf3517e93c0f9936b62bf (2026-12-22)",
+        "relationship": "other",
+        "title": "Convex-Transitive Norms with a Nontrivial Finite-Rank Isometry Are Hilbertian: Resolution of Cabello Sánchez's Problem",
+        "type": "other"
+      },
+      {
+        "authors": [
+          {
+            "name": "Valentin Ferenczi"
+          },
+          {
+            "name": "Christian Rosendal"
+          }
+        ],
+        "identifier": "doi:10.1215/00127094-2322898",
+        "location": "Duke Mathematical Journal 162(10) (2013), 1771-1831 (arXiv:1106.5020), Problem 8.9",
+        "relationship": "background",
+        "title": "On isometry groups and maximal symmetry",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Félix Cabello Sánchez"
+          },
+          {
+            "name": "Valentin Ferenczi"
+          },
+          {
+            "name": "Beata Randrianantoanina"
+          }
+        ],
+        "identifier": "doi:10.1007/s40863-021-00234-3",
+        "location": "São Paulo Journal of Mathematical Sciences 16 (2022), 406-458 (arXiv:2012.08344), Problem 5.4",
+        "relationship": "background",
+        "title": "On Mazur rotations problem and its multidimensional versions",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Jarno Talponen"
+          }
+        ],
+        "identifier": "doi:10.1017/s0308210507000856",
+        "location": "Proceedings of the Royal Society of Edinburgh: Section A Mathematics 139(3) (2009), 633-659 (arXiv:0705.2526)",
+        "relationship": "background",
+        "title": "Convex-transitive characterizations of Hilbert spaces",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Julio Becerra Guerrero"
+          },
+          {
+            "name": "Angel Rodriguez Palacios"
+          }
+        ],
+        "identifier": "doi:10.1216/rmjm/1022008976",
+        "location": "Rocky Mountain Journal of Mathematics 30(1) (2000), 63-83, Corollaries 3.6 and 3.7",
+        "relationship": "background",
+        "title": "Isometric Reflections on Banach Spaces after a Paper of A. Skorik and M. Zaidenberg",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Julio Becerra Guerrero"
+          },
+          {
+            "name": "Ángel Rodríguez-Palacios"
+          }
+        ],
+        "location": "Extracta Mathematicae 17(1) (2002), 1-58, Corollary 3.8 and p. 30",
+        "relationship": "background",
+        "title": "Transitivity of the norm on Banach spaces",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Félix Cabello Sánchez"
+          }
+        ],
+        "identifier": "doi:10.4064/sm-133-3-257-260",
+        "location": "Studia Mathematica 133(3) (1999), 257-260",
+        "relationship": "background",
+        "title": "A theorem on isotropic spaces",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Alla Skorik"
+          },
+          {
+            "name": "Mikhail Zaidenberg"
+          }
+        ],
+        "location": "Matematicheskaya Fizika, Analiz, Geometriya 4 (1997), 212-247",
+        "relationship": "background",
+        "title": "On isometric reflections in Banach spaces",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Nigel J. Kalton"
+          },
+          {
+            "name": "Geoffrey V. Wood"
+          }
+        ],
+        "location": "Mathematical Proceedings of the Cambridge Philosophical Society 79(3) (1976), 493-510",
+        "relationship": "background",
+        "title": "Orthonormal systems in Banach spaces and their applications",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Pascual Jordan"
+          },
+          {
+            "name": "John von Neumann"
+          }
+        ],
+        "location": "Annals of Mathematics (2) 36(3) (1935), 719-723",
+        "relationship": "background",
+        "title": "On inner products in linear, metric spaces",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Stefan Banach"
+          }
+        ],
+        "location": "Monografie Matematyczne 1, Warszawa (1932), Remarks on Chapter XI, §5, p. 242",
+        "relationship": "background",
+        "title": "Théorie des opérations linéaires",
+        "type": "book"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/tomato414941/truth-mines/tree/8928427efa298ba831ed01ffa45edcc835f7313c/TruthMines/MazurRotationFiniteRankIsometry",
+        "note": "Upstream Lean 4.35.0 development in tomato414941/truth-mines (commit 8928427efa298ba831ed01ffa45edcc835f7313c), carrying forward all 5 modules in the transitive import closure of `TruthMines.MazurRotationFiniteRankIsometry.Main` into the standalone `MazurRotationFiniteRankIsometryImpl` namespace under MIT licensing and exposing the four headline theorems in a zero-custom-definition `Challenge.lean` for Palomar Comparator verification.",
+        "relationship": "adapts"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Toru Tanaka"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-24T07:22:26Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "47eb9e891fe247d781b4a554a10f2160c7e6845a",
+    "report": {
+      "sha256": "c296a69113539861f0c4d3dd2fd22380ead0d0b03e05ce5e1f683a566c08ab30"
+    },
+    "reviewed_at": "2026-12-23T17:22:45Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "568d448e7cabf4b34403271e9b5c74c67b2a6558",
+    "license": {
+      "declared_identifier": "MIT",
+      "detected_identifier": "MIT",
+      "path": "LICENSE",
+      "sha256": "fb33acb3d563cbe4ceaff79b78f7ee45f184a3ca64fcd52c2f9ec61e6c310169"
+    },
+    "repository": "truth-mines/mazur-rotation-finite-rank-isometry",
+    "repository_url": "https://github.com/truth-mines/mazur-rotation-finite-rank-isometry",
+    "tree_url": "https://github.com/truth-mines/mazur-rotation-finite-rank-isometry/tree/568d448e7cabf4b34403271e9b5c74c67b2a6558"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "h2cssduic62l"
+  },
+  "title": "Convex-Transitive and Maximal Norms with a Nontrivial Finite-Rank Isometry Are Inner Product Norms (Cabello Sánchez's Problem)",
+  "trust": {
+    "challenge_bytes": 5525,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Analysis.Convex.Hull",
+      "Mathlib.Analysis.InnerProductSpace.OfNorm",
+      "Mathlib.Analysis.Normed.Module.FiniteDimension",
+      "Mathlib.Analysis.Normed.Module.Seminorm.Basic",
+      "Mathlib.Analysis.Normed.Operator.LinearIsometry",
+      "Mathlib.Analysis.RCLike.Basic"
+    ],
+    "challenge_lines": 96,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "efc59c636b827a4ba08ea1da4e9e5c221b739b1116627459853bd20186d1eb42",
+    "evidence_path": "evidence/PALOMAR-2026-12-24-000118-v1/923f1b41d31fb0600c05b0f6409933bc30fefa181385092df2879fb4ef1ccd15/",
+    "evidence_tree_sha256": "923f1b41d31fb0600c05b0f6409933bc30fefa181385092df2879fb4ef1ccd15",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "54d8b42631efc5b51dfbeaf38a27c2b8bb08a494e4c315e69f407840d319dc67",
+    "protected_config_sha256": "a5aef94e08fd3ad890b6231a3ae43052b2190a675a919ee0f25f710bc372529b",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 51368856771,
+    "solution_sha256": "9246412b4af77df15b097bf5441f2cb4d6eedd65d09ee9f0f958e2d2963a8134",
+    "tool_digests": {
+      "bwrap": "8c399a22551dfe813830dfc754f4c074aebb6b3fcfedcb2da693c3622e1cfd3b",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-23T16:09:40Z",
+    "workflow_commit": "da3848c7ad9afbcc0b500209447885d2578bd38a",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51368856771"
+  },
+  "version": 1
+}

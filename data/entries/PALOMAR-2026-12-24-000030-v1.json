@@ -1,0 +1,302 @@
+{
+  "abstract": "Lean 4.36.0 formalization of Theorem 2.2, together with the fast divergence identity of eq. (2.2) and the Section 2.1 coordinate normalization, from Haibo Lu's paper \"Invariant tori at a folded saddle-node of periodic orbits\" (paper/cycles.tex, lines 10-66, 78-85, 115-117, and 132-190; frozen commit 987b4318114ffabc9d88e09bac8d8cf6528e9a8b). Only the three independently quantified Comparator targets are configured in comparator.json: (1) fastCycle_div_integral proves the first equation of (2.2), equating log(1 + D_r) to the integrated fast divergence along a fast periodic orbit (the second equation of (2.2), B = integral g dt on cycles, is encoded as an observation condition on D = 0 in FastData.observed, imposing no smoothness or off-locus values on raw.integral, matching paper/cycles.tex lines 26-35, 51-66, and 115-117); (2) canonical_normalization proves (a) for every reference Cycle, existence of a canonical orthogonal section chart with smooth B satisfying ObservedAllReturns (agreement with integral g dt at every nearby fast-layer return), (b) for any CanonicalFold (balanced nondegenerate fold (2.1) with smooth raw.integral), base normalization to (2.1)-(2.3) with m_{xx}(0) = -1 and preservation of ObservedAllReturns if held by the input, (c) if additionally U_x(0) != 0, the explicit shear z' = z - (V_x(0)/U_x(0)) y relating the base and sheared charts, preserving (2.1)-(2.3) and ObservedAllReturns and yielding the first- and second-order drift data of eq. (2.4), and (d) only if the resulting coefficients additionally satisfy cf.simple (eq. (2.6): a e beta != 0, rho != 0), packaging into SimpleII (Definition 2.1; eqs. (2.5) and (2.8) are not formalized); and (3) theorem_2_2 proves, around one shared smooth local first return and fixed-point branch (shared within this third target), the fast divergence identity of eq. (2.2) on the cycle sheet, ordinary-branch asymptotics (2.7), smoothness of S = log det DP (2.10); for sufficiently small eps > 0 with (mu, eps) sufficiently near (0, 0), real-sign (a < 0) three real multipliers and unique nonempty compact invariant set in a fixed flow tube, and oscillatory-sign (a > 0) unique conjugate-pair crossing (2.11), orbit/period bounds and spectral asymptotics (2.12), first Lyapunov coefficient asymptotic (2.13) without assuming L != 0, and for L != 0 both embedded C^2 invariant two-tori throughout wedge (2.14) with one-return 4D variational dominated normal hyperbolicity (an adapted continuous 2pi-periodic invariant splitting R^4 = N(theta) + T(theta) along the torus section trace over uniform positive return durations tau(theta) in [tauLo, tauHi], with two-sided tangent bounds (1 - nu/4) ||w|| <= ||B(theta) w|| <= (1 + nu/4) ||w|| strictly dominated by normal rates 1 - nu/2 and 1 + nu/2 and exact (L, beta) counts, implying full-time dominated normal hyperbolicity for each fixed wedge parameter by compactness) and, for each such eps and arbitrarily close to mu_*(eps) inside the wedge, parameters with a periodic orbit on the torus and other parameters where every orbit on the torus is dense, plus the exact local count of embedded invariant C^1 two-tori in the scaled tube box (2.15) throughout the narrow parameter band 0 < eps < eps_0, |mu - mu_*(eps)| < c_0 eps (exactly one when rho L (mu - mu_*(eps)) < 0 and none when rho L (mu - mu_*(eps)) >= 0, including mu = mu_*(eps)).",
+  "authors": [
+    {
+      "name": "Haibo Lu"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-24-000030-v1/1b1e6b896916256a85e1edb29ee8a2b8198bfc33e2bdb3acce89d7ccaeef61a9/",
+    "artifact_tree_sha256": "1b1e6b896916256a85e1edb29ee8a2b8198bfc33e2bdb3acce89d7ccaeef61a9",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-23T12:47:45Z",
+    "renderer_commit": "da3848c7ad9afbcc0b500209447885d2578bd38a",
+    "verso_commit": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "classification": {
+    "arxiv": [
+      "math.DS"
+    ],
+    "msc2020": [
+      "34C45",
+      "34E17",
+      "37G15"
+    ]
+  },
+  "first_registered_on": "2026-12-24",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "ToralFSN.Palomar.fastCycle_div_integral",
+      "ToralFSN.Palomar.canonical_normalization",
+      "ToralFSN.Palomar.theorem_2_2"
+    ]
+  },
+  "id": "PALOMAR-2026-12-24-000030",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-24T01:51:00Z",
+    "receipt_sha256": "188ae4c38add3d17443c71c6916903d34e73544fd43fb8b01f317ed211d1b949",
+    "repositories": [
+      {
+        "commit": "0d3fb9d0929a60e0195254a5728f2e29161c5767",
+        "fork_repository": "PalomarArchive/h-lu--invariant-tori-folded-saddle-node--4507b35ddf40",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000030-v1/0d3fb9d0929a60e0195254a5728f2e29161c5767",
+        "source_repository": "h-lu/invariant-tori-folded-saddle-node"
+      },
+      {
+        "commit": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000030-v1/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000030-v1/b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000030-v1/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000030-v1/4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000030-v1/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000030-v1/054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000030-v1/2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000030-v1/ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "50810f72af7618bee62fe9800dc26e806c188703",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000030-v1/50810f72af7618bee62fe9800dc26e806c188703",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "name": "Haibo Lu"
+          }
+        ],
+        "identifier": "https://github.com/h-lu/invariant-tori-folded-saddle-node/blob/987b4318114ffabc9d88e09bac8d8cf6528e9a8b/toral-fsn-g3.pdf",
+        "location": "https://github.com/h-lu/invariant-tori-folded-saddle-node/blob/987b4318114ffabc9d88e09bac8d8cf6528e9a8b/toral-fsn-g3.pdf",
+        "relationship": "formalizes",
+        "title": "Invariant tori at a folded saddle-node of periodic orbits",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "h-lu/i41-quadratic-cyclicity",
+        "note": "Local port of generic parametric ODE, periodic gluing, and planar Liouville proofs (commit d8b10c3089f21af575d4c0828ca4c202b1353ec8, Apache-2.0); not the quadratic cyclicity conclusion.",
+        "relationship": "adapts"
+      },
+      {
+        "identifier": "h-lu/rk-canard-thresholds-public",
+        "note": "Verbatim reuse of upstream PaperLib fiber-contraction module (commit 96810fe8ca2effe29bcae322b49181e6735d4457, Apache-2.0, originally google-deepmind/formal-papers); not the RK results.",
+        "relationship": "builds-on"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Haibo Lu"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-24T01:50:30Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "47eb9e891fe247d781b4a554a10f2160c7e6845a",
+    "report": {
+      "sha256": "2ddd7025bfbe8fd0d2db8bf0a82db590e17bc2f4367b79bb50dcd2616e5ae4b7"
+    },
+    "reviewed_at": "2026-12-23T13:13:35Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "0d3fb9d0929a60e0195254a5728f2e29161c5767",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "repository": "h-lu/invariant-tori-folded-saddle-node",
+    "repository_url": "https://github.com/h-lu/invariant-tori-folded-saddle-node",
+    "tree_url": "https://github.com/h-lu/invariant-tori-folded-saddle-node/tree/0d3fb9d0929a60e0195254a5728f2e29161c5767"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "hdsfuux2cve3"
+  },
+  "title": "Invariant Tori at a Folded Saddle-Node of Periodic Orbits",
+  "trust": {
+    "challenge_bytes": 40582,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Analysis.Asymptotics.Defs",
+      "Mathlib.Analysis.Calculus.ContDiff.Defs",
+      "Mathlib.Analysis.Calculus.Deriv.Basic",
+      "Mathlib.Analysis.Calculus.FDeriv.Defs",
+      "Mathlib.Analysis.SpecialFunctions.Complex.Arg",
+      "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+      "Mathlib.Analysis.SpecialFunctions.Sqrt",
+      "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
+      "Mathlib.LinearAlgebra.Matrix.Charpoly.Basic",
+      "Mathlib.LinearAlgebra.Matrix.Notation",
+      "Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic"
+    ],
+    "challenge_lines": 696,
+    "level": "high",
+    "reasons": [
+      "Challenge exceeds the preferred audit surface"
+    ]
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "e127cb929eabc31e9d985a4de338a8b33d833f00cd568b635fe13339ebd10ba1",
+    "evidence_path": "evidence/PALOMAR-2026-12-24-000030-v1/d01e4d325ac1722ba3ad89245fb5c8bb5b29ad06fa0693e20653f049c6b60ec8/",
+    "evidence_tree_sha256": "d01e4d325ac1722ba3ad89245fb5c8bb5b29ad06fa0693e20653f049c6b60ec8",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "77be4ba6df741a41a68f81e8810bbbb344b6f974f34f9df99dec7fad5e606007",
+    "protected_config_sha256": "76472f56954d9d4c78c5a29dbf07208201d61696c1350cd19a1c9d006c59ec51",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 51299063369,
+    "solution_sha256": "e8af22dc72e7600ce06620e4039e57e079297b6d16d34052b702c46b0242a146",
+    "tool_digests": {
+      "bwrap": "8e886569ac793cdbeb62a4ab189605605fd3a00f6eaa69720342ea53d069a3b9",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2",
+      "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "verified_at": "2026-12-23T09:43:30Z",
+    "workflow_commit": "da3848c7ad9afbcc0b500209447885d2578bd38a",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51299063369"
+  },
+  "version": 1
+}

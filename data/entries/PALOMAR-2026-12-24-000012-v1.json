@@ -1,0 +1,336 @@
+{
+  "abstract": "Self-contained Lean 4 (v4.36.0, Mathlib fc4f59e5, 180 P1 module files, 17,831 lines total; 179 non-Challenge modules with zero sorry, zero native_decide, zero custom axioms, and zero proof warnings) unconditionally proving the Frankl-Wang maximum diversity conjecture Arxiv2612_08871.diversity_le_choose (canonical unescaped Palomar namespace for upstream Arxiv.«2612.08871».diversity_le_choose) over the verbatim definition diversity from google-deepmind/formal-conjectures (FormalConjectures/Arxiv/2612.08871/MaximumDiversity.lean): for every k >= 2, n > 4k, and intersecting family F of k-subsets of Fin n, diversity F <= Nat.choose (n - 3) (k - 2). Previous literature established this bound for n > 10k (Frankl and Wang, 2024) and for n >= 4k with n >= 6000 (Zhang, arXiv:2612.08871, Dec 2026), leaving 4k < n < 6000 with n <= 10k open. The Lean proof here is completely self-contained for all k >= 2 and n > 4k without importing or assuming Zhang's n >= 6000 theorem or Frankl-Wang's n > 10k theorem: (1) boundary_reduction proves equivalence with k >= 4, 4k < n <= 4k + 4, and no two-point cover using direct rank-2 and rank-3 bounds, two-point cover elimination via Lovasz Kruskal-Katona, and strict Kruskal-Katona on shadows; (2) SliceSpectrum constructs the orthogonal harmonic decomposition of the Johnson slice via Boolean-lattice up/down operators [D, U] = (m - 2r) I and proves the exact inclusion and disjointness singular values; (3) CrossExclusive proves the parameter-3 cross-intersecting common-point and small-deficit bounds (adapting Frankl-Kupavskii Theorem 3 and Zhang Claim 2.1) and connects them to Deficits to cap exclusive sections; (4) an adjacent-rank quadratic-form projection inequality and long-range low-density spectral estimate eliminate all counterexample chains across both 17 <= n < 100 (83 finite ground sizes via verified pure-integer rational arithmetic in Prefix.lean / Row18..99.lean) and all n >= 100 simultaneously (via polynomial barrier curves in (t/n, 1/n), 84 positive degree-<=16 tail polynomials in n - 100, and 310 verified degree-3 Taylor-model leaves checked in the Lean kernel with 20-coefficient packed signed integer arithmetic). NonVacuity.lean includes an explicit triangle witness on Fin 9 (k = 2) attaining equality diversity = 1 = C(6, 0).",
+  "authors": [
+    {
+      "name": "Romain Kocupyr"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-24-000012-v1/79d9865f6c93d0a1ce889933a69c4e6fd4f17209df4481cd6ea6e83d869c632a/",
+    "artifact_tree_sha256": "79d9865f6c93d0a1ce889933a69c4e6fd4f17209df4481cd6ea6e83d869c632a",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-23T11:28:23Z",
+    "renderer_commit": "da3848c7ad9afbcc0b500209447885d2578bd38a",
+    "verso_commit": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO"
+    ],
+    "msc2020": [
+      "05D05"
+    ]
+  },
+  "first_registered_on": "2026-12-24",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "Arxiv2612_08871.diversity_le_choose"
+    ]
+  },
+  "id": "PALOMAR-2026-12-24-000012",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-24T00:40:24Z",
+    "receipt_sha256": "8292f072b05ff8f1e8de51b747652a14a648802253cfd72bbe8b60ef1764b3df",
+    "repositories": [
+      {
+        "commit": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000012-v1/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000012-v1/b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000012-v1/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000012-v1/4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000012-v1/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000012-v1/054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000012-v1/2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000012-v1/ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "50810f72af7618bee62fe9800dc26e806c188703",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000012-v1/50810f72af7618bee62fe9800dc26e806c188703",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "a42e3bb619fb90d98d5692d05202a7b255b5ada6",
+        "fork_repository": "PalomarArchive/RoaminS--max-diversity-lean4--3b2ef5b05be6",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000012-v1/a42e3bb619fb90d98d5692d05202a7b255b5ada6",
+        "source_repository": "RoaminS/max-diversity-lean4"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "name": "Y. Zhang"
+          }
+        ],
+        "relationship": "adapts",
+        "title": "Maximum diversity of intersecting families",
+        "type": "article"
+      },
+      {
+        "authors": [
+          {
+            "name": "Peter Frankl"
+          },
+          {
+            "name": "Jian Wang"
+          }
+        ],
+        "relationship": "background",
+        "title": "On the diversity of intersecting families",
+        "type": "article"
+      },
+      {
+        "authors": [
+          {
+            "name": "Peter Frankl"
+          },
+          {
+            "name": "Andrey Kupavskii"
+          }
+        ],
+        "relationship": "adapts",
+        "title": "Uniform intersecting families with large covering number",
+        "type": "article"
+      },
+      {
+        "authors": [
+          {
+            "name": "Yuval Filmus"
+          }
+        ],
+        "relationship": "background",
+        "title": "An orthogonal basis for functions over a slice of the Boolean hypercube",
+        "type": "article"
+      },
+      {
+        "authors": [
+          {
+            "name": "The Formal Conjectures Authors"
+          }
+        ],
+        "license": "Apache-2.0",
+        "relationship": "formalizes",
+        "title": "Formal Conjectures: Arxiv/2612.08871/MaximumDiversity.lean",
+        "type": "software"
+      },
+      {
+        "authors": [
+          {
+            "name": "Romain Kocupyr"
+          }
+        ],
+        "relationship": "formalizes",
+        "title": "Internal proof notes for max-diversity-lean4 (docs/PROOF_v2.md, PROOF_v3.md, PROOF_v4.md)",
+        "type": "other"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures",
+        "note": "Reproduces Arxiv.«2612.08871».diversity and Arxiv.«2612.08871».diversity_le_choose verbatim from FormalConjectures/Arxiv/2612.08871/MaximumDiversity.lean (Apache-2.0).",
+        "relationship": "builds-on"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Romain Kocupyr"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-24T00:39:57Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "47eb9e891fe247d781b4a554a10f2160c7e6845a",
+    "report": {
+      "sha256": "4fe737ce707f38bc763022e14a6a44b9ac5d58680b96f2bd36c066fdfa6df165"
+    },
+    "reviewed_at": "2026-12-23T11:38:06Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "a42e3bb619fb90d98d5692d05202a7b255b5ada6",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "repository": "RoaminS/max-diversity-lean4",
+    "repository_url": "https://github.com/RoaminS/max-diversity-lean4",
+    "tree_url": "https://github.com/RoaminS/max-diversity-lean4/tree/a42e3bb619fb90d98d5692d05202a7b255b5ada6"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "qlrm98hlmqo3"
+  },
+  "title": "Maximum Diversity of Intersecting Families (Frankl-Wang Conjecture, n > 4k) in Lean 4",
+  "trust": {
+    "challenge_bytes": 1431,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib"
+    ],
+    "challenge_lines": 35,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "69ba9e7ca60f420fe3e03d8b2c14715c0b23c2b4fae00d0bd29ae5c648945074",
+    "evidence_path": "evidence/PALOMAR-2026-12-24-000012-v1/3ad184aee8ab2de1b6df14636f487d41f1f17026c215c27172d5e158b90b2f3e/",
+    "evidence_tree_sha256": "3ad184aee8ab2de1b6df14636f487d41f1f17026c215c27172d5e158b90b2f3e",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "5ca2f52a17241f4f1c5f979786170fd6f583a04ff97bdc40eebe9056dbe6d6ca",
+    "protected_config_sha256": "186f6060aa8e5df8bef1cbc64dcaef25f17a4dcc714d5225e8b094ea589dba9b",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 51314948284,
+    "solution_sha256": "c81689cf2bb7e074a41ac0cef7d3b98bbb3ddfbd27fb413f6f73d7efc359755f",
+    "tool_digests": {
+      "bwrap": "4df64e90c219fdc75d9af8ddc70407756db073ba15bb2c4e103ad5e23d20a11e",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2",
+      "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "verified_at": "2026-12-23T11:09:56Z",
+    "workflow_commit": "da3848c7ad9afbcc0b500209447885d2578bd38a",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51314948284"
+  },
+  "version": 1
+}

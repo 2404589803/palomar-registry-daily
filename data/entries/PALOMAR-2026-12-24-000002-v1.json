@@ -1,0 +1,459 @@
+{
+  "abstract": "Erdős Problem #302 asks to estimate f(N), the maximum cardinality of a subset A of {1, ..., N} containing no pairwise distinct a, b, c in A with 1/a = 1/b + 1/c (Erdos302.NoUnitFractionTriple and Erdos302.IsMaxNoTripleCard in google-deepmind/formal-conjectures, FormalConjectures/ErdosProblems/302.lean, pinned commit d9f6ffa8dd7fc2b8b597dd1f7a824d27b12b88af, file SHA-256 e21d9ae799c5ff8b9d4e5bb7edf91e99b9ddd3f63c0c791e41e608a40ff14c27, 6,065 bytes). The open problem erdos_302.parts.i (determining the exact limit of f(N)/N) is not claimed here. This source-based entry provides an end-to-end pure-kernel Lean 4 formalization of nine compared theorems in Challenge.lean and Solution.lean (zero sorry outside Challenge.lean, zero admit, zero native_decide, standard axioms propext, Classical.choice, Quot.sound only): (1) the asymptotic upper bound f(N) <= (8429742/10000000 + eps)*N eventually (Erdos302.upper_0_8429742), its Filter.limsup form limsup f(N)/N <= 8429742/10000000 (Erdos302.limsup_le_0_8429742), and the 6-decimal corollary 842975/1000000 (Erdos302.upper_0_842975); (2) independent pure-kernel Lean 4 proofs as corollaries of the two verbatim upstream upper-bound signatures erdos_302.variants.upper_0_8461739827964010 (Kitamura) and erdos_302.variants.upper_nine_tenths (van Doorn); and (3) four non-vacuity and finite-set witnesses (witness_exists_f, witness_noTriple_1_to_5, witness_hasTriple_2_3_6, witness_maxCard_6 showing f(6) = 5). The proof chains 29 smooth-block priority-recurrence levels (p <= 109; 6,889 total jumps: 6,032 by recurrence and 857 certified by 911 LP dual nodes totaling 590,452 LP rows plus 27 separate 3-way branch nodes, verified via a zero-Mathlib Init-only core with O(1) GMP smooth-product divisibility and depth-5 bit-packed QuadTrie accumulators, interior bound 0.843198372540) with 1,432 pairwise label-disjoint exterior windows over 68 extra primes (113 <= q <= 509) and 303 global first-touch certificates (exterior omission gain 0.000224179168, combined exact rational upper bound 0.842974193371 <= 8429742/10000000, safety margin 6.628686e-9). Scope and honest positioning: 0.8429742 is the strongest end-to-end pure-kernel Lean 4 upper bound found as of 2026-12-23, strictly beating previously public end-to-end Lean 4 bounds by Kenta Kitamura (0.8461739827964010) and Bennet Luis Koch's Lean supplement (0.844641943930542), as well as van Doorn (9/10); it is NOT the strongest numerical upper bound overall, as strictly stronger non-Lean computer-assisted upper bounds exist by Dmitry Khanukov v0.3.0 (< 0.830783022367, C++17/Python checks with conditional Lean arithmetic), Bennet Luis Koch v1.0/v2.0 (<= 0.830311602828140, C++/Python computation), and David Rosa (EPAD 3ka43d/hkw8dj, <= 0.830301662389078 / <= 0.830299531019600, conditional on Khanukov/Koch computations), alongside lower bounds by Stijn Cambie (>= 5/8), Koch (> 0.625481675466), and Bitmatico (> 0.625595458015), and Eren Ciracioglu's Lean 4 proof of limit existence (PALOMAR-2026-11-29-000077).",
+  "authors": [
+    {
+      "name": "Nicolas Fernando Martini"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-24-000002-v1/19757f79e687a349fe7e6259178f2d296883557c0cfc6d6d1e0421710c7262dc/",
+    "artifact_tree_sha256": "19757f79e687a349fe7e6259178f2d296883557c0cfc6d6d1e0421710c7262dc",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-23T22:54:10Z",
+    "renderer_commit": "da3848c7ad9afbcc0b500209447885d2578bd38a",
+    "verso_commit": "df1f1b371ac1dddb9f817ac91e54f4745ab6e0df"
+  },
+  "classification": {
+    "arxiv": [
+      "math.NT"
+    ],
+    "msc2020": [
+      "11D68",
+      "11B75",
+      "68V20"
+    ]
+  },
+  "first_registered_on": "2026-12-24",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.37.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "a8bf4891aaf66ddc65658bd750547a9bf92d24e9"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "b73b2425e20b658d63cd5ae2ed30be6348834470"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "18f91fdfbd847b5caa9f53cab0431d61a070bb7e"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "18769424d1fbdc9c879be31a1c59d2f3aa5622b1"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "34f029c3662d55f9d83b8231c636030769aaa555"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "Erdos302.upper_0_8429742",
+      "Erdos302.limsup_le_0_8429742",
+      "Erdos302.upper_0_842975",
+      "Erdos302.erdos_302.variants.upper_0_8461739827964010",
+      "Erdos302.erdos_302.variants.upper_nine_tenths",
+      "Erdos302.witness_exists_f",
+      "Erdos302.witness_noTriple_1_to_5",
+      "Erdos302.witness_hasTriple_2_3_6",
+      "Erdos302.witness_maxCard_6"
+    ]
+  },
+  "id": "PALOMAR-2026-12-24-000002",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-24T00:04:31Z",
+    "receipt_sha256": "192abf37ce8a3cfa9fa0fd2b9fb72dc629a530f6d731bf5577a2f7f51806e879",
+    "repositories": [
+      {
+        "commit": "ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000002-v1/ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "18769424d1fbdc9c879be31a1c59d2f3aa5622b1",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000002-v1/18769424d1fbdc9c879be31a1c59d2f3aa5622b1",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000002-v1/f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000002-v1/bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000002-v1/b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "a8bf4891aaf66ddc65658bd750547a9bf92d24e9",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000002-v1/a8bf4891aaf66ddc65658bd750547a9bf92d24e9",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "b73b2425e20b658d63cd5ae2ed30be6348834470",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000002-v1/b73b2425e20b658d63cd5ae2ed30be6348834470",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "18f91fdfbd847b5caa9f53cab0431d61a070bb7e",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000002-v1/18f91fdfbd847b5caa9f53cab0431d61a070bb7e",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "34f029c3662d55f9d83b8231c636030769aaa555",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000002-v1/34f029c3662d55f9d83b8231c636030769aaa555",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "442e12d0cd4b5f60880d09384b912491c15bd3d8",
+        "fork_repository": "PalomarArchive/rolottr--erdos-302-sum-free-upper--c9a24b0eecbf",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000002-v1/442e12d0cd4b5f60880d09384b912491c15bd3d8",
+        "source_repository": "rolottr/erdos-302-sum-free-upper"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [],
+        "contributors": [
+          {
+            "name": "Wouter van Doorn",
+            "role": "author"
+          }
+        ],
+        "location": "https://github.com/Woett/Mathematical-shorts/blob/8d7d8ec67b32c15c12ca26b393aba18ae54d22f8/Two-colouring%20and%20density%20lead%20to%20solutions%20to%20an%20equation%20in%20unit%20fractions.pdf",
+        "relationship": "independently-proves",
+        "title": "Two-colouring and density lead to solutions to an equation in unit fractions",
+        "type": "preprint"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [],
+        "contributors": [
+          {
+            "name": "Kenta Kitamura",
+            "role": "author"
+          }
+        ],
+        "location": "https://github.com/KitaKen1/erdos-302-upper-bound (commit 9447ceb28138949b2fb32442cec506a6f53104f9, 2026-09-25)",
+        "relationship": "independently-proves",
+        "title": "erdos-302-upper-bound: Lean 4 formalization of f(N) <= (0.8461739827964010 + o(1))N",
+        "type": "other"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [],
+        "contributors": [
+          {
+            "name": "The Formal Conjectures Authors",
+            "role": "author"
+          }
+        ],
+        "location": "https://github.com/google-deepmind/formal-conjectures/blob/d9f6ffa8dd7fc2b8b597dd1f7a824d27b12b88af/FormalConjectures/ErdosProblems/302.lean (SHA-256 e21d9ae799c5ff8b9d4e5bb7edf91e99b9ddd3f63c0c791e41e608a40ff14c27, 6065 bytes)",
+        "relationship": "independently-proves",
+        "title": "FormalConjectures/ErdosProblems/302.lean",
+        "type": "other"
+      },
+      {
+        "author_endorsement": "endorsed",
+        "authors": [],
+        "contributors": [
+          {
+            "name": "Nicolas Fernando Martini",
+            "role": "author"
+          }
+        ],
+        "location": "Erdos302/Core.lean, Erdos302/Checker.lean, Erdos302/VerifyLP.lean, Erdos302/Exterior.lean, Erdos302/ExtData.lean, Erdos302/Levels/L00..L28, Erdos302/Main.lean, Solution.lean",
+        "relationship": "other",
+        "title": "Pure-kernel 29-level smooth-block priority-recurrence + 1,432 exterior-window certificate for limsup f(N)/N <= 0.8429742",
+        "type": "other"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [],
+        "contributors": [
+          {
+            "name": "Paul Erdős",
+            "role": "author"
+          },
+          {
+            "name": "Ronald L. Graham",
+            "role": "author"
+          }
+        ],
+        "location": "Monographies de L'Enseignement Mathématique 28 (1980); https://www.erdosproblems.com/302",
+        "relationship": "background",
+        "title": "Old and New Problems and Results in Combinatorial Number Theory (Erdős Problem #302)",
+        "type": "book"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [],
+        "contributors": [
+          {
+            "name": "Bennet Luis Koch",
+            "role": "author"
+          }
+        ],
+        "location": "https://github.com/bennetkoch/erdos-302; Zenodo 10.5281/zenodo.24447987 (2026-11-23), 10.5281/zenodo.24448062 (2026-11-23), 10.5281/zenodo.25133152 (2026-12-12)",
+        "relationship": "background",
+        "title": "erdos-302: Lean 4 supplement (0.844641943930542) and computer-assisted upper/lower bounds (v1.0 / v2.0)",
+        "type": "other"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [],
+        "contributors": [
+          {
+            "name": "Dmitry Khanukov",
+            "role": "author"
+          }
+        ],
+        "location": "https://github.com/khanukov/erdos302; Zenodo 10.5281/zenodo.24457000 (2026-11-23)",
+        "relationship": "background",
+        "title": "erdos302 v0.3.0: Computer-assisted upper bound < 0.830783022367 and limit existence",
+        "type": "other"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [],
+        "contributors": [
+          {
+            "name": "Eren Ciracioglu",
+            "role": "author"
+          }
+        ],
+        "location": "https://github.com/erenciracioglu-dotcom/erdos-302-limit-exists (PALOMAR-2026-11-29-000077)",
+        "relationship": "background",
+        "title": "erdos-302-limit-exists: Lean 4 formalization of the existence of lim f(N)/N",
+        "type": "other"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [],
+        "contributors": [
+          {
+            "name": "David Rosa",
+            "role": "author"
+          }
+        ],
+        "location": "https://erdosproblemaday.com/submission/3ka43d and https://erdosproblemaday.com/submission/hkw8dj (2026-12-22; plus exterior-credit notes keurhj, k2xfn9, aqhkva, bg5ppt, 94k8h2, 787j6q)",
+        "relationship": "background",
+        "title": "Conditional computer-assisted upper bounds <= 0.830301662389078 / <= 0.830299531019600 and exterior-credit notes",
+        "type": "other"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [],
+        "contributors": [
+          {
+            "name": "Stijn Cambie",
+            "role": "author"
+          }
+        ],
+        "location": "https://www.erdosproblems.com/302; Lean 4 formalization https://github.com/laughingbear/erdos-302-lean",
+        "relationship": "background",
+        "title": "Lower bound f(N) >= (5/8 + o(1))N disproving erdos_302.parts.ii",
+        "type": "other"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [],
+        "contributors": [
+          {
+            "name": "OEIS Foundation",
+            "role": "publisher"
+          }
+        ],
+        "location": "https://oeis.org/A390395",
+        "relationship": "background",
+        "title": "OEIS A390395: Maximum size of subset of {1, ..., n} with no distinct a, b, c satisfying 1/a = 1/b + 1/c",
+        "type": "other"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/d9f6ffa8dd7fc2b8b597dd1f7a824d27b12b88af/FormalConjectures/ErdosProblems/302.lean",
+        "note": "Definitions NoUnitFractionTriple and IsMaxNoTripleCard are copied word for word into Erdos302/Defs.lean, Erdos302/Upstream.lean (with rfl identities), and Challenge.lean, and upstream theorem signatures erdos_302.variants.upper_nine_tenths and erdos_302.variants.upper_0_8461739827964010 match verbatim.",
+        "relationship": "other"
+      },
+      {
+        "identifier": "https://github.com/KitaKen1/erdos-302-upper-bound",
+        "note": "End-to-end Lean 4 proof of upper bound 0.8461739827964010; not imported. Our formalization proves a strictly tighter pure-kernel Lean 4 upper bound 0.8429742.",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "https://github.com/bennetkoch/erdos-302",
+        "note": "Contains a Lean 4 supplement proving upper bound 0.844641943930542 (strictly weaker than our 0.8429742) and non-Lean C++/Python computations reaching 0.830311602828140; not imported.",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "https://github.com/erenciracioglu-dotcom/erdos-302-limit-exists",
+        "note": "Lean 4 formalization of existence of lim f(N)/N (PALOMAR-2026-11-29-000077); not imported.",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "https://github.com/laughingbear/erdos-302-lean",
+        "note": "Lean 4 formalization of Cambie's >= 5/8 lower bound (disproving parts.ii); not imported.",
+        "relationship": "independent"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Nicolas Fernando Martini"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-24T00:04:02Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "47eb9e891fe247d781b4a554a10f2160c7e6845a",
+    "report": {
+      "sha256": "50b8f065613cdce88ac6f39fc6a2a1a5ac2252b46f6ec06d59542968fb7cdb53"
+    },
+    "reviewed_at": "2026-12-23T22:59:40Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": [
+      "The README and citation abstract count van Doorn’s 9/10 bound among prior end-to-end Lean 4 proofs. The dated search record credits van Doorn’s preprint, and the cited upstream Lean declaration has a proof hole. Credit van Doorn under prior mathematical bounds and reserve the end-to-end Lean comparison for results with a cited Lean proof. The submitted Lean proof of the 9/10 corollary is separately documented."
+    ]
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "442e12d0cd4b5f60880d09384b912491c15bd3d8",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "repository": "rolottr/erdos-302-sum-free-upper",
+    "repository_url": "https://github.com/rolottr/erdos-302-sum-free-upper",
+    "tree_url": "https://github.com/rolottr/erdos-302-sum-free-upper/tree/442e12d0cd4b5f60880d09384b912491c15bd3d8"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "jw9whr8szwhh"
+  },
+  "title": "Erdős Problem #302 (Unit-Fraction Triple-Free Subsets): Pure-Kernel Lean 4 Asymptotic Upper Bound 0.8429742",
+  "trust": {
+    "challenge_bytes": 4504,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib"
+    ],
+    "challenge_lines": 101,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "3cc63bcad8eee80bca7745da9f0a389ba5e22e5ac7d6bd5a7419fee177925be3",
+    "evidence_path": "evidence/PALOMAR-2026-12-24-000002-v1/471a6a11704b57452b9a9b21bbbd01fbf292f2bfc480487411b779b2bb0685ba/",
+    "evidence_tree_sha256": "471a6a11704b57452b9a9b21bbbd01fbf292f2bfc480487411b779b2bb0685ba",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.37.0/bin/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.37.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "663712c059e720520ab39aa15be2a6dea844481c824e48a80ecf8fb037188a73",
+    "protected_config_sha256": "1bd1c5aa32e1e32df7f11dfab79310db29d7a0f3d545cd5ffd1509aa0c0a0ff5",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 51436988330,
+    "solution_sha256": "e073d0dd9e821f460bd982f8addb976b854b6ea7780182824f0010233b933087",
+    "tool_digests": {
+      "bwrap": "dd596724d346b651469117bcb2ccca8aaa7c142badcfea9e92b4f704da97c845",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "2242a9c340f63af2aab8b8475030e2fcffaa3f24a46ce6851747a797e9e6b429",
+      "lean": "d42bdbe506509e88ecadfef183c0df6f55ddb4dd0c7a9933cb224000c0688490",
+      "leanchecker": "437c52be453b0bd769f2c9f852f4a8f1668888a8e7c50b063722e534c5993dd0",
+      "leanexport": "4f5226680a15811444273975284fcb78cf7f8e6af7afa6312ab41a5b945b8542",
+      "nanoda_bin": "5c34d6124b19dfd23c7d0377b520893cf8adec5c23fa0c809dde9e38eb201ffe"
+    },
+    "toolchain_commit": "8ace68f13a4e75a6379035dc8cb6366221ca8c1d",
+    "verified_at": "2026-12-23T22:36:10Z",
+    "workflow_commit": "da3848c7ad9afbcc0b500209447885d2578bd38a",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51436988330"
+  },
+  "version": 1
+}

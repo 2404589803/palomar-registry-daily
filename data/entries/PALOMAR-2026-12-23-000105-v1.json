@@ -1,0 +1,373 @@
+{
+  "abstract": "Lean 4 formalization of \"On conditioning a self-similar growth-fragmentation by its intrinsic area\" by Jean Bertoin, Nicolas Curien and Igor Kortchemski (Ann. Inst. H. Poincare Probab. Statist. 57 (2021), no. 2), which proves all 16 numbered results of the paper, self-contained, with two companion statements on the canonical measure. The Palomar entries register the main results only; the other statements are proved in the repository. This entry, C of three, compares Proposition 4.7 on the canonical measure, with the companion statement existsCanonicalMeasure, which the paper uses without stating it. Setting: characteristics (sigma^2, d, Lambda) of a Levy process; Psi(q) = sigma^2 q^2/2 + d q + integral of (e^{qy} - 1 + q(1 - e^y)) Lambda(dy) and kappa(q) = Psi(q) + integral over y < 0 of (1 - e^y)^q Lambda(dy), with values in (-infinity, infinity]. Standing assumptions (IsStanding, those of Section 2 of the paper): no killing, Lambda carried by (-infinity, 0) with infinite total mass, 0 < omega- < omega+, kappa(omega-) = kappa(omega+) = 0, kappa has a finite right derivative at omega-, and kappa(omega+ + eps) < infinity for some eps > 0; they are hypotheses of every statement, as in the paper, and are not shown satisfiable in Lean. The cell process of index alpha (any real number unless stated) started from x > 0 is the Lamperti transform of the Levy process; the growth-fragmentation is built from a cell system with independent drivers indexed by the Ulam tree, each daughter born at a negative jump of its mother with the size of the jump (jumps ranked by decreasing size, then decreasing time), and every statement holds for every such cell system on every probability space. The intrinsic area A is the limit of the sums of X_u(0)^{omega-} over the generations; P_1 is the law of the system started from 1; c is any constant with P_1(A > r) ~ c r^{-omega+/omega-}, which exists, is positive and is unique (Theorem 1.2). omega_Delta = omega+ - omega-. Phi-(q) = kappa(omega- + q) and Phi+(q) = kappa(omega+ + q) for q >= 0; cm, cp are any characteristics with these exponents. Here alpha < 0. A canonical measure N (IsCanonicalMeasure, the paper's N-_0) is a sigma-finite measure on cell systems under which the Eve cell has a positive lifetime and which, on {lifetime of the Eve cell > t} for every t > 0, is the law of the cell system whose Eve cell follows, up to time t, the entrance law Q+_0 from 0 of the cell process with exponent Phi+ and index alpha, weighted by X(t)^{-omega_Delta}, then from X(t) the cell process with exponent Phi- and index alpha, the other cells following the ordinary dynamics, the three ingredients independent. Companion existsCanonicalMeasure: a canonical measure exists, and it is unique. Proposition 4.7 (corrected): for every canonical measure N, with N(. | A = r) the image of (c omega+/omega_Delta)^{-1} N(. ; A > 1) by the rescaling X -> X^((r/A)^{1/omega-}): N(A = 0) = N(A = infinity) = 0; for r > 0, N(. | A = r) is a probability measure carried by {A = r}, measurable in r; and for every measurable B, N(B) = c (omega+/omega-) times the integral over r > 0 of N(B | A = r) r^{-1-omega_Delta/omega-} dr. The normalising constant c omega+/omega_Delta is that of the tail of the area under N, c (omega+/omega_Delta) r^{-omega_Delta/omega-} (Lemma 4.6, proved in the repository).",
+  "authors": [
+    {
+      "name": "Igor Kortchemski"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-23-000105-v1/8c1f432a853f816ea85aa3f4850ff492ecfad7b9f872e9405592b86b9b005c04/",
+    "artifact_tree_sha256": "8c1f432a853f816ea85aa3f4850ff492ecfad7b9f872e9405592b86b9b005c04",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-22T21:30:58Z",
+    "renderer_commit": "44e9b92236abf993fa0e97c7d01046bd661a8d61",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.PR"
+    ],
+    "msc2020": [
+      "60G18",
+      "60J80"
+    ]
+  },
+  "first_registered_on": "2026-12-23",
+  "formalization": {
+    "challenge_path": "GrowthFragmentationAreaChallenge/C.lean",
+    "comparator_config_path": "comparator/C.json",
+    "definition_names": [],
+    "formalization_metadata_path": "entries/C/formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "growthFragmentationMartingales",
+        "repository": "igor-kortchemski/growth-fragmentation-martingales",
+        "revision": "24a558e1af69858cce89df74809eee0dd562c481"
+      },
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "planarMapsGrowthFragmentations",
+        "repository": "igor-kortchemski/planar-maps-growth-fragmentations",
+        "revision": "4f3afcd89238acb211458ae574dea8ad35a3b747"
+      },
+      {
+        "name": "self_similar_markov_chains",
+        "repository": "igor-kortchemski/self-similar-markov-chains",
+        "revision": "c9b713cd69849bb387cb3d0ffbec9bbb42d782de"
+      },
+      {
+        "name": "percolationLooptrees",
+        "repository": "igor-kortchemski/percolation-looptrees",
+        "revision": "02f94cff7f342caefcb407fb1f0c53bcdf042eb8"
+      },
+      {
+        "name": "bgw",
+        "repository": "igor-kortchemski/random-trees-lean",
+        "revision": "099711584b85c3fbd80ed0601fe9f370fe074f5f"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "looptrees",
+        "repository": "igor-kortchemski/random-stable-looptrees",
+        "revision": "2a463e3e244c8fd31676d6b6dbb7047bdf497ab2"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "GrowthFragmentationAreaSolution/C.lean",
+    "theorem_names": [
+      "GrowthFragmentationArea.existsCanonicalMeasure",
+      "GrowthFragmentationArea.proposition4_7"
+    ]
+  },
+  "id": "PALOMAR-2026-12-23-000105",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-23T08:18:07Z",
+    "receipt_sha256": "853b8d7cc1c912e2d50360f928fa916f8b735b9a8ac8fa1be65473b7ce25b430",
+    "repositories": [
+      {
+        "commit": "8776e6500bd1adce0a2c6d7469547f6ba101f4bc",
+        "fork_repository": "PalomarArchive/igor-kortchemski--growth-fragmentation-area--3862899e20c3",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000105-v1/8776e6500bd1adce0a2c6d7469547f6ba101f4bc",
+        "source_repository": "igor-kortchemski/growth-fragmentation-area"
+      },
+      {
+        "commit": "24a558e1af69858cce89df74809eee0dd562c481",
+        "fork_repository": "PalomarArchive/igor-kortchemski--growth-fragmentation-martingales--eda6eef46de4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000105-v1/24a558e1af69858cce89df74809eee0dd562c481",
+        "source_repository": "igor-kortchemski/growth-fragmentation-martingales"
+      },
+      {
+        "commit": "02f94cff7f342caefcb407fb1f0c53bcdf042eb8",
+        "fork_repository": "PalomarArchive/igor-kortchemski--percolation-looptrees--2e2da0e5b95f",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000105-v1/02f94cff7f342caefcb407fb1f0c53bcdf042eb8",
+        "source_repository": "igor-kortchemski/percolation-looptrees"
+      },
+      {
+        "commit": "4f3afcd89238acb211458ae574dea8ad35a3b747",
+        "fork_repository": "PalomarArchive/igor-kortchemski--planar-maps-growth-fragmentations--1880bc30084d",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000105-v1/4f3afcd89238acb211458ae574dea8ad35a3b747",
+        "source_repository": "igor-kortchemski/planar-maps-growth-fragmentations"
+      },
+      {
+        "commit": "2a463e3e244c8fd31676d6b6dbb7047bdf497ab2",
+        "fork_repository": "PalomarArchive/igor-kortchemski--random-stable-looptrees--fc853a4505b8",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000105-v1/2a463e3e244c8fd31676d6b6dbb7047bdf497ab2",
+        "source_repository": "igor-kortchemski/random-stable-looptrees"
+      },
+      {
+        "commit": "099711584b85c3fbd80ed0601fe9f370fe074f5f",
+        "fork_repository": "PalomarArchive/igor-kortchemski--random-trees-lean--34563a4e1214",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000105-v1/099711584b85c3fbd80ed0601fe9f370fe074f5f",
+        "source_repository": "igor-kortchemski/random-trees-lean"
+      },
+      {
+        "commit": "c9b713cd69849bb387cb3d0ffbec9bbb42d782de",
+        "fork_repository": "PalomarArchive/igor-kortchemski--self-similar-markov-chains--6d23e10d40ff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000105-v1/c9b713cd69849bb387cb3d0ffbec9bbb42d782de",
+        "source_repository": "igor-kortchemski/self-similar-markov-chains"
+      },
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000105-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000105-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000105-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000105-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000105-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000105-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000105-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000105-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000105-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Jean Bertoin"
+          },
+          {
+            "name": "Nicolas Curien"
+          },
+          {
+            "name": "Igor Kortchemski"
+          }
+        ],
+        "identifier": "arXiv:1908.07830v1",
+        "location": "https://arxiv.org/abs/1908.07830v1",
+        "relationship": "formalizes",
+        "title": "On conditioning a self-similar growth-fragmentation by its intrinsic area",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/igor-kortchemski/growth-fragmentation-martingales",
+        "note": "Lake dependency, commit 24a558e1af69858cce89df74809eee0dd562c481: the formalization of arXiv:1605.00581 (Bertoin, Budd, Curien, Kortchemski), which gives the cell systems, the genealogical martingales, the intrinsic area, its tail, the spinal decomposition under the area-tilted law and the entrance law from 0. Its own public dependencies (random-trees-lean, planar-maps-growth-fragmentations, self-similar-markov-chains, percolation-looptrees, random-stable-looptrees) are pinned in lake-manifest.json. The Challenges do not use it: they restate the definitions they need with Mathlib only.",
+        "relationship": "builds-on"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Igor Kortchemski"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-23T08:17:31Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "c5f30d384cf361d671d8379d7c3a06fafd10d806",
+    "report": {
+      "sha256": "51d8cfaa483102fcbc15f1fe351c91a301be28d203e5ed82da9c79ac52fa7faf"
+    },
+    "reviewed_at": "2026-12-22T22:11:45Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "8776e6500bd1adce0a2c6d7469547f6ba101f4bc",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+    },
+    "repository": "igor-kortchemski/growth-fragmentation-area",
+    "repository_url": "https://github.com/igor-kortchemski/growth-fragmentation-area",
+    "tree_url": "https://github.com/igor-kortchemski/growth-fragmentation-area/tree/8776e6500bd1adce0a2c6d7469547f6ba101f4bc"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "gck895bh8woo"
+  },
+  "title": "On conditioning a self-similar growth-fragmentation by its intrinsic area",
+  "trust": {
+    "challenge_bytes": 21442,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Analysis.Calculus.Deriv.Basic",
+      "Mathlib.Analysis.Calculus.IteratedDeriv.Defs",
+      "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+      "Mathlib.Data.EReal.Basic",
+      "Mathlib.Data.Nat.Nth",
+      "Mathlib.Data.Set.Card",
+      "Mathlib.MeasureTheory.Constructions.Pi",
+      "Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic",
+      "Mathlib.MeasureTheory.Integral.Bochner.Set",
+      "Mathlib.MeasureTheory.Measure.GiryMonad",
+      "Mathlib.Order.Filter.ENNReal",
+      "Mathlib.Probability.Independence.Process.HasIndepIncrements.Basic",
+      "Mathlib.Probability.Moments.Basic",
+      "Mathlib.Probability.ProductMeasure",
+      "Mathlib.Topology.Order.Cadlag",
+      "Mathlib.Topology.Order.LeftRightLim"
+    ],
+    "challenge_lines": 405,
+    "level": "high",
+    "reasons": [
+      "Challenge exceeds the preferred audit surface"
+    ]
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "4fd190c58b0c896464434eef0afb27faf97d5f2d48f42ec89a780066b762b86a",
+    "evidence_path": "evidence/PALOMAR-2026-12-23-000105-v1/8e6e2e37199d4e8b420d8f1a0529e5489b836aa64788438decb96b0fc2ebbbe3/",
+    "evidence_tree_sha256": "8e6e2e37199d4e8b420d8f1a0529e5489b836aa64788438decb96b0fc2ebbbe3",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "30379c066bb5701214ff3b86dd219700207ae89a1eaf2f3bde51b1fea9e58c7e",
+    "protected_config_sha256": "b97280064a0a7f51e25c51272b44ea61e278901c7a640c6369c9ebd3ca45a536",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 51117422118,
+    "solution_sha256": "138a9e19f406912d7ed6b2cd1626d787006e4e654eb648e72f9c8a4abaeb3400",
+    "tool_digests": {
+      "bwrap": "3dadb566f447907c45af563ce1e242a2b5e98feeaaeae5c15709494c1fe25c8a",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-22T17:21:52Z",
+    "workflow_commit": "44e9b92236abf993fa0e97c7d01046bd661a8d61",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51117422118"
+  },
+  "version": 1
+}

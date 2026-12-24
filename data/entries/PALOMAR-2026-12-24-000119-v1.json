@@ -1,0 +1,412 @@
+{
+  "abstract": "Standalone Lean 4.35.0 formalization over Mathlib proving two main theorems and their corollaries on bounded automorphism groups of real or complex Banach spaces, assuming neither separability nor reflexivity. First (`exists_isCompl_of_finrank_range_le`), on any real or complex normed space (not necessarily complete), every bounded subgroup `G ≤ GL(X)` whose elements satisfy `rank(g - 1) ≤ R` decomposes `X = F ⊕ H` with `F` `G`-invariant of dimension at most `2R`, `H` closed, and `g x = x` for all `g ∈ G` and `x ∈ H`. This resolves Problem 8.10 of V. Ferenczi and C. Rosendal (*Duke Math. J.* 162 (2013), 1771–1831). Second (`tfae_not_containsC0` and `containsC0_iff_exists_infinite_isSOTDiscrete`), for any real or complex Banach space `X`, the following four conditions are equivalent: (1) `X` contains no subspace isomorphic to `c₀`; (2) every bounded SOT-closed subgroup of `GL(X)` whose elements are scalar-plus-finite-rank acts nearly trivially on `X`; (3) every bounded SOT-closed subgroup of `GL_f(X)` acts nearly trivially on `X`; and (4) every bounded SOT-discrete subgroup of `GL_f(X)` is finite. In particular, on any reflexive Banach space every bounded SOT-closed subgroup of `GL_f(X)` acts nearly trivially (`actsNearlyTrivially_of_reflexive`, eliminating the unresolved branch `X₁ ≠ 0` in Ferenczi–Rosendal Theorem 5.8 / published Theorem 5.11) and every bounded SOT-discrete subgroup of `GL_f(X)` is finite (`finite_of_isSOTDiscrete_of_reflexive`). This resolves Question 8.4 of L. Antunes, V. Ferenczi, S. Grivaux, and C. Rosendal (*Pacific J. Math.* 301 (2019), 31–54), Problems 5.6 and 5.7 of F. Cabello Sánchez, V. Ferenczi, and B. Randrianantoanina (*São Paulo J. Math. Sci.* 16 (2022), 406–458), and Question 5.1 of L. Antunes and K. Beanland (*Concrete Operators* 9 (2022), 19–40). Finally (`isometryGroup_actsNearlyTrivially`), if `X` contains no copy of `c₀` and every surjective linear isometry of `X` is a scalar plus a finite-rank operator, then the full isometry group acts nearly trivially on `X`. Scope boundary: sharpness examples (boundedness, SOT-closedness, and `2R - 1` optimality) and external literature corollaries citing Ferenczi–Rosendal Theorem 6.6 or Proposition 7.5 are expository context and are not formalized here. `Solution.lean` matches `Challenge.lean` (8 audited definitions and 6 audited theorems) in Lean 4.35.0 under the MIT license across 34 internal modules under `NearlyTrivialGroupActionsImpl/` with zero `sorry` outside Challenge.lean, zero `native_decide`, zero `_private` constants in Challenge.lean, and strictly the three standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).",
+  "authors": [
+    {
+      "name": "Toru Tanaka"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-24-000119-v1/124b51c32af79564c90bf20a0e8a248ffbbdc47ea3c130824b74acae3ef32f8d/",
+    "artifact_tree_sha256": "124b51c32af79564c90bf20a0e8a248ffbbdc47ea3c130824b74acae3ef32f8d",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-23T17:00:04Z",
+    "renderer_commit": "da3848c7ad9afbcc0b500209447885d2578bd38a",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.FA"
+    ],
+    "msc2020": [
+      "46B04",
+      "46B03",
+      "46B20",
+      "46B10"
+    ]
+  },
+  "first_registered_on": "2026-12-24",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [
+      "NearlyTrivialGroupActions.IsBoundedGroup",
+      "NearlyTrivialGroupActions.IsFiniteRankPerturbation",
+      "NearlyTrivialGroupActions.IsScalarPlusFiniteRank",
+      "NearlyTrivialGroupActions.IsSOTClosed",
+      "NearlyTrivialGroupActions.IsSOTDiscrete",
+      "NearlyTrivialGroupActions.ActsNearlyTrivially",
+      "NearlyTrivialGroupActions.ContainsC0",
+      "NearlyTrivialGroupActions.isometryGroup"
+    ],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "NearlyTrivialGroupActions.exists_isCompl_of_finrank_range_le",
+      "NearlyTrivialGroupActions.tfae_not_containsC0",
+      "NearlyTrivialGroupActions.containsC0_iff_exists_infinite_isSOTDiscrete",
+      "NearlyTrivialGroupActions.actsNearlyTrivially_of_reflexive",
+      "NearlyTrivialGroupActions.finite_of_isSOTDiscrete_of_reflexive",
+      "NearlyTrivialGroupActions.isometryGroup_actsNearlyTrivially"
+    ]
+  },
+  "id": "PALOMAR-2026-12-24-000119",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-24T07:26:03Z",
+    "receipt_sha256": "5d05ee33ed674f7db75bdaa53579594a612250cbb74cbeb7d5f425281d03b63e",
+    "repositories": [
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000119-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000119-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000119-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000119-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000119-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000119-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000119-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000119-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000119-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "0466b57738f6be7493f854a9b243e673daa929c8",
+        "fork_repository": "PalomarArchive/truth-mines--nearly-trivial-group-actions--b3f35df49a47",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000119-v1/0466b57738f6be7493f854a9b243e673daa929c8",
+        "source_repository": "truth-mines/nearly-trivial-group-actions"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Toru Tanaka"
+          }
+        ],
+        "identifier": "https://github.com/tomato414941/truth-mines/tree/3fe9670e3bb4f0e222c67e001332a152655789fc/TruthMines/NearlyTrivialGroupActions",
+        "location": "GitHub repository tomato414941/truth-mines, commit 3fe9670e3bb4f0e222c67e001332a152655789fc (2026-12-22)",
+        "relationship": "adapts",
+        "title": "Near triviality of bounded groups of finite-rank perturbations and characterization of spaces without c₀ (TruthMines/NearlyTrivialGroupActions and DiscreteGroupsOfFiniteRankPerturbations)",
+        "type": "other"
+      },
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Toru Tanaka"
+          }
+        ],
+        "identifier": "https://github.com/tomato414941/truth-mines/tree/24e2086f846640b11d0d1b518abb9c5a6302aad1/papers/nearly-trivial-group-actions",
+        "location": "Companion LaTeX manuscript in tomato414941/truth-mines, commit 24e2086f846640b11d0d1b518abb9c5a6302aad1 (2026-12-23)",
+        "relationship": "other",
+        "title": "Bounded Groups of Finite-Rank Perturbations: Near Triviality, Uniform Rank Bounds, and a Characterization of Banach Spaces Containing No Copy of c₀",
+        "type": "other"
+      },
+      {
+        "authors": [
+          {
+            "name": "Valentin Ferenczi"
+          },
+          {
+            "name": "Christian Rosendal"
+          }
+        ],
+        "identifier": "doi:10.1215/00127094-2322898",
+        "location": "Duke Mathematical Journal 162(10) (2013), 1771-1831 (arXiv:1106.5020), Definition 3.6, Theorem 5.8 (published 5.11), and Problem 8.10",
+        "relationship": "background",
+        "title": "On isometry groups and maximal symmetry",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Leandro Antunes"
+          },
+          {
+            "name": "Valentin Ferenczi"
+          },
+          {
+            "name": "Sophie Grivaux"
+          },
+          {
+            "name": "Christian Rosendal"
+          }
+        ],
+        "identifier": "doi:10.2140/pjm.2019.301.31",
+        "location": "Pacific Journal of Mathematics 301(1) (2019), 31-54 (arXiv:1711.03482), Question 8.4",
+        "relationship": "background",
+        "title": "Light groups of isomorphisms of Banach spaces and invariant LUR renormings",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Félix Cabello Sánchez"
+          },
+          {
+            "name": "Valentin Ferenczi"
+          },
+          {
+            "name": "Beata Randrianantoanina"
+          }
+        ],
+        "identifier": "doi:10.1007/s40863-021-00234-3",
+        "location": "São Paulo Journal of Mathematical Sciences 16(1) (2022), 406-458 (arXiv:2012.08344), Problems 5.6 and 5.7",
+        "relationship": "background",
+        "title": "On Mazur rotations problem and its multidimensional versions",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Leandro Antunes"
+          },
+          {
+            "name": "Kevin Beanland"
+          }
+        ],
+        "identifier": "doi:10.1515/conop-2022-0125",
+        "location": "Concrete Operators 9(1) (2022), 19-40 (arXiv:2110.11786), Question 5.1",
+        "relationship": "background",
+        "title": "Surjective isometries on Banach sequence spaces: A survey",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Czesław Bessaga"
+          },
+          {
+            "name": "Aleksander Pełczyński"
+          }
+        ],
+        "identifier": "doi:10.4064/sm-17-2-151-164",
+        "location": "Studia Mathematica 17(2) (1958), 151-164",
+        "relationship": "background",
+        "title": "On bases and unconditional convergence of series in Banach spaces",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Haskell P. Rosenthal"
+          }
+        ],
+        "identifier": "doi:10.4064/sm-37-1-13-36",
+        "location": "Studia Mathematica 37(1) (1970), 13-36",
+        "relationship": "background",
+        "title": "On relatively disjoint families of measures, with some applications to Banach space theory",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/tomato414941/truth-mines/tree/3fe9670e3bb4f0e222c67e001332a152655789fc/TruthMines/NearlyTrivialGroupActions",
+        "note": "Upstream Lean 4.35.0 development in tomato414941/truth-mines (commit 3fe9670e3bb4f0e222c67e001332a152655789fc), carrying forward all 34 modules in the transitive import closure of `TruthMines.NearlyTrivialGroupActions.Main` and `TruthMines.DiscreteGroupsOfFiniteRankPerturbations.Main` into the standalone `NearlyTrivialGroupActionsImpl` namespace under MIT licensing and exposing the 8 audited definitions and 6 headline theorems in `Challenge.lean` for Palomar Comparator verification.",
+        "relationship": "adapts"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Toru Tanaka"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-24T07:25:38Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "47eb9e891fe247d781b4a554a10f2160c7e6845a",
+    "report": {
+      "sha256": "2fb21f2f1f24027055efeb7e1f9814aab45d8f9b92451e320ae1620300866987"
+    },
+    "reviewed_at": "2026-12-23T18:09:19Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "0466b57738f6be7493f854a9b243e673daa929c8",
+    "license": {
+      "declared_identifier": "MIT",
+      "detected_identifier": "MIT",
+      "path": "LICENSE",
+      "sha256": "fb33acb3d563cbe4ceaff79b78f7ee45f184a3ca64fcd52c2f9ec61e6c310169"
+    },
+    "repository": "truth-mines/nearly-trivial-group-actions",
+    "repository_url": "https://github.com/truth-mines/nearly-trivial-group-actions",
+    "tree_url": "https://github.com/truth-mines/nearly-trivial-group-actions/tree/0466b57738f6be7493f854a9b243e673daa929c8"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "7c2utjanb7tr"
+  },
+  "title": "Bounded Groups of Finite-Rank Perturbations: Near Triviality, Uniform Rank Bounds, and a Characterization of Banach Spaces Without c₀ (Ferenczi–Rosendal Problem 8.10 and AFGR Question 8.4)",
+  "trust": {
+    "challenge_bytes": 8053,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Analysis.Normed.Module.DoubleDual",
+      "Mathlib.Analysis.RCLike.Basic",
+      "Mathlib.LinearAlgebra.Dimension.Finrank",
+      "Mathlib.Topology.ContinuousMap.ZeroAtInfty",
+      "Mathlib.Topology.DiscreteSubset"
+    ],
+    "challenge_lines": 145,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "f69d31fadb949febc82c0fd883d4d29b9a0ccc911cd5ecdb27b6d046b70085dd",
+    "evidence_path": "evidence/PALOMAR-2026-12-24-000119-v1/30d9bb53176830e3c0fe643c6ede22cb2090faa4601cd050e625c9214e22804c/",
+    "evidence_tree_sha256": "30d9bb53176830e3c0fe643c6ede22cb2090faa4601cd050e625c9214e22804c",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "aa7f67085b5618970907159336358348cc22f897c9bd9a4c09cc7481b86e8244",
+    "protected_config_sha256": "9ac1ae92a8ac0f460176167172d92567fa6001d06e5bbe6f5ffd559b4203197a",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 51379099772,
+    "solution_sha256": "fbfc500da6a0ab19ecf704d347f4006349b8361499dfe1dc494bccc1ea9237b9",
+    "tool_digests": {
+      "bwrap": "af250244fadfcca782799474e1c5c2b7f58696ef68b6d7c22122eefb0e212119",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-23T16:44:58Z",
+    "workflow_commit": "da3848c7ad9afbcc0b500209447885d2578bd38a",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51379099772"
+  },
+  "version": 1
+}

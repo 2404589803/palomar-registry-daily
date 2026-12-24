@@ -1,0 +1,335 @@
+{
+  "abstract": "Lean 4 / Mathlib formalisation of five results about the pure-strategy set Q(delta) on the face x1 = 1 of the three-player game G3 of Takuya Nemoto's Trinity-Infinity Series II paper. Q(delta) is defined as the greatest fixed point of the operator Phi(F) = union over a in {0,1}^2 of G_a(F cap D cap [0,1]^2), where G_a(y) = delta*y + (1-delta)*a and D = {y : y2 + y3 >= 1/delta} is player 1's incentive constraint alone. The bundle proves: (1) the operator defined by all three players' incentive constraints, and the operator of the source manuscript's Setting in its conditional form (a player's constraint phi_i(y) >= epsilon, epsilon = (1-delta)/delta, is imposed only when that player cooperates), both coincide with Phi on the face; (2) Q(delta) is empty for delta < 1/2; (3) Q(delta) = {(1,1), (1,delta), (delta,1), (delta,delta)} for 1/2 <= delta < 1/phi (phi the golden ratio); (4) the projection identity u '' (Q(delta) cap D) = survivorS delta in the golden window 1/phi < delta < 2/3, where survivorS is the survivor set of the existing entry PALOMAR-2026-12-19-000318, vendored byte-identically from that entry's repository at the pinned commit (see related_formalizations) and not redefined here; (5) [1/(2*delta), 1]^2 is contained in Q(delta) for 3/4 <= delta < 1 (inclusion only; no statement about volume (Q delta) is made). The APS/Abreu characterisation of the subgame-perfect equilibrium payoff set as this operator's greatest fixed point is not proved here; Q is defined as the gfp. The source paper is a preprint and has not been peer reviewed.",
+  "authors": [
+    {
+      "name": "Takuya Nemoto",
+      "orcid": "0009-0000-1406-0547",
+      "orcid_record_checked_at": "2026-12-22T22:41:03Z"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-23-000098-v1/f20a0d359a07f6fbc2aa79dea96cd3ce14769aab1e2cd3d5c87bf6a610a4a66c/",
+    "artifact_tree_sha256": "f20a0d359a07f6fbc2aa79dea96cd3ce14769aab1e2cd3d5c87bf6a610a4a66c",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-23T00:57:54Z",
+    "renderer_commit": "44e9b92236abf993fa0e97c7d01046bd661a8d61",
+    "verso_commit": "9f8096e40b31715b1d8d5997f15a0bd832f7e37d"
+  },
+  "classification": {
+    "arxiv": [
+      "math.OC",
+      "cs.GT"
+    ],
+    "msc2020": [
+      "91A20",
+      "91A05",
+      "37B10"
+    ]
+  },
+  "first_registered_on": "2026-12-23",
+  "formalization": {
+    "challenge_path": "G3Face/Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [
+      "TrinityFace.Pt",
+      "TrinityFace.unitSq",
+      "TrinityFace.G",
+      "TrinityFace.D",
+      "TrinityFace.branchSet",
+      "TrinityFace.Φ",
+      "TrinityFace.ΦHom",
+      "TrinityFace.Q",
+      "TrinityFace.D_all",
+      "TrinityFace.Φ_all",
+      "TrinityFace.D_cond",
+      "TrinityFace.Φ_cond",
+      "TrinityFace.u",
+      "TrinityFace.S4",
+      "GoldenWindow.φ",
+      "GoldenWindow.X",
+      "GoldenWindow.L",
+      "GoldenWindow.R",
+      "GoldenWindow.T",
+      "GoldenWindow.survivorS",
+      "GoldenWindow.window"
+    ],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0-rc2",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "065356127b1dc0016f66b7283ce0ce2c4055aa55"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "e50948299c4dc4a4c21b1c34b6a6a4fddc19f912"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "95e037bfdc31d3916ac615446847fb01960e2719"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "10930f8138f0462dbd744a91fc03a16fae0e046f"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "4c70ac059693669e5756e32a7a94b57ee1e99dc5"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "75d936c7af167cc93fac0d31237682fc2204591d"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "ed9b316aabe389fec1ef43c3326ab48c7e59be42"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "2842b9871b04862f944c032e34052cb9448ccb71"
+      }
+    ],
+    "solution_path": "G3Face/Solution.lean",
+    "theorem_names": [
+      "TrinityFace.D_all_eq",
+      "TrinityFace.Φ_all_eq",
+      "TrinityFace.D_cond_eq",
+      "TrinityFace.Φ_cond_eq",
+      "TrinityFace.Φ_cond_eq_Φ_all",
+      "TrinityFace.Q_eq_empty_of_lt_half",
+      "TrinityFace.square_subset_Q",
+      "TrinityFace.Q_eq_four",
+      "TrinityFace.projection_eq_survivorS"
+    ]
+  },
+  "id": "PALOMAR-2026-12-23-000098",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-23T07:33:06Z",
+    "receipt_sha256": "8cfb932188eb1866a831de960f59d4100e8e96265352d319fe5427585da2d9bd",
+    "repositories": [
+      {
+        "commit": "617598cb8bd6580d7447a4f4492f6efc72363411",
+        "fork_repository": "PalomarArchive/cpsbvbng26-dotcom--g3-face-palomar--469797739d9d",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000098-v1/617598cb8bd6580d7447a4f4492f6efc72363411",
+        "source_repository": "cpsbvbng26-dotcom/g3-face-palomar"
+      },
+      {
+        "commit": "75d936c7af167cc93fac0d31237682fc2204591d",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000098-v1/75d936c7af167cc93fac0d31237682fc2204591d",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "ed9b316aabe389fec1ef43c3326ab48c7e59be42",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000098-v1/ed9b316aabe389fec1ef43c3326ab48c7e59be42",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "10930f8138f0462dbd744a91fc03a16fae0e046f",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000098-v1/10930f8138f0462dbd744a91fc03a16fae0e046f",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "95e037bfdc31d3916ac615446847fb01960e2719",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000098-v1/95e037bfdc31d3916ac615446847fb01960e2719",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "065356127b1dc0016f66b7283ce0ce2c4055aa55",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000098-v1/065356127b1dc0016f66b7283ce0ce2c4055aa55",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "e50948299c4dc4a4c21b1c34b6a6a4fddc19f912",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000098-v1/e50948299c4dc4a4c21b1c34b6a6a4fddc19f912",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "4c70ac059693669e5756e32a7a94b57ee1e99dc5",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000098-v1/4c70ac059693669e5756e32a7a94b57ee1e99dc5",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000098-v1/786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "2842b9871b04862f944c032e34052cb9448ccb71",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000098-v1/2842b9871b04862f944c032e34052cb9448ccb71",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Takuya Nemoto",
+            "orcid": "0009-0000-1406-0547",
+            "orcid_record_checked_at": "2026-12-22T22:41:03Z"
+          }
+        ],
+        "relationship": "formalizes",
+        "title": "Resolution of the Golden-Window Conjecture and Related Results on beta-Transformations with a Hole and on the Trinity-Infinity Series II Game",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Takuya Nemoto",
+            "orcid": "0009-0000-1406-0547",
+            "orcid_record_checked_at": "2026-12-22T22:41:03Z"
+          }
+        ],
+        "relationship": "formalizes",
+        "title": "Trinity-Infinity paper 4 (pure-strategy dimension and area on the face x1 = 1): step 0, projection, dimension and area results",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "cpsbvbng26-dotcom/golden-window-palomar",
+        "note": "Adapts PALOMAR-2026-12-19-000318 (golden-window-palomar, commit 345abc66773174983003db7726556238573c60a4). The Challenge, like that entry's Challenge, imports only Mathlib and declares the seven definitions that entry compares (GoldenWindow.phi, X, L, R, T, survivorS, window) with the same names and the same bodies. The Solution uses that entry's proof library GoldenWindowProof (vendored byte-identically from the same commit; sha256 61bea55bef118a7a9d235f5008b9ebcfa19b56d97cdff98a02bf0a3b37937ce2 for GoldenWindowProof.lean and 04be41a8aaf625cf5716feda518871a049796665858521c61e4134f6fcb0449f for GoldenWindowProof/Basic.lean) and delegates to it by proving the two definition sets equal. No compared theorem of this entry is a theorem of that entry, and that entry's main theorem is not restated here.",
+        "relationship": "adapts"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Takuya Nemoto",
+        "orcid": "0009-0000-1406-0547",
+        "orcid_record_checked_at": "2026-12-22T22:41:03Z"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-23T07:32:46Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "c5f30d384cf361d671d8379d7c3a06fafd10d806",
+    "report": {
+      "sha256": "5278b8687a2a3f38fc0d00398de88b3caf5eaf5848c2b7e2da254c161df93a0e"
+    },
+    "reviewed_at": "2026-12-23T02:46:30Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": [
+      "The abstract and fidelity note describe the survivor-set definitions as vendored or imported without local redeclaration. The Challenge declares those definitions locally and imports only Mathlib. This gives readers conflicting accounts of which code supplies the compared definitions. State consistently that the Challenge contains local copies and that the Solution uses the separately vendored proof library through equality lemmas.",
+      "The review notes report an AI audit of the proof library, while the automation record describes formalization work, checks of manuscript derivations, and comparison of the operator with the source. Readers cannot tell which Lean proofs the reported audit covered. Identify the proof-library checks actually performed and their scope, or describe the review using the checks already documented."
+    ]
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "617598cb8bd6580d7447a4f4492f6efc72363411",
+    "license": {
+      "declared_identifier": "MIT",
+      "detected_identifier": "MIT",
+      "path": "LICENSE",
+      "sha256": "7c954587ea49a0d6f78c6059174128de56179b78fee1d09bc67283598786bb91"
+    },
+    "repository": "cpsbvbng26-dotcom/g3-face-palomar",
+    "repository_url": "https://github.com/cpsbvbng26-dotcom/g3-face-palomar",
+    "tree_url": "https://github.com/cpsbvbng26-dotcom/g3-face-palomar/tree/617598cb8bd6580d7447a4f4492f6efc72363411"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "i9mckgph1j7b"
+  },
+  "title": "Trinity-Infinity paper 4: the pure-strategy set on the face x1 = 1 (bundle (1)(2)(3)(4)(5))",
+  "trust": {
+    "challenge_bytes": 11130,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib"
+    ],
+    "challenge_lines": 272,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "c2f84b38a693e5194b0c7aee19008a196eb7481405cf73a105ecb6f300f514dc",
+    "evidence_path": "evidence/PALOMAR-2026-12-23-000098-v1/8d9f0f1db1808e19f1c52dca31a034d47e8b1e5414a94cebf465981fe93a9bc7/",
+    "evidence_tree_sha256": "8d9f0f1db1808e19f1c52dca31a034d47e8b1e5414a94cebf465981fe93a9bc7",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0-rc2/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "ea6d6e97504d2711a51d20eaac34a0ac758296e0a1c92a1e32c885db33848ff6",
+    "protected_config_sha256": "ade580f934f1e6adbcfcd006af105b54cd188635e3a5c6909951255719f97fde",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 51183638395,
+    "solution_sha256": "e372b8acd6ac5c4635ff7d74125be5c6efdc3cdebf31a0934fd1094fbae7529c",
+    "tool_digests": {
+      "bwrap": "c396fa9cc3c41db1815c4fdc3b60ad50a211dfd6c1d8c69a5fca6f6f20567be5",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "9e36e955a251b1313c8eb5b7fa101282d51df109d34d8bb7c1cfdf51985aba29",
+      "leanexport": "c5bc1a10a21e22cbb3671d65987cdef2076833b14182d823ccb2153adf2fa954",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "11acb17ec6b07a8f9e9173e6845197929540936b",
+    "verified_at": "2026-12-22T22:43:04Z",
+    "workflow_commit": "44e9b92236abf993fa0e97c7d01046bd661a8d61",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51183638395"
+  },
+  "version": 1
+}

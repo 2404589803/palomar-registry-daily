@@ -1,0 +1,397 @@
+{
+  "abstract": "Self-contained Lean 4.36.0 and Mathlib v4.36.0 formalization by Anders Houlberg (Ainders Math Lab) proving both inclusions and instance-wise strict separations of a three-tier hierarchy of real-valued 3D geometric Dual Feasible Functions (3D-DFFs) over [0,1]^3, conv(Sep_1D) ⊊ Meas_3D ⊊ DFF_3D. The general validity predicate Valid3DDFF and the general asymmetric lifting theorem (dk7_general_lifting_operator_valid) establish fixed-orientation validity by bounding scores evaluated on box dimensions as placed inside [0,1]^3, while 90-degree-rotatable bin-packing lower bounds and separations follow from S_3-symmetry (IsS3Sym) proved explicitly for the symmetric witnesses (F_face, F_face24, Fstar, and symmetric PhiGuarded s s s u u u). Specifically, the formalization proves eight theorems in namespace NonSep3DDFF: (1) dk7_hierarchy_inclusions: via an explicit 1D greedy interval-peeling theorem applied coordinate-wise (CubeMeasure.ofProdDFF), every finite convex combination of guarded separable 1D-product DFFs is CubeMeasure-induced, every CubeMeasure-induced function is a valid fixed-orientation 3D-DFF, and every nonnegative box-dimension function dominated at every admissible placement p in [0,1]^3 by the Borel open-box mass (mu (OpenBoxSet p)).toReal of a Borel measure mu on R^3 with mu(R^3) <= 1 (IsBorelMeasureInducedBy F mu) is CubeMeasure-induced; (2) dk7_transfer_strict_threshold: a superadditive continuous-to-discrete rounding transfer theorem instantiated with phiStrict M w = max(0, ceil(M*w) - 1) from [0,1]^3 to {0, ..., M-1}^3; (3) dk7_tier1_strict_sep_face and (4) dk7_tier1_strict_sep_face24: S_3-symmetric discrete point-measure witnesses F_face (6-point octahedron measure O6, ratio 9/8 on I_face and integer bin gap 5 vs. 4 with >= 5 rotatable bins on 27-item I_face_27) and F_face24 (24-point measure O24, ratio 32/27 on I_24), where PointMeasure requires nonnegative weights summing to <= 1; (5) dk7_general_lifting_operator_valid and (6) dk7_symmetric_lifting_operator_s3: fixed-orientation validity of the general real-valued asymmetric lifting operator PhiGuarded s1 s2 s3 u1 u2 u3 for arbitrary thresholds s_k in (0, 1/2] and arbitrary 1D DFFs u1, u2, u3 (without monotonicity assumptions), plus unconditional S_3-symmetry when s1 = s2 = s3 and u1 = u2 = u3; and (7) dk7_tier2_strict_sep_Istar and (8) dk7_tier2_strict_gap_11_8_Istar712: strict Tier-3 separation of the canonical S_3-symmetric witness Fstar = PhiGuarded (1/3) (1/3) (1/3) uThird uThird uThird, scoring 5/2 on 5-item Istar (certifying OPT_fix = OPT_rot = 3, matched by an explicit 3-bin fixed packing) and 33/2 on 33-item Istar712 (certifying OPT_rot >= 17, matched by an explicit 17-bin fixed packing), whereas every finite convex combination in conv(Sep_1D) and every nonnegative box-dimension function F : Box -> R satisfying the all-placements domination condition F p.box <= M.measureBox p for some CubeMeasure M (IsMeasureInducedBy F M) or F p.box <= (mu (OpenBoxSet p)).toReal for every admissible placement p under a Borel measure mu on R^3 with mu(R^3) <= 1 (IsBorelMeasureInducedBy F mu) sums to at most 2 on Istar (ratio 5/4) and at most 12 on Istar712 (exact ratio 11/8), proved via an explicit 14-box fractional packing certificate. Zero sorry in Solution, zero native_decide/Float/axiom/unsafe/partial/extern, and standard axioms [propext, Classical.choice, Quot.sound] only.",
+  "authors": [
+    {
+      "name": "Anders Houlberg"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-23-000130-v1/510fddd9ccf3b6557a0de8251c2606af42a317596f2f22285e796d06b5fc1337/",
+    "artifact_tree_sha256": "510fddd9ccf3b6557a0de8251c2606af42a317596f2f22285e796d06b5fc1337",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-23T06:24:18Z",
+    "renderer_commit": "7bed2344ec58b90a2dd1e6afc738daaee4c937f5",
+    "verso_commit": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "classification": {
+    "arxiv": [
+      "math.OC",
+      "math.CO",
+      "cs.LO"
+    ],
+    "msc2020": [
+      "90C27",
+      "52C17",
+      "68V15"
+    ]
+  },
+  "first_registered_on": "2026-12-23",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "NonSep3DDFF.dk7_hierarchy_inclusions",
+      "NonSep3DDFF.dk7_transfer_strict_threshold",
+      "NonSep3DDFF.dk7_tier1_strict_sep_face",
+      "NonSep3DDFF.dk7_tier1_strict_sep_face24",
+      "NonSep3DDFF.dk7_general_lifting_operator_valid",
+      "NonSep3DDFF.dk7_symmetric_lifting_operator_s3",
+      "NonSep3DDFF.dk7_tier2_strict_sep_Istar",
+      "NonSep3DDFF.dk7_tier2_strict_gap_11_8_Istar712"
+    ]
+  },
+  "id": "PALOMAR-2026-12-23-000130",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-23T10:09:27Z",
+    "receipt_sha256": "dceb9631fc6d1349975c944f43339f2d51f893dac305636497b3ca427c69069a",
+    "repositories": [
+      {
+        "commit": "5b51a1b24ab33ad0fc8afb1c1b1564865766bae7",
+        "fork_repository": "PalomarArchive/joangorting--ainders-nonsep-3d-dff-lean4--e4dbe3169cac",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000130-v1/5b51a1b24ab33ad0fc8afb1c1b1564865766bae7",
+        "source_repository": "joangorting/ainders-nonsep-3d-dff-lean4"
+      },
+      {
+        "commit": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000130-v1/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000130-v1/b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000130-v1/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000130-v1/4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000130-v1/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000130-v1/054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000130-v1/2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000130-v1/ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "50810f72af7618bee62fe9800dc26e806c188703",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000130-v1/50810f72af7618bee62fe9800dc26e806c188703",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Anders Houlberg"
+          }
+        ],
+        "relationship": "other",
+        "title": "A Machine-Checked Three-Tier Hierarchy of Non-Separable 3D Geometric Dual Feasible Functions",
+        "type": "original-proof"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Silvano Martello"
+          },
+          {
+            "name": "David Pisinger"
+          },
+          {
+            "name": "Daniele Vigo"
+          }
+        ],
+        "identifier": "https://doi.org/10.1287/opre.48.2.256.12386",
+        "location": "Operations Research, 48(2):256-267, 2000",
+        "relationship": "background",
+        "title": "The three-dimensional bin packing problem",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Sándor P. Fekete"
+          },
+          {
+            "name": "Jörg Schepers"
+          }
+        ],
+        "identifier": "https://doi.org/10.1007/s001860400376",
+        "location": "Mathematical Methods of Operations Research, 60(2):311-329, 2004",
+        "relationship": "background",
+        "title": "A general framework for bounds for higher-dimensional orthogonal packing problems",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Marco A. Boschetti"
+          }
+        ],
+        "identifier": "https://doi.org/10.1016/j.dam.2003.06.004",
+        "location": "Discrete Applied Mathematics, 140(1-3):241-258, 2004",
+        "relationship": "background",
+        "title": "New lower bounds for the three-dimensional finite bin packing problem",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Alberto Caprara"
+          },
+          {
+            "name": "Michele Monaci"
+          }
+        ],
+        "identifier": "https://doi.org/10.1007/s10107-007-0184-7",
+        "location": "Mathematical Programming, 118(1):75-108, 2009",
+        "relationship": "background",
+        "title": "Bidimensional packing by bilinear programming",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "François Clautiaux"
+          },
+          {
+            "name": "Cláudio Alves"
+          },
+          {
+            "name": "José Valério de Carvalho"
+          }
+        ],
+        "identifier": "https://doi.org/10.1007/s10479-008-0453-8",
+        "location": "Annals of Operations Research, 179(1):317-342, 2010",
+        "relationship": "background",
+        "title": "A survey of dual-feasible and superadditive functions",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Cláudio Alves"
+          },
+          {
+            "name": "François Clautiaux"
+          },
+          {
+            "name": "José Valério de Carvalho"
+          },
+          {
+            "name": "Jürgen Rietz"
+          }
+        ],
+        "identifier": "https://doi.org/10.1007/978-3-319-27604-5",
+        "location": "Springer, 2016",
+        "relationship": "background",
+        "title": "Dual-Feasible Functions for Integer Programming and Combinatorial Optimization: Basics, Extensions and Applications",
+        "type": "book"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Anders Houlberg"
+      }
+    ],
+    "result_origin": "original"
+  },
+  "registered_at": "2026-12-23T10:09:05Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "47eb9e891fe247d781b4a554a10f2160c7e6845a",
+    "report": {
+      "sha256": "8d96e1dc2e4b1d0fdedff32e1bbb80e8eb3bffa2099c545e1aae024b2e481024"
+    },
+    "reviewed_at": "2026-12-23T08:49:45Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": [
+      "The fidelity note attributes verification of verbatim agreement between the shared definitions in `Challenge.lean` and `NonSep3DDFF/Spec.lean` to Comparator. The recorded run establishes that the eight selected Solution theorems satisfy their Challenge statements, so it cannot substantiate a claim of textual identity across the files. Describe Comparator's check in those terms and cite a separate source comparison if one verified the verbatim agreement.",
+      "The Challenge introduction presents both hierarchy inclusions as holding for rotatable packing without qualifying the function classes. The compared inclusion into Valid3DDFF bounds scores on dimensions as placed. An asymmetric separable score can change when an item is rotated, so that inclusion alone cannot certify a bound on the original item scores in a rotatable packing. Revise the Challenge introduction to state the fixed-orientation hierarchy and describe the rotatable consequences for symmetric witnesses, as the README and abstract already do."
+    ]
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "5b51a1b24ab33ad0fc8afb1c1b1564865766bae7",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+    },
+    "repository": "joangorting/ainders-nonsep-3d-dff-lean4",
+    "repository_url": "https://github.com/joangorting/ainders-nonsep-3d-dff-lean4",
+    "tree_url": "https://github.com/joangorting/ainders-nonsep-3d-dff-lean4/tree/5b51a1b24ab33ad0fc8afb1c1b1564865766bae7"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "wm83ou8o0wgi"
+  },
+  "title": "A Machine-Checked Three-Tier Hierarchy of Non-Separable 3D Geometric Dual Feasible Functions",
+  "trust": {
+    "challenge_bytes": 9821,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Algebra.Order.Floor.Ring",
+      "Mathlib.Basic.Real.Basic",
+      "Mathlib.Data.List.Perm.Basic",
+      "Mathlib.MeasureTheory.Integral.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.MeasureSpaceDef"
+    ],
+    "challenge_lines": 242,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "456316eff7d884b1da22bfa9fd16474e7894314f4814603b36506dcfed8d2071",
+    "evidence_path": "evidence/PALOMAR-2026-12-23-000130-v1/53d87cc3682d2751f55bb72b025d9ad4635754b1290a4e4bf02722e8eb830264/",
+    "evidence_tree_sha256": "53d87cc3682d2751f55bb72b025d9ad4635754b1290a4e4bf02722e8eb830264",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "7bffb6d2d80325788d1eff7364e2419b09752ac38eed89cf6eb2cd2a297b0074",
+    "protected_config_sha256": "6dc676d1ca4b67066797a9f4df2d3ebe2a77deaa4c12cff7b248b798803bf2a0",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 51256267094,
+    "solution_sha256": "4040a0e4661faaf1ec558e9068ccc446fe0316c7beedbad539f5102b71efb203",
+    "tool_digests": {
+      "bwrap": "7fa6236230604d213d7a81761d38efd2ac3313c9583c1850b32d993813e1dc0e",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2",
+      "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "verified_at": "2026-12-23T05:29:58Z",
+    "workflow_commit": "7bed2344ec58b90a2dd1e6afc738daaee4c937f5",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51256267094"
+  },
+  "version": 1
+}
