@@ -1,0 +1,396 @@
+{
+  "abstract": "Self-contained Lean 4.36.0 and Mathlib v4.36.0 formalization by Anders Houlberg establishing eleven machine-checked theorems on exact minimal corridor widths for a closed l x w centered rectangular body executing planar unit-speed forward motion with 1/R-Lipschitz clockwise heading (allowing lines and circular arcs to join without C^2 curvature smoothing) and zero wall clearance. Within this idealized bare-body geometric model: (1) lturn_isLeast proves that for l, w > 0, R >= w/2, R >= (l - w)/2, and c* <= (l + w)/sqrt(2), the exact least feasible equal-width L-corridor width over all forward traversals starting at heading 0 and ending at pi/2 + 2*pi*k (arbitrary integer winding k) is c*(l, w, R) = rho - (R - w/2)/sqrt(2), where rho = sqrt((R + w/2)^2 + (l/2)^2), attained by a single quarter-circle arc with straight legs; (2)-(3) reverse_winding and cStar_lt_reverse prove that any forward motion turning from heading >= 0 to <= -pi/2 inside the L-corridor requires width >= R + (l + w)/2, which strictly exceeds c* whenever R >= w/2; (4) STurnAll.window eliminates any intermediate heading window assumption in an S-corridor whenever c < windowWidth(l, w, R), forcing all headings strictly inside (-pi/4, 3*pi/4) and zero net winding; (5)-(7) sturn_impossible_all, sturn_isLeast_all, and strict_penalty prove an exact turning-circle tangency minimum width for an equal-width S-corridor with centreline jog D over all unrestricted forward traversals (start heading 0, end heading 2*pi*k) in the pre-peak interaction regime satisfying the theorem's 16 explicit hypotheses, including the tangency equation hcirc (with r + l/2 <= D < 2*rho - c, htop, hc, hsq, and c < windowWidth), and prove that this width strictly exceeds c* whenever R > w/2 and alpha in (pi/4, pi/2]; (8)-(10) mir_lturn_certified_brackets, sjog_mir250_R1000_D1700_all, and sjog_mir600_mir1350_R1500_D2400_all certify rational L-corridor brackets (7 instances) and strict S-corridor interaction penalties (> 51.4 mm at R = 1000 mm, D = 1700 mm for the 800 x 580 mm MiR250 footprint; > 60.6 mm at R = 1500 mm, D = 2400 mm for the 1350 x 910 mm MiR600/MiR1350 footprint) over all unrestricted forward paths; and (11) sturn_isLeast_all_instance exhibits a concrete non-vacuity witness (c in (899.95, 899.97) mm, D in (1696, 1698) mm) satisfying all hypotheses of sturn_isLeast_all and strict_penalty simultaneously. Turning radius R is a model parameter, not a manufacturer specification; MiR robots can pivot in place, and bare-body minima are not operating or safety guidance. No mathematical priority claim is made on c* or general corridor optimality because Hogan's August 1997 PhD dissertation (hdl:1853/16716) and three 1988 paywalled papers remain unread. Zero sorry in Solution, zero native_decide, zero Float, and standard axioms only [propext, Quot.sound, Classical.choice].",
+  "authors": [
+    {
+      "name": "Anders Houlberg"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-24-000291-v1/a9c1cb34f88c9a6d9bb69f7a4c121ab7ef936804d5c46692009a5b4aead7ffba/",
+    "artifact_tree_sha256": "a9c1cb34f88c9a6d9bb69f7a4c121ab7ef936804d5c46692009a5b4aead7ffba",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-24T10:29:56Z",
+    "renderer_commit": "063828e4d5a13cb3a5f7a5f853b3c320e2d980dc",
+    "verso_commit": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "classification": {
+    "arxiv": [
+      "cs.RO",
+      "math.OC",
+      "cs.LO"
+    ],
+    "msc2020": [
+      "68V20",
+      "70E60",
+      "49K15",
+      "52A40"
+    ]
+  },
+  "first_registered_on": "2026-12-24",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "MiRCorridors.lturn_isLeast",
+      "MiRCorridors.reverse_winding",
+      "MiRCorridors.cStar_lt_reverse",
+      "MiRCorridors.STurnAll.window",
+      "MiRCorridors.sturn_impossible_all",
+      "MiRCorridors.sturn_isLeast_all",
+      "MiRCorridors.strict_penalty",
+      "MiRCorridors.mir_lturn_certified_brackets",
+      "MiRCorridors.sjog_mir250_R1000_D1700_all",
+      "MiRCorridors.sjog_mir600_mir1350_R1500_D2400_all",
+      "MiRCorridors.sturn_isLeast_all_instance"
+    ]
+  },
+  "id": "PALOMAR-2026-12-24-000291",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-24T21:12:40Z",
+    "receipt_sha256": "ca51d3cbba24a00b83040e94d17acfac60e3e11fefa266166bde5ecd78f3a587",
+    "repositories": [
+      {
+        "commit": "f1437369165d00f74b08c8fc21527f81622b27bf",
+        "fork_repository": "PalomarArchive/joangorting--ainders-mir-corridors-lean4--8a8d35576c52",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000291-v1/f1437369165d00f74b08c8fc21527f81622b27bf",
+        "source_repository": "joangorting/ainders-mir-corridors-lean4"
+      },
+      {
+        "commit": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000291-v1/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000291-v1/b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000291-v1/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000291-v1/4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000291-v1/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000291-v1/054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000291-v1/2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000291-v1/ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "50810f72af7618bee62fe9800dc26e806c188703",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000291-v1/50810f72af7618bee62fe9800dc26e806c188703",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Patrick A. Hogan"
+          },
+          {
+            "name": "Wayne J. Book"
+          }
+        ],
+        "identifier": "http://hdl.handle.net/1853/39333",
+        "location": "IASTED International Conference / Georgia Tech SMARTech (May 1997), 12 pp.; PDF SHA-256 69dc723bf0e12ab655e5060e1f8c465e34f3fe2a25d8ee60bee46a08b516f129",
+        "relationship": "adapts",
+        "title": "Minimum Aisle Width Path Planning for AGVs",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Patrick A. Hogan"
+          }
+        ],
+        "identifier": "http://hdl.handle.net/1853/16716",
+        "location": "PhD Dissertation, Georgia Institute of Technology (August 1997); restricted to authorized Georgia Tech users",
+        "relationship": "background",
+        "title": "Minimum Aisle Width Path Planning for Nonholonomic Mobile Robots in Industrial Environments",
+        "type": "thesis"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Gordon Wilfong"
+          }
+        ],
+        "identifier": "doi:10.1109/ROBOT.1988.12106",
+        "location": "Proc. IEEE ICRA 1988, pp. 529-533",
+        "relationship": "background",
+        "title": "Motion planning for an autonomous vehicle",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Pierre Tournassoud"
+          },
+          {
+            "name": "Olivier Jehl"
+          }
+        ],
+        "identifier": "doi:10.1109/ROBOT.1988.12324",
+        "location": "Proc. IEEE ICRA 1988, pp. 1785-1790",
+        "relationship": "background",
+        "title": "Motion planning for a mobile robot with a kinematic constraint",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "J. C. Alexander"
+          },
+          {
+            "name": "J. H. Maddocks"
+          }
+        ],
+        "identifier": "doi:10.1137/0148003",
+        "location": "SIAM J. Appl. Math. 48(1), 1988, pp. 38-51",
+        "relationship": "background",
+        "title": "On the maneuvering of vehicles",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Mobile Industrial Robots A/S"
+          }
+        ],
+        "identifier": "https://mobile-industrial-robots.com/products/robots/mir250/specifications",
+        "location": "Official product specification pages and 2023/2025 specification datasheets for MiR250 (800 x 580 mm), MiR600 (1350 x 910 mm), and MiR1350 (1350 x 910 mm)",
+        "relationship": "background",
+        "title": "Mobile Industrial Robots Technical Specifications: MiR250, MiR600, and MiR1350",
+        "type": "other"
+      },
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Anders Houlberg"
+          }
+        ],
+        "identifier": "https://github.com/joangorting/ainders-mir-corridors-lean4",
+        "location": "Companion technical manuscript (mir_corridors_lean4.pdf) distributed in Release v1.0.0",
+        "relationship": "other",
+        "title": "Machine-Checked Minimal L- and S-Corridor Widths for Bounded-Curvature Rectangular Mobile Robots in Lean 4",
+        "type": "other"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "PALOMAR-2026-12-23-000075",
+        "note": "Earlier companion release by the same author (https://github.com/joangorting/ainders-sound-ciris-ur5e-palomar, Zenodo doi:10.5281/zenodo.25553645, commit 3bdd461e444e9a918fa8bdf97b84681972aa9d49), whose unexported auxiliary module SoundCIRIS/MiR.lean proves mir_bounded_curvature_corridor_proof bounding sideways drift of a disk in a straight aisle. The present work treats rectangular bodies in L- and S-corridors and is independent.",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-papers-2023",
+        "note": "Prior Lean 4 formalization of Dubins arcs for a point pursuer (arXiv:2310.17856), without rectangular body footprints or corridor bounds.",
+        "relationship": "independent"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Anders Houlberg"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-24T21:12:14Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "248e2df9927bb3af9d2c7f6fa92f31b62dbd559f",
+    "report": {
+      "sha256": "6661fdaddbe5a143b8d8062b326c829f569023d0c3f2cd4c3664f37c48c67fec"
+    },
+    "reviewed_at": "2026-12-24T10:40:48Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": [
+      "The abstract says the exported instance theorem exhibits a witness satisfying all hypotheses of both general results simultaneously. Its statement gives a width and jog in specified intervals, proves the width is least feasible, and proves it exceeds c*. It does not quantify an angle or assert the tangency and other pre-peak hypotheses. Use the conclusion already stated in the alignment entry as the abstract’s description of the theorem. If the proof construction separately establishes those hypotheses, describe that as part of the construction.",
+      "The `strict_penalty` docstring calls `cStar` the L-corridor minimum throughout the theorem’s domain. The theorem proves a strict inequality between formulas and permits, for example, negative `l`. In that case `BodyIn` is vacuous and the body constraints impose no lower bound on L-corridor widths. Describe the conclusion as `cStar l w R < c` and qualify the minimum-width interpretation by the hypotheses of `lturn_isLeast`."
+    ]
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "f1437369165d00f74b08c8fc21527f81622b27bf",
+    "license": {
+      "declared_identifier": "MIT",
+      "detected_identifier": "MIT",
+      "path": "LICENSE",
+      "sha256": "2470fa568bc8ef65e4b268408726c563b5288c5223f189ef0ba1649ddaa7ef80"
+    },
+    "repository": "joangorting/ainders-mir-corridors-lean4",
+    "repository_url": "https://github.com/joangorting/ainders-mir-corridors-lean4",
+    "tree_url": "https://github.com/joangorting/ainders-mir-corridors-lean4/tree/f1437369165d00f74b08c8fc21527f81622b27bf"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "oxmva1t2tjl1"
+  },
+  "title": "MiRCorridor: Machine-Checked Minimal L- and S-Corridor Widths for Bounded-Curvature Rectangular Mobile Robots in Lean 4",
+  "trust": {
+    "challenge_bytes": 12017,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+      "Mathlib.Analysis.Calculus.MeanValue",
+      "Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds",
+      "Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv",
+      "Mathlib.Topology.Order.IntermediateValue"
+    ],
+    "challenge_lines": 203,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "dd5022af26714a866aa7e0f94981c757aa4e7dc931c97e977117f3481621dbfa",
+    "evidence_path": "evidence/PALOMAR-2026-12-24-000291-v1/27b585c268ddb2e420ca64b211e9468f75f1a4d74e9157713e984aecd0521f48/",
+    "evidence_tree_sha256": "27b585c268ddb2e420ca64b211e9468f75f1a4d74e9157713e984aecd0521f48",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "8a6ef1c993c5852bd66dcdbee4e3ff56ca4132e97fd4349a0898b18c152646a0",
+    "protected_config_sha256": "2ef13b349ba86cec8b8cb806f1f6aa13ed4f49ad216e77df0e980462665d998d",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 51563428791,
+    "solution_sha256": "638204d3d1f415df2cea43985b5ed296667b2272f6c74e53486f96e7a5f37a58",
+    "tool_digests": {
+      "bwrap": "65ea53747db49566a5c2054e44e89cf703bf939cd2344aa8bd8c57ff8253fc8a",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2",
+      "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "verified_at": "2026-12-24T10:18:01Z",
+    "workflow_commit": "063828e4d5a13cb3a5f7a5f853b3c320e2d980dc",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51563428791"
+  },
+  "version": 1
+}

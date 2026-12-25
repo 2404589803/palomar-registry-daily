@@ -1,0 +1,362 @@
+{
+  "abstract": "Proves that for every n the quantity f(n), the infimum over integers 1 <= a_1 <= ... <= a_n of the maximum of |(1 - z^a_1) ... (1 - z^a_n)| on the unit circle, is at least 2 sqrt(n). This is Theorem 1.2 of Tang (2026), the first improvement since 1959 of the general lower bound sqrt(2n). The definitions supNorm and f are copied verbatim from Google DeepMind's formal-conjectures repository; the statement is written for this entry over them.\nWrite P(z) = (1 - z^a_1) ... (1 - z^a_n) = sum c_k z^k. Tang's Theorem 3.2 gives sum c_k^2 >= 2n, because (1 - z)^n divides P; `Tang.lean` proves the remark after that theorem, sum |c_k| >= 2n, from which the bound on the squares follows since the c_k are integers. All roots of P lie on the unit circle, and Corollary 1 of O'Hara and Rodriguez (1974) gives max|P|^2 >= 2 sum c_k^2 for such polynomials, so max|P| >= 2 sqrt(n).\nThe Corollary is proved here for every nonconstant complex polynomial P of degree N whose roots all lie on the unit circle. First, max|P'| <= (N/2) max|P| on the circle (Lax's inequality in this case): for |c| > max|P| all roots of c z^N - P lie in the open disk, so the real part of the logarithmic derivative of that polynomial exceeds N/2 on the circle, which gives |z P'(z)| < |N c z^N - z P'(z)|, and choosing the argument of c yields the bound. Second, on the circle of radius R > 1, N^2 |P|^2 <= 2 Re(N P / (z P')) |z P'|^2 and the average of N P / (z P') is 1, by the mean value property of the reflected rational function on the disk. With the bound on P' outside the disk and Parseval, sum c_k^2 <= R^(2N) max|P|^2 / 2, and R -> 1 finishes.\nResearch context: Erdős and Szekeres (1959) stated f(n) > sqrt(2n). Billsborough, Freedman, Hart, Kowalsky, Lubinsky, Pomeranz and Sammel (2021) pointed out a gap in that argument and proved f(n) >= sqrt(2n) with the O'Hara–Rodriguez inequality. Tang combined that inequality with his Theorem 3.2 to get 2 sqrt(n). Whether f(n) grows faster than any power of n, the main question of Erdős problem 256, is not addressed. The audience is researchers on extremal problems for polynomials on the unit circle and on Erdős–Szekeres products.",
+  "authors": [
+    {
+      "name": "Gonzalo Olivares Velázquez"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-25-000054-v1/24534c07f244b6bbeed9d4d09ba95f04d7826fcee2492228c3e753150c260f1a/",
+    "artifact_tree_sha256": "24534c07f244b6bbeed9d4d09ba95f04d7826fcee2492228c3e753150c260f1a",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-24T17:02:52Z",
+    "renderer_commit": "063828e4d5a13cb3a5f7a5f853b3c320e2d980dc",
+    "verso_commit": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CA",
+      "math.CV",
+      "math.NT"
+    ],
+    "msc2020": [
+      "30C10",
+      "11B83",
+      "42A05"
+    ]
+  },
+  "first_registered_on": "2026-12-25",
+  "formalization": {
+    "challenge_path": "LeanAportes/ErdosSzekeresTang/Challenge.lean",
+    "comparator_config_path": "LeanAportes/ErdosSzekeresTang/comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "LeanAportes/ErdosSzekeresTang/formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+      }
+    ],
+    "solution_path": "LeanAportes/ErdosSzekeresTang/Solution.lean",
+    "theorem_names": [
+      "Erdos256.two_mul_sqrt_le_f"
+    ]
+  },
+  "id": "PALOMAR-2026-12-25-000054",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-25T03:44:25Z",
+    "receipt_sha256": "addbbca89e028c123dd1ab073a0f9628fd84a306d5ec57f025c225051b8362a4",
+    "repositories": [
+      {
+        "commit": "1e3503dab5a218e521d22b00ea4d7c7fbfb765ad",
+        "fork_repository": "PalomarArchive/GurdjieffTrader--lean-aportes--9a53df8657fe",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000054-v1/1e3503dab5a218e521d22b00ea4d7c7fbfb765ad",
+        "source_repository": "GurdjieffTrader/lean-aportes"
+      },
+      {
+        "commit": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000054-v1/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000054-v1/b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000054-v1/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000054-v1/4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000054-v1/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000054-v1/054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000054-v1/2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000054-v1/ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "50810f72af7618bee62fe9800dc26e806c188703",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000054-v1/50810f72af7618bee62fe9800dc26e806c188703",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Quanyu Tang"
+          }
+        ],
+        "identifier": "https://doi.org/10.1090/proc/17668",
+        "relationship": "formalizes",
+        "title": "An improved lower bound for Erdős–Szekeres products",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "P. J. O'Hara"
+          },
+          {
+            "name": "R. S. Rodriguez"
+          }
+        ],
+        "identifier": "https://doi.org/10.1090/S0002-9939-1974-0349967-5",
+        "relationship": "formalizes",
+        "title": "Some properties of self-inversive polynomials",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Peter D. Lax"
+          }
+        ],
+        "identifier": "https://doi.org/10.1090/S0002-9904-1944-08177-9",
+        "relationship": "adapts",
+        "title": "Proof of a conjecture of P. Erdős on the derivative of a polynomial",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Paul Erdős"
+          },
+          {
+            "name": "George Szekeres"
+          }
+        ],
+        "identifier": "https://static.renyi.hu/~p_erdos/1959-17.pdf",
+        "relationship": "background",
+        "title": "On the product prod_{k=1}^{n}(1 - z^{a_k})",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "C. Billsborough"
+          },
+          {
+            "name": "M. Freedman"
+          },
+          {
+            "name": "S. Hart"
+          },
+          {
+            "name": "G. Kowalsky"
+          },
+          {
+            "name": "D. S. Lubinsky"
+          },
+          {
+            "name": "A. Pomeranz"
+          },
+          {
+            "name": "A. Sammel"
+          }
+        ],
+        "identifier": "https://doi.org/10.1090/proc/15503",
+        "relationship": "background",
+        "title": "On lower bounds for Erdős–Szekeres products",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/5f2098d5a/FormalConjectures/ErdosProblems/256.lean",
+        "note": "Copies the definitions `supNorm` and `f` verbatim at commit 5f2098d5a. Tang's bound is not stated in that file; its auxiliary lemmas are not imported.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/GurdjieffTrader/lean-aportes/tree/ed7cc360b1880203c40da0d9ef4691561f67ca00/LeanAportes/ErdosSzekeresLower",
+        "note": "Proves f(n) > sqrt(2n) from Tang's Theorem 3.2 and Parseval, without the O'Hara–Rodriguez inequality. `Tang.lean` is copied from that entry into this namespace; nothing is imported from it.",
+        "relationship": "builds-on"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Gonzalo Olivares Velázquez"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-25T03:44:04Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "248e2df9927bb3af9d2c7f6fa92f31b62dbd559f",
+    "report": {
+      "sha256": "082b36e5be67fc377851d43edbb74e988823ff5672b59c22a7a16b7a216d535c"
+    },
+    "reviewed_at": "2026-12-24T18:01:18Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "1e3503dab5a218e521d22b00ea4d7c7fbfb765ad",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "repository": "GurdjieffTrader/lean-aportes",
+    "repository_url": "https://github.com/GurdjieffTrader/lean-aportes",
+    "tree_url": "https://github.com/GurdjieffTrader/lean-aportes/tree/1e3503dab5a218e521d22b00ea4d7c7fbfb765ad"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "naudp9s2tm7b"
+  },
+  "title": "Erdős problem 256: Tang's lower bound f(n) >= 2 sqrt(n)",
+  "trust": {
+    "challenge_bytes": 2206,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib"
+    ],
+    "challenge_lines": 65,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "3a2fc306543f92c400cb32e1f31c63d634a429be857264109b73c994148482e9",
+    "evidence_path": "evidence/PALOMAR-2026-12-25-000054-v1/86564db291363c590a2bc48fc64a725af5920030a9fc881af4d2fa1dec37a8ce/",
+    "evidence_tree_sha256": "86564db291363c590a2bc48fc64a725af5920030a9fc881af4d2fa1dec37a8ce",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "27539753492c4ae0fb258242e1fb8ae4bf065f10c25d4c29befb83f6e0bbcca3",
+    "protected_config_sha256": "55ea7f6fd4b9c363c2814bfe086a629e0873440ccf08572d187de610f719e956",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 51624285082,
+    "solution_sha256": "ae00e332061491aabab66d23ea80cc76fa11d0bfb98756e5003edc596f3b962b",
+    "tool_digests": {
+      "bwrap": "408c656a78a8c7e484e7bb526f916ccabd72c93ddeff2d368de64751b59db708",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2",
+      "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "verified_at": "2026-12-24T16:28:34Z",
+    "workflow_commit": "063828e4d5a13cb3a5f7a5f853b3c320e2d980dc",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51624285082"
+  },
+  "version": 1
+}

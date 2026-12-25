@@ -1,0 +1,351 @@
+{
+  "abstract": "Sorry-free Lean 4 + Mathlib formalization addressing Parts 1 and 2 of Erdős Problem #338 (Erdős & Graham, 1980) together with partial results on Part 3 (exact equality characterization at ordinary order 2 and obstructions at every order h >= 2), extending our earlier registered Part 2 development (PALOMAR-2026-12-16-000018): (1) Part 1 (newly added here; formalizing Chen, Yang, and Zhao, arXiv:2611.33191, Theorems 1-2, strengthened internally to our uniform bound f(h)): erdos_338, erdos_338.variants.basis_after_finite_removal, and erdos_338.variants.same_order_after_finite_removal; (2) Part 2 (carried over from PALOMAR-2026-12-16-000018): erdos_338.variants.bounded_by_order (uniform boundedness of restricted order by ordinary order), hhp_2007_conjecture_1 (resolving Conjecture 1 of Hegyvári, Hennecart, and Plagne, Combin. Probab. Comput. 16 (2007), 747-756, DOI 10.1017/S0963548306008224), and lower_bound_f3 / lower_bound_f4 (certifying existence of asymptotic bases with exact ordinary and restricted order pairs (3, 7) and (4, 16), respectively); (3) Part 3 (original results first presented and proved directly in this Lean 4 development; no separate external paper or preprint exists): eq_order_two_iff_double_or_three_ap (exact 3-AP midpoint characterization of restrictedOrder = basisOrder for bases of ordinary order 2), locallyComplete_isGδ (Part 1's erdos_338.answer is G_delta in Cantor space), eq_order_not_isGδ (Baire-category proof that for every h >= 2, the equality locus restrictedOrder = basisOrder is not G_delta in the subspace of exact-order-h bases, ruling out G_delta criteria on that subspace), and eq_order_continuous_fin_reduction (for every h >= 2, a continuous map Phi whose entire image satisfies basisOrder (Phi(x) \\ F) = h for every finite F and hits every residue class modulo every q > 0 infinitely often while restrictedOrder(Phi(x)) = h iff x in Fin, ruling out criteria determined solely by infinite residue-class occupancy mod q or finite-deletion ordinary orders). A general characterization of restrictedOrder = basisOrder at higher orders h >= 3 is outside the scope of this submission.",
+  "authors": [
+    {
+      "name": "Rahim Iqbal"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-25-000029-v1/3ecdb6d965bc2277858b8e566bd231d63005fca4cb79e326d3a3e4dc5d51ea60/",
+    "artifact_tree_sha256": "3ecdb6d965bc2277858b8e566bd231d63005fca4cb79e326d3a3e4dc5d51ea60",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-24T16:57:42Z",
+    "renderer_commit": "063828e4d5a13cb3a5f7a5f853b3c320e2d980dc",
+    "verso_commit": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "classification": {
+    "arxiv": [
+      "math.NT",
+      "math.CO",
+      "math.LO"
+    ],
+    "msc2020": [
+      "11B13",
+      "11B05",
+      "03E15"
+    ]
+  },
+  "first_registered_on": "2026-12-25",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [
+      "Erdos338.HasOrder",
+      "Erdos338.HasRestrictedOrder",
+      "Erdos338.basisOrder",
+      "Erdos338.restrictedOrder",
+      "Erdos338.erdos_338.answer",
+      "Erdos338.toSet"
+    ],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "Erdos338.erdos_338",
+      "Erdos338.erdos_338.variants.bounded_by_order",
+      "Erdos338.erdos_338.variants.basis_after_finite_removal",
+      "Erdos338.erdos_338.variants.same_order_after_finite_removal",
+      "Erdos338.hhp_2007_conjecture_1",
+      "Erdos338.lower_bound_f3",
+      "Erdos338.lower_bound_f4",
+      "Erdos338.locallyComplete_isGδ",
+      "Erdos338.eq_order_continuous_fin_reduction",
+      "Erdos338.eq_order_not_isGδ",
+      "Erdos338.eq_order_two_iff_double_or_three_ap"
+    ]
+  },
+  "id": "PALOMAR-2026-12-25-000029",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-25T01:56:22Z",
+    "receipt_sha256": "9477cdec9a90be78eb785f2e9733d2d0adaa7b8d0ab05f5b7383f0460e052c54",
+    "repositories": [
+      {
+        "commit": "07b506a8eb99095f154b56002b11b180aa406512",
+        "fork_repository": "PalomarArchive/abdulrahimiqbal--erdos338-complete--0ee1dede79d8",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000029-v1/07b506a8eb99095f154b56002b11b180aa406512",
+        "source_repository": "abdulrahimiqbal/erdos338-complete"
+      },
+      {
+        "commit": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000029-v1/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000029-v1/b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000029-v1/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000029-v1/4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000029-v1/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000029-v1/054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000029-v1/2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000029-v1/ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "50810f72af7618bee62fe9800dc26e806c188703",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000029-v1/50810f72af7618bee62fe9800dc26e806c188703",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "name": "Shi-Qiang Chen"
+          },
+          {
+            "name": "Quan-Hui Yang"
+          },
+          {
+            "name": "Lilu Zhao"
+          }
+        ],
+        "identifier": "arXiv:2611.33191",
+        "location": "https://arxiv.org/abs/2611.33191",
+        "relationship": "formalizes",
+        "title": "On a Problem of Erdős and Graham Related to Restricted Order",
+        "type": "preprint"
+      },
+      {
+        "authors": [
+          {
+            "name": "Norbert Hegyvári"
+          },
+          {
+            "name": "François Hennecart"
+          },
+          {
+            "name": "Alain Plagne"
+          }
+        ],
+        "identifier": "doi:10.1017/S0963548306008224",
+        "location": "https://doi.org/10.1017/S0963548306008224 (Combinatorics, Probability and Computing 16(5), 2007, 747-756)",
+        "relationship": "other",
+        "title": "Answer to a Question by Burr and Erdős on Restricted Addition, and Related Results",
+        "type": "article"
+      },
+      {
+        "authors": [
+          {
+            "name": "Paul Erdős"
+          },
+          {
+            "name": "Ronald L. Graham"
+          }
+        ],
+        "location": "Monographies de L'Enseignement Mathématique No. 28, Geneva (1980), p. 52; https://www.erdosproblems.com/338",
+        "relationship": "background",
+        "title": "Old and New Problems and Results in Combinatorial Number Theory",
+        "type": "book"
+      },
+      {
+        "authors": [
+          {
+            "name": "The Formal Conjectures Authors"
+          }
+        ],
+        "location": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/338.lean",
+        "relationship": "background",
+        "title": "google-deepmind/formal-conjectures — FormalConjectures/ErdosProblems/338.lean",
+        "type": "code"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "PALOMAR-2026-12-16-000018",
+        "note": "Builds directly on our earlier registered Part 2 formalization (abdulrahimiqbal/erdos338-bounded-by-order, PALOMAR-2026-12-16-000018, merged in google-deepmind/formal-conjectures#10456), where the Part 2 theorems originated. Carried over unchanged from that entry: erdos_338.variants.bounded_by_order, hhp_2007_conjecture_1, lower_bound_f3, lower_bound_f4, and the supporting modules (SupportPeeling, FiniteKneser, UniformLocal, InfiniteKneser, MainCore, Records, Main). Newly added in this repository: Part 1 (Erdos338/Part1.lean, formalizing arXiv:2611.33191: erdos_338, erdos_338.variants.basis_after_finite_removal, erdos_338.variants.same_order_after_finite_removal) and original Part 3 results first presented and proved directly in this development with no separate external account (Erdos338/EqOrderObstruction.lean: locallyComplete_isGδ, eq_order_continuous_fin_reduction, eq_order_not_isGδ, eq_order_two_iff_double_or_three_ap).",
+        "relationship": "builds-on"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Rahim Iqbal"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-25T01:56:02Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "248e2df9927bb3af9d2c7f6fa92f31b62dbd559f",
+    "report": {
+      "sha256": "ac3e383fd03af2258683c58e692947ea2470b5f57eb3861d313e7645e8712b19"
+    },
+    "reviewed_at": "2026-12-24T17:07:40Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "07b506a8eb99095f154b56002b11b180aa406512",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "repository": "abdulrahimiqbal/erdos338-complete",
+    "repository_url": "https://github.com/abdulrahimiqbal/erdos338-complete",
+    "tree_url": "https://github.com/abdulrahimiqbal/erdos338-complete/tree/07b506a8eb99095f154b56002b11b180aa406512"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "qpj2sayiiu35"
+  },
+  "title": "Erdős Problem #338: Restricted Order Existence, Uniform Order Bounds, Order-2 Equality, and Higher-Order Obstructions",
+  "trust": {
+    "challenge_bytes": 10597,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib"
+    ],
+    "challenge_lines": 183,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "bdaabfc00dec75bf476aa5a73e9e2d10db66dd6d3dfc6b59018c8f6060ebf3db",
+    "evidence_path": "evidence/PALOMAR-2026-12-25-000029-v1/0f732181e06f99ede7b181074a9b8af6b688e8bb9046402339011f5c332fb625/",
+    "evidence_tree_sha256": "0f732181e06f99ede7b181074a9b8af6b688e8bb9046402339011f5c332fb625",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "af7129a3ec65eba6fd8b88f7371566c6f1012ff1cfb70e8371b2319e99894edc",
+    "protected_config_sha256": "6cee0592659b2008b863ccd9c1e10b13e2391e03eddc0e316a7d5bf747955b24",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 51617974374,
+    "solution_sha256": "51efee92f21e2674cf77ab54ed6193cfe4cf8d02357ff57d2d32c84de98e24af",
+    "tool_digests": {
+      "bwrap": "4701deb896b48dc11ab6900061550d0be721f8c003bb79e218f0347a2abb43f9",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2",
+      "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "verified_at": "2026-12-24T15:50:05Z",
+    "workflow_commit": "063828e4d5a13cb3a5f7a5f853b3c320e2d980dc",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51617974374"
+  },
+  "version": 1
+}

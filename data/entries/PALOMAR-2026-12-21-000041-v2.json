@@ -1,0 +1,418 @@
+{
+  "abstract": "DICTO's paper \"Reading the Voids\" (paper #96) proves, as its Theorem 1, that DICTO's Ogdoecontahedron (the OG) and the cut OG have nonzero Dehn invariants. This entry proves Theorem 1 in Lean. Each solid is the solution set of its face inequalities, exact in Q(sqrt 5) (80 inequalities for the OG, 92 for the cut OG), and its Dehn invariant is the one defined from the set alone in the registered Dehn Canon entry: at an edge point the angle is read from the cone of directions that stay in the set, modulo rational multiples of pi, and the invariant sums the lengths of the points of each angle class tensored with the class. The entry gives both invariants exactly, two edge terms each: for the OG the total length 60 (54 + 6 sqrt 5) at the kite-kite angle plus 120 * 38 sqrt 3 (sqrt 5 - 1) at the hexagon-rim angle, for the cut OG 120 * 2 sqrt 3 (sqrt 5 - 1) at the hexagon-rim angle plus 60 * 4 at the triangle-pentagon angle. The factor 120 is the number of edges at the hexagon-rim angle of each solid (rim_edges_all, stated at the paper's scale); that 60 counts the kite-kite edges of the OG and the triangle-pentagon edges of the cut OG is checked in the library, outside the comparison, and the face names are the paper's. The hexagon-rim angle is not a rational multiple of pi (Mathlib's Real.isIntegral_two_mul_cos_rat_mul_pi: twice its cosine would be an algebraic integer, forcing an integer trace, whereas the trace is -28/109) and the two lengths of each solid are rationally independent, so neither invariant is zero, nor that of any similar copy (any position, any positive scale, mirror images included). Version 2 (version 1 is registered as PALOMAR-2026-12-21-000041, its eight theorems unchanged) adds six statements for the rest of Theorem 1. An edge of a set is an exposed segment (a segment on which some linear function takes its maximum over the set and nowhere else in it). At the paper's scale there are 120 different segments, each of length sqrt(3)(sqrt(5) - 1)/9, each an edge of the OG and an edge of the cut OG, with the hexagon-rim angle class in both solids at every point inside them; and the edges of the OG of the hexagon-rim dihedral angle (a real angle) are exactly those of the cut OG, 120 of them: the two solids share their 120 hexagon-rim edges. For each solid every point with a nonzero angle class lies on an edge, and the Dehn invariant is the same sum taken over the points of the edges only: the obstruction lives only on the edges. Version 2 also proves Theorem 2 (twelve statements). An adaptor is not convex, so its invariant is read near each point (dehnLocal, from version 2 of the Dehn Canon; for a convex polytope it is dehnSet). For every lattice of 3-space the Voronoi cell of a point is a convex polytope of Dehn invariant zero whose lattice translates tile; for every lattice packing of a convex polytope P the room adaptor (the Voronoi cell of a room centre minus the open solids) has invariant minus that of P, so for every lattice packing of a similar copy of the OG or of the cut OG it is minus the solid's invariant and not zero. In the body-centred double network the OGs do not overlap, and DICTO's Bull-horns OG adaptor (the Voronoi cell of a hole among all holes minus the open OGs) has invariant minus a third of the OG's, not zero. A set with nonzero invariant is no finite union, with disjoint interiors, of convex polytopes of invariant zero, in particular of polytopes all of whose dihedral angles are rational multiples of pi; the similar copies of the two golden rhombohedra, of the cube and of the rhombic dodecahedron are such pieces. A finite cluster of convex polytopes of invariant zero, with pairwise disjoint interiors, that covers a convex polytope P, minus the open P, has invariant minus that of P (the Golden Skin). Finally (two statements) the two angles of the OG, and the pentagon-edge angle of the cut OG, are independent over the rationals of pi, of the angles arccos(1/3) and arccos(1/sqrt 5) and of the two angles of the golden pieces; the paper gives numerical evidence for this, and here it is proved by reading numbers on the unit circle at a prime of Q(sqrt 5) above 109, the method of Conway, Radin and Sadun. Three further statements give exact volumes as Lebesgue measures of the sets themselves: the OG has volume (1240 sqrt 5 - 1000)/1539 at the paper's scale; the Voronoi cell of a hole of the body-centred double network has a third of the network's volume per OG; and DICTO's Bull-horns OG adaptor has that volume less a third of the OG's, (18728 - 6296 sqrt 5)/41553 at the paper's scale, the paper's 0.111898.",
+  "authors": [
+    {
+      "github": "DICTOR-Master",
+      "name": "DICTO",
+      "orcid": "0009-0001-2620-2036",
+      "orcid_record_checked_at": "2026-12-24T07:18:08Z"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-21-000041-v2/1333d6f06787cc7aeeacd9129d53119a5443399cc3c52a7a8d8e290fc471ad85/",
+    "artifact_tree_sha256": "1333d6f06787cc7aeeacd9129d53119a5443399cc3c52a7a8d8e290fc471ad85",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-24T08:14:44Z",
+    "renderer_commit": "ddcc35916cb3ba495cec18927839d9370e07e5b3",
+    "verso_commit": "9f8096e40b31715b1d8d5997f15a0bd832f7e37d"
+  },
+  "classification": {
+    "arxiv": [
+      "math.MG"
+    ],
+    "msc2020": [
+      "52B45",
+      "52B10",
+      "03B35"
+    ]
+  },
+  "first_registered_on": "2026-12-21",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0-rc2",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "065356127b1dc0016f66b7283ce0ce2c4055aa55"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "e50948299c4dc4a4c21b1c34b6a6a4fddc19f912"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "95e037bfdc31d3916ac615446847fb01960e2719"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "10930f8138f0462dbd744a91fc03a16fae0e046f"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "4c70ac059693669e5756e32a7a94b57ee1e99dc5"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "75d936c7af167cc93fac0d31237682fc2204591d"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "ed9b316aabe389fec1ef43c3326ab48c7e59be42"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "2842b9871b04862f944c032e34052cb9448ccb71"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "ReadingTheVoids.og_dehn",
+      "ReadingTheVoids.og_dehn_ne_zero",
+      "ReadingTheVoids.cutOG_dehn",
+      "ReadingTheVoids.cutOG_dehn_ne_zero",
+      "ReadingTheVoids.og_similarCopy_dehn_ne_zero",
+      "ReadingTheVoids.cutOG_similarCopy_dehn_ne_zero",
+      "ReadingTheVoids.og_paper_dehn_ne_zero",
+      "ReadingTheVoids.cutOG_paper_dehn_ne_zero",
+      "ReadingTheVoids.shared_rim_edges",
+      "ReadingTheVoids.rim_edges_all",
+      "ReadingTheVoids.og_obstruction_on_edges",
+      "ReadingTheVoids.cutOG_obstruction_on_edges",
+      "ReadingTheVoids.og_dehn_on_edges",
+      "ReadingTheVoids.cutOG_dehn_on_edges",
+      "ReadingTheVoids.voronoi_lattice",
+      "ReadingTheVoids.roomAdaptor_dehn",
+      "ReadingTheVoids.dehnLocal_convex",
+      "ReadingTheVoids.og_roomAdaptor_dehn",
+      "ReadingTheVoids.cutOG_roomAdaptor_dehn",
+      "ReadingTheVoids.no_zero_dissection",
+      "ReadingTheVoids.no_rational_dissection",
+      "ReadingTheVoids.og_network_packing",
+      "ReadingTheVoids.brick_dehn_zero",
+      "ReadingTheVoids.skin_dehn",
+      "ReadingTheVoids.roomAdaptor_fills",
+      "ReadingTheVoids.og_angles_independent",
+      "ReadingTheVoids.cutOG_pentagon_angle_independent",
+      "ReadingTheVoids.bullHorns_dehn",
+      "ReadingTheVoids.og_volume",
+      "ReadingTheVoids.bcc_cell_volume",
+      "ReadingTheVoids.bullHorns_volume"
+    ]
+  },
+  "id": "PALOMAR-2026-12-21-000041",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-24T13:42:44Z",
+    "receipt_sha256": "8439adaa7422c862532953da0f5dfd7b68f78f381c15c43e5b962e40187b14e9",
+    "repositories": [
+      {
+        "commit": "f7b774c4f1228a84d46cb8a86158a54e8d53379f",
+        "fork_repository": "PalomarArchive/DICTOR-Master--reading-the-voids-lean--6a0a5e5e4bf1",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000041-v2/f7b774c4f1228a84d46cb8a86158a54e8d53379f",
+        "source_repository": "DICTOR-Master/reading-the-voids-lean"
+      },
+      {
+        "commit": "75d936c7af167cc93fac0d31237682fc2204591d",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000041-v2/75d936c7af167cc93fac0d31237682fc2204591d",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "ed9b316aabe389fec1ef43c3326ab48c7e59be42",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000041-v2/ed9b316aabe389fec1ef43c3326ab48c7e59be42",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "10930f8138f0462dbd744a91fc03a16fae0e046f",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000041-v2/10930f8138f0462dbd744a91fc03a16fae0e046f",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "95e037bfdc31d3916ac615446847fb01960e2719",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000041-v2/95e037bfdc31d3916ac615446847fb01960e2719",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "065356127b1dc0016f66b7283ce0ce2c4055aa55",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000041-v2/065356127b1dc0016f66b7283ce0ce2c4055aa55",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "e50948299c4dc4a4c21b1c34b6a6a4fddc19f912",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000041-v2/e50948299c4dc4a4c21b1c34b6a6a4fddc19f912",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "4c70ac059693669e5756e32a7a94b57ee1e99dc5",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000041-v2/4c70ac059693669e5756e32a7a94b57ee1e99dc5",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000041-v2/786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "2842b9871b04862f944c032e34052cb9448ccb71",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-21-000041-v2/2842b9871b04862f944c032e34052cb9448ccb71",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "github": "DICTOR-Master",
+            "name": "DICTO",
+            "orcid": "0009-0001-2620-2036",
+            "orcid_record_checked_at": "2026-12-24T07:18:08Z"
+          }
+        ],
+        "identifier": "doi:10.5281/zenodo.25417664",
+        "license": "CC-BY-SA-4.0",
+        "location": "Zenodo, paper #96, version 4 (19 December 2026); Theorems 1 and 2",
+        "relationship": "formalizes",
+        "title": "Reading the Voids: Spherical Waves, Harmonics and Golden Bricks in the Gaps of a Packing",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "M. Dehn"
+          }
+        ],
+        "identifier": "doi:10.1007/BF01448001",
+        "location": "Mathematische Annalen 55 (1901) 465-478",
+        "relationship": "background",
+        "title": "Ueber den Rauminhalt",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "github": "DICTOR-Master",
+            "name": "DICTO",
+            "orcid": "0009-0001-2620-2036",
+            "orcid_record_checked_at": "2026-12-24T07:18:08Z"
+          }
+        ],
+        "identifier": "doi:10.5281/zenodo.24383552",
+        "location": "Zenodo; its Lean development is the registered Palomar entry PALOMAR-2026-11-20-000003",
+        "relationship": "background",
+        "title": "The Dehn Canon: Hilbert's Third Problem, Machine-Checked",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "J. H. Conway"
+          },
+          {
+            "name": "C. Radin"
+          },
+          {
+            "name": "L. Sadun"
+          }
+        ],
+        "identifier": "doi:10.1007/PL00009463",
+        "location": "Discrete and Computational Geometry 22 (1999) 321-332",
+        "relationship": "background",
+        "title": "On angles whose squared trigonometric functions are rational",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "G. Voronoi"
+          }
+        ],
+        "identifier": "doi:10.1515/crll.1908.134.198",
+        "location": "Journal fuer die reine und angewandte Mathematik 134 (1908) 198-287",
+        "relationship": "background",
+        "title": "Nouvelles applications des parametres continus a la theorie des formes quadratiques. Deuxieme memoire",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "github": "DICTOR-Master",
+            "name": "DICTO",
+            "orcid": "0009-0001-2620-2036",
+            "orcid_record_checked_at": "2026-12-24T07:18:08Z"
+          }
+        ],
+        "identifier": "doi:10.5281/zenodo.23483440",
+        "location": "Zenodo, paper #34a, version 2",
+        "relationship": "background",
+        "title": "The DICTO Hecatogdoecontahedron",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/DICTOR-Master/dehn-canon-lean/blob/9ea20f6dfd64fc3f10f64b1fb59a754a77e5cf57/Challenge.lean",
+        "note": "The Dehn Canon entry (PALOMAR-2026-11-20-000003): the set-defined Dehn invariant and Hilbert's third problem. This entry's library contains 25 of its modules unchanged (imports renamed to Packets.Canon) and its module Dehn11Union (commit 5839a825f67e59e524db5bc7223d284ccb379eee) without two theorems, and its Challenge copies the Canon's definitions (ratPi, Angle, DehnSpace, edgeTerm, sol, IsPoly, tcone, linSpace, wedgeSet, wedgeAngle, theta, edgeAngle, dehnSet, R3, IsSimilarCopy, cubeN, cubeSet, crZ, crN, the golden rhombohedra, rdSet, ltcone, invSpace, thetaLoc, edgeAngleLoc, dehnLocal) unchanged; it adds the OG, the cut OG, their invariants and their edges, the Voronoi cells of lattices, the adaptors, the independence of the angles and the volumes.",
+        "relationship": "other"
+      },
+      {
+        "identifier": "https://github.com/DICTOR-Master/dehn-packets-lean",
+        "note": "DICTO's Dehn Packets entry (PALOMAR-2026-11-26-000007, commit 8bdd1e15f66e03959cd05438056da909762c7682; two icosahedral pairs that cannot fill space). Shared: the same 25 Dehn Canon modules and the exact-arithmetic module Packets/Exact.lean (codes in Z[sqrt d] checked by decide +kernel). Its solids, tilings and theorems are not used here, and this entry's solids (the OG and the cut OG) and theorems are not in it.",
+        "relationship": "other"
+      },
+      {
+        "identifier": "doi:10.5281/zenodo.23483440",
+        "note": "The Lean development of DICTO's paper The DICTO Hecatogdoecontahedron (paper #34a), commit 5964ed46dd0e92d0465540df5479d48be4ae77af. Shared: its three modules VolCorner, VolTet and VolFan (the volume of a tetrahedron and the face-fan volume theorem volume_polyP), included under Packets/Vol with the proofs unchanged. Its theorem volume_o is the volume of the same solid, the paper's O, in that paper's frame and scale: (1395 sqrt 5 - 1125)/152, which is (9/4)^3 times og_volume's value at the scale of paper #96; that the two sets are similar is not a Lean statement. New here: the volume of ogSet, the solution set of this entry's 80 inequalities, by a certificate checker on codes in Z[sqrt 5] (Packets/VolCert.lean), the volume of the cell of the network and the volume of the Bull-horns OG adaptor. Its other solids and theorems are not used here.",
+        "relationship": "other"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "github": "DICTOR-Master",
+        "name": "DICTO",
+        "orcid": "0009-0001-2620-2036",
+        "orcid_record_checked_at": "2026-12-24T07:18:08Z"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-24T13:42:19Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "47eb9e891fe247d781b4a554a10f2160c7e6845a",
+    "report": {
+      "sha256": "038bce51f20ebbde37162c65a8063c269b255cb9f8ee078e2c42351885c1998a"
+    },
+    "reviewed_at": "2026-12-24T08:31:52Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": [
+      "The phrase “a third of the volume … less the volume of the OG” can be read as subtracting the entire OG volume from one third of the network volume per OG. The compared formula divides the difference by three. State that the adaptor volume is the hole cell’s volume minus one third of the OG volume.",
+      "The abstract attributes the trace −28/109 to twice the cosine of the hexagon-rim angle. The trace computation in Lean uses 2 cos(2θ), where θ is the hexagon-rim angle. Revise the abstract to give the doubled-angle expression so the stated trace explains why θ cannot be a rational multiple of π.",
+      "The README calls the regions of a finite plane arrangement convex polytopes and states the subtraction formula without the needed disjointness hypotheses. The regions can be unbounded, and overlapping solids can make the sum count a removed part more than once. Explain that Lean intersects the retained arrangement regions with each bounded cell C k to obtain polytope pieces. State that the finite formula requires pairwise disjoint interiors within each of the two families, and that the translation argument uses the packing hypothesis to obtain disjointness for the translated solids.",
+      "The README moves from eliminating the hexagon-rim factor directly to the reduction modulo 109, leaving the tetrahedral factor unaccounted for. Lean uses the real and imaginary part comparison again to show that the remaining tetrahedral power is ±1. It then squares the relation to remove that factor before applying `no_rel`. Include this step so the account explains how the relation reaches the form required for the modular argument."
+    ]
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "f7b774c4f1228a84d46cb8a86158a54e8d53379f",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "repository": "DICTOR-Master/reading-the-voids-lean",
+    "repository_url": "https://github.com/DICTOR-Master/reading-the-voids-lean",
+    "tree_url": "https://github.com/DICTOR-Master/reading-the-voids-lean/tree/f7b774c4f1228a84d46cb8a86158a54e8d53379f"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "y28ukhnvi4ho"
+  },
+  "title": "Reading the Voids, Theorems 1 and 2: the OG and the cut OG have nonzero Dehn invariants, their adaptors carry minus that invariant, or a third of it, and their angles are independent of the golden angles; the exact volumes of the OG and of the Bull-horns adaptor",
+  "trust": {
+    "challenge_bytes": 47122,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib"
+    ],
+    "challenge_lines": 725,
+    "level": "high",
+    "reasons": [
+      "Challenge exceeds the preferred audit surface"
+    ]
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "a979928a85ba359437ce03202263c2b5bda8fb9937fc8d6c227a2aa00c7499b5",
+    "evidence_path": "evidence/PALOMAR-2026-12-21-000041-v2/b951dc81619c5b866310b93612edc606d736dedc2e1be20b2f2b0a3b5a4c550c/",
+    "evidence_tree_sha256": "b951dc81619c5b866310b93612edc606d736dedc2e1be20b2f2b0a3b5a4c550c",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0-rc2/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "7fba9191e6547d1cfdd9a7b786a7cb209878340a88d06cf7603f9707501d38d9",
+    "protected_config_sha256": "1177017f2c5c25bb89df6d21a9af45d1053354b96b7d60a1c767b4daf23e6cf2",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 51534436234,
+    "solution_sha256": "c4b633cb9991f3c8b5ee6e3b1218ecb708eb02fc0c09e1d100d79b6046a5fb17",
+    "tool_digests": {
+      "bwrap": "42b340a6fbd69e1058f58f4866fd6640471dbff52911d75542135e02bff915ff",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "9e36e955a251b1313c8eb5b7fa101282d51df109d34d8bb7c1cfdf51985aba29",
+      "leanexport": "c5bc1a10a21e22cbb3671d65987cdef2076833b14182d823ccb2153adf2fa954",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "11acb17ec6b07a8f9e9173e6845197929540936b",
+    "verified_at": "2026-12-24T07:44:11Z",
+    "workflow_commit": "ddcc35916cb3ba495cec18927839d9370e07e5b3",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51534436234"
+  },
+  "version": 2
+}

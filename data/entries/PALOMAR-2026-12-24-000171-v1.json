@@ -1,0 +1,355 @@
+{
+  "abstract": "Let G be a finite digraph without directed cycles of length at most m (an m-free digraph) and let gamma(G) be the number of unordered pairs of distinct vertices joined by no arc. Proves that some set of at most c gamma(G) arcs meets every directed cycle of G, with c = 2/7 for m = 4 (`ChudnovskySeymourSullivan.two_sevenths`), c = 3/13 for m = 5 (`three_thirteenths`) and c = 4/25 for m = 6 (`four_twentyfifths`). These three bounds are new, as far as a search of the literature that was not exhaustive shows. The constants that we found in the literature are (3 - sqrt 5)/2 = 0.3819... for m = 4 and 2 - sqrt 3 = 0.2679... for m = 5, by Liang and Xu (Acta Math. Sin. 2013), and 1/(m - 2) for m >= 6, also by Liang and Xu (Inform. Process. Lett. 2013). The new constants are 0.2857..., 0.2307... and 0.16. An m-free digraph with m >= 6 is 6-free, so 4/25 also improves 1/(m - 2) for m = 7 and m = 8.\nIt also proves the bound gamma(G)/(m - 2) of Liang and Xu for every m >= 4 (`chudnovsky_seymour_sullivan.variants.liang_xu`), as it is stated in Google DeepMind's formal-conjectures repository, where it is recorded as solved without a formal proof. That proof follows the paper. The case m = 4 of this bound already had a formal proof in the repository open-math-agents.\nAll the proofs use induction with a cut around a vertex v, as in the earlier papers. The in-neighbours of v go to one part, the out-neighbours to the other, and each vertex not adjacent to v is given to one of the two. For the three new constants the side of a vertex u depends only on a label that records whether there is an arc or a directed walk of length two or three between u and v. A finite list of such cuts, with weights, is averaged over v. The average gain minus a nonnegative quadratic form in the numbers of vertices with each label is a sum over triples of vertices, and the contribution of each triple is nonnegative for every choice of labels that an m-free digraph allows. This last statement is a finite check with integers, done by the Lean kernel (`decide +kernel`). The cuts, the weights and the quadratic forms were found with linear, semidefinite and integer programming outside Lean. No result of those programs is trusted.\nResearch context: Sullivan conjectures the constant 2/((m + 1)(m - 2)), that is 1/5, 1/9 and 1/14 for m = 4, 5 and 6. For m = 3 this is the conjecture of Chudnovsky, Seymour and Sullivan (Combinatorica 28, 2008), which is related to the Caccetta-Häggkvist conjecture on short directed cycles. Both are open and the theorems here do not prove them. The audience is researchers in graph theory who work on feedback arc sets and short cycles in digraphs.",
+  "authors": [
+    {
+      "name": "Gonzalo Olivares Velázquez"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-24-000171-v1/1d18e455b52c7a12d3cdea061976a7024a32d695d4473c3d70d050ec6df79209/",
+    "artifact_tree_sha256": "1d18e455b52c7a12d3cdea061976a7024a32d695d4473c3d70d050ec6df79209",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-23T22:59:01Z",
+    "renderer_commit": "da3848c7ad9afbcc0b500209447885d2578bd38a",
+    "verso_commit": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO"
+    ],
+    "msc2020": [
+      "05C20",
+      "05C35",
+      "05C38"
+    ]
+  },
+  "first_registered_on": "2026-12-24",
+  "formalization": {
+    "challenge_path": "LeanAportes/FeedbackMFree/Challenge.lean",
+    "comparator_config_path": "LeanAportes/FeedbackMFree/comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "LeanAportes/FeedbackMFree/formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+      }
+    ],
+    "solution_path": "LeanAportes/FeedbackMFree/Solution.lean",
+    "theorem_names": [
+      "ChudnovskySeymourSullivan.two_sevenths",
+      "ChudnovskySeymourSullivan.three_thirteenths",
+      "ChudnovskySeymourSullivan.four_twentyfifths",
+      "ChudnovskySeymourSullivan.chudnovsky_seymour_sullivan.variants.liang_xu"
+    ]
+  },
+  "id": "PALOMAR-2026-12-24-000171",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-24T10:53:35Z",
+    "receipt_sha256": "478ab02fe2979ab3d953a51a15acb604911a3c0c82e34801d6a34732e279599b",
+    "repositories": [
+      {
+        "commit": "d6a4a6e39dbf21728bc818a215ea44f45b0b5c74",
+        "fork_repository": "PalomarArchive/GurdjieffTrader--lean-aportes--9a53df8657fe",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000171-v1/d6a4a6e39dbf21728bc818a215ea44f45b0b5c74",
+        "source_repository": "GurdjieffTrader/lean-aportes"
+      },
+      {
+        "commit": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000171-v1/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000171-v1/b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000171-v1/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000171-v1/4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000171-v1/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000171-v1/054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000171-v1/2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000171-v1/ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "50810f72af7618bee62fe9800dc26e806c188703",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000171-v1/50810f72af7618bee62fe9800dc26e806c188703",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Hao Liang"
+          },
+          {
+            "name": "Jun-Ming Xu"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/1204.4516",
+        "relationship": "adapts",
+        "title": "Minimum feedback arc set of m-free digraphs",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Hao Liang"
+          },
+          {
+            "name": "Jun-Ming Xu"
+          }
+        ],
+        "identifier": "https://doi.org/10.1007/s10114-012-1538-5",
+        "relationship": "background",
+        "title": "On Sullivan's conjecture on cycles in 4-free and 5-free digraphs",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Dan Ismailescu"
+          },
+          {
+            "name": "Joonsoo Lee"
+          },
+          {
+            "name": "Andrew Yang"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2008.09171",
+        "relationship": "background",
+        "title": "Outdegree conditions forcing short cycles in digraphs",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Maria Chudnovsky"
+          },
+          {
+            "name": "Paul Seymour"
+          },
+          {
+            "name": "Blair D. Sullivan"
+          }
+        ],
+        "identifier": "https://doi.org/10.1007/s00493-008-2331-z",
+        "relationship": "background",
+        "title": "Cycles in dense digraphs",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/c92e9b90b5f9d2f433d49516ab938480f6260764/FormalConjectures/Other/ChudnovskySeymourSullivan.lean",
+        "note": "The definitions and the statement of the bound of Liang and Xu are copied verbatim, without the `@[category]` attribute. It has no proof of it.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/GurdjieffTrader/lean-aportes/tree/0b708ff7e74fbfa8d65e6d16461b551797ce2124/LeanAportes/FeedbackFiveSixths",
+        "note": "Proves the bound (5/6) gamma(G) for 3-free digraphs with a different choice of sides. The induction, the passage from weights to a set and the count of nonadjacent pairs are adapted from it.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/GurdjieffTrader/lean-aportes/tree/20700795e361c67e9bb5ffbd54edc0e0aff25661/LeanAportes/FeedbackGirth",
+        "note": "Proves the bound c gamma(G)/r^2 of Fox, Keevash and Sudakov in terms of the girth r, with a constant that does not improve the bounds proved here for small m. No result of it is used.",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "https://github.com/lefttosolve2/open-math-agents/blob/f08375248bc516d48ac65ab0622820cb107592b1/proofs/opg-non-edges-vs-feedback-edge-sets-in-digraphs.R5.H2.lean",
+        "note": "Proves the case m = 4 of the bound of Liang and Xu, gamma(G)/2 for 4-free digraphs. No part of it is used here.",
+        "relationship": "independent"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Gonzalo Olivares Velázquez"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-24T10:53:14Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "47eb9e891fe247d781b4a554a10f2160c7e6845a",
+    "report": {
+      "sha256": "df549726002f8757f0e3bb4948c4dfedb719eff677f6f364a792b3aa6e0b66f3"
+    },
+    "reviewed_at": "2026-12-23T23:08:43Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "d6a4a6e39dbf21728bc818a215ea44f45b0b5c74",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "repository": "GurdjieffTrader/lean-aportes",
+    "repository_url": "https://github.com/GurdjieffTrader/lean-aportes",
+    "tree_url": "https://github.com/GurdjieffTrader/lean-aportes/tree/d6a4a6e39dbf21728bc818a215ea44f45b0b5c74"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "jboqfz6hkkfd"
+  },
+  "title": "Feedback arc sets in digraphs without directed cycles of length at most 4, 5 or 6",
+  "trust": {
+    "challenge_bytes": 3460,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib"
+    ],
+    "challenge_lines": 79,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "39fc7baf02a7ca6de8cc1d6b9e18a91d250f7c48f8d153f2014db3432764653a",
+    "evidence_path": "evidence/PALOMAR-2026-12-24-000171-v1/95f09d88e8fa644d2ec41a88f4104ab5145607ad0872d4a05d6a562174e33bf7/",
+    "evidence_tree_sha256": "95f09d88e8fa644d2ec41a88f4104ab5145607ad0872d4a05d6a562174e33bf7",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "0f5ee0a120c832f104a0d5ed08713ddfbe3ec62bc56c60d239b74cfe0ad40f13",
+    "protected_config_sha256": "49e3ea0d12354bce5b30a94646d3197365d89557475f4f7e006df7b8b4e04b65",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 51445113963,
+    "solution_sha256": "6b88a4740485903ed116fb2d09ca76fa4819a98b7abca72b0f5affa7f363b7b4",
+    "tool_digests": {
+      "bwrap": "06b37d298fab48035fbdd63b54d4dfe4fcd95b1562852b372f88c4e9998842c6",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2",
+      "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "verified_at": "2026-12-23T22:39:33Z",
+    "workflow_commit": "da3848c7ad9afbcc0b500209447885d2578bd38a",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51445113963"
+  },
+  "version": 1
+}

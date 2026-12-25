@@ -1,0 +1,312 @@
+{
+  "abstract": "Imagine sending a qubit through a device that leaves every label intact but leaks some information about the label to its surroundings. You can still read any label you put in. Can you also recover a superposition, including the relative phase between its components?\n\nThe logarithmic geometry of prime registers gives a clue. At a finite cutoff several different period labels can occupy the same point of the reconstructed geometry. The labels are distinct in the register available to the receiver. The environment gets exactly the same state for each of them. We can use that difference to store a quantum message.\n\n**Count the labels at each point. The largest count is exactly the number of logical basis states that can be protected perfectly in one use of the channel.** Even an encoder that spreads the message over several points and a decoder that actively corrects errors cannot beat this count.\n\n##### A qubit hidden in two periods\n\nChoose the primes 3 and 5 and keep periods up to 10 built from them. The possible periods are 1, 3, 5 and 9. For each period m, ask which positive integers u could multiply m without exceeding 10. Exclude multiples of 3 or 5 because these prime factors already belong to the observed registers. The remaining possibilities form the residual support U(m).\n\n| Period m | Allowed residual labels U(m) | Number of periods with this support |\n|---|---|---|\n| 1 | 1, 2, 4, 7, 8 | 1 |\n| 3 | 1, 2 | 2 |\n| 5 | 1, 2 | 2 |\n| 9 | 1 | 1 |\n\nUse period 3 for logical zero and period 5 for logical one. An unknown qubit with complex amplitudes α and β, where |α|² + |β|² = 1, becomes **α|3⟩ + β|5⟩**. For either period the environment receives the same vector, (|1⟩ + |2⟩)/√2. It therefore factors out of the entire superposition. Discarding it leaves both amplitudes and their relative phase intact.\n\nThere are four available labels, enough room to write two qubits before the channel acts. Only one qubit can be recovered perfectly afterwards. Also, the largest period, 9, has a point all to itself. Looking only at the periods with the shortest residual support would have missed the protected pair.\n\n##### From a fixed state to a channel\n\nFix a set P of s ≥ 2 distinct primes and let Q be their product. For an integer cutoff B ≥ 1, use exactly one basis vector for each distinct positive integer m ≤ B whose prime factors belong to P. Include 1. The residual support consists of all positive u coprime to Q with m · u ≤ B.\n\nEach allowed u has a weight φ(u), where Euler’s totient φ(u) counts the integers from 1 through u coprime to u. Write T(m) for the sum of those weights over U(m). The normalized environment vector z(m) has amplitude √(φ(u)/T(m)) at an allowed u and zero elsewhere. Every support contains 1, so the normalization is well defined.\n\nWe now choose the input freely. Attach z(m) to each basis label m, extend this operation linearly to a superposition and discard the environment. For each residual label u, form a diagonal matrix A(u) with the amplitude of u in z(m) at position m. These are the channel’s Kraus operators. Since each z(m) has unit norm, the sum of A(u)ᴴ A(u) over u is the identity, where ᴴ means conjugate transpose. Thus the channel preserves the trace of every input matrix. The channel multiplies the matrix entry between m and n by the overlap of their environment vectors. For m ≤ n, every residual label allowed for n is allowed for m. The overlap is therefore\n\n**K(m,n) = √(T(n)/T(m)).**\n\nIn the period coordinates of the reduced prime-register state this is precisely the normalized coherence of that state. The identification holds whenever the period labels are aligned with the physical registers as specified in the theorem. Such coordinates exist for all sufficiently large cutoffs with the primes fixed. The arithmetic channel itself is defined for every positive cutoff.\n\nThe overlap equals one exactly when the two supports agree. This gives a direct way to find the protected groups without computing a logarithmic distance.\n\n##### Why combining groups cannot improve the answer\n\nAn encoder may send each logical basis state to any superposition, provided it preserves inner products. The decoder may perform any deterministic quantum operation described by a finite family of Kraus operators. It has no access to the discarded environment. We require it to restore every logical matrix exactly. This also preserves entanglement with an untouched reference.\n\nCall a period active if the encoder uses it for at least one input. Among the active periods, choose one with the largest residual support. Take the last allowed residual label in that support. Since all the supports are nested initial segments of the same list, this last label can come only from active periods in that one group.\n\nConsider the part of the encoding associated with this particular residual outcome. Exact correction forces it to preserve inner products up to a common positive factor. Otherwise the outcome could reveal information about the logical input. To see why, split the recovered channel into its individual error and decoder outcomes. Each combined outcome must map every input vector to a multiple of itself, since the total output for a pure input is that same pure state. Linearity makes this multiple independent of the input. Summing over the decoder outcomes gives the required inner-product condition.\n\nThat part of the encoding must therefore have room for the entire logical space. Its output uses only the periods of one group. This proves the upper bound even when the original encoding uses many groups. Choosing any largest group attains it.\n\n##### How many whole qubits fit?\n\nLet M(B) be the largest group size. The label 1 is always available, so this maximum exists and is positive. For any positive integer k, exact recovery in dimension k is possible if and only if k ≤ M(B). Choose any k labels from a largest group to achieve it. A message of n qubits needs 2ⁿ mutually orthogonal basis states. The maximum number of whole qubits is therefore **⌊log₂ M(B)⌋**, where the brackets mean rounding down. A group of size three still holds only one whole qubit. A group of size four holds two.\n\nFor fixed primes, M(B) grows between two positive constant multiples of (ln B)⁽ˢ⁻¹⁾, where ln is the natural logarithm. Consequently the number of protected qubits differs from\n\n**(s − 1) log₂(ln B)**\n\nby an amount bounded independently of B for fixed primes and sufficiently large B. This describes the growth of the optimum without predicting exactly where the next whole qubit becomes available.\n\nFor explicit bounds, choose any two distinct primes p and q in P. Let R be the product of the remaining primes, with R = 1 if there are none. Put d = s − 1 and L = ln(q³ R). The upper bound holds for every positive cutoff.\n\n**M(B) ≤ Q (⌊log₂ B⌋ + 1)^d.**\n\nFor B ≥ q the lower bound is **(ln B / L)^d ≤ (p − 1) M(B)**. In the same range the absolute difference between ⌊log₂ M(B)⌋ and d log₂(ln B) is at most\n\n**max(ln(p − 1) + d ln L + ln 2, ln Q − d ln((ln 2)/2)) / ln 2.**\n\nThis constant need not be sharp.\n\n##### Why this matters\n\nIn the logarithmic geometry of the prime registers, identifying coincident labels makes it possible to measure distances between points. That step hides a useful piece of information. How many different labels did we identify at each point? Here the answer has an operational meaning. It tells us how large a quantum message can be stored there without the environment learning anything about it.\n\nFinding a protected pair would already give a working encoding in the model. The converse answers a harder design question. Could a clever recovery operation exploit the partial coherence between different points to fit a larger message? For perfect recovery in a single use, the largest group settles that question. One can find the optimum by counting residual supports, without searching through all possible quantum circuits.\n\nThere is also a distinction between the fate of a particular state and the ability to preserve an unknown message. The earlier geometry theorem follows a particular family of states towards a separable limit. Here the input can be entangled with another system, and the recovered message must retain that entanglement. As the cutoff increases, the best encoding can use different periods each time. The growth estimate gives no guarantee that a fixed pair of labels stays protected forever.\n\nFor a proposed physical implementation, the first question would be whether the environment really receives identical states for the chosen labels. Small differences could spoil exact recovery. Quantifying that sensitivity, accounting for preparation costs and studying repeated uses would require further work. The theorem gives a benchmark for the specified channel.",
+  "authors": [
+    {
+      "name": "Alessandro Odasso"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-24-000146-v1/e29fc775561a863748290db7f5d11b8a423b27b721cb65251197fb501ee7375f/",
+    "artifact_tree_sha256": "e29fc775561a863748290db7f5d11b8a423b27b721cb65251197fb501ee7375f",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-23T21:30:13Z",
+    "renderer_commit": "da3848c7ad9afbcc0b500209447885d2578bd38a",
+    "verso_commit": "9f8096e40b31715b1d8d5997f15a0bd832f7e37d"
+  },
+  "classification": {
+    "arxiv": [
+      "quant-ph",
+      "math.NT"
+    ],
+    "msc2020": [
+      "81P45",
+      "11N37",
+      "03B35"
+    ]
+  },
+  "first_registered_on": "2026-12-24",
+  "formalization": {
+    "challenge_path": "palomar/theorem-08/ProtectionChallenge.lean",
+    "comparator_config_path": "palomar/theorem-08/comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "palomar/theorem-08/formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0-rc2",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "065356127b1dc0016f66b7283ce0ce2c4055aa55"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "e50948299c4dc4a4c21b1c34b6a6a4fddc19f912"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "95e037bfdc31d3916ac615446847fb01960e2719"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "10930f8138f0462dbd744a91fc03a16fae0e046f"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "4c70ac059693669e5756e32a7a94b57ee1e99dc5"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "75d936c7af167cc93fac0d31237682fc2204591d"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "ed9b316aabe389fec1ef43c3326ab48c7e59be42"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "2842b9871b04862f944c032e34052cb9448ccb71"
+      }
+    ],
+    "solution_path": "palomar/theorem-08/ProtectionSolution.lean",
+    "theorem_names": [
+      "TruncatedSieveFluxProtectionComparator.optimal_prime_protection"
+    ]
+  },
+  "id": "PALOMAR-2026-12-24-000146",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-24T09:06:41Z",
+    "receipt_sha256": "18556396b032447a63bf1b5f1f6bf137b4e9f5df124f71a696111fb3ba318c62",
+    "repositories": [
+      {
+        "commit": "ffc3b8aa6ed462f605d50799100f1b235cbe6ea3",
+        "fork_repository": "PalomarArchive/alexodas--TruncatedSieveFlux--9954b7c05720",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000146-v1/ffc3b8aa6ed462f605d50799100f1b235cbe6ea3",
+        "source_repository": "alexodas/TruncatedSieveFlux"
+      },
+      {
+        "commit": "75d936c7af167cc93fac0d31237682fc2204591d",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000146-v1/75d936c7af167cc93fac0d31237682fc2204591d",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "ed9b316aabe389fec1ef43c3326ab48c7e59be42",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000146-v1/ed9b316aabe389fec1ef43c3326ab48c7e59be42",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "10930f8138f0462dbd744a91fc03a16fae0e046f",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000146-v1/10930f8138f0462dbd744a91fc03a16fae0e046f",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "95e037bfdc31d3916ac615446847fb01960e2719",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000146-v1/95e037bfdc31d3916ac615446847fb01960e2719",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "065356127b1dc0016f66b7283ce0ce2c4055aa55",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000146-v1/065356127b1dc0016f66b7283ce0ce2c4055aa55",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "e50948299c4dc4a4c21b1c34b6a6a4fddc19f912",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000146-v1/e50948299c4dc4a4c21b1c34b6a6a4fddc19f912",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "4c70ac059693669e5756e32a7a94b57ee1e99dc5",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000146-v1/4c70ac059693669e5756e32a7a94b57ee1e99dc5",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000146-v1/786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "2842b9871b04862f944c032e34052cb9448ccb71",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000146-v1/2842b9871b04862f944c032e34052cb9448ccb71",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [],
+        "identifier": "https://github.com/alexodas/TruncatedSieveFlux/blob/bfd2b747946b7079592b93872b2345432bd11310/PrimeClassBounds.lean",
+        "relationship": "other",
+        "title": "Optimal Quantum Information Protection in Truncated Prime-Register Systems",
+        "type": "original-proof"
+      },
+      {
+        "authors": [],
+        "identifier": "https://arxiv.org/abs/quant-ph/9604034",
+        "relationship": "background",
+        "title": "Theory of quantum error-correcting codes"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-07-000028&version=1",
+        "note": "Positive linear variance law for periodic Möbius rounding errors. Earlier work in the same TruncatedSieveFlux project, included for project history. The proof uses no hypothesis from this theorem.",
+        "relationship": "other"
+      },
+      {
+        "identifier": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000034&version=1",
+        "note": "Unconditional two-sided quarter-power oscillations of averaged Möbius rounding variance. Earlier work in the same TruncatedSieveFlux project, included for project history. The proof uses no hypothesis from this theorem.",
+        "relationship": "other"
+      },
+      {
+        "identifier": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000034&version=1",
+        "note": "An Ideal Arithmetic Spectrometer for the Riemann Zeta Function. Earlier work in the same TruncatedSieveFlux project, included for project history. The proof uses no hypothesis from this theorem.",
+        "relationship": "other"
+      },
+      {
+        "identifier": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000250&version=1",
+        "note": "Correlation, Quantum Coherence, and Multipartite Entanglement in Truncated Möbius Systems. The present proof uses the same cyclic register, cutoff preparation and prime decomposition. The channel takes variable inputs in the observed period basis.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000045&version=1",
+        "note": "A Logarithmic Lower Bound for Entanglement in Prime Marginals. The lower count reuses the rectangle construction and its key count.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000110&version=1",
+        "note": "Emergent Logarithmic Geometry and Asymptotic Separability in Prime-Register Quantum States. Unit-coherence classes supply the protected subspaces.",
+        "relationship": "builds-on"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Alessandro Odasso"
+      }
+    ],
+    "result_origin": "original"
+  },
+  "registered_at": "2026-12-24T09:06:19Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "47eb9e891fe247d781b4a554a10f2160c7e6845a",
+    "report": {
+      "sha256": "d51726c9479fe92c14dbcbc0e9b450f0df8bc6f9ba87c2ca7873382b41a564f0"
+    },
+    "reviewed_at": "2026-12-23T21:45:04Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "ffc3b8aa6ed462f605d50799100f1b235cbe6ea3",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "repository": "alexodas/TruncatedSieveFlux",
+    "repository_url": "https://github.com/alexodas/TruncatedSieveFlux",
+    "tree_url": "https://github.com/alexodas/TruncatedSieveFlux/tree/ffc3b8aa6ed462f605d50799100f1b235cbe6ea3"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "viiw02tyngyz"
+  },
+  "title": "Optimal Quantum Information Protection in Truncated Prime-Register Systems",
+  "trust": {
+    "challenge_bytes": 16417,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib"
+    ],
+    "challenge_lines": 422,
+    "level": "high",
+    "reasons": [
+      "Challenge exceeds the preferred audit surface"
+    ]
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "d2c34b6f91009a9cc1dcb259ed5ca5a665ea4c619df7c435fedf12a5ea39c67e",
+    "evidence_path": "evidence/PALOMAR-2026-12-24-000146-v1/425694f2dd75887e5257932724d7c3416423efc8f22f033ade7a6ffdbd124960/",
+    "evidence_tree_sha256": "425694f2dd75887e5257932724d7c3416423efc8f22f033ade7a6ffdbd124960",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0-rc2/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "c053064236e4e1c694ce8fc61b695e3c9c67547b625fd069b8f683bcc86c00da",
+    "protected_config_sha256": "cdc38aa19e96184124fdf96cdb0215a3f853594b93ab1ff4bf7dcdc3555d294a",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 51423544777,
+    "solution_sha256": "b0d5adc7830bdf70c25cbbe1242e510285e08bed3860193b1c560b9ebae6b6ab",
+    "tool_digests": {
+      "bwrap": "a2a2785cc238ef723d551db4509172b684709416d7819d2edef27449cc02669a",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "9e36e955a251b1313c8eb5b7fa101282d51df109d34d8bb7c1cfdf51985aba29",
+      "leanexport": "c5bc1a10a21e22cbb3671d65987cdef2076833b14182d823ccb2153adf2fa954",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "11acb17ec6b07a8f9e9173e6845197929540936b",
+    "verified_at": "2026-12-23T21:12:41Z",
+    "workflow_commit": "da3848c7ad9afbcc0b500209447885d2578bd38a",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51423544777"
+  },
+  "version": 1
+}

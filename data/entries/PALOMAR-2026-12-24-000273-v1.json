@@ -1,0 +1,306 @@
+{
+  "abstract": "Self-contained Lean 4.36.0 and Mathlib v4.36.0 formalization by Anders Houlberg establishing four machine-checked spectral and Hurwitz-stability theorems for the two three-intermediate sequential distributive dual-phosphorylation networks G1 (KS0, KS1, FS2) and G2 (KS0, KS1, FS1) of Feliu and Kaihnsa (arXiv:2405.16179; Stud. Appl. Math. 157(3), e70268, 2026), in the parameter-rich kinetic framework of Vassena (arXiv:2608.27081). The repository proves four flagship theorems in Challenge.lean / Solution.lean with textbook statements and zero proof-artifact clutter, distinguishing four distinct scopes: (1) HopfCRNT.g2_parameter_rich_no_hopf_and_hurwitz (new formal result): global parameter-rich spectral exclusion on G2—strict positivity of the Hurwitz determinants Delta_2, Delta_3, Delta_4 > 0 for all 14-tuple positive parameter-rich kinetics on R_{>0}^{14} (regardless of the sign of -det(G2)), certified via an exact 2-square integer sum-of-squares decomposition of 4*Delta_4(G2) with 172,054 strictly positive remainder monomials—ruling out all nonzero purely imaginary eigenvalues globally and guaranteeing strict Hurwitz stability whenever -det(G2) > 0; (2) HopfCRNT.g1_parameter_rich_hurwitz_on_positive_det (new formal result): parameter-rich Hurwitz stability on G1 on the positive signed determinant region -det(G1) > 0 (three-intermediate analogue of Vassena's Conjecture 3.1), proving that -det(G1) > 0 implies Delta_2, Delta_3, Delta_4 > 0 and strict Hurwitz stability on R_{>0}^{14} via a 125,149-monomial Kronecker-packed polynomial certificate for P_5*Delta_4; (3) HopfCRNT.g1_mass_action_no_hopf (independent formal proof of the strictly positive reversible case of Feliu and Kaihnsa's G1 mass-action exclusion): unconditional strict positivity of Delta_3 and absence of nonzero purely imaginary eigenvalues at every positive mass-action steady state of G1 with strictly positive reversible rate constants (kappa in R_{>0}^{10}), via a new 13-variable steady-state multiplicative balance reduction and kernel-verified polynomial certificate replacing their 9.4-hour Maple steady-state parameterization in that regime; (4) HopfCRNT.g1_parameter_rich_hopf_bifurcation_and_gma_realization (new single-curve spectral Hopf witness with GMA Jacobian realization for G1 only): along an explicit 1-parameter positive curve on G1 inside -det(G1) < 0, proves a unique positive root s* in (5000, 10000) of Delta_4(s) = 0 with transverse Hurwitz crossing Delta_4'(s*) < 0, a conjugate pair of purely imaginary eigenvalues +-i*omega* (omega* > 0), strict endpoint spectral separation (all nonreal eigenvalues in the open LHP at s = 1; an open-RHP nonreal eigenvalue at s = 10000), and an explicit 8-species generalized mass-action (GMA) ODE vanishing at unitState = (1,...,1), preserving all three conservation laws, whose entrywise partial derivatives at unitState equal stoichG1 * rateJacG1 (g1HopfCurve s). Theorem 4 is strictly a spectral Hopf witness and Jacobian realization; existence or stability of a nonlinear bifurcating branch of periodic orbits is not formalized in Lean. All certificates are verified purely inside Lean's kernel via Kronecker-packed Nat polynomial arithmetic with zero sorry in Solution, zero native_decide, zero Float, and standard axioms [propext, Classical.choice, Quot.sound] only, independently replayed across Lean 4.36.0, leanchecker --fresh, nanoda_bin, and con-ron --verified alongside local unsandboxed lake comparator alignment.",
+  "authors": [
+    {
+      "name": "Anders Houlberg"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-24-000273-v1/d47d3875041b4650917aef4c25d8a30e169e267df00960cc72d39e87f9119971/",
+    "artifact_tree_sha256": "d47d3875041b4650917aef4c25d8a30e169e267df00960cc72d39e87f9119971",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-24T07:51:22Z",
+    "renderer_commit": "ddcc35916cb3ba495cec18927839d9370e07e5b3",
+    "verso_commit": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "classification": {
+    "arxiv": [
+      "math.DS",
+      "q-bio.MN",
+      "cs.LO"
+    ],
+    "msc2020": [
+      "34C23",
+      "92C42",
+      "68V15"
+    ]
+  },
+  "first_registered_on": "2026-12-24",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "HopfCRNT.g2_parameter_rich_no_hopf_and_hurwitz",
+      "HopfCRNT.g1_parameter_rich_hurwitz_on_positive_det",
+      "HopfCRNT.g1_mass_action_no_hopf",
+      "HopfCRNT.g1_parameter_rich_hopf_bifurcation_and_gma_realization"
+    ]
+  },
+  "id": "PALOMAR-2026-12-24-000273",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-24T19:57:40Z",
+    "receipt_sha256": "8435ed5b80b71373b1e769e9a3f131184882cb36eddf415c4f69b62069362dd6",
+    "repositories": [
+      {
+        "commit": "7f9cc7e09f9ec2cb80ff6810f98bace045c77965",
+        "fork_repository": "PalomarArchive/joangorting--ainders-dual-phosphorylation-hopf-lean4--5fd7466612cf",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000273-v1/7f9cc7e09f9ec2cb80ff6810f98bace045c77965",
+        "source_repository": "joangorting/ainders-dual-phosphorylation-hopf-lean4"
+      },
+      {
+        "commit": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000273-v1/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000273-v1/b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000273-v1/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000273-v1/4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000273-v1/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000273-v1/054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000273-v1/2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000273-v1/ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "50810f72af7618bee62fe9800dc26e806c188703",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000273-v1/50810f72af7618bee62fe9800dc26e806c188703",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Elisenda Feliu"
+          },
+          {
+            "name": "Nidhi Kaihnsa"
+          }
+        ],
+        "identifier": "arXiv:2405.16179",
+        "location": "https://doi.org/10.1111/sapm.70268",
+        "relationship": "independently-proves",
+        "title": "Network reduction and absence of Hopf Bifurcations in dual phosphorylation networks with three Intermediates",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Nicola Vassena"
+          }
+        ],
+        "identifier": "arXiv:2608.27081",
+        "location": "https://arxiv.org/abs/2608.27081",
+        "relationship": "adapts",
+        "title": "Sequential and distributive dual futile cycle: Hopf bifurcation can occur under parameter-rich kinetics but cannot occur under mass action kinetics",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Anders Houlberg"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-24T19:57:20Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "47eb9e891fe247d781b4a554a10f2160c7e6845a",
+    "report": {
+      "sha256": "1aa6136aa27bf17c389610e66a610c68ccc7cab7a19c5e07e87e024079b4fbe2"
+    },
+    "reviewed_at": "2026-12-24T08:13:18Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": [
+      "The metadata describes Theorems 1, 2, and 4 as new mathematical contributions and calls the 13-variable balance reduction new. The account explains how these results and techniques differ from those in the two cited papers, but gives no literature-search basis for the broader novelty claims. Qualify the claims as differences from the cited work and state that broader novelty is unknown, or document the literature search that supports the claims."
+    ]
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "7f9cc7e09f9ec2cb80ff6810f98bace045c77965",
+    "license": {
+      "declared_identifier": "MIT",
+      "detected_identifier": "MIT",
+      "path": "LICENSE",
+      "sha256": "2470fa568bc8ef65e4b268408726c563b5288c5223f189ef0ba1649ddaa7ef80"
+    },
+    "repository": "joangorting/ainders-dual-phosphorylation-hopf-lean4",
+    "repository_url": "https://github.com/joangorting/ainders-dual-phosphorylation-hopf-lean4",
+    "tree_url": "https://github.com/joangorting/ainders-dual-phosphorylation-hopf-lean4/tree/7f9cc7e09f9ec2cb80ff6810f98bace045c77965"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "05lmnqk8slik"
+  },
+  "title": "Parameter-Rich Hurwitz Stability, Mass-Action Spectral Exclusion, and a GMA Spectral Hopf Witness for Three-Intermediate Dual-Phosphorylation Networks in Lean 4.36.0",
+  "trust": {
+    "challenge_bytes": 17825,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Analysis.Calculus.Deriv.Basic",
+      "Mathlib.Analysis.Complex.Basic",
+      "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+      "Mathlib.LinearAlgebra.Matrix.Charpoly.Basic"
+    ],
+    "challenge_lines": 352,
+    "level": "high",
+    "reasons": [
+      "Challenge exceeds the preferred audit surface"
+    ]
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "806b86e65163e741b155e5daefe0926e34be32d7f4ad9a727299d67b70fb0891",
+    "evidence_path": "evidence/PALOMAR-2026-12-24-000273-v1/9ba7de7a8434f3c241e5b81687913e4ba2e3d766733a5093501446265a9aeb6f/",
+    "evidence_tree_sha256": "9ba7de7a8434f3c241e5b81687913e4ba2e3d766733a5093501446265a9aeb6f",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "460ee32adbe1385b81463cd51c30b2c295cdd7c7e708d2d156e0a46b4ea7b59b",
+    "protected_config_sha256": "fb38285137cf7f49c5351bb5ec71d0e199e8ddf1dfda8d818b98bcfba1006f49",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 51532670022,
+    "solution_sha256": "76204b109f1a16d1237f2077763df67b64fb8d08f78b00ef36b0f0b3b1f6af1b",
+    "tool_digests": {
+      "bwrap": "ab60e1cb4521ec8f85432b67010c1f82b51c8d4e002c7c289d697ce59f3f9059",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2",
+      "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "verified_at": "2026-12-24T07:36:06Z",
+    "workflow_commit": "ddcc35916cb3ba495cec18927839d9370e07e5b3",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51532670022"
+  },
+  "version": 1
+}

@@ -1,0 +1,421 @@
+{
+  "abstract": "Self-contained Lean 4.36.0 and Mathlib v4.36.0 formalization by Anders Houlberg of eight theorems for a pre-clinical computational neuromodulation benchmark modeling 8-contact directional internal globus pallidus (GPi) deep brain stimulation (DBS) current steering under an idealized quasi-static linear-superposition, truncated K=2 trigonometric-harmonic electric-field surrogate. Two general mathematical theorems establish: (1) stereographic half-angle identities for first and second harmonics at phi = 2 arctan s, the bound |phi| <= pi/9 => |tan(phi/2)| <= 9/50, quartic rational field-component evaluation over (1 + s^2)^2, univariate Bernstein basis nonnegativity and partition of unity, and degree-8 power-to-Bernstein positivity on [-9/50, 9/50]; and (2) soundness of dimension-generic non-convex quadratically constrained quadratic program (QCQP) weak-duality upper-bound and infeasibility certificates (assuming nonnegative multipliers and a positive-semidefinite dual matrix; no converse or strong duality is formalized) together with a 3D Cauchy-Schwarz conditional norm-perturbation transfer lemma. Six benchmark theorems operate on the quantized integer K=2 harmonic and static lead-field arrays embedded in Challenge.lean and DystoniaDBS/Data.lean (D_COEFF = 100, D_U = 100). Externally in Python, electrode dimensions (netstim/neurodevices Medtronic SenSight B33005: R = 0.68 mm, L = 1.5 mm, 90-degree segments), Gabriel 10 kHz tissue conductivities (OSS-DBSv2), 1 mm MNI Right GPi and Right IC voxel masks (MASSP 2.0 and JHU ICBM-DTI-81), and MNI dystonia sweet-spot coordinates plus 150 V/m activation reference (Horn et al., PNAS 2022) supply the anatomical/device geometry for a body-fitted 3D heterogeneous Laplace FVM solver (third-party atlas binaries and CC BY-NC-ND articles are not redistributed), whereas surgical placements P1 and P4 (-2.6 mm shift), the four synthetic ventral optic-tract boundary probes (indices 10..13), the 10 selected IC probe voxels (indices 0..9) and 12 target voxels (6 cervical + 6 generalized), the unlabeled-background white-matter default, the K=2 harmonic truncation, quantization scales, 120 us pulse width, per-contact current-box caps (8 mA rings, 4 mA segments), 145/150 V/m field-magnitude caps, fixed 30 uC/cm^2/phase surface-averaged charge-density proxy, and quantized current vectors are benchmark-stipulated parameters. Within this idealized surrogate: (3) idealized cylindrical contact-area lower bounds from Mathlib pi (> 0.06408 cm^2 rings, > 0.01602 cm^2 segments) prove that FeasibleHardware implies the fixed 30 uC/cm^2/phase surface-averaged benchmark charge-density proxy ShannonSafe at 120 us (not the charge-dependent Shannon relation log D = k - log Q), plus hardware feasibility and monopolar case return-current balance (41/100, 99/100, 96/100 mA) for uRobCerv, uRobGen, and uRobSeg; (4)-(6) exact integer-scaled degree-8 Bernstein certificates prove that for all |phi| <= pi/9, uRobCerv, uRobGen, and uRobSeg keep all 14 discrete harmonic-model OAR probe squared fields <= 145^2 (V/m)^2 (with conditional 5 V/m total-discrepancy transfer to 150^2 (V/m)^2) while maintaining mean squared target fields >= 310^2, 744^2, and 537^2 (V/m)^2, contrasted with uNomSeg (feasible at phi = 0 under the 150 V/m cap yet exceeding 286^2 (V/m)^2 at OAR probe index 3 at phi = -2 arctan(176/1000) in [-pi/9, pi/9]); (7) scaled integer Cholesky-plus-diagonal-dominance dual certificates at phi = 0 on P1 prove universal upper-bound ceilings on mean squared target fields over all feasible nominal omnidirectional vectors (<= 28233, 40365, and 33277.5 (V/m)^2, i.e., spatial RMS <= 168.03, 200.92, and 182.43 V/m)—strictly below the robust directional vectors at every |phi| <= pi/9—and over all feasible nominal directional vectors (<= 300264.0352, 1401895.8376, and 793143.2264 (V/m)^2, i.e., RMS <= 547.97, 1184.02, and 890.59 V/m; upper bounds only, attainment and global optimality are not proved in Lean despite the legacy identifier global_optimality_and_strict_directional_separation); and (8) an 8x8 scaled integer Cholesky-plus-diagonal-dominance dual certificate on P4 proves every FeasibleP4 150 vector has 12-voxel mean squared target field <= 1390.5 (V/m)^2 (RMS <= 37.29 V/m), excluding 38^2 and 150^2 (V/m)^2. Strictly a pre-clinical mathematical benchmark using idealized proxy bounds; not a medical device, clinical programming prescription, or biological safety guarantee. Zero sorry in Solution, zero native_decide, zero Float, and standard axioms only [propext, Quot.sound, Classical.choice].",
+  "authors": [
+    {
+      "name": "Anders Houlberg"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-24-000201-v1/22060d929910db2cbed92e688a2a6bbea5c163e6d2a986e95b4e49446da6bfd6/",
+    "artifact_tree_sha256": "22060d929910db2cbed92e688a2a6bbea5c163e6d2a986e95b4e49446da6bfd6",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-24T02:24:03Z",
+    "renderer_commit": "da3848c7ad9afbcc0b500209447885d2578bd38a",
+    "verso_commit": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "classification": {
+    "arxiv": [
+      "cs.LO",
+      "math.OC",
+      "q-bio.NC"
+    ],
+    "msc2020": [
+      "68V20",
+      "90C22",
+      "92C50"
+    ]
+  },
+  "first_registered_on": "2026-12-24",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "DystoniaDBS.stereographic_harmonic_and_bernstein_engine",
+      "DystoniaDBS.sdp_dual_and_perturbation_engine",
+      "DystoniaDBS.shannon_charge_density_and_hardware_safety",
+      "DystoniaDBS.cervical_gpi_continuous_rotation_certified",
+      "DystoniaDBS.generalized_gpi_continuous_rotation_certified",
+      "DystoniaDBS.segmental_joint_continuous_rotation_certified",
+      "DystoniaDBS.global_optimality_and_strict_directional_separation",
+      "DystoniaDBS.malpositioned_lead_infeasibility_certified"
+    ]
+  },
+  "id": "PALOMAR-2026-12-24-000201",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-24T14:44:55Z",
+    "receipt_sha256": "8ad02dc2ba1157f9463b312f15681bf51cd625d8288a96d7727e6309d45d0568",
+    "repositories": [
+      {
+        "commit": "62bfdd85a160aed71a15519527933d7412c5340a",
+        "fork_repository": "PalomarArchive/joangorting--ainders-gpi-dbs-directional-lean4--ae5f3f392069",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000201-v1/62bfdd85a160aed71a15519527933d7412c5340a",
+        "source_repository": "joangorting/ainders-gpi-dbs-directional-lean4"
+      },
+      {
+        "commit": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000201-v1/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000201-v1/b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000201-v1/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000201-v1/4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000201-v1/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000201-v1/054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000201-v1/2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000201-v1/ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "50810f72af7618bee62fe9800dc26e806c188703",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000201-v1/50810f72af7618bee62fe9800dc26e806c188703",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Anders Houlberg"
+          }
+        ],
+        "identifier": "dyt1-gpi-dbs-directional-lean4-v1",
+        "location": "https://github.com/joangorting/ainders-gpi-dbs-directional-lean4",
+        "relationship": "other",
+        "title": "Certified Robust Directional GPi-DBS Current Steering for Segmental and Cervical Dystonia: Exact SDP Global Ceilings, Continuous-Rotation Bernstein Safety Envelopes, and Machine-Checked Pure Lean v4.36.0 Verification on an Open Public Lead-Field Benchmark",
+        "type": "original-proof"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Andreas Horn"
+          },
+          {
+            "name": "Martin M. Reich"
+          },
+          {
+            "name": "Siobhan Ewert"
+          },
+          {
+            "name": "Ningfei Li"
+          },
+          {
+            "name": "Bassam Al-Fatly"
+          },
+          {
+            "name": "Andrea A. Kühn"
+          }
+        ],
+        "identifier": "doi:10.1073/pnas.2114985119",
+        "location": "PNAS 119(14), e2114985119 (2022); PMID:35357970; CC BY-NC-ND 4.0",
+        "relationship": "background",
+        "title": "Optimal deep brain stimulation sites and networks for cervical vs. generalized dystonia",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Pierre-Louis Bazin"
+          },
+          {
+            "name": "Anneke Alkemade"
+          },
+          {
+            "name": "Steven Miletic"
+          },
+          {
+            "name": "Birte U. Forstmann"
+          }
+        ],
+        "identifier": "doi:10.7554/eLife.59430",
+        "location": "TemplateFlow MNI152NLin2009cAsym 1 mm parcellation (CC-BY-4.0)",
+        "relationship": "background",
+        "title": "Multi-contrast anatomical subcortical structures parcellation (MASSP 2.0)",
+        "type": "dataset"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Susumu Mori"
+          },
+          {
+            "name": "Kenichi Oishi"
+          },
+          {
+            "name": "Hangyi Jiang"
+          }
+        ],
+        "identifier": "doi:10.1016/j.neuroimage.2007.12.035",
+        "location": "NeuroImage 40(2), 570-582 (2008)",
+        "relationship": "background",
+        "title": "Stereotaxic white matter atlas based on diffusion tensor imaging in an ICBM template (JHU ICBM-DTI-81)",
+        "type": "dataset"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Network Stimulation Laboratory"
+          }
+        ],
+        "identifier": "https://github.com/netstim/neurodevices",
+        "location": "BSD-3-Clause lead specification TOML files (medtronic_b33005.toml, boston_vercise_directed.toml)",
+        "relationship": "background",
+        "title": "netstim/neurodevices (Medtronic SenSight B33005 & Boston Scientific Vercise Directed specifications)",
+        "type": "other"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Konstantin Butenko"
+          },
+          {
+            "name": "Julius Zimmermann"
+          },
+          {
+            "name": "Jan Philipp Payonk"
+          },
+          {
+            "name": "Ursula van Rienen"
+          }
+        ],
+        "identifier": "doi:10.1371/journal.pcbi.1008023",
+        "location": "SFB-ELAINE/OSS-DBSv2 (ossdbs/dielectric_model/constant.py)",
+        "relationship": "background",
+        "title": "OSS-DBS v2: Open-source simulation platform for deep brain stimulation",
+        "type": "other"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Robert V. Shannon"
+          }
+        ],
+        "identifier": "doi:10.1109/10.126616",
+        "location": "IEEE Trans. Biomed. Eng. 39(4), 424-426 (1992)",
+        "relationship": "background",
+        "title": "A model of safe levels for electrical stimulation",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Rida T. Farouki"
+          }
+        ],
+        "identifier": "doi:10.1016/j.cagd.2012.03.001",
+        "location": "Computer Aided Geometric Design 29(6), 379-419 (2012)",
+        "relationship": "background",
+        "title": "The Bernstein polynomial basis: A centennial retrospective",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Anders Houlberg"
+      }
+    ],
+    "result_origin": "original"
+  },
+  "registered_at": "2026-12-24T14:44:33Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "47eb9e891fe247d781b4a554a10f2160c7e6845a",
+    "report": {
+      "sha256": "a5572d3417977d8f5b95edeffd473128033e0911232214bcddff7cb754bff5d2"
+    },
+    "reviewed_at": "2026-12-24T02:38:43Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "62bfdd85a160aed71a15519527933d7412c5340a",
+    "license": {
+      "declared_identifier": "MIT",
+      "detected_identifier": "MIT",
+      "path": "LICENSE",
+      "sha256": "2470fa568bc8ef65e4b268408726c563b5288c5223f189ef0ba1649ddaa7ef80"
+    },
+    "repository": "joangorting/ainders-gpi-dbs-directional-lean4",
+    "repository_url": "https://github.com/joangorting/ainders-gpi-dbs-directional-lean4",
+    "tree_url": "https://github.com/joangorting/ainders-gpi-dbs-directional-lean4/tree/62bfdd85a160aed71a15519527933d7412c5340a"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "us0r47v6pmb7"
+  },
+  "title": "DystoniaDBS: Certified Robust Directional GPi-DBS Current Steering in Lean 4",
+  "trust": {
+    "challenge_bytes": 45241,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Algebra.BigOperators.Fin",
+      "Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan",
+      "Mathlib.Data.Fin.VecNotation"
+    ],
+    "challenge_lines": 620,
+    "level": "high",
+    "reasons": [
+      "Challenge exceeds the preferred audit surface"
+    ]
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "a83683e44f63a21ef3378cc25ae7517625545041fdb3e06b44b5f7d2381d2104",
+    "evidence_path": "evidence/PALOMAR-2026-12-24-000201-v1/be7385dcbf4b307797bbe9cd37d41156a853a51795703e25b418eb8c41b312d4/",
+    "evidence_tree_sha256": "be7385dcbf4b307797bbe9cd37d41156a853a51795703e25b418eb8c41b312d4",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "fe464b32724bfe0caaa32586a4aed836ce7a49f453b182b7ab552382dc67e386",
+    "protected_config_sha256": "e8ae4f3e91b008d0b1d22f9cd818f9c0f7f7289e741144b5b5a669c00ab91221",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 51487003093,
+    "solution_sha256": "310fac7ab3405a476ae8e6f995615a5ed2b28f513b72876e733f0784123b699d",
+    "tool_digests": {
+      "bwrap": "a1432cf55725eefe02fcc5bc2fb840a54a3a5013fad985b6f6d899210e597b4b",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2",
+      "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "verified_at": "2026-12-24T02:00:37Z",
+    "workflow_commit": "da3848c7ad9afbcc0b500209447885d2578bd38a",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51487003093"
+  },
+  "version": 1
+}

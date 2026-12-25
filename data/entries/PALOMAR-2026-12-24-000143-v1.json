@@ -1,0 +1,645 @@
+{
+  "abstract": "For complex scalars only, let X = L¹(𝕋)/H¹₀ on the unit circle with normalized Haar measure. This pure-kernel Lean 4 package proves H¹₀ is closed, X* ≅ H∞ via ⟨f, Q g⟩ = ∫ f g dm, and every norm-one complex-linear T : X → F attaining its norm at an extreme point of B_F has rank one. Hence for every strictly convex complex Banach space F with dim F ≥ 2 (including complex ℓ_p^n for 1 < p < ∞, n ≥ 2, and ℓ₂²), every operator in NA(X, F) has rank ≤ 1, no finite-rank operator of rank ≥ 2 lies in the closure of NA(X, F), NA(X, F) is not dense, and F fails Lindenstrauss property B. Also proves open-extreme-points rank-two non-approximability and norm √2, distance 1 for T₀(Q g) = (∫ g dm, ∫ z g dm). Does not resolve the real-scalar question. Zero sorry in proofs, zero native_decide, standard axioms only. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/finite-rank-complex-hardy-quotient",
+  "authors": [
+    {
+      "name": "Tyler B. Hughes"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-24-000143-v1/937deef6a11a1039c5c8752dc93e676912b120076fccbe53d23d600262c2b758/",
+    "artifact_tree_sha256": "937deef6a11a1039c5c8752dc93e676912b120076fccbe53d23d600262c2b758",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-23T21:24:23Z",
+    "renderer_commit": "da3848c7ad9afbcc0b500209447885d2578bd38a",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.FA"
+    ],
+    "msc2020": [
+      "46B04",
+      "46B20",
+      "46J15",
+      "47A30"
+    ]
+  },
+  "first_registered_on": "2026-12-24",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "ComplexHardyQuotient.dual_isometry_HInfty_and_explicitOpT0",
+      "ComplexHardyQuotient.rank_eq_one_of_attainsNorm_extremePoint",
+      "ComplexHardyQuotient.rank_le_one_of_mem_NA_strictConvex",
+      "ComplexHardyQuotient.not_dense_NA_strictConvex",
+      "ComplexHardyQuotient.not_mem_closure_NA_of_finite_rank_ge_two",
+      "ComplexHardyQuotient.not_hasPropertyB_strictConvex",
+      "ComplexHardyQuotient.not_hasPropertyB_piLp",
+      "ComplexHardyQuotient.not_hasPropertyB_euclideanTwo",
+      "ComplexHardyQuotient.exists_rank_two_not_mem_closure_NA_of_open_extremePoints",
+      "ComplexHardyQuotient.norm_explicitOpT0",
+      "ComplexHardyQuotient.infDist_explicitOpT0_NA_eq_one"
+    ]
+  },
+  "id": "PALOMAR-2026-12-24-000143",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-24T08:55:50Z",
+    "receipt_sha256": "f5400bdd0b3981415714b93e5e2ba0a69119b9fea5bb759c7a28b563de89cebe",
+    "repositories": [
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000143-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000143-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000143-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000143-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000143-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000143-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000143-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000143-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000143-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "a133c9fa086b5d89859e99311e223c6fdafe41af",
+        "fork_repository": "PalomarArchive/mathdiscoveries--finite-rank-complex-hardy-quotient--3839cd797ab8",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000143-v1/a133c9fa086b5d89859e99311e223c6fdafe41af",
+        "source_repository": "mathdiscoveries/finite-rank-complex-hardy-quotient"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Tyler B. Hughes"
+          }
+        ],
+        "identifier": "https://doi.org/10.5281/zenodo.25467591",
+        "location": "https://doi.org/10.5281/zenodo.25467591",
+        "relationship": "formalizes",
+        "title": "Norm-Attaining Operators from Complex L¹(𝕋)/H¹₀ into Strictly Convex Spaces Have Rank at Most One",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Errett Bishop"
+          },
+          {
+            "name": "R. R. Phelps"
+          }
+        ],
+        "identifier": "https://doi.org/10.1090/S0002-9904-1961-10514-4",
+        "location": "https://doi.org/10.1090/S0002-9904-1961-10514-4",
+        "relationship": "background",
+        "title": "A proof that every Banach space is subreflexive",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Joram Lindenstrauss"
+          }
+        ],
+        "identifier": "https://doi.org/10.1007/BF02759700",
+        "location": "https://doi.org/10.1007/BF02759700",
+        "relationship": "background",
+        "title": "On operators which attain their norm",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Jean Bourgain"
+          }
+        ],
+        "identifier": "https://doi.org/10.1007/BF02760634",
+        "location": "https://doi.org/10.1007/BF02760634",
+        "relationship": "background",
+        "title": "On dentability and the Bishop-Phelps property",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Tsuyoshi Ando"
+          }
+        ],
+        "identifier": "https://zbmath.org/?q=an:0384.46035",
+        "location": "https://zbmath.org/?q=an:0384.46035",
+        "relationship": "background",
+        "title": "On the predual of H^infty",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "María D. Acosta"
+          }
+        ],
+        "identifier": "https://doi.org/10.1017/S0308210500019296",
+        "location": "https://doi.org/10.1017/S0308210500019296",
+        "relationship": "background",
+        "title": "Denseness of norm-attaining operators into strictly convex spaces",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Victor Lomonosov"
+          }
+        ],
+        "identifier": "https://doi.org/10.1007/BF02810578",
+        "location": "https://doi.org/10.1007/BF02810578",
+        "relationship": "background",
+        "title": "A counterexample to the Bishop-Phelps Theorem in complex spaces",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Victor Lomonosov"
+          }
+        ],
+        "identifier": "https://doi.org/10.1006/jfan.2001.3754",
+        "location": "https://doi.org/10.1006/jfan.2001.3754",
+        "relationship": "background",
+        "title": "The Bishop-Phelps Theorem Fails for Uniform Non-selfadjoint Dual Operator Algebras",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "María D. Acosta"
+          }
+        ],
+        "identifier": "https://www.rac.es/ficheros/doc/00231.pdf",
+        "location": "https://www.rac.es/ficheros/doc/00231.pdf",
+        "relationship": "background",
+        "title": "Denseness of norm attaining mappings",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "John B. Garnett"
+          }
+        ],
+        "identifier": "https://doi.org/10.1007/0-387-49763-3",
+        "location": "https://doi.org/10.1007/0-387-49763-3",
+        "relationship": "background",
+        "title": "Bounded Analytic Functions",
+        "type": "book"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Gilles Godefroy"
+          }
+        ],
+        "identifier": "https://doi.org/10.14708/cm.v55i2.1104",
+        "location": "https://bibliotekanauki.pl/articles/746348.pdf",
+        "relationship": "background",
+        "title": "A survey on Lipschitz-free Banach spaces",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Raphaël Clouâtre"
+          },
+          {
+            "name": "Kenneth R. Davidson"
+          }
+        ],
+        "identifier": "https://doi.org/10.1090/proc/12964",
+        "location": "https://arxiv.org/abs/1504.01016",
+        "relationship": "background",
+        "title": "The unit ball of the predual of H^infty(B_d) has no extreme points",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Miguel Martín"
+          }
+        ],
+        "identifier": "https://doi.org/10.1007/s13398-015-0219-5",
+        "location": "https://arxiv.org/abs/1502.07084",
+        "relationship": "background",
+        "title": "The version for compact operators of Lindenstrauss properties A and B",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Vladimir Kadets"
+          },
+          {
+            "name": "Ginés López"
+          },
+          {
+            "name": "Miguel Martín"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/1704.00791",
+        "location": "https://arxiv.org/abs/1704.00791",
+        "relationship": "background",
+        "title": "Some geometric properties of Read's space",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Vladimir Kadets"
+          },
+          {
+            "name": "Ginés López Pérez"
+          },
+          {
+            "name": "Miguel Martín"
+          },
+          {
+            "name": "Dirk Werner"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/1709.01756",
+        "location": "https://arxiv.org/abs/1709.01756",
+        "relationship": "background",
+        "title": "Equivalent norms with an extremely nonlineable set of norm attaining functionals",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Vladimir Kadets"
+          },
+          {
+            "name": "Ginés López"
+          },
+          {
+            "name": "Miguel Martín"
+          },
+          {
+            "name": "Dirk Werner"
+          }
+        ],
+        "identifier": "https://doi.org/10.1515/9783110656756-013",
+        "location": "https://arxiv.org/abs/1905.08272",
+        "relationship": "background",
+        "title": "Norm attaining operators of finite rank",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Sheldon Dantas"
+          },
+          {
+            "name": "Mingu Jung"
+          },
+          {
+            "name": "Óscar Roldán"
+          },
+          {
+            "name": "Abraham Rueda Zoca"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2006.09871",
+        "location": "https://arxiv.org/abs/2006.09871",
+        "relationship": "background",
+        "title": "Norm-attaining tensors and nuclear operators",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Leonid Golinskii"
+          },
+          {
+            "name": "Vladimir Kadets"
+          }
+        ],
+        "identifier": "https://doi.org/10.1007/s13398-020-00974-5",
+        "location": "https://arxiv.org/abs/2008.00845",
+        "relationship": "background",
+        "title": "Modulus support functionals, Rajchman measures and peak functions",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Audrey Fovelle"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2402.19067",
+        "location": "https://arxiv.org/abs/2402.19067",
+        "relationship": "background",
+        "title": "Norm attaining operators into locally asymptotically midpoint uniformly convex Banach spaces",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Miguel Martín"
+          }
+        ],
+        "identifier": "https://doi.org/10.1016/j.jfa.2024.110815",
+        "location": "https://arxiv.org/abs/2406.07273",
+        "relationship": "background",
+        "title": "A Banach space whose set of norm-attaining functionals is algebraically trivial",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Sheldon Dantas"
+          },
+          {
+            "name": "Helena del Río"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2607.22228",
+        "location": "https://arxiv.org/abs/2607.22228",
+        "relationship": "background",
+        "title": "On the Bollobás theorem for complex C(K)-spaces",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Manwook Han"
+          },
+          {
+            "name": "Sun Kwang Kim"
+          },
+          {
+            "name": "Miguel Martín"
+          },
+          {
+            "name": "Abraham Rueda Zoca"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2607.28054",
+        "location": "https://arxiv.org/abs/2607.28054",
+        "relationship": "background",
+        "title": "Projective norm-attainments and their implications",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Manwook Han"
+          },
+          {
+            "name": "Miguel Martín"
+          },
+          {
+            "name": "Daniel L. Rodríguez-Vidanes"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2611.28352",
+        "location": "https://arxiv.org/abs/2611.28352",
+        "relationship": "background",
+        "title": "Norm-attaining operators on renormings of c_0",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Tyler B. Hughes"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-24T08:55:22Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "47eb9e891fe247d781b4a554a10f2160c7e6845a",
+    "report": {
+      "sha256": "8f05aa6d51a8223180105b19c9a1c7c96e865861e044ace21f7202e2ea9a46c0"
+    },
+    "reviewed_at": "2026-12-23T21:33:16Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "a133c9fa086b5d89859e99311e223c6fdafe41af",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "repository": "mathdiscoveries/finite-rank-complex-hardy-quotient",
+    "repository_url": "https://github.com/mathdiscoveries/finite-rank-complex-hardy-quotient",
+    "tree_url": "https://github.com/mathdiscoveries/finite-rank-complex-hardy-quotient/tree/a133c9fa086b5d89859e99311e223c6fdafe41af"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "qa0ma3rn0u30"
+  },
+  "title": "Norm-Attaining Operators from Complex L¹(𝕋)/H¹₀ into Strictly Convex Spaces Have Rank at Most One",
+  "trust": {
+    "challenge_bytes": 7317,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Analysis.Convex.Extreme",
+      "Mathlib.Analysis.Convex.StrictConvexSpace",
+      "Mathlib.Analysis.Fourier.AddCircle",
+      "Mathlib.Analysis.InnerProductSpace.PiL2",
+      "Mathlib.Analysis.Normed.Group.Quotient",
+      "Mathlib.Analysis.Normed.Lp.PiLp",
+      "Mathlib.Analysis.Normed.Operator.NormedSpace",
+      "Mathlib.Data.Fin.VecNotation",
+      "Mathlib.LinearAlgebra.Dimension.Basic",
+      "Mathlib.MeasureTheory.Function.LpSpace.Complete",
+      "Mathlib.Topology.MetricSpace.HausdorffDistance"
+    ],
+    "challenge_lines": 79,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "9f1a709c5671e28da8603412c65c26dc8f716b431656e75d5a90468fbe2fb727",
+    "evidence_path": "evidence/PALOMAR-2026-12-24-000143-v1/bea31cf247b36610b595d4792fa6d27a96cd2fca47cd23010709cc8a6b66c911/",
+    "evidence_tree_sha256": "bea31cf247b36610b595d4792fa6d27a96cd2fca47cd23010709cc8a6b66c911",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "bc06e4ddf5743524f47b24384a0040b901f22ffdbeea30028b59fd89606547fe",
+    "protected_config_sha256": "3bdd94c6d2fd3181e7d93d95fb6eb83db02f63d41ee16d2bdf66b8a5540eb406",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 51421150222,
+    "solution_sha256": "bdd77a4698aad5a154b67c7b6b58df34e298e2b9497df82df063e87cf4039e0c",
+    "tool_digests": {
+      "bwrap": "df1d48a59ca029beae337b2811c45a395e447122f422a667bd7912731349ae7e",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-23T21:07:25Z",
+    "workflow_commit": "da3848c7ad9afbcc0b500209447885d2578bd38a",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51421150222"
+  },
+  "version": 1
+}

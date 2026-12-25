@@ -1,0 +1,411 @@
+{
+  "abstract": "Lean proves the main theorems of the source paper for channels between matrix algebras of finite dimension. The unassisted quantum capacity Q is defined by codes and the one-way distillable entanglement D_-> by protocols. No published theorem is a hypothesis: the direct parts of the coding theorem of Lloyd, Shor and Devetak and of the formula of Devetak and Winter for D_-> are proved in the library. (Section 2) Q is zero exactly when the adjoint Phi of every tensor power n >= 1 satisfies 2 Phi(Z) Phi(Z)* <= Phi(Z Z* + Z* Z) for every output matrix Z, and Q is positive exactly when some power has an orthonormal pair of inputs with a transition ratio R above 1/2 (quadratic_criterion). On one block the inequality says that R <= 1/2 for every orthonormal pair (fixed_block_criterion). If the input has at least one level, the supremum of R over all blocks is 0 exactly for replacement channels, 1/2 exactly for all other channels with Q = 0, and 1 exactly for Q > 0 (trichotomy). (Section 4) For every delta > 0 there is f > 0, independent of the dimensions, such that every state with a CHSH value of at least 2 + delta has D_-> >= f and D_<- >= f (distillation_of_chsh_violation). The same holds for the capacity of a channel that permits such a value on one use (capacity_of_chsh_violation). Q = 0 holds exactly when no power n >= 1 of the channel permits a CHSH violation (capacity_zero_iff_no_chsh_violation), and exactly when the adjoint of every such power makes every pair of binary measurements jointly measurable (capacity_zero_iff_jointly_measurable). D_-> is positive exactly when a filter of Alice on finitely many copies leaves a CHSH violation (distillable_iff_filter), and exactly when the channel that belongs to the state has positive capacity; the state is the output of this channel on one half of a pure state whose Schmidt rank is the input dimension of the channel (distillable_iff_channel_capacity). A product state has the CHSH value 2 and both rates are 0 (chsh_threshold_sharp). (Section 5) PPT channels and antidegradable channels have capacity zero (capacity_zero_of_ppt_or_antidegradable). For a PPT channel on 2 x 64 levels with an explicit normalized Choi matrix and the antidegradable erasure channel on 64 levels with erasure probability 1/2, one use of the product with an encoder and a decoder reaches R = 763/1296, and the product has positive capacity (superactivation). (Section 6) For the qubit depolarizing channel D_t(A) = t A + (1 - t) Tr(A) I/2, 0 <= t <= 1 (depolChannel_apply): for 0 < t < 1 and every unit base vector, the maximum of R over the unit vectors orthogonal to it is t^2, for one use and for two uses (one_and_two_uses). For n >= 1 uses and 0 < t < 1 the maximum of R over the orthonormal pairs in the repetition subspace is computed, and for 0 <= t <= 1/sqrt 2 every such pair has R <= 1/2 (repetition_subspace). Unitary matrices on the single qubits and a fixed unit vector as input of a further channel do not change R for 0 <= t <= 1 (rotations_and_spectators). For 0 <= t <= 1/sqrt 2, unit factors on one or two qubits can be removed from a product base without a change of the largest ratio (product_base_factor_removal), the base vector of a shortest violation has no such factor (shortest_violation_no_small_factor), and unit base vectors that are products of such factors give R <= 1/2 with every unit vector orthogonal to them (product_of_small_factors). For three uses the pair of W states has an explicit ratio that crosses 1/2 between t = 0.70481340058505 and t = 0.70481340058506, below 1/sqrt 2 (w_state_pair). An integer certificate gives R > 1/2 at the total Pauli error probability 0.22139222 (integer_certificate). So Q > 0 for every error probability p <= 0.22139222, and Q = 0 for 1/4 <= p <= 3/4 (depolarizing_capacity). The Werner states with 26430389/37500000 <= t <= 1/sqrt 2 have the CHSH value 2 and positive one-way distillable entanglement (werner_distillation_without_violation). (Section 7) For the Dicke states with k and k + 1 excitations, k - n/2 bounded: the expansions of 2 R_n(t) of first order for fixed 0 < t < 1 (dicke_first_order) and of second order near 1/sqrt 2 (dicke_second_order), the value 1 - 2/n^2 + o(1/n^2) at t = 1/sqrt 2 (dicke_at_threshold), the limit law on the scale 1/n (dicke_local_law), exactly one crossing in 0 < t < 1 for every n and k < n (dicke_crossing_unique), and its position 1/sqrt 2 + 1/(4 sqrt 2 n) + o(1/n) (dicke_crossing_law).",
+  "authors": [
+    {
+      "name": "Dave Goel"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-18-000027-v2/13b52924ef72f8ccdb31fd18d518af7808775632f0989030427cd2f72ab3512d/",
+    "artifact_tree_sha256": "13b52924ef72f8ccdb31fd18d518af7808775632f0989030427cd2f72ab3512d",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-24T00:42:01Z",
+    "renderer_commit": "da3848c7ad9afbcc0b500209447885d2578bd38a",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "quant-ph",
+      "cs.IT"
+    ],
+    "msc2020": [
+      "81P45",
+      "94A40",
+      "81P40"
+    ]
+  },
+  "first_registered_on": "2026-12-18",
+  "formalization": {
+    "challenge_path": "lean/RegistryChallenge.lean",
+    "comparator_config_path": "lean/comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "lean/formalization.yaml",
+    "lakefile_path": "lean/lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "lean/RegistrySolution.lean",
+    "theorem_names": [
+      "DepolarizingCriterion.Paper.quadratic_criterion",
+      "DepolarizingCriterion.Paper.fixed_block_criterion",
+      "DepolarizingCriterion.Paper.trichotomy",
+      "DepolarizingCriterion.Paper.distillation_of_chsh_violation",
+      "DepolarizingCriterion.Paper.capacity_zero_iff_no_chsh_violation",
+      "DepolarizingCriterion.Paper.capacity_zero_iff_jointly_measurable",
+      "DepolarizingCriterion.Paper.distillable_iff_filter",
+      "DepolarizingCriterion.Paper.distillable_iff_channel_capacity",
+      "DepolarizingCriterion.Paper.chsh_threshold_sharp",
+      "DepolarizingCriterion.Paper.capacity_of_chsh_violation",
+      "DepolarizingCriterion.Paper.capacity_zero_of_ppt_or_antidegradable",
+      "DepolarizingCriterion.Paper.superactivation",
+      "DepolarizingCriterion.Paper.depolChannel_apply",
+      "DepolarizingCriterion.Paper.one_and_two_uses",
+      "DepolarizingCriterion.Paper.repetition_subspace",
+      "DepolarizingCriterion.Paper.rotations_and_spectators",
+      "DepolarizingCriterion.Paper.product_base_factor_removal",
+      "DepolarizingCriterion.Paper.shortest_violation_no_small_factor",
+      "DepolarizingCriterion.Paper.product_of_small_factors",
+      "DepolarizingCriterion.Paper.w_state_pair",
+      "DepolarizingCriterion.Paper.integer_certificate",
+      "DepolarizingCriterion.Paper.depolarizing_capacity",
+      "DepolarizingCriterion.Paper.werner_distillation_without_violation",
+      "DepolarizingCriterion.Paper.dicke_first_order",
+      "DepolarizingCriterion.Paper.dicke_second_order",
+      "DepolarizingCriterion.Paper.dicke_at_threshold",
+      "DepolarizingCriterion.Paper.dicke_local_law",
+      "DepolarizingCriterion.Paper.dicke_crossing_unique",
+      "DepolarizingCriterion.Paper.dicke_crossing_law",
+      "DepolarizingCriterion.QuantumChannel.id_trace_preserving",
+      "DepolarizingCriterion.QuantumChannel.comp_trace_preserving",
+      "DepolarizingCriterion.QuantumChannel.tensor_trace_preserving",
+      "DepolarizingCriterion.apply_ketBra_self_isHermitian",
+      "DepolarizingCriterion.erasure50_trace_preserving",
+      "DepolarizingCriterion.depol_trace_preserving"
+    ]
+  },
+  "id": "PALOMAR-2026-12-18-000027",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-24T11:19:51Z",
+    "receipt_sha256": "b6783164e89ae9596055d55132926d3205e7ef17a8af36e3129b52293585149c",
+    "repositories": [
+      {
+        "commit": "1806a4314ea2e6009c019a87f977287961ff5d69",
+        "fork_repository": "PalomarArchive/david44hello--paper_depolarizing-capacity-quadratic-criterion--894739e20d96",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000027-v2/1806a4314ea2e6009c019a87f977287961ff5d69",
+        "source_repository": "david44hello/paper_depolarizing-capacity-quadratic-criterion"
+      },
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000027-v2/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000027-v2/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000027-v2/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000027-v2/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000027-v2/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000027-v2/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000027-v2/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000027-v2/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-18-000027-v2/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "name": "Dave Goel"
+          }
+        ],
+        "identifier": "10.5281/zenodo.25162752",
+        "location": "https://doi.org/10.5281/zenodo.25162752",
+        "relationship": "formalizes",
+        "title": "A Universal Quadratic Criterion and Three-Use Witness Prove Positive Depolarizing Capacity and Dimension-Free Distillation",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Igor Devetak"
+          }
+        ],
+        "identifier": "10.1109/TIT.2004.839515",
+        "location": "https://doi.org/10.1109/TIT.2004.839515",
+        "relationship": "other",
+        "title": "The private classical capacity and quantum capacity of a quantum channel",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Seth Lloyd"
+          }
+        ],
+        "identifier": "10.1103/PhysRevA.55.1613",
+        "location": "https://doi.org/10.1103/PhysRevA.55.1613",
+        "relationship": "other",
+        "title": "Capacity of the noisy quantum channel",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Igor Devetak"
+          },
+          {
+            "name": "Andreas Winter"
+          }
+        ],
+        "identifier": "10.1098/rspa.2004.1372",
+        "location": "https://doi.org/10.1098/rspa.2004.1372",
+        "relationship": "other",
+        "title": "Distillation of secret key and entanglement from quantum states",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Howard Barnum"
+          },
+          {
+            "name": "Emanuel Knill"
+          },
+          {
+            "name": "Michael A. Nielsen"
+          }
+        ],
+        "identifier": "10.1109/18.850671",
+        "location": "https://doi.org/10.1109/18.850671",
+        "relationship": "background",
+        "title": "On quantum fidelities and channel capacities",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Michael M. Wolf"
+          },
+          {
+            "name": "David Perez-Garcia"
+          },
+          {
+            "name": "Carlos Fernandez"
+          }
+        ],
+        "identifier": "10.1103/PhysRevLett.103.230402",
+        "location": "https://doi.org/10.1103/PhysRevLett.103.230402",
+        "relationship": "background",
+        "title": "Measurements incompatible in quantum theory cannot be measured jointly in any other no-signaling theory",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/david44hello/paper_depolarizing-capacity-quadratic-criterion/tree/v2.01/lean",
+        "note": "The Lean files of an earlier version of the same paper. Their compared theorem on unequal visibilities is still proved in the library and is not compared here. The definitions of channels and ratios and several matrix computations are kept. The capacity, distillable entanglement, the coding bounds, the proofs of Sections 2 and 4 and the asymptotics of Section 7 are new.",
+        "relationship": "builds-on"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Dave Goel"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-24T11:19:29Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "47eb9e891fe247d781b4a554a10f2160c7e6845a",
+    "report": {
+      "sha256": "a54160dcdcf6e3d714061bd9365a4894eb43007e10bf1d762831c56b106e3686"
+    },
+    "reviewed_at": "2026-12-24T01:09:50Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": [
+      "The theorem establishes positive capacity through a total Pauli error probability of 0.22139222. The README calls this a new range without identifying a prior positive-capacity bound, so readers cannot tell which interval the work adds to the literature. Cite the relevant earlier bounds in the same error-probability convention and identify the interval gained, or state the proved bound without claiming novelty.",
+      "The documentation describes 29 compared theorems, but Comparator selects 35. The six additional theorems establish trace preservation and Hermiticity facts used by the Challenge definitions. Update the scope note and guides to distinguish the 29 paper theorems from the six supporting theorems, and clarify that Comparator checks the definitions through the selected theorem statements. The configuration lists no definitions for standalone comparison."
+    ]
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "1806a4314ea2e6009c019a87f977287961ff5d69",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "project_path": "lean",
+    "repository": "david44hello/paper_depolarizing-capacity-quadratic-criterion",
+    "repository_url": "https://github.com/david44hello/paper_depolarizing-capacity-quadratic-criterion",
+    "tree_url": "https://github.com/david44hello/paper_depolarizing-capacity-quadratic-criterion/tree/1806a4314ea2e6009c019a87f977287961ff5d69/lean"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "3qevzspoh0ys"
+  },
+  "title": "A quadratic criterion for the quantum capacity, CHSH violations and the depolarizing channel",
+  "trust": {
+    "challenge_bytes": 49435,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Analysis.Asymptotics.Defs",
+      "Mathlib.Analysis.Complex.Order",
+      "Mathlib.Analysis.Matrix.PosDef",
+      "Mathlib.Analysis.Matrix.Spectrum",
+      "Mathlib.Analysis.Real.Sqrt",
+      "Mathlib.Analysis.SpecialFunctions.Log.NegMulLog",
+      "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+      "Mathlib.Basic.Complex.Basic",
+      "Mathlib.LinearAlgebra.Matrix.Kronecker",
+      "Mathlib.LinearAlgebra.Matrix.PosDef",
+      "Mathlib.LinearAlgebra.Matrix.Trace",
+      "Mathlib.Logic.Equiv.Fin.Basic",
+      "Mathlib.Topology.Instances.ENNReal.Lemmas"
+    ],
+    "challenge_lines": 871,
+    "level": "high",
+    "reasons": [
+      "Challenge exceeds the preferred audit surface"
+    ]
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "d78f0dc1f3c79f250089c1ab18524c3da2b4a1d9b54c3c5001342d8318144909",
+    "evidence_path": "evidence/PALOMAR-2026-12-18-000027-v2/f1c53259a6c69fc0cbec5046cfeb684a098852005605efbd1769772e4da27803/",
+    "evidence_tree_sha256": "f1c53259a6c69fc0cbec5046cfeb684a098852005605efbd1769772e4da27803",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "700ef6c0b7d1698cab99877a0196a5b1879c88547701718311ba562121ed4683",
+    "protected_config_sha256": "f5fd734aa344dc80cc3ee38d9cb42118228e54d1020286f2effb158dad86e40d",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 51469757780,
+    "solution_sha256": "51ba8a1e74b2a341bcb377fa5d79f4a74fff8ef315643fc330ba3f2b78a06a02",
+    "tool_digests": {
+      "bwrap": "a2350b67cbc6f458d459fa24164db873cef7bb0a624999b5ced771efb556f8a1",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-24T00:14:00Z",
+    "workflow_commit": "da3848c7ad9afbcc0b500209447885d2578bd38a",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51469757780"
+  },
+  "version": 2
+}

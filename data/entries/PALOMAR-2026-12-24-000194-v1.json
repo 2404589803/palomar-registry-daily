@@ -1,0 +1,439 @@
+{
+  "abstract": "Machine-checked Lean 4 (v4.35.0 + Mathlib) formalization proving ten theorems across five milestones (M1–M5) on elliptic curve divisors, Weil reciprocity, the Weil pairing, Miller's algorithm, the reduced Tate–Lichtenbaum pairing, the signed single-loop Ate pairing, and concrete kernel-verified BLS12-381 Optimal-Ate pairing evaluation over Mathlib's general affine Weierstrass curves (`WeierstrassCurve.Affine`, `W.Δ ≠ 0`), providing machine-checked algebraic and computational foundations for pairing-based cryptographic libraries (blst, arkworks, gnark, py_ecc, Ethereum EIP-2537, Zcash, and Filecoin). Every proof relies strictly on standard Lean/Mathlib axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry` and zero `native_decide`. Milestone M1 (Theorems 1–2): (1) `coordinateRing_isDedekindDomain_and_principal_deg_zero`: proves that for any smooth affine Weierstrass curve `W` over any field `K` (in all characteristics, including char 2 and char 3), `W.CoordinateRing` is a Dedekind domain, `ordAt` defines discrete valuations at each `K`-rational point (affine points over `K` and infinity) with finite support (so `principalDivisor` restricts the ordinary principal divisor to `K`-rational points, agreeing with the full principal divisor over `[IsAlgClosed K]`), and over an algebraically closed field every nonzero rational function has degree-zero principal divisor and trivial principal divisor implies constant; (2) `line_and_vertical_divisor_group_law`: proves exact principal divisors for `vertFun`, `lineFun`, and `chordTangentFun` over any field `K`. Milestone M2 (Theorem 3): (3) `weil_reciprocity`: proves genuine Weil reciprocity `f(div g) = g(div f)` for all nonzero rational functions `f, g` whose principal divisors have disjoint supports, including evaluation at infinity over any algebraically closed field in all characteristics via a global tame-symbol product formula `∏_P [f, g]_P = 1`, coordinate-ring negation involution, exact fiber-norm multiplicity, and Steinberg subtraction reduction. Milestone M3 (Theorems 4–6): (4) `miller_function_divisor_existence`: proves exact divisors and the exact additive composition law `f_{a+b, P} = f_{a, P} * f_{b, P} * g_{aP, bP}` for canonical Miller functions over any field `K`; (5) `weil_pairing_well_defined_bilinear_alternating`: proves shift- independence, bilinearity in both arguments, alternation `e_n(P, P) = 1`, skew-symmetry `e_n(Q, P) = e_n(P, Q)⁻¹`, nonvanishing, and `e_n(P, Q)^n = 1` over `[IsAlgClosed K]` when `(n : K) ≠ 0`; (6) `weil_pairing_nondegenerate`: proves full non-degeneracy of the Weil pairing (`char K ∤ n`) in all characteristics via formal-group expansion mod `m_0^2`, an explicit universal `ℤ[a₁, a₂, a₃, a₄, a₆, r]` Bezout identity for `W.Δ` giving the exact pole-degree parallelogram law and `|E[n]| = n²`, Galois descent under translation automorphisms, and Abel–Jacobi on `W.Point`. Milestone M4 (Theorems 7–9): (7) `executable_miller_loop_eq_divisor_function`: proves exact algebraic equivalence between the computable binary double-and-add Miller loop `millerLoopExec` (and accumulator `(millerLoopAux W P Q n).2 = n • P`) and abstract divisor-function evaluation `evalAt W Q (millerFun W n P)` over any field `K` whenever `Q` avoids `0` and `±(k • P)` for `1 ≤ k ≤ n`; (8) `tate_pairing_well_defined_and_bilinear`: proves for the shifted reduced Tate–Lichtenbaum pairing over finite fields (`8 < Nat.card W.Point`) shift-independence, triviality on `n • R`, bilinearity in both arguments (all holding for every `Q`, including `Q = 0`), and `n`-th root of unity, together with the direct unshifted formula `tatePairing W n q P Q = evalAt W Q (millerFun W n P)^((q-1)/n)` specifically for `Q ≠ 0` and `Q ≠ P`; (9) `optimal_ate_pairing_bilinear_and_tate_relation`: proves a signed single-loop Ate power identity `e_opt(Q, P)^c = e_Tate(Q, P)^m` (single signed Miller function `millerFunInt W u Q` followed by final exponentiation, without quantifying over general multi-term Frobenius combinations or loop-length optimality criteria) for arbitrary nonzero signed loop length `u : ℤ` (covering single-loop negative-seed curves such as BLS12-381), bilinearity on `G₂ × G₁` when `gcd(c, r) = 1`, and non-degeneracy equivalence `e_opt = 1 ↔ e_Tate = 1` when `gcd(c, r) = gcd(m, r) = 1`. Milestone M5 (Theorem 10): (10) `bls12381_concrete_optimal_ate_evaluation`: proves unconditionally inside Lean's kernel `Nat.Prime bls12381_p` (381-bit field modulus via 136-step affine CM scalar-multiplication certificate and elementary `Nat.card E(ZMod q) ≤ 2q + 1`), `Nat.Prime bls12381_r` (255-bit subgroup order via Pocklington certificate), `bls12381_r ∣ bls12381_p ^ 12 - 1`, existence of an `𝔽_p`-extension field containing roots `(α, v, w)` of `α² + 1 = 0`, `v³ = 1 + α`, `w² = v` (with supporting irreducibility of the three defining tower polynomials over `𝔽_p`, `𝔽_{p²}`, `𝔽_{p⁶}` proved in `EcPairingsMiller/M5/TowerField.lean`), and universally for every field `K` carrying roots `(α, v, w)` of `α² + 1 = 0`, `v³ = 1 + α`, `w² = v`: exact subgroup orders `r • G₁ = 0` and `r • G₂ = 0`, exact 63-bit Miller loop value `f = towerEval α v w bls12381_miller_vec` and accumulator `|u| • G₂`, exact Hayashida–Hayasaka–Teruya final exponentiation `e = f ^ bls12381_finalExp = towerEval α v w bls12381_pairing_vec` (`py_ecc` `|u|`-loop convention), exact reconciliation with negative-seed `optimalAtePairing` at `u = -0xd201000000010000` (`e⁻¹ = towerEval α v (-w) bls12381_pairing_vec`, matching the IETF CFRG `draft-irtf-cfrg-pairing-friendly-curves-11` Appendix B `BLS12_381` vector), non-triviality `e ≠ 1`, `e ^ r = 1`, and concrete bilinearity on `(G₂, 2 • G₁)` and `(2 • G₂, G₁)`. A companion module `EcPairingsMiller.ExecutableBLS12381` provides a computable `[Field Fp12Exec]` realizing the tower so `millerLoopExec` and `^ bls12381_finalExp` run live via `#eval`.",
+  "authors": [
+    {
+      "name": "Saurabh Kumar"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-24-000194-v1/11eb605cad08d6a43e841da07d5db744c513970921839a62f3334b5e09dda366/",
+    "artifact_tree_sha256": "11eb605cad08d6a43e841da07d5db744c513970921839a62f3334b5e09dda366",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-24T01:35:44Z",
+    "renderer_commit": "da3848c7ad9afbcc0b500209447885d2578bd38a",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "cs.CR",
+      "math.NT",
+      "math.AG",
+      "cs.LO"
+    ],
+    "msc2020": [
+      "94A60",
+      "11G20",
+      "14H52",
+      "68V20",
+      "11Y16"
+    ]
+  },
+  "first_registered_on": "2026-12-24",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "EcPairingsMiller.coordinateRing_isDedekindDomain_and_principal_deg_zero",
+      "EcPairingsMiller.line_and_vertical_divisor_group_law",
+      "EcPairingsMiller.weil_reciprocity",
+      "EcPairingsMiller.miller_function_divisor_existence",
+      "EcPairingsMiller.weil_pairing_well_defined_bilinear_alternating",
+      "EcPairingsMiller.weil_pairing_nondegenerate",
+      "EcPairingsMiller.executable_miller_loop_eq_divisor_function",
+      "EcPairingsMiller.tate_pairing_well_defined_and_bilinear",
+      "EcPairingsMiller.optimal_ate_pairing_bilinear_and_tate_relation",
+      "EcPairingsMiller.bls12381_concrete_optimal_ate_evaluation"
+    ]
+  },
+  "id": "PALOMAR-2026-12-24-000194",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-24T14:16:59Z",
+    "receipt_sha256": "23d78cc182ec512f8563ccd5b4a5212e98cf06bea77f01fc8dc85ec3cb04ac71",
+    "repositories": [
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000194-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000194-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000194-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000194-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000194-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000194-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000194-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000194-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000194-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "ee04e1193936a3dc0b3ab81536c45b216b5aca67",
+        "fork_repository": "PalomarArchive/sorukumar--ec-pairings-miller-lean--0a048a3a28fe",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000194-v1/ee04e1193936a3dc0b3ab81536c45b216b5aca67",
+        "source_repository": "sorukumar/ec-pairings-miller-lean"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Joseph H. Silverman"
+          }
+        ],
+        "identifier": "doi:10.1007/978-0-387-09494-6",
+        "location": "2nd ed., Graduate Texts in Mathematics 106, Springer (2009), Chapters II, III (§3.8), and XI (§11.4–11.8)",
+        "relationship": "formalizes",
+        "title": "The Arithmetic of Elliptic Curves",
+        "type": "book"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Victor S. Miller"
+          }
+        ],
+        "identifier": "doi:10.1007/s00145-004-0315-8",
+        "location": "Journal of Cryptology 17(4), pp. 235–261 (2004)",
+        "relationship": "formalizes",
+        "title": "The Weil Pairing, and Its Efficient Calculation",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Lawrence C. Washington"
+          }
+        ],
+        "identifier": "isbn:978-1-4200-7146-7",
+        "location": "2nd ed., Chapman & Hall/CRC (2008), Chapter 11 (§11.1–11.6)",
+        "relationship": "formalizes",
+        "title": "Elliptic Curves: Number Theory and Cryptography",
+        "type": "book"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Gerhard Frey"
+          },
+          {
+            "name": "Hans-Georg Rück"
+          }
+        ],
+        "identifier": "doi:10.1090/S0025-5718-1994-1218343-6",
+        "location": "Mathematics of Computation 62(206), pp. 865–874 (1994)",
+        "relationship": "formalizes",
+        "title": "A Remark Concerning m-Divisibility and the Discrete Logarithm in the Divisor Class Group of Curves",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Frederik Vercauteren"
+          }
+        ],
+        "identifier": "doi:10.1109/TIT.2009.2034881",
+        "location": "IEEE Transactions on Information Theory 56(1), pp. 455–461 (2010); IACR ePrint 2008/096",
+        "relationship": "adapts",
+        "title": "Optimal Pairings",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Y. Sakemi"
+          },
+          {
+            "name": "T. Kobayashi"
+          },
+          {
+            "name": "T. Saito"
+          },
+          {
+            "name": "R. Wahby"
+          }
+        ],
+        "identifier": "https://datatracker.ietf.org/doc/html/draft-irtf-cfrg-pairing-friendly-curves-11",
+        "location": "IETF CFRG Internet-Draft draft-irtf-cfrg-pairing-friendly-curves-11, Section 4.2.1 (BLS12-381 parameters and generators) and Appendix B (BLS12_381 pairing test vector)",
+        "relationship": "formalizes",
+        "title": "Pairing-Friendly Curves",
+        "type": "other"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Daiki Hayashida"
+          },
+          {
+            "name": "Kenichiro Hayasaka"
+          },
+          {
+            "name": "Tadanori Teruya"
+          }
+        ],
+        "identifier": "https://eprint.iacr.org/2020/875",
+        "location": "IACR Cryptology ePrint Archive 2020/875 (2020)",
+        "relationship": "background",
+        "title": "Efficient Final Exponentiation via Cyclotomic Structure for Pairings over Families of Elliptic Curves",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Florian Hess"
+          },
+          {
+            "name": "Nigel P. Smart"
+          },
+          {
+            "name": "Frederik Vercauteren"
+          }
+        ],
+        "identifier": "doi:10.1109/TIT.2006.881709",
+        "location": "IEEE Transactions on Information Theory 52(10), pp. 4595–4602 (2006); IACR ePrint 2006/110",
+        "relationship": "background",
+        "title": "The Eta Pairing Revisited",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Paulo S. L. M. Barreto"
+          },
+          {
+            "name": "Ben Lynn"
+          },
+          {
+            "name": "Michael Scott"
+          }
+        ],
+        "identifier": "doi:10.1007/3-540-36413-7_19",
+        "location": "SCN 2002, LNCS 2576, pp. 257–267 (2003)",
+        "relationship": "background",
+        "title": "Constructing Elliptic Curves with Prescribed Embedding Degrees",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Saurabh Kumar"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-24T14:16:31Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "47eb9e891fe247d781b4a554a10f2160c7e6845a",
+    "report": {
+      "sha256": "692e1752bf2495ace0244c3ac0d05878e75eda98ffd9b5834c2b7e0df07c9850"
+    },
+    "reviewed_at": "2026-12-24T02:02:48Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": [
+      "The empty `related_formalizations` list leaves the structured record without the prior-work comparisons disclosed in the README. Add entries for EthLib’s overlapping BLS12-381 results and Michael Stoll’s Mathlib formalization of the addition–subtraction formulas. Preserve the distinction between EthLib’s general bilinearity and the two concrete identities in Theorem 10, and between Mathlib’s formulas and this project’s use of them for the exact pole-degree law.",
+      "The source note says Theorem 10 certifies the CFRG Appendix B test vector purely in Lean’s kernel. Theorem 10 certifies the pairing values against coefficient data in Challenge.lean. The manuscript explicitly says that the comparisons with the CFRG draft and py_ecc 8.0.0 were performed outside Lean. Revise the metadata to identify the in-repository values as the kernel-checked results and describe agreement with CFRG and py_ecc as separately checked interoperability evidence."
+    ]
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "ee04e1193936a3dc0b3ab81536c45b216b5aca67",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "repository": "sorukumar/ec-pairings-miller-lean",
+    "repository_url": "https://github.com/sorukumar/ec-pairings-miller-lean",
+    "tree_url": "https://github.com/sorukumar/ec-pairings-miller-lean/tree/ee04e1193936a3dc0b3ab81536c45b216b5aca67"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "rrsdb6t7okri"
+  },
+  "title": "Complete Machine-Checked Elliptic Curve Pairings, Miller's Algorithm, and Concrete BLS12-381 Evaluation",
+  "trust": {
+    "challenge_bytes": 23286,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+      "Mathlib.Algebra.CharP.Lemmas",
+      "Mathlib.Algebra.Field.ZMod",
+      "Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point",
+      "Mathlib.Data.Finsupp.BigOperators",
+      "Mathlib.Data.Int.GCD",
+      "Mathlib.FieldTheory.Finite.Basic",
+      "Mathlib.FieldTheory.IsAlgClosed.Basic",
+      "Mathlib.RingTheory.DedekindDomain.Basic",
+      "Mathlib.RingTheory.Multiplicity",
+      "Mathlib.SetTheory.Cardinal.Finite"
+    ],
+    "challenge_lines": 281,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "fe0c3267cc71547a29602c5ea72a3c904fbbf7984686c5e779f3f64bdf8e4212",
+    "evidence_path": "evidence/PALOMAR-2026-12-24-000194-v1/448995da4a4d8aa722b2d79dc33b94d5d7d171a34b99893e20b1e9ccb86c8e1a/",
+    "evidence_tree_sha256": "448995da4a4d8aa722b2d79dc33b94d5d7d171a34b99893e20b1e9ccb86c8e1a",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "5307912918c167f6af3a1409df894e6cb5de4d0c19e0ed7d0d1b9453587bcee4",
+    "protected_config_sha256": "2b7ea449b460913bd91efab4b59b672b25386b8962bbdffb3d253faabc71cf5d",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 51479663251,
+    "solution_sha256": "c8c5800fd0833c750d6f66b80a0ad40fbe15ee40dab6e9d2fbdaaa87230d63fd",
+    "tool_digests": {
+      "bwrap": "348a31b977b691368f99e4eef5c3bb127826375a5c47b64ea421637bfb6f5d33",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-24T01:14:09Z",
+    "workflow_commit": "da3848c7ad9afbcc0b500209447885d2578bd38a",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51479663251"
+  },
+  "version": 1
+}

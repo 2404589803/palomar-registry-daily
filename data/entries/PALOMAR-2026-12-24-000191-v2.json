@@ -1,0 +1,453 @@
+{
+  "abstract": "Erdős Problem #542 concerns subsets A of {1, ..., n} whose pairwise least common multiples satisfy lcm(a, b) > n (Erdos542.IsLcmFree n A in google-deepmind/formal-conjectures, FormalConjectures/ErdosProblems/542.lean, pinned commit 2b2948b71928c7ed08fd6f32622d83f8379fc77b, file SHA-256 91a7566c2f25d64a87fd7b277f421f5775d1f63c3ab80fab7cb2cea8dbebf4f4, 6,214 bytes). Schinzel and Szekeres (1959) proved sum_{a in A} 1/a <= 31/30 (sharp at {2, 3, 5}, n = 5), and Chen (1996) proved sum_{a in A} 1/a < 1/3 + 1/4 + 1/5 + 1/7 + 1/11 = 4699/4620 for n > 172,509. The open conjecture erdos_542.variants.only_two asserts that {2, 3, 5} and {3, 4, 5, 7, 11} are the only two LCM-free sets with sum 1/a > 1; neither full only_two (for all n) nor one_add_little_o is claimed here. This source-based entry proves 15 unconditional pure-kernel Lean 4 theorems (zero sorry outside Challenge.lean, zero native_decide, standard axioms propext, Classical.choice, Quot.sound only): (1) independent Lean 4 proofs of Chen's upstream theorem erdos_542.variants.chen (n > 172,509) and Schinzel-Szekeres sharpness erdos_542.variants.sharp ({2, 3, 5} at n = 5); (2) sharpening of Chen's threshold all the way down to the optimal n > 11 (chen_for_all_gt_eleven) together with unconditional global classification of every LCM-free set achieving reciprocal sum >= 4699/4620 (classification_ge_chen); (3) partial unconditional classification toward only_two for all n when min A <= 6 (only_two_of_min_le_six, via window packing weights on (n/6, n] with layer coefficients (1, 1/2, 1/6, 1/6, 0), exact coverage for all n, pure-kernel decide on 201 <= n <= 1000 and logarithm tail bounds for n >= 1001; it subsumes only_two_of_min_le_four for min A <= 4), the uniform quantitative form sum_lt_one_of_mem_le_six (sum 1/a < 1 for n >= 1001 and any element q in A with 2 <= q <= 6), and for all n <= 200 (only_two_of_le_200, via 197 exact integer top-half packing duals on [2, 200] \\ {5, 11}, independently covering and extending existing n <= 12 checks); (4) explicit pure-kernel upper bounds < 1.0079 (n >= 37,650), < 1.007 (n >= 68,800), and < 1.0065 (n >= 127,400) via a modulus-120, 11-bucket harmonic-bucket modular weight-packing dual with exact integer Mobius-ray decomposition, 420-slot sweep-line verification across all 16 divisors of 120, and rational-log tail bounds (asymptotic dual mass ~1.00591244); and (5) four compared positive and negative non-vacuity witnesses, together with further witness theorems for the window packing regime (sum_lt_one_of_mem_le_six at n = 1001 with q = 6) and for the remaining regime min A >= 7. Prior work using modular weights (Ayumu, clawRxiv 2611.02950, non-formal limsup <= 1.0037738), Lean 4 2-adic LP bounds (Sai Smaran S B, < 1.016 for n >= 2,000, limsup <= 1.007883), Lean 4 1 + o(1) (shubhamphal/erdos-542), Lean 4 Schinzel-Szekeres (plby/lean-proofs), Lean 4 n <= 12 (arhancanli/quantavane-lean-records), Lean 4 proof files for several leaves of an only_two reduction tree including the case 5 in A (lefttosolve2/open-math-agents), and an unrefereed preprint on only_two (He & Yang, Zenodo 25392123) are credited neutrally.",
+  "authors": [
+    {
+      "name": "Nicolas Fernando Martini"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-24-000191-v2/718fea5916e53c0d5267c9b8a75e66b3c7ff90520246160ae6d7cf99f609c987/",
+    "artifact_tree_sha256": "718fea5916e53c0d5267c9b8a75e66b3c7ff90520246160ae6d7cf99f609c987",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-24T14:37:09Z",
+    "renderer_commit": "063828e4d5a13cb3a5f7a5f853b3c320e2d980dc",
+    "verso_commit": "df1f1b371ac1dddb9f817ac91e54f4745ab6e0df"
+  },
+  "classification": {
+    "arxiv": [
+      "math.NT"
+    ],
+    "msc2020": [
+      "11B83",
+      "11A05",
+      "68V20"
+    ]
+  },
+  "first_registered_on": "2026-12-24",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.37.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "a8bf4891aaf66ddc65658bd750547a9bf92d24e9"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "b73b2425e20b658d63cd5ae2ed30be6348834470"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "18f91fdfbd847b5caa9f53cab0431d61a070bb7e"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "18769424d1fbdc9c879be31a1c59d2f3aa5622b1"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "34f029c3662d55f9d83b8231c636030769aaa555"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "Erdos542Proof.only_two_of_min_le_four",
+      "Erdos542Proof.only_two_of_min_le_six",
+      "Erdos542Proof.sum_lt_one_of_mem_le_six",
+      "Erdos542Proof.only_two_of_le_200",
+      "Erdos542Proof.classification_ge_chen",
+      "Erdos542Proof.chen_for_all_gt_eleven",
+      "Erdos542Proof.erdos_542.variants.chen",
+      "Erdos542Proof.erdos_542.variants.sharp",
+      "Erdos542Proof.frontier_lt_10079",
+      "Erdos542Proof.frontier_lt_10070",
+      "Erdos542Proof.frontier_lt_10065",
+      "Erdos542Proof.isLcmFree_eleven",
+      "Erdos542Proof.sum_eleven_eq_rat",
+      "Erdos542Proof.not_isLcmFree_six_two_three_five",
+      "Erdos542Proof.isLcmFree_nineteen_min_five"
+    ]
+  },
+  "id": "PALOMAR-2026-12-24-000191",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-24T18:47:16Z",
+    "receipt_sha256": "1aa312c0e46f6d5fedb13d151310440a057f9a126622348d9c26d33d0af2c10e",
+    "repositories": [
+      {
+        "commit": "ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000191-v2/ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "18769424d1fbdc9c879be31a1c59d2f3aa5622b1",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000191-v2/18769424d1fbdc9c879be31a1c59d2f3aa5622b1",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000191-v2/f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000191-v2/bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000191-v2/b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "a8bf4891aaf66ddc65658bd750547a9bf92d24e9",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000191-v2/a8bf4891aaf66ddc65658bd750547a9bf92d24e9",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "b73b2425e20b658d63cd5ae2ed30be6348834470",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000191-v2/b73b2425e20b658d63cd5ae2ed30be6348834470",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "18f91fdfbd847b5caa9f53cab0431d61a070bb7e",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000191-v2/18f91fdfbd847b5caa9f53cab0431d61a070bb7e",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "34f029c3662d55f9d83b8231c636030769aaa555",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000191-v2/34f029c3662d55f9d83b8231c636030769aaa555",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "d6d5c6f3c0695a8a3fd5ad0147c2895ce4347841",
+        "fork_repository": "PalomarArchive/rolottr--erdos-542-lcm-reciprocal-sum--cc183d860aa3",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000191-v2/d6d5c6f3c0695a8a3fd5ad0147c2895ce4347841",
+        "source_repository": "rolottr/erdos-542-lcm-reciprocal-sum"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [],
+        "contributors": [
+          {
+            "name": "Yong-Gao Chen",
+            "role": "author"
+          }
+        ],
+        "location": "Acta Sci. Math. (Szeged) 62 (1996), 101-114",
+        "relationship": "independently-proves",
+        "title": "On a problem of P. Erdős",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [],
+        "contributors": [
+          {
+            "name": "Andrzej Schinzel",
+            "role": "author"
+          },
+          {
+            "name": "George Szekeres",
+            "role": "author"
+          }
+        ],
+        "location": "Acta Sci. Math. (Szeged) 20 (1959), 221-229",
+        "relationship": "independently-proves",
+        "title": "Sur un problème de M. Paul Erdős",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [],
+        "contributors": [
+          {
+            "name": "Arhan Canli",
+            "role": "author"
+          }
+        ],
+        "location": "https://github.com/arhancanli/quantavane-lean-records/tree/1069040a3483012c3366d8338c4d643b9fd52f5e/erdos-542",
+        "relationship": "independently-proves",
+        "title": "quantavane-lean-records: Erdos 542 only_two for n <= 12 (Erdos542Bitmask.lean)",
+        "type": "other"
+      },
+      {
+        "authors": [
+          {
+            "name": "Nicolas Fernando Martini"
+          }
+        ],
+        "location": "Erdos542/SmallMin.lean, Erdos542/WindowPacking.lean, Erdos542/FiniteDuals.lean, Erdos542/ModularCore.lean, Erdos542/ModularData1.lean, Erdos542/ModularData2.lean, Erdos542/ModularData3.lean, Erdos542/ModularWeight.lean, Erdos542/Main.lean, Solution.lean",
+        "relationship": "other",
+        "title": "Sharp n > 11 Chen threshold, global classification >= 4699/4620, min A <= 6 elimination (window packing), n <= 200 finite duals, and explicit pure-kernel M = 120 bounds (< 1.0079, < 1.0070, < 1.0065): provenance of the results proved in this formalization",
+        "type": "other"
+      },
+      {
+        "authors": [],
+        "contributors": [
+          {
+            "name": "The Formal Conjectures Authors",
+            "role": "formal-statement-author"
+          }
+        ],
+        "license": "Apache-2.0",
+        "location": "https://github.com/google-deepmind/formal-conjectures/blob/2b2948b71928c7ed08fd6f32622d83f8379fc77b/FormalConjectures/ErdosProblems/542.lean",
+        "relationship": "other",
+        "title": "Formal Conjectures: FormalConjectures/ErdosProblems/542.lean",
+        "type": "other"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [],
+        "contributors": [
+          {
+            "name": "Paul Erdős",
+            "role": "problem-proposer"
+          }
+        ],
+        "location": "https://www.erdosproblems.com/542",
+        "relationship": "background",
+        "title": "Erdős Problem #542",
+        "type": "web discussion"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [],
+        "contributors": [
+          {
+            "name": "Ayumu",
+            "role": "author"
+          }
+        ],
+        "location": "https://github.com/tomo3141592653/ayumurxiv",
+        "relationship": "background",
+        "title": "Residue-class weights for Erdős's problem on integers with pairwise least common multiple exceeding n",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [],
+        "contributors": [
+          {
+            "name": "Sai Smaran S B",
+            "role": "author"
+          }
+        ],
+        "location": "https://hexagonmath.org",
+        "relationship": "background",
+        "title": "A 2-Adic Push-Up Linear-Programming Dual and an Improved Upper Bound for Erdős's Least-Common-Multiple Problem",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [],
+        "contributors": [
+          {
+            "name": "Shubham Phal",
+            "role": "author"
+          }
+        ],
+        "location": "https://github.com/shubhamphal/erdos-542",
+        "relationship": "background",
+        "title": "Lean 4 proof of Erdős Problem 542 (1 + o(1) bound)",
+        "type": "other"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [],
+        "contributors": [
+          {
+            "name": "Huan He",
+            "role": "author"
+          },
+          {
+            "name": "Yinghui Yang",
+            "role": "author"
+          }
+        ],
+        "location": "https://zenodo.org/records/25392123",
+        "relationship": "background",
+        "title": "Reciprocal sums under a least common multiple constraint: Two refinements of Erdős Problem 542",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/2b2948b71928c7ed08fd6f32622d83f8379fc77b/FormalConjectures/ErdosProblems/542.lean",
+        "note": "Definitions IsLcmFree and uncovered are copied word for word into Erdos542/Defs.lean and Erdos542/Upstream.lean (with rfl identities), and theorem signatures erdos_542.variants.chen and erdos_542.variants.sharp match verbatim.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos542.lean",
+        "note": "Formalizes Schinzel-Szekeres (parts.i, parts.ii, variants.sharp, variants.schinzel_szekeres); does not formalize variants.chen, only_two, or bounds below 31/30.",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "https://github.com/shubhamphal/erdos-542",
+        "note": "Formalizes erdos_542.variants.one_add_little_o (1 + o(1) bound); not imported.",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "https://github.com/lefttosolve2/open-math-agents/blob/f38e6bf20330e9ad3a0680cc1397d871d35d5141/reductions/Erdos542.erdos_542.variants.only_two.R3.lean",
+        "note": "Lean 4 reduction tree for only_two (R1-R3: R3 decomposes the statement into H1-H4 plus n <= 11, R1 handles 2 in A). At commit a055a4873ceb4de5c2202e4ccb7b99eb5beeb6ce (read on 2026-12-24, not rebuilt here) several leaves carry Lean proof files: 5 in A implies sum 1/a <= 1 for 12 <= n; 7 in A, and some a with 8 <= a <= 28, imply sum 1/a <= 1 for 250000 < n; the window n < 7a for all a in A implies sum 1/a <= 1 for 250000 < n. No proof of the full statement was present (leaves R3.H1 and R3.H4 open). only_two_of_min_le_six and sum_lt_one_of_mem_le_six of this repository are independent of that tree; not imported.",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "https://github.com/lefttosolve2/open-math-agents/blob/a055a4873ceb4de5c2202e4ccb7b99eb5beeb6ce/proofs/Erdos542.erdos_542.variants.chen.lean",
+        "note": "Lean 4 proof of the exact upstream statement erdos_542.variants.chen by weighted packing with an LP-derived step function (listed as accepted in its dossier; read on 2026-12-24, not rebuilt here). This repository independently proves the same upstream statement.",
+        "relationship": "independent"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Nicolas Fernando Martini"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-24T18:46:51Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "248e2df9927bb3af9d2c7f6fa92f31b62dbd559f",
+    "report": {
+      "sha256": "abb839eca457cc81dec161b2f13e4fe5501ee21b2ee08727b1b15c815cf04f1b"
+    },
+    "reviewed_at": "2026-12-24T14:47:42Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": [
+      "The frozen v4.34.1 snapshot is credited to Gemini and GLM, and the GLM adversarial review is described as cross-family. This leaves readers unable to tell which reviewed proof work came from a different model family. Identify the authoring and reviewing families for the material covered by that review, and describe any separately run same-family review accordingly.",
+      "The structured related_formalizations list omits earlier Lean work that the submission already discusses, including Arhan Canli's verification through n = 12, the 2-adic bound attributed to Sai Smaran S B, and Ayumu's Lean window certificate. Add related_formalizations entries identifying these developments and explaining their overlap with the submitted results so readers can trace the Lean precedents from the structured record."
+    ]
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "d6d5c6f3c0695a8a3fd5ad0147c2895ce4347841",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "repository": "rolottr/erdos-542-lcm-reciprocal-sum",
+    "repository_url": "https://github.com/rolottr/erdos-542-lcm-reciprocal-sum",
+    "tree_url": "https://github.com/rolottr/erdos-542-lcm-reciprocal-sum/tree/d6d5c6f3c0695a8a3fd5ad0147c2895ce4347841"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "y1rswk2o14xf"
+  },
+  "title": "Erdős Problem #542 (LCM-Free Sets and Reciprocal Sums): Sharp n > 11 Chen Threshold, Partial Only-Two Classification (min A <= 6, n <= 200), and Explicit Pure-Kernel Bounds Below 1.0065 — Lean 4 Proofs",
+  "trust": {
+    "challenge_bytes": 6270,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib"
+    ],
+    "challenge_lines": 123,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "238bca633dbef3fdb004ccafd2ec5677f173543c448daa7f167a46b4f57a3cb3",
+    "evidence_path": "evidence/PALOMAR-2026-12-24-000191-v2/29360ed3dc39cbaecbd3417e7546b4863a6ed05ffd3399e7d6c2f1216a07af48/",
+    "evidence_tree_sha256": "29360ed3dc39cbaecbd3417e7546b4863a6ed05ffd3399e7d6c2f1216a07af48",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.37.0/bin/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.37.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "c918730bdeb733d490cc0287a60592c2dcc393483adfd850b19f242719576aa4",
+    "protected_config_sha256": "ab9a6d8a369798926a0612b00b65009b910d64f7f4d508157e360b260526515d",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 51599418343,
+    "solution_sha256": "888769a78ad181ccc2b2b315086e979bdf2e20de55df8192e5d5fe543a84a6ad",
+    "tool_digests": {
+      "bwrap": "088061488bcda537c9be2247f625b645ed5d2da822ee5ebaf7d1363aafd8893d",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "2242a9c340f63af2aab8b8475030e2fcffaa3f24a46ce6851747a797e9e6b429",
+      "lean": "d42bdbe506509e88ecadfef183c0df6f55ddb4dd0c7a9933cb224000c0688490",
+      "leanchecker": "437c52be453b0bd769f2c9f852f4a8f1668888a8e7c50b063722e534c5993dd0",
+      "leanexport": "4f5226680a15811444273975284fcb78cf7f8e6af7afa6312ab41a5b945b8542",
+      "nanoda_bin": "5c34d6124b19dfd23c7d0377b520893cf8adec5c23fa0c809dde9e38eb201ffe"
+    },
+    "toolchain_commit": "8ace68f13a4e75a6379035dc8cb6366221ca8c1d",
+    "verified_at": "2026-12-24T14:11:56Z",
+    "workflow_commit": "063828e4d5a13cb3a5f7a5f853b3c320e2d980dc",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51599418343"
+  },
+  "version": 2
+}

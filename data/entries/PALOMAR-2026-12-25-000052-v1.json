@@ -1,0 +1,403 @@
+{
+  "abstract": "Standalone Lean 4.35.0 formalization over Mathlib settling the sharp `α ≤ 1` versus `α = 2` dichotomy in Question 6.7 of A. Jaime and R. Willett (*Complexity rank for C*-algebras*, Münster J. Math. 16 (2023), 51–94, arXiv:2205.04704), which asks whether having complexity rank at most `α` passes to corners `p A p` of a unital C*-algebra `A`. First (`complexityRankLE_one_corner`), for every unital C*-algebra `A` (with no separability, simplicity, or UCT assumptions) of complexity rank at most `1` and every projection `p ∈ A`, the corner `p A p` has complexity rank at most `1`. The proof works in the asymptotic sequence algebra `Q(A) = ℓ^∞(ℕ, A)/c_0(ℕ, A)`, avoids both Christensen's perturbation theorem and Lin's theorem, and builds explicit spectral cuts of compressed positive contractions on two disjoint ramp windows to lift finite-dimensional unital subalgebras into `p A p`. Second (`exists_full_corner_not_complexityRankLE_two`), there exists a unital C*-algebra `A` of exact complexity rank `2` (explicitly, the uniform Roe algebra `C*_u(ℤ²)`) and a full projection `p ∈ A` (witnessed by `∑ i, a i * p * b i = 1` with four terms, modeled on a discrete Thouless pump) such that the corner `p A p` does not have complexity rank at most `2`. Because a full corner is Morita equivalent to `A`, this shows in particular that complexity rank is not invariant under Morita equivalence. `Challenge.lean` defines `LocallyFD`, `DecomposesOver`, `ComplexityRankLE`, `HasComplexityRank` (matching Definitions 2.1–2.3 of Jaime and Willett), and the unital C*-algebra corner `Corner hp` directly on Mathlib interfaces—all 5 explicitly audited in `comparator.json`—so that both the `α = 1` permanence theorem and the `α = 2` full-corner counterexample are stated against the exact same complexity-rank and corner definitions. Scope boundary: permanence for `α = 0` is elementary and not separately restated; whether complexity rank at most `α` passes to corners for ordinals `α ≥ 3` remains open and out of scope; the exact complexity rank of the counterexample corner `p C*_u(ℤ²) p` beyond `> 2` is not determined; and the external Morita-equivalence characterization of full corners is standard literature context not formalized here. `Solution.lean` matches `Challenge.lean` in Lean 4.35.0 under the MIT license across 48 internal modules under `ComplexityRankCornersImpl/` with zero `sorry` outside Challenge.lean, zero `native_decide`, zero `_private` constants in Challenge.lean, and strictly the three standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).",
+  "authors": [
+    {
+      "name": "Toru Tanaka"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-25-000052-v1/5510366aa910fa7833813c4bc27dc918a06efc7e12fbe48cb197c9d5071ff1e2/",
+    "artifact_tree_sha256": "5510366aa910fa7833813c4bc27dc918a06efc7e12fbe48cb197c9d5071ff1e2",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-24T19:06:20Z",
+    "renderer_commit": "063828e4d5a13cb3a5f7a5f853b3c320e2d980dc",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.OA"
+    ],
+    "msc2020": [
+      "46L05",
+      "46L35",
+      "46L80",
+      "46L85"
+    ]
+  },
+  "first_registered_on": "2026-12-25",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [
+      "ComplexityRankCorners.LocallyFD",
+      "ComplexityRankCorners.DecomposesOver",
+      "ComplexityRankCorners.ComplexityRankLE",
+      "ComplexityRankCorners.HasComplexityRank",
+      "ComplexityRankCorners.Corner"
+    ],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "ComplexityRankCorners.complexityRankLE_one_corner",
+      "ComplexityRankCorners.exists_full_corner_not_complexityRankLE_two"
+    ]
+  },
+  "id": "PALOMAR-2026-12-25-000052",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-25T03:36:08Z",
+    "receipt_sha256": "7709d963ec58d89832dd4b6f2621225fc73d427d05d396b1e376184ac725f9fa",
+    "repositories": [
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000052-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000052-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000052-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000052-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000052-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000052-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000052-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000052-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000052-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "d467809db991ec36dfb658b9fe9a13a8065bb918",
+        "fork_repository": "PalomarArchive/truth-mines--complexity-rank-corners--ae49319108a6",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000052-v1/d467809db991ec36dfb658b9fe9a13a8065bb918",
+        "source_repository": "truth-mines/complexity-rank-corners"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Toru Tanaka"
+          }
+        ],
+        "identifier": "https://github.com/tomato414941/truth-mines/tree/241e07bf8b584fe2a4836c846b867cf4c90537f7/TruthMines/ComplexityRankTwoCorners",
+        "location": "GitHub repository tomato414941/truth-mines, commits c65c78de2f402901011e263c3e6f367eef06dad7 (PR #1186, α = 1) and 241e07bf8b584fe2a4836c846b867cf4c90537f7 (PR #1215, α = 2), 2026-12-23",
+        "relationship": "adapts",
+        "title": "Complexity rank at most two does not pass to corners (TruthMines/ComplexityRankTwoCorners) and Complexity rank at most one passes to corners (TruthMines/ComplexityRankCorners)",
+        "type": "other"
+      },
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Toru Tanaka"
+          }
+        ],
+        "identifier": "https://github.com/tomato414941/truth-mines/tree/c7719512e8704a555828ff4893abed97ea007acb/papers/complexity-rank-corners",
+        "location": "Companion LaTeX manuscript in tomato414941/truth-mines, commit c7719512e8704a555828ff4893abed97ea007acb (2026-12-22)",
+        "relationship": "other",
+        "title": "Complexity Rank at Most One Passes to Corners: Resolution of the Rank-One Case of a Question of Jaime and Willett",
+        "type": "other"
+      },
+      {
+        "authors": [
+          {
+            "name": "Arturo Jaime"
+          },
+          {
+            "name": "Rufus Willett"
+          }
+        ],
+        "identifier": "doi:10.17879/51009606099",
+        "location": "Münster Journal of Mathematics 16(1) (2023), 51-94 (arXiv:2205.04704), Definitions 2.1-2.3, Corollary 2.14, and Question 6.7",
+        "relationship": "background",
+        "title": "Complexity rank for C*-algebras",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Arturo Jaime"
+          },
+          {
+            "name": "Rufus Willett"
+          }
+        ],
+        "identifier": "arxiv:2205.04704",
+        "location": "arXiv:2205.04704v2, Definitions 2.1-2.3 and Question 6.7",
+        "relationship": "background",
+        "title": "Complexity rank for C*-algebras (arXiv preprint)",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Rufus Willett"
+          },
+          {
+            "name": "Guoliang Yu"
+          }
+        ],
+        "identifier": "doi:10.4171/MEMS/8",
+        "location": "Memoirs of the European Mathematical Society 8 (2024) (arXiv:2104.10766), Definition 1.1 and Appendix A",
+        "relationship": "background",
+        "title": "The Universal Coefficient Theorem for C*-Algebras with Finite Complexity",
+        "type": "book"
+      },
+      {
+        "authors": [
+          {
+            "name": "Rufus Willett"
+          },
+          {
+            "name": "Guoliang Yu"
+          }
+        ],
+        "identifier": "arxiv:2104.10766",
+        "location": "arXiv:2104.10766v4, Definition 1.1 and Appendix A",
+        "relationship": "background",
+        "title": "The UCT for C*-algebras with finite complexity (arXiv preprint)",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Qingnan An"
+          },
+          {
+            "name": "Zhichao Liu"
+          }
+        ],
+        "identifier": "arxiv:2608.12089",
+        "location": "arXiv:2608.12089v2 (2026)",
+        "relationship": "background",
+        "title": "Complexity rank one implies real rank zero",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Eberhard Kirchberg"
+          },
+          {
+            "name": "Wilhelm Winter"
+          }
+        ],
+        "identifier": "doi:10.1142/S0129167X04002119",
+        "location": "International Journal of Mathematics 15(1) (2004), 63-85",
+        "relationship": "background",
+        "title": "Covering dimension and quasidiagonality",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/tomato414941/truth-mines/tree/241e07bf8b584fe2a4836c846b867cf4c90537f7/TruthMines/ComplexityRankTwoCorners",
+        "note": "Upstream Lean 4.35.0 repository `tomato414941/truth-mines` (commits `c65c78de2f402901011e263c3e6f367eef06dad7` and `241e07bf8b584fe2a4836c846b867cf4c90537f7`), carrying forward the exact 48-module transitive import closure of `TruthMines.ComplexityRankCorners.Main` and `TruthMines.ComplexityRankTwoCorners.Main` into the standalone `ComplexityRankCornersImpl` library under MIT licensing and unifying both theorems under one audited `Challenge.lean` specification.",
+        "relationship": "adapts"
+      },
+      {
+        "identifier": "https://github.com/truth-mines/complexity-rank-values/tree/e81b361f01fa397e50b4a366ef922ed1999db45d",
+        "note": "Sibling standalone formalization of Jaime–Willett Question 6.4 (every natural number is a complexity rank) sharing the underlying 27-module `ComplexityRankValues` definitions and uniform Roe algebra infrastructure from the same upstream commit `241e07bf8b584fe2a4836c846b867cf4c90537f7`.",
+        "relationship": "builds-on"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Toru Tanaka"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-25T03:35:41Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "248e2df9927bb3af9d2c7f6fa92f31b62dbd559f",
+    "report": {
+      "sha256": "097cf72a6f81b65673bbb1871ad5d0031a6abb0593be953bf1d36618cea5d592"
+    },
+    "reviewed_at": "2026-12-24T19:28:23Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "d467809db991ec36dfb658b9fe9a13a8065bb918",
+    "license": {
+      "declared_identifier": "MIT",
+      "detected_identifier": "MIT",
+      "path": "LICENSE",
+      "sha256": "fb33acb3d563cbe4ceaff79b78f7ee45f184a3ca64fcd52c2f9ec61e6c310169"
+    },
+    "repository": "truth-mines/complexity-rank-corners",
+    "repository_url": "https://github.com/truth-mines/complexity-rank-corners",
+    "tree_url": "https://github.com/truth-mines/complexity-rank-corners/tree/d467809db991ec36dfb658b9fe9a13a8065bb918"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "ejrmxoxi2lih"
+  },
+  "title": "Complexity Rank and Corners: Affirmative Resolution for Rank One and Full-Corner Counterexample for Rank Two (Jaime–Willett Question 6.7)",
+  "trust": {
+    "challenge_bytes": 9294,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Analysis.CStarAlgebra.Classes",
+      "Mathlib.LinearAlgebra.FiniteDimensional.Defs",
+      "Mathlib.RingTheory.Idempotents",
+      "Mathlib.SetTheory.Ordinal.Basic"
+    ],
+    "challenge_lines": 189,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "028a57d447240933da8c3dadf65f415e220ac7d352b26f660f2e88c2e19a7637",
+    "evidence_path": "evidence/PALOMAR-2026-12-25-000052-v1/600282462d3bb503afb43667fbbd362c9247a669de1a27b2037258de6c883d71/",
+    "evidence_tree_sha256": "600282462d3bb503afb43667fbbd362c9247a669de1a27b2037258de6c883d71",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "8cfee312b62bd7159acc04506addec72d8fbac425b2dd36746992dc32456cadf",
+    "protected_config_sha256": "8e591cda182c18e8df26403a674c8a9fac9b2f4af6cac9fc1b02ddc78c82e91a",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 51634791429,
+    "solution_sha256": "7693d9a9255a787d0fa8cd5dbbdad20ea2f2fa523a42b40fe9e823d3fa8e82ae",
+    "tool_digests": {
+      "bwrap": "f3da4c07cce5855df263195d953fb26eb1b82ebd034676f17a08ecb2e23f7831",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-24T17:34:47Z",
+    "workflow_commit": "063828e4d5a13cb3a5f7a5f853b3c320e2d980dc",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51634791429"
+  },
+  "version": 1
+}

@@ -1,0 +1,427 @@
+{
+  "abstract": "Sorry-free Lean 4 + Mathlib formalization of the preprint \"Breaking the Two-Thirds Barrier for Vizing's Conjecture via Randomized Two-Packing Decomposition\" (Abdul Rahim Iqbal, Zenodo, doi:10.5281/zenodo.25573774), establishing a universal lower bound on the domination number of Cartesian products of finite simple graphs strictly surpassing 2/3 together with an explicit 10-vertex obstruction to the linear k = 3 packing hierarchy: (1) Main Theorem (vizing_world_record, vizing_world_record_beats_two_thirds, cOpt_decimal_bracket): for all finite simple graphs G and H on Fintype vertex sets (including empty and disconnected graphs), gamma(G □ H) >= ((39 - sqrt(21)) / 50) * gamma(G) * gamma(H), where 2/3 < (39 - sqrt(21)) / 50 and 0.688348 < (39 - sqrt(21)) / 50 < 0.688349; (2) Theorem A (theorem_A_asymmetric_bound) and 4D optimization (four_dim_optimization): asymmetric randomized two-packing decomposition bound proved via exact finite averaging over 2^{r_e} edge-orientation outcomes (zero measure theory), combined with the elementary 8-case lower bound max(H_1, H_2, F_1, F_2) >= (39 - sqrt(21)) / 50 on 0 <= x_1 <= x_2 <= 1, 0 <= y_1 <= y_2 <= 1; (3) Self-contained auxiliary theorems: Brešar's subset-domination lemma (bresar_subsetDom_lemma), Steiner's Lemmas 2.1 and 2.3 (steiner_lemma_2_1 via an internal proof of König's theorem from Mathlib's Hall's marriage theorem, and steiner_lemma_2_3), the hybrid subset-domination bound (subsetDom_miracle_lemma), and a self-contained maximal-independent-set proof of Hou–Lu (2009) and Steiner Corollary 3.3 (hou_lu_bound, steiner_cor_3_3, steiner_cor_3_3_real); (4) Theorem B (10-vertex k = 3 obstruction G10): explicit 10-vertex graph G10 on Fin 10 with subset S10 = {5, 6, 7, 8, 9} satisfying |N_{G10}[v] ∩ S10| <= 3 everywhere (G10_max_nbr_in_S), gamma_{G10}(S10) = gamma(G10) = 3 (G10_subsetDomNum, G10_domNum), rho(G10) = 2 (G10_packingNum), rho^{{2}}(G10) = 4 (G10_twoPackingNum), rho^{{3}}(G10) = 6 (G10_threePackingNum), and exact fractional domination number gamma_f(G10) = 9/4 (G10_fracDom_exact), refuting both candidate k = 3 inequalities (G10_refutes_k3_packing_ineq, G10_refutes_fractional_k3_ineq) and proving the linear k = 3 slope obstruction at tOpt = (9 - sqrt(21)) / 10 (G10_k3_hierarchy_slope_obstruction).",
+  "authors": [
+    {
+      "name": "Abdul Rahim Iqbal"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-25-000034-v1/616bf18effa27fd49e0c56adddf16e25d8249ef806080c7dbe7e6cfd4919d36c/",
+    "artifact_tree_sha256": "616bf18effa27fd49e0c56adddf16e25d8249ef806080c7dbe7e6cfd4919d36c",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-24T17:01:19Z",
+    "renderer_commit": "063828e4d5a13cb3a5f7a5f853b3c320e2d980dc",
+    "verso_commit": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO"
+    ],
+    "msc2020": [
+      "05C69",
+      "05C76",
+      "05C70",
+      "05C72"
+    ]
+  },
+  "first_registered_on": "2026-12-25",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [
+      "VizingBound.boxProd",
+      "VizingBound.closedNbr",
+      "VizingBound.Dominates",
+      "VizingBound.subsetDomNum",
+      "VizingBound.domNum",
+      "VizingBound.IsTwoPacking",
+      "VizingBound.subsetPackingNum",
+      "VizingBound.IsKPackingFn",
+      "VizingBound.IsKDomFn",
+      "VizingBound.kPackingNum",
+      "VizingBound.kDomNum",
+      "VizingBound.packingNum",
+      "VizingBound.twoPackingNum",
+      "VizingBound.threePackingNum",
+      "VizingBound.tOpt",
+      "VizingBound.cOpt",
+      "VizingBound.HBound",
+      "VizingBound.FBound",
+      "VizingBound.g10Adj",
+      "VizingBound.G10",
+      "VizingBound.instDecidableRelG10Adj",
+      "VizingBound.S10",
+      "VizingBound.IsFracDomFn"
+    ],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "VizingBound.vizing_world_record",
+      "VizingBound.vizing_world_record_beats_two_thirds",
+      "VizingBound.cOpt_decimal_bracket",
+      "VizingBound.four_dim_optimization",
+      "VizingBound.theorem_A_asymmetric_bound",
+      "VizingBound.bresar_subsetDom_lemma",
+      "VizingBound.steiner_lemma_2_1",
+      "VizingBound.steiner_lemma_2_3",
+      "VizingBound.subsetDom_miracle_lemma",
+      "VizingBound.hou_lu_bound",
+      "VizingBound.steiner_cor_3_3",
+      "VizingBound.steiner_cor_3_3_real",
+      "VizingBound.G10_max_nbr_in_S",
+      "VizingBound.G10_subsetDomNum",
+      "VizingBound.G10_domNum",
+      "VizingBound.G10_packingNum",
+      "VizingBound.G10_twoPackingNum",
+      "VizingBound.G10_threePackingNum",
+      "VizingBound.G10_fracDom_exact",
+      "VizingBound.G10_refutes_k3_packing_ineq",
+      "VizingBound.G10_refutes_fractional_k3_ineq",
+      "VizingBound.G10_k3_hierarchy_slope_obstruction"
+    ]
+  },
+  "id": "PALOMAR-2026-12-25-000034",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-25T02:14:50Z",
+    "receipt_sha256": "a68b6297c966253b7c4d73b166227753d2c77a38e2c788f6e16c03a579129d16",
+    "repositories": [
+      {
+        "commit": "395bf2a38705069cfdb34ef6d133c8a4fc1f06c0",
+        "fork_repository": "PalomarArchive/abdulrahimiqbal--vizing-bound--fd026df8787c",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000034-v1/395bf2a38705069cfdb34ef6d133c8a4fc1f06c0",
+        "source_repository": "abdulrahimiqbal/vizing-bound"
+      },
+      {
+        "commit": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000034-v1/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000034-v1/b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000034-v1/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000034-v1/4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000034-v1/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000034-v1/054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000034-v1/2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000034-v1/ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "50810f72af7618bee62fe9800dc26e806c188703",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000034-v1/50810f72af7618bee62fe9800dc26e806c188703",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "name": "Abdul Rahim Iqbal"
+          }
+        ],
+        "identifier": "doi:10.5281/zenodo.25573774",
+        "location": "https://zenodo.org/records/25573774",
+        "relationship": "formalizes",
+        "title": "Breaking the Two-Thirds Barrier for Vizing's Conjecture via Randomized Two-Packing Decomposition",
+        "type": "preprint"
+      },
+      {
+        "authors": [
+          {
+            "name": "Vadim G. Vizing"
+          }
+        ],
+        "location": "Uspekhi Mat. Nauk 23 (1968), 117-134",
+        "relationship": "background",
+        "title": "Some unsolved problems in graph theory",
+        "type": "article"
+      },
+      {
+        "authors": [
+          {
+            "name": "W. Edwin Clark"
+          },
+          {
+            "name": "Stephen Suen"
+          }
+        ],
+        "location": "Electron. J. Combin. 7 (2000), Note 4",
+        "relationship": "background",
+        "title": "An inequality related to Vizing's conjecture",
+        "type": "article"
+      },
+      {
+        "authors": [
+          {
+            "name": "Xinmin Hou"
+          },
+          {
+            "name": "You Lu"
+          }
+        ],
+        "location": "Discrete Math. 309 (2009), 3413-3419",
+        "relationship": "background",
+        "title": "On the {k}-domination number of Cartesian products of graphs",
+        "type": "article"
+      },
+      {
+        "authors": [
+          {
+            "name": "Stephen Suen"
+          },
+          {
+            "name": "Jennifer Tarr"
+          }
+        ],
+        "location": "Electron. J. Combin. 19 (2012), Paper 8",
+        "relationship": "background",
+        "title": "An improved inequality related to Vizing's conjecture",
+        "type": "article"
+      },
+      {
+        "authors": [
+          {
+            "name": "Boštjan Brešar"
+          }
+        ],
+        "location": "Discrete Math. 340 (2017), 2398-2401",
+        "relationship": "background",
+        "title": "Improving the Clark-Suen bound on the domination number of the Cartesian product of graphs",
+        "type": "article"
+      },
+      {
+        "authors": [
+          {
+            "name": "Shira Zerbib"
+          }
+        ],
+        "location": "Graphs Combin. 35 (2019), 1401-1404",
+        "relationship": "background",
+        "title": "An improved bound in Vizing's conjecture",
+        "type": "article"
+      },
+      {
+        "authors": [
+          {
+            "name": "Raphael Steiner"
+          }
+        ],
+        "identifier": "arXiv:2606.14414",
+        "location": "https://arxiv.org/abs/2606.14414",
+        "relationship": "background",
+        "title": "A constant-factor step towards Vizing's conjecture",
+        "type": "preprint"
+      },
+      {
+        "authors": [
+          {
+            "name": "Mohsen Aliabadi"
+          },
+          {
+            "name": "Elliot Krop"
+          }
+        ],
+        "identifier": "arXiv:2607.01109",
+        "location": "https://arxiv.org/abs/2607.01109",
+        "relationship": "background",
+        "title": "A 2/3 bound for Vizing's conjecture",
+        "type": "preprint"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Abdul Rahim Iqbal"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-25T02:14:30Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "248e2df9927bb3af9d2c7f6fa92f31b62dbd559f",
+    "report": {
+      "sha256": "3c7e07b05e7d95c88b22c24d8930b13c9089e3b18b449e6f8e84d7c5d94a0fa8"
+    },
+    "reviewed_at": "2026-12-24T17:35:44Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": [
+      "The `background` labels obscure the role of these sources. The notes identify the Hou–Lu bound, Brešar’s subset-domination lemma, and Steiner’s lemmas and corollary as results proved in the formalization. Use `formalizes` for results formalized from those sources or `independently-proves` where the proof was developed independently. Retain the notes that identify the corresponding Lean declarations."
+    ]
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "395bf2a38705069cfdb34ef6d133c8a4fc1f06c0",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "36055eefeb3d4cc7e6f7836b67f8bd91ce11ab096874b547f1b96a17bd110bd1"
+    },
+    "repository": "abdulrahimiqbal/vizing-bound",
+    "repository_url": "https://github.com/abdulrahimiqbal/vizing-bound",
+    "tree_url": "https://github.com/abdulrahimiqbal/vizing-bound/tree/395bf2a38705069cfdb34ef6d133c8a4fc1f06c0"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "gobey9fg3vt1"
+  },
+  "title": "Breaking the Two-Thirds Barrier for Vizing's Conjecture via Randomized Two-Packing Decomposition",
+  "trust": {
+    "challenge_bytes": 12989,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib"
+    ],
+    "challenge_lines": 262,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "b90aab6b2b3a55733989de0db0c9b206f76f170e73c916c5edac257de82a0e11",
+    "evidence_path": "evidence/PALOMAR-2026-12-25-000034-v1/acea1a5c61a4f72a09748b3fe85302659bcc17859d977a4790e5b4baf402689d/",
+    "evidence_tree_sha256": "acea1a5c61a4f72a09748b3fe85302659bcc17859d977a4790e5b4baf402689d",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "9e66308299dd3e2c56e546a72dd099191653a9cfe01e7fe960cf0f148de4cf1b",
+    "protected_config_sha256": "34d95b52f2b3a24e651af80a4ffaa8dd0bf9701d13c2f1e32f60f3db9302ef9c",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 51619911967,
+    "solution_sha256": "616a91e4adb0eaf573dead943f9ce6538602e55fd4a78d82c8667cd2a66082fe",
+    "tool_digests": {
+      "bwrap": "9ea5a1e905da018dc16e3a659cd5985444b19ad95e839dfb17b4e8b7c787fa28",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2",
+      "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "verified_at": "2026-12-24T16:02:05Z",
+    "workflow_commit": "063828e4d5a13cb3a5f7a5f853b3c320e2d980dc",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51619911967"
+  },
+  "version": 1
+}

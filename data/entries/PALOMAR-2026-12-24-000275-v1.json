@@ -1,0 +1,450 @@
+{
+  "abstract": "Erdős Problem #1183 asks to estimate f(n), the largest m such that every 2-colouring of the subsets of {1, …, n} has a monochromatic family of at least m sets closed under unions and intersections (Erdos1183.IsMonochromatic and Erdos1183.f in google-deepmind/formal-conjectures, FormalConjectures/ErdosProblems/1183.lean, pinned commit 064100a8918e62900d24066f9c66a6976d8366bb, file SHA-256 db6b4d8a05a16c9bced8ff28646386f5801c07d543445059c2b050fef991f89e, 8,086 bytes). The upstream problem erdos_1183.parts.i (estimating f(n)) is open and is NOT claimed here, and no theorem of this project restates an upstream theorem. This source-based entry formalizes the extremal theory of the function H(T) — the largest union/intersection-closed family whose member cardinalities all lie in a finite size set T — and its bridge to f: (1) the complete maximal-antichain upper bound H(T) ≤ UB(T) for EVERY finite T, proved from a set-level Birkhoff representation (join-irreducibles, private sets and weights, the maximal-antichain fibre partition, induction on |T|, and the complement family for the reflected bound) with no chain-block assumption; (2) exactness UB(T) = 2 ^ tmax T on full cubes and UB = H = 2 ^ n on arithmetic progressions; (3) the exact value H {0,1,2,3} = 8 refuting the naive top-element single-weight cut lemma and the additive and band cut lemmas for separated bands; (4) Lemma PF, the product-layer multi-scale lower bound 2 ^ c₀ * |TAIL| ≤ H T; (5) the ×2 doubling construction 9 * 2 ^ (L − 1) ≤ H (td3 L) on the isolated d = 3 cluster; (6) the bridge f n ≤ max (H (sizeSet c false)) (H (sizeSet c true)) for every 2-colouring, the rank-colouring reduction f n ≤ max (H (ranks w false)) (H (ranks w true)) with the exact identity max monochromatic closed family of colour b = H (ranks w b) for rank colourings. 15 compared theorems in Challenge.lean / Solution.lean, zero sorry outside Challenge.lean, zero admit, zero native_decide, standard axioms only; Lean 4 v4.37.0, Mathlib v4.37.0, module system; lake build 0 errors 0 warnings, lake comparator 'Your solution is okay!', lean_gate.py RESULT: PASS (leanchecker kernel replay of all 12 modules, out-of-band axiom audit on all 30 public and backing declarations), second kernels con-ron and nanoda accept the exported Solution module. Not proved and not claimed: erdos_1183.parts.i/ii/iii or any new asymptotic bound on f(n).",
+  "authors": [
+    {
+      "name": "Nicolas Fernando Martini"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-24-000275-v1/3ad36bc49bb89a5e96718a86a47a4f56e62ad7b73fef16f3aa16b029976cf712/",
+    "artifact_tree_sha256": "3ad36bc49bb89a5e96718a86a47a4f56e62ad7b73fef16f3aa16b029976cf712",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-24T07:48:59Z",
+    "renderer_commit": "ddcc35916cb3ba495cec18927839d9370e07e5b3",
+    "verso_commit": "df1f1b371ac1dddb9f817ac91e54f4745ab6e0df"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO"
+    ],
+    "msc2020": [
+      "05D05",
+      "06A07",
+      "05C30"
+    ]
+  },
+  "first_registered_on": "2026-12-24",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.37.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "a8bf4891aaf66ddc65658bd750547a9bf92d24e9"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "b73b2425e20b658d63cd5ae2ed30be6348834470"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "18f91fdfbd847b5caa9f53cab0431d61a070bb7e"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "18769424d1fbdc9c879be31a1c59d2f3aa5622b1"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "34f029c3662d55f9d83b8231c636030769aaa555"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "Erdos1183.ub_main",
+      "Erdos1183.H_le_ub",
+      "Erdos1183.ub_eq_two_pow",
+      "Erdos1183.ub_ap",
+      "Erdos1183.H_ap",
+      "Erdos1183.H_cube4",
+      "Erdos1183.cut_single_false",
+      "Erdos1183.subadditive_false",
+      "Erdos1183.cut_band_false",
+      "Erdos1183.lemma_PF",
+      "Erdos1183.lemma_PF_H",
+      "Erdos1183.x2_doubling",
+      "Erdos1183.Upstream.f_le_H_max",
+      "Erdos1183.Upstream.f_le_ranks",
+      "Erdos1183.Upstream.rank_family_attains"
+    ]
+  },
+  "id": "PALOMAR-2026-12-24-000275",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-24T20:05:43Z",
+    "receipt_sha256": "362cb96542241f032585bd99147a26e370e8b6a8b8965be231c8696c431fd170",
+    "repositories": [
+      {
+        "commit": "ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000275-v1/ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "18769424d1fbdc9c879be31a1c59d2f3aa5622b1",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000275-v1/18769424d1fbdc9c879be31a1c59d2f3aa5622b1",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000275-v1/f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000275-v1/bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000275-v1/b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "a8bf4891aaf66ddc65658bd750547a9bf92d24e9",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000275-v1/a8bf4891aaf66ddc65658bd750547a9bf92d24e9",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "b73b2425e20b658d63cd5ae2ed30be6348834470",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000275-v1/b73b2425e20b658d63cd5ae2ed30be6348834470",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "18f91fdfbd847b5caa9f53cab0431d61a070bb7e",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000275-v1/18f91fdfbd847b5caa9f53cab0431d61a070bb7e",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "34f029c3662d55f9d83b8231c636030769aaa555",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000275-v1/34f029c3662d55f9d83b8231c636030769aaa555",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "dda7bac83227eb0fb37438aade797c5c6e6d58e0",
+        "fork_repository": "PalomarArchive/rolottr--erdos-1183-sublattice-bounds--e87baf501385",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-24-000275-v1/dda7bac83227eb0fb37438aade797c5c6e6d58e0",
+        "source_repository": "rolottr/erdos-1183-sublattice-bounds"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [],
+        "location": "https://www.erdosproblems.com/1183",
+        "relationship": "background",
+        "title": "Erdős Problem #1183 (monochromatic families closed under unions and intersections)",
+        "type": "web discussion"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [],
+        "location": "https://erdosproblems.ai/problems/1183",
+        "relationship": "background",
+        "title": "Erdős Problem 1183 — status and proof claims (erdosproblems.ai)",
+        "type": "web discussion"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [],
+        "location": "https://erdosproblemaday.com/problem/1183",
+        "relationship": "background",
+        "title": "Erdős Problem #1183 — status and working report (erdosproblemaday.com)",
+        "type": "web discussion"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [],
+        "contributors": [
+          {
+            "name": "The Formal Conjectures Authors",
+            "role": "author"
+          }
+        ],
+        "license": "Apache-2.0",
+        "location": "https://github.com/google-deepmind/formal-conjectures/blob/064100a8918e62900d24066f9c66a6976d8366bb/FormalConjectures/ErdosProblems/1183.lean",
+        "relationship": "other",
+        "title": "FormalConjectures/ErdosProblems/1183.lean",
+        "type": "other"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [],
+        "contributors": [
+          {
+            "name": "Garrett Birkhoff",
+            "role": "author"
+          }
+        ],
+        "location": "https://doi.org/10.1215/S0012-7094-37-00334-X",
+        "relationship": "background",
+        "title": "Birkhoff, G. (1937). Rings of sets. Duke Mathematical Journal 3(3), 443–454",
+        "type": "article"
+      },
+      {
+        "author_endorsement": "participated",
+        "authors": [],
+        "contributors": [
+          {
+            "name": "Nicolas Fernando Martini",
+            "role": "author"
+          }
+        ],
+        "license": "Apache-2.0",
+        "location": "https://github.com/rolottr/erdos-1183-sublattice-bounds",
+        "relationship": "formalizes",
+        "title": "Author's research notes (2026): the complete maximal-antichain upper bound for union/intersection-closed families with prescribed member sizes, the product-layer lower bound, and the ×2 doubling construction",
+        "type": "other"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [],
+        "contributors": [
+          {
+            "name": "Ali Uyar",
+            "role": "author"
+          }
+        ],
+        "identifier": "https://doi.org/10.5281/zenodo.25228116",
+        "license": "CC-BY-4.0 (preprint); MIT (Lean code)",
+        "location": "https://github.com/aliuyar1234/verified-discrete-frontiers/tree/main/results/206-erdos-ulam-1183",
+        "relationship": "background",
+        "title": "Rank Words and a Lower Bound for Monochromatic Sublattices",
+        "type": "preprint"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [],
+        "contributors": [
+          {
+            "name": "backlands420",
+            "role": "author"
+          }
+        ],
+        "location": "https://github.com/backlands420/erdos-1183-f8",
+        "relationship": "background",
+        "title": "Erdos problem 1183, union-only function: F(8) = 8, with checkable LRAT certificates",
+        "type": "other"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [],
+        "contributors": [
+          {
+            "name": "Deep Bhattacharjee",
+            "role": "author"
+          },
+          {
+            "name": "Priyabrata Mandal",
+            "role": "author"
+          },
+          {
+            "name": "Ushashi Bhattacharya",
+            "role": "author"
+          }
+        ],
+        "identifier": "https://doi.org/10.5281/zenodo.23050879",
+        "location": "arXiv:2610.02833",
+        "relationship": "background",
+        "title": "Resolving Erdős–Ulam Monochromatic Union-Closed Families Conjectures (Erdős Problem 1183, growth questions)",
+        "type": "preprint"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [],
+        "contributors": [
+          {
+            "name": "Mira Leung",
+            "role": "author"
+          }
+        ],
+        "identifier": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000008&version=1",
+        "relationship": "background",
+        "title": "Proof of Erdős Problem 1183 Part (iii) (Monochromatic Union-Closed Families) — Palomar PALOMAR-2026-12-10-000008",
+        "type": "other"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [],
+        "contributors": [
+          {
+            "name": "Przemyslaw Chojecki",
+            "role": "author"
+          }
+        ],
+        "location": "https://www.ulam.ai/research/erdos1183.pdf",
+        "relationship": "background",
+        "title": "Monochromatic union-closed and lattice subfamilies of the Boolean lattice",
+        "type": "preprint"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/064100a8918e62900d24066f9c66a6976d8366bb/FormalConjectures/ErdosProblems/1183.lean",
+        "note": "Source of the definitions IsMonochromatic, f and F copied word for word; no theorem restated. The upstream file declares erdos_1183.parts.i/ii open and links a proof of parts.iii (Palomar PALOMAR-2026-12-10-000008).",
+        "relationship": "other"
+      },
+      {
+        "identifier": "https://github.com/aliuyar1234/verified-discrete-frontiers/tree/main/results/206-erdos-ulam-1183",
+        "note": "Ali Uyar's Lean 4.37.0 formalization (preprint doi:10.5281/zenodo.25228116, 2026-12-15) of a 53n/88 − O(1) lower bound and an asymptotic rank-colouring reduction. Independent development: this repository proves none of its statements; its own rank-colouring bridge is not claimed as new.",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000008&version=1",
+        "note": "Leung's registered Lean proof of erdos_1183.parts.iii; not imported, not used, not compared.",
+        "relationship": "independent"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Nicolas Fernando Martini"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-24T20:05:11Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "47eb9e891fe247d781b4a554a10f2160c7e6845a",
+    "report": {
+      "sha256": "e2b8ee1189d016a0ad4a6af2ddc3c4c28f7e5781c208d9b2db3152ea86a9c70b"
+    },
+    "reviewed_at": "2026-12-24T08:09:33Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": [
+      "The research notes are the declared source for the main results, but their citation points to the repository root, and the pinned tree contains no separately identified copy of the notes. Readers cannot tell whether the citation refers to a separate account or to the Lean development itself. Give the notes’ path or stable reference if available, or describe their availability and relationship to the Lean development explicitly.",
+      "The release claims zero `sorry` outside `Challenge.lean`, but the snapshot also includes a vendored reference file with `sorry` placeholders for upstream statements. The notice identifies that file as uncompiled. Limit the no-sorry claim to the Solution and its proof dependencies so readers can distinguish verified proofs from the archived upstream statements.",
+      "The README’s conditional statement of Lemma PF omits the requirement that each cell has positive size. With zero-size cells, distinct cell selections give the same set, so the stated product count can fail even when the size condition holds. Include `q > 0` in the README and the detailed alignment entries, as in the Lean statements and the product module’s explanation.",
+      "The prose presents the minimum of the direct and reflected bounds as the formula for every T. At T = {0}, neither side has a cube-valid weight multiset, so that formula gives 0. Lean gives UB({0}) = 1, which bounds the closed family consisting of the empty set alone. State in the prose that UB(T) = |T| when |T| ≤ 1 and that the minimum formula applies when |T| ≥ 2.",
+      "The docstring says that f(n) is at most the size of any monochromatic union/intersection-closed family. At n = 2, every two-colouring has two sets of the same colour in a three-set inclusion chain, so f(2) is at least 2, even though every singleton family is monochromatic and closed. Revise the docstring to say that for each fixed colouring, some monochromatic closed family has at least f(n) members."
+    ]
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "dda7bac83227eb0fb37438aade797c5c6e6d58e0",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9"
+    },
+    "repository": "rolottr/erdos-1183-sublattice-bounds",
+    "repository_url": "https://github.com/rolottr/erdos-1183-sublattice-bounds",
+    "tree_url": "https://github.com/rolottr/erdos-1183-sublattice-bounds/tree/dda7bac83227eb0fb37438aade797c5c6e6d58e0"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "yoe7i0yfqe58"
+  },
+  "title": "Erdős Problem #1183: union/intersection-closed families with prescribed member sizes — the complete maximal-antichain upper bound H(T) ≤ UB(T), exactness on cubes and arithmetic progressions, the product-layer and ×2 lower bounds, and the rank-colouring bridge to f(n)",
+  "trust": {
+    "challenge_bytes": 10698,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib"
+    ],
+    "challenge_lines": 241,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "9bc12762d6a4809f3d17c08554d00c47a1ef7606ea3d7f092fa05e12a2577c3f",
+    "evidence_path": "evidence/PALOMAR-2026-12-24-000275-v1/3eafd793f174656f91a21904a4937d2b03ed2ff5ff67a22e49bacdd06bc99bcd/",
+    "evidence_tree_sha256": "3eafd793f174656f91a21904a4937d2b03ed2ff5ff67a22e49bacdd06bc99bcd",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.37.0/bin/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.37.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "ea2db196b27f19fd3f928b78d588e139eb4b206ee729a3e59d8017469a739645",
+    "protected_config_sha256": "aeee204bf9eb300477588872675ca39c71d4fdde14da5385fda24ec408085f15",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 51532105710,
+    "solution_sha256": "707cf3a4df2e3972276328cae2b2c00e5fa3729890ec554c6512ad8048655c74",
+    "tool_digests": {
+      "bwrap": "52a0c9c7631397392ffb6a3fdd5ad0cffc471954db4201b8fe52cb942187bb99",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "2242a9c340f63af2aab8b8475030e2fcffaa3f24a46ce6851747a797e9e6b429",
+      "lean": "d42bdbe506509e88ecadfef183c0df6f55ddb4dd0c7a9933cb224000c0688490",
+      "leanchecker": "437c52be453b0bd769f2c9f852f4a8f1668888a8e7c50b063722e534c5993dd0",
+      "leanexport": "4f5226680a15811444273975284fcb78cf7f8e6af7afa6312ab41a5b945b8542",
+      "nanoda_bin": "5c34d6124b19dfd23c7d0377b520893cf8adec5c23fa0c809dde9e38eb201ffe"
+    },
+    "toolchain_commit": "8ace68f13a4e75a6379035dc8cb6366221ca8c1d",
+    "verified_at": "2026-12-24T07:05:50Z",
+    "workflow_commit": "ddcc35916cb3ba495cec18927839d9370e07e5b3",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51532105710"
+  },
+  "version": 1
+}

@@ -1,0 +1,389 @@
+{
+  "abstract": "Erdős Problem #1011 asks for f_r(n), the least number of edges that forces a triangle in every n-vertex graph of chromatic number at least r; in Lean the set of such thresholds is Erdos1011.thresholds r n, the definition of google-deepmind/formal-conjectures at commit ecc6eb8fff91580c0a16ad135adae1d1323b2c35. The general problem is open and is not claimed. This entry states seven theorems in Lean 4 for r = 5 at orders 46 and 47. Six are proved in this repository over Mathlib: surplus, a cross-edge bound for a triangle-free graph G and any vertex sets P, Q, R with R of size s at least 8, when R is not the union of two independent sets and every independent subset of R has at least as many neighbours in P, and in Q, as it has vertices: the sum Cost G P Q R of the adjacency counts from P to Q, from P to R and from Q to R (cut G P Q + cut G P R + cut G Q R; the number of edges with an endpoint outside R when P and Q are the two independent sets of a maximal pair and R is the rest of the vertices) is at most |P||Q| + s(s - 4) - 1; smallSides, the upper bound of 405 edges at order 46 when every independent set has at most 19 vertices; sides47, the upper bound of 424 edges at order 47 when the maximal pair of disjoint independent sets leaves at least 8 vertices; descend, the one-step descent 426 in T(5, 47) implies 406 in T(5, 46); Example.lower, the lower bound 406 at order 46 from an explicit 405-edge triangle-free 5-chromatic graph on 46 vertices; and exact46_of_at47, the implication 426 in T(5, 47) implies IsLeast (T(5, 46)) 406, which is the statement named Five.exact46 in versions 0.1.0 and 0.2.0. The seventh, exact46, is the unconditional statement IsLeast (thresholds 5 46) 406; it is the descent and the witness combined with the order-47 theorem of Prabhav Agrawal (Palomar PALOMAR-2026-11-28-000008), taken from that registered repository as a pinned Lake dependency and used only through its instance 426 in T(5, 47). The values f_5(n) for 25 <= n <= 45 are not proved in this entry: 25 <= n <= 43 remain open, and n = 44 and 45 are claimed by a record of 24 December 2026 that is not checked here.",
+  "authors": [
+    {
+      "name": "Nicolas Fernando Martini"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-23-000135-v2/d46fd489669e8a6cb756c52b392a5dcbba462e8016cfcb9227021aea8f6cbcdd/",
+    "artifact_tree_sha256": "d46fd489669e8a6cb756c52b392a5dcbba462e8016cfcb9227021aea8f6cbcdd",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-24T21:59:13Z",
+    "renderer_commit": "063828e4d5a13cb3a5f7a5f853b3c320e2d980dc",
+    "verso_commit": "df1f1b371ac1dddb9f817ac91e54f4745ab6e0df"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO"
+    ],
+    "msc2020": [
+      "05C35",
+      "05C15"
+    ]
+  },
+  "first_registered_on": "2026-12-23",
+  "formalization": {
+    "challenge_path": "Five46/Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.37.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a"
+      },
+      {
+        "name": "erdos1011_five_colour",
+        "repository": "prabhavag/erdos-1011-five-colour",
+        "revision": "0eb5c08ac5909a32636510b4889da15cab99e0dc"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "a8bf4891aaf66ddc65658bd750547a9bf92d24e9"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "b73b2425e20b658d63cd5ae2ed30be6348834470"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "18f91fdfbd847b5caa9f53cab0431d61a070bb7e"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "18769424d1fbdc9c879be31a1c59d2f3aa5622b1"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "34f029c3662d55f9d83b8231c636030769aaa555"
+      }
+    ],
+    "solution_path": "Five46/Solution.lean",
+    "theorem_names": [
+      "Five.exact46",
+      "Five.sides47",
+      "Five.exact46_of_at47",
+      "Five.descend",
+      "Five.Example.lower",
+      "Five.smallSides",
+      "Five.surplus"
+    ]
+  },
+  "id": "PALOMAR-2026-12-23-000135",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-25T04:56:07Z",
+    "receipt_sha256": "a1e8e6f384d77a5c081abed91bc31fc77f501e7c4a58375fa6785ec14ce20013",
+    "repositories": [
+      {
+        "commit": "ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000135-v2/ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "18769424d1fbdc9c879be31a1c59d2f3aa5622b1",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000135-v2/18769424d1fbdc9c879be31a1c59d2f3aa5622b1",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000135-v2/f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000135-v2/bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000135-v2/b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "a8bf4891aaf66ddc65658bd750547a9bf92d24e9",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000135-v2/a8bf4891aaf66ddc65658bd750547a9bf92d24e9",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "b73b2425e20b658d63cd5ae2ed30be6348834470",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000135-v2/b73b2425e20b658d63cd5ae2ed30be6348834470",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "18f91fdfbd847b5caa9f53cab0431d61a070bb7e",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000135-v2/18f91fdfbd847b5caa9f53cab0431d61a070bb7e",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "34f029c3662d55f9d83b8231c636030769aaa555",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000135-v2/34f029c3662d55f9d83b8231c636030769aaa555",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "0eb5c08ac5909a32636510b4889da15cab99e0dc",
+        "fork_repository": "PalomarArchive/prabhavag--erdos-1011-five-colour--ce5a57fc7487",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000135-v2/0eb5c08ac5909a32636510b4889da15cab99e0dc",
+        "source_repository": "prabhavag/erdos-1011-five-colour"
+      },
+      {
+        "commit": "4ac7a23ed566ebd568557f463fbe92104b7f13da",
+        "fork_repository": "PalomarArchive/rolottr--erdos-1011-five-colour-46--56ae88a2ea8d",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-23-000135-v2/4ac7a23ed566ebd568557f463fbe92104b7f13da",
+        "source_repository": "rolottr/erdos-1011-five-colour-46"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [],
+        "location": "Statement.md, Five/Structure.lean, Five/Sides47.lean, Five/Bridge.lean, Five46/Challenge.lean, Five46/Solution.lean",
+        "relationship": "other",
+        "title": "Order-46 descent, sharpness witness and order-47 bridge: the proof formalized in this repository",
+        "type": "original-proof"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [],
+        "contributors": [
+          {
+            "name": "Paul Erdős",
+            "role": "problem-proposer"
+          }
+        ],
+        "location": "https://www.erdosproblems.com/1011",
+        "relationship": "background",
+        "title": "Erdős Problem #1011",
+        "type": "web discussion"
+      },
+      {
+        "authors": [],
+        "contributors": [
+          {
+            "name": "The Formal Conjectures Authors",
+            "role": "formal-statement-author"
+          }
+        ],
+        "license": "Apache-2.0",
+        "location": "https://github.com/google-deepmind/formal-conjectures/blob/ecc6eb8fff91580c0a16ad135adae1d1323b2c35/FormalConjectures/ErdosProblems/1011.lean",
+        "relationship": "other",
+        "title": "Formal Conjectures: FormalConjectures/ErdosProblems/1011.lean",
+        "type": "other"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Prabhav Agrawal"
+          }
+        ],
+        "identifier": "https://github.com/prabhavag/erdos-1011-five-colour/tree/0eb5c08ac5909a32636510b4889da15cab99e0dc",
+        "license": "Apache-2.0",
+        "location": "https://github.com/prabhavag/erdos-1011-five-colour/blob/0eb5c08ac5909a32636510b4889da15cab99e0dc/results/erdos-1011-five-colour/lean/Proof/From47.lean",
+        "relationship": "other",
+        "title": "The five-colour triangle threshold from order 47 (prabhavag/erdos-1011-five-colour, From47.lean)",
+        "type": "other"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Paul Erdős"
+          }
+        ],
+        "location": "https://www.erdosproblems.com/1011",
+        "relationship": "background",
+        "title": "Some unsolved problems in graph theory and combinatorial analysis",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Heochang Kim"
+          }
+        ],
+        "identifier": "https://doi.org/10.5281/zenodo.25587089",
+        "location": "https://github.com/ray-math/proof-records/tree/main/erdos1011-44-45",
+        "relationship": "background",
+        "title": "Triangle-free graphs with chromatic number at least 5 of orders 44 and 45: exact maximum edges (Erdős Problem #1011)",
+        "type": "preprint"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/ecc6eb8fff91580c0a16ad135adae1d1323b2c35/FormalConjectures/ErdosProblems/1011.lean",
+        "note": "The definition Erdos1011.thresholds is repeated word for word in Five46/Challenge.lean and imported through the registered proof below. The open problem erdos_1011, and its cases at orders 25 to 43 for r = 5, stay open.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/prabhavag/erdos-1011-five-colour/tree/0eb5c08ac5909a32636510b4889da15cab99e0dc",
+        "note": "Palomar Registry entry PALOMAR-2026-11-28-000008, at the commit this repository pins as a Lake dependency. Its theorem for all n >= 47 is applied at n = 47 in Five/Bridge.lean as the membership Five.at47_thm, and Five.exact46 follows from it with Five.descend and Five.Example.lower.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000008",
+        "note": "The registry entry of the five-colour theorem from order 47.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/KitaKen1/erdos-1011-lean",
+        "note": "Lean 4 formalization of f_5(n) for n >= 80 and of the r = 4 case. Independent of this entry; not imported and not checked by us.",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "https://doi.org/10.5281/zenodo.25587089",
+        "note": "Heochang Kim, 24 December 2026: a record with Lean 4 upper bounds for the exact maximum numbers of edges at orders 44 and 45 (code ray-math/proof-records/erdos1011-44-45). Parallel work on the same problem; not used here and not checked by us.",
+        "relationship": "independent"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Nicolas Fernando Martini"
+      }
+    ],
+    "result_origin": "original"
+  },
+  "registered_at": "2026-12-25T04:55:40Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "248e2df9927bb3af9d2c7f6fa92f31b62dbd559f",
+    "report": {
+      "sha256": "e8fb66ae684f3b0cea1112d23b5c450f64400ce2289862897026925a401ba5c4"
+    },
+    "reviewed_at": "2026-12-24T22:07:00Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": [
+      "The abstract says six theorems are proved over Mathlib, which can suggest that those declarations build with Mathlib as their sole project dependency. The Solution obtains the threshold definition used by three of those declarations from the pinned Agrawal package. State that the six proofs are independent of Agrawal’s order-47 theorem, and explain that the submitted build imports the threshold definition from his package.",
+      "The README says both Gemini reviews found the mathematics, Lean proofs and verification sound. The review metadata describes one as a proof-blind check of statement alignment and non-vacuity, so the README gives readers an inflated account of the proof review. Describe the statement check and the adversarial review separately and attribute each conclusion to the review that reached it."
+    ]
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "4ac7a23ed566ebd568557f463fbe92104b7f13da",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "repository": "rolottr/erdos-1011-five-colour-46",
+    "repository_url": "https://github.com/rolottr/erdos-1011-five-colour-46",
+    "tree_url": "https://github.com/rolottr/erdos-1011-five-colour-46/tree/4ac7a23ed566ebd568557f463fbe92104b7f13da"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "1yp77ispnn9b"
+  },
+  "title": "Order-46 Five-Colour Triangle Threshold: Descent, Sharpness Witness and Order-47 Bridge (Erdős Problem #1011)",
+  "trust": {
+    "challenge_bytes": 7884,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Algebra.BigOperators.Fin",
+      "Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex",
+      "Mathlib.Combinatorics.SimpleGraph.DegreeSum",
+      "Mathlib.Combinatorics.SimpleGraph.Extremal.Turan",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Ring"
+    ],
+    "challenge_lines": 182,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "4c2988312f195da487d2a38a6cb490aedec17468f50c2c03909d875f32664746",
+    "evidence_path": "evidence/PALOMAR-2026-12-23-000135-v2/446e118f0f66202c742e89755669752ea539d4ae370c8408598fd88e00a1473a/",
+    "evidence_tree_sha256": "446e118f0f66202c742e89755669752ea539d4ae370c8408598fd88e00a1473a",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.37.0/bin/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.37.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "94f9bec4dde128c50714219dbdb84fa2a9eb6948deb1d592d092cdd872deaa38",
+    "protected_config_sha256": "17a9523832e269144664a38c9be90c86eb6d3cbf204b7163e7d73f7809935378",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 51658533166,
+    "solution_sha256": "d2612ea00a4a631148a8040fbf4ae2f1ff8521a33e60399517dc9f7724b995e5",
+    "tool_digests": {
+      "bwrap": "971da3c744a38adc9d740faa1a966cb11953ea302a033d5e9bae13cc37b952ff",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "2242a9c340f63af2aab8b8475030e2fcffaa3f24a46ce6851747a797e9e6b429",
+      "lean": "d42bdbe506509e88ecadfef183c0df6f55ddb4dd0c7a9933cb224000c0688490",
+      "leanchecker": "437c52be453b0bd769f2c9f852f4a8f1668888a8e7c50b063722e534c5993dd0",
+      "leanexport": "4f5226680a15811444273975284fcb78cf7f8e6af7afa6312ab41a5b945b8542",
+      "nanoda_bin": "5c34d6124b19dfd23c7d0377b520893cf8adec5c23fa0c809dde9e38eb201ffe"
+    },
+    "toolchain_commit": "8ace68f13a4e75a6379035dc8cb6366221ca8c1d",
+    "verified_at": "2026-12-24T21:47:01Z",
+    "workflow_commit": "063828e4d5a13cb3a5f7a5f853b3c320e2d980dc",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51658533166"
+  },
+  "version": 2
+}

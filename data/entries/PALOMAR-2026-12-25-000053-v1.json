@@ -1,0 +1,411 @@
+{
+  "abstract": "Erdős Problem #699 asks whether for all 1 ≤ i < j ≤ n/2 there is a prime p ≥ i dividing both binomial coefficients (n choose i) and (n choose j); in Lean the statement is Farm699.Original, the proposition erdos_699 of google-deepmind/formal-conjectures at commit ecc6eb8fff91580c0a16ad135adae1d1323b2c35, taken word for word. The conjecture is open and is not claimed. This entry proves in Lean 4 twenty-four partial results and states them for comparison. Eleven date from versions 0.1.0 and 0.2.0 and comprise seven index-3 results and four upstream bridge results: every row n ≥ 30 with 4 not dividing n (Farm699.offFour, a separate proof of a previously covered case implied by E. Jongsma's published Lean 4 theorems PALOMAR-2026-12-14-000063); the central band 10000 (n - 2j)^6 ≤ n^5 for every n ≥ 1000002 (Farm699.centerAll, and Farm699.center under 4 | n); the rational cubic family 8n + 9t = t^3 + 16, 24j = t(t-1)(t+5) for t ≥ 7 (Farm699.familyAll, with the branches Farm699.family at t = 3x + 1 and Farm699.familyThree at t = 3x + 3); and the exact reductions Farm699.exact_reduction (Original iff Large and Remainder) and Farm699.variant_reduction (Large iff HighRemainder), in which Covered collects the covered pairs (n, j), Farm699.covered_case closes them at index 3, Farm699.goal_bridge is the equivalence between a prime p ≥ i dividing both coefficients and a prime p ≥ i dividing their gcd, and Farm699.split combines the two regions n ≤ j^2 and j^2 < n. The thirteen theorems of version 0.3.0 are, for every index i, the classical binomial divisibility identity C(n,i) ∣ C(n,j) C(j,i) (Farm699.shape_dvd), its coprime-divisor corollary (Farm699.coprime_dvd_choose), the full-row large-divisor criteria (Farm699.large_divisor_family, with a prime ≥ ℓ, and Farm699.strict_large_divisor, with a prime > i), the full-row prime-power criterion (Farm699.prime_power_family), the full-row squarefree criterion (Farm699.squarefree_family), and two pair-level criteria giving a prime > i: the Lucas witness (Farm699.lucas_witness, depending on j mod p) and the squarefree-divisor criterion (Farm699.radical_family, requiring j < m). Because Lean sets Nat.choose n k = 0 for k > n (and m ∣ 0 at n = 0), those two unrestricted pair-level lemmas also admit out-of-range inputs (n = 0 in Farm699.radical_family and j > n in Farm699.lucas_witness); when applying them to Erdős Problem #699, the intended in-range hypotheses are 0 < n and 1 ≤ i < j ≤ n/2 (with j < m for Farm699.radical_family, and in particular j ≤ n for Farm699.lucas_witness). At index 3, each giving a prime ≥ 3, version 0.3.0 proves the three-power rows n = 3^b + 1 (Farm699.three_power_row), the prime-power rows n - 1 = p^c with n ≥ 10 (Farm699.prime_power_row), the off-sixteen rows 4 ∣ n, 16 ∤ n (Farm699.off_sixteen, a separate proof of a case implied by Jongsma's theorems), Farm699.covered_more (which combines the earlier covered cases of Covered with specifically the off-sixteen and prime-power rows), and separately the general odd-part criterion Farm699.odd_part_row (which is not part of CoveredMore; e.g. at n = 22, j = 4 the odd part of C(22,3) is 385 > 165 = C(11,3) while CoveredMore 22 4 does not hold).",
+  "authors": [
+    {
+      "name": "Nicolas Fernando Martini"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-25-000053-v1/b72ee7d235997a26455d26980e9a763c4be633744a60d525d681a161a52405a4/",
+    "artifact_tree_sha256": "b72ee7d235997a26455d26980e9a763c4be633744a60d525d681a161a52405a4",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-24T19:08:43Z",
+    "renderer_commit": "063828e4d5a13cb3a5f7a5f853b3c320e2d980dc",
+    "verso_commit": "df1f1b371ac1dddb9f817ac91e54f4745ab6e0df"
+  },
+  "classification": {
+    "arxiv": [
+      "math.NT"
+    ],
+    "msc2020": [
+      "11B65",
+      "11A05",
+      "68V20"
+    ]
+  },
+  "first_registered_on": "2026-12-25",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.37.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "a8bf4891aaf66ddc65658bd750547a9bf92d24e9"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "b73b2425e20b658d63cd5ae2ed30be6348834470"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "18f91fdfbd847b5caa9f53cab0431d61a070bb7e"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "18769424d1fbdc9c879be31a1c59d2f3aa5622b1"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "34f029c3662d55f9d83b8231c636030769aaa555"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "Farm699.family",
+      "Farm699.familyThree",
+      "Farm699.familyAll",
+      "Farm699.center",
+      "Farm699.offFour",
+      "Farm699.centerAll",
+      "Farm699.split",
+      "Farm699.goal_bridge",
+      "Farm699.covered_case",
+      "Farm699.exact_reduction",
+      "Farm699.variant_reduction",
+      "Farm699.shape_dvd",
+      "Farm699.coprime_dvd_choose",
+      "Farm699.large_divisor_family",
+      "Farm699.strict_large_divisor",
+      "Farm699.prime_power_family",
+      "Farm699.lucas_witness",
+      "Farm699.radical_family",
+      "Farm699.squarefree_family",
+      "Farm699.three_power_row",
+      "Farm699.prime_power_row",
+      "Farm699.odd_part_row",
+      "Farm699.off_sixteen",
+      "Farm699.covered_more"
+    ]
+  },
+  "id": "PALOMAR-2026-12-25-000053",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-25T03:40:12Z",
+    "receipt_sha256": "382212613793ed78d624743571922be74dd8b0e711c9b3191e24e6be1645ce6e",
+    "repositories": [
+      {
+        "commit": "ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000053-v1/ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "18769424d1fbdc9c879be31a1c59d2f3aa5622b1",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000053-v1/18769424d1fbdc9c879be31a1c59d2f3aa5622b1",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000053-v1/f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000053-v1/bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000053-v1/b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "a8bf4891aaf66ddc65658bd750547a9bf92d24e9",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000053-v1/a8bf4891aaf66ddc65658bd750547a9bf92d24e9",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "b73b2425e20b658d63cd5ae2ed30be6348834470",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000053-v1/b73b2425e20b658d63cd5ae2ed30be6348834470",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "18f91fdfbd847b5caa9f53cab0431d61a070bb7e",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000053-v1/18f91fdfbd847b5caa9f53cab0431d61a070bb7e",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "34f029c3662d55f9d83b8231c636030769aaa555",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000053-v1/34f029c3662d55f9d83b8231c636030769aaa555",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "9de4a9640b5e182bbd6dbeb21d7d9bb61b8c6b9e",
+        "fork_repository": "PalomarArchive/rolottr--erdos-699-binomial-gcd--15ff5551d406",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000053-v1/9de4a9640b5e182bbd6dbeb21d7d9bb61b8c6b9e",
+        "source_repository": "rolottr/erdos-699-binomial-gcd"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [],
+        "contributors": [
+          {
+            "name": "E. Jongsma",
+            "role": "author"
+          }
+        ],
+        "location": "https://github.com/dionyziuz/erdos699-palomar (registered as PALOMAR-2026-12-14-000063)",
+        "relationship": "independently-proves",
+        "title": "Sub-Power, Farey, Boundary, Linear-Ratio, and i = 3 Structural Regimes for Erdős Problem #699",
+        "type": "other"
+      },
+      {
+        "authors": [
+          {
+            "name": "Nicolas Fernando Martini"
+          }
+        ],
+        "location": "README.md; Uniform.lean; I3Families.lean; Center699.lean; Family699.lean; Witnesses.lean; Bridge.lean; Challenge.lean; Solution.lean",
+        "relationship": "other",
+        "title": "Uniform prime-divisor families for every index, index-3 covered families and exact upstream reductions for Erdős Problem #699: provenance of the results that are not an independent proof of a cited source",
+        "type": "other"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [],
+        "contributors": [
+          {
+            "name": "Paul Erdős",
+            "role": "problem-proposer"
+          },
+          {
+            "name": "George Szekeres",
+            "role": "problem-proposer"
+          }
+        ],
+        "location": "https://www.erdosproblems.com/699",
+        "relationship": "background",
+        "title": "Erdős Problem #699",
+        "type": "web discussion"
+      },
+      {
+        "authors": [],
+        "contributors": [
+          {
+            "name": "The Formal Conjectures Authors",
+            "role": "formal-statement-author"
+          }
+        ],
+        "license": "Apache-2.0",
+        "location": "https://github.com/google-deepmind/formal-conjectures/blob/ecc6eb8fff91580c0a16ad135adae1d1323b2c35/FormalConjectures/ErdosProblems/699.lean",
+        "relationship": "other",
+        "title": "Formal Conjectures: FormalConjectures/ErdosProblems/699.lean",
+        "type": "other"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [],
+        "contributors": [
+          {
+            "name": "Paul Erdős",
+            "role": "author"
+          },
+          {
+            "name": "George Szekeres",
+            "role": "author"
+          }
+        ],
+        "location": "https://www.erdosproblems.com/bibs/ErSz78",
+        "relationship": "adapts",
+        "title": "Some number theoretic problems on binomial coefficients",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [],
+        "contributors": [
+          {
+            "name": "Édouard Lucas",
+            "role": "author"
+          }
+        ],
+        "location": "American Journal of Mathematics 1 (1878), 184-240",
+        "relationship": "adapts",
+        "title": "Théorie des fonctions numériques simplement périodiques",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [],
+        "contributors": [
+          {
+            "name": "P. Lee",
+            "role": "author"
+          }
+        ],
+        "location": "https://github.com/Paulee314/erdos699-lean",
+        "relationship": "background",
+        "title": "Erdős Problem 699 in Lean: every counterexample has n ≤ j²",
+        "type": "other"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/ecc6eb8fff91580c0a16ad135adae1d1323b2c35/FormalConjectures/ErdosProblems/699.lean",
+        "note": "The propositions erdos_699 and erdos_699.variants.of_sq_lt are reproduced word for word as Farm699.Original and Farm699.Large and not imported. The open statement erdos_699 stays open; the reductions Farm699.exact_reduction and Farm699.variant_reduction are stated with the reproduced propositions, not with the FormalConjectures environment.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/Paulee314/erdos699-lean",
+        "note": "Lean 4 proof of erdos_699.variants.of_sq_lt (PALOMAR-2026-10-27-000020). Independent of this entry; not imported and not checked by us.",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "https://github.com/dionyziuz/erdos699-palomar",
+        "note": "Lean 4 partial theorems for Erdős Problem #699 (PALOMAR-2026-12-14-000063), including i = 3 theorems (32 ∤ n with 2j + 2 ≤ n, and the boundary 2j ≤ n ≤ 2j + 1) that imply this entry's Farm699.offFour and Farm699.off_sixteen; the proofs of both here are separate ones. Not imported and not checked by us.",
+        "relationship": "independent"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Nicolas Fernando Martini"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-25T03:39:45Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "248e2df9927bb3af9d2c7f6fa92f31b62dbd559f",
+    "report": {
+      "sha256": "373298b4f2b6e00023f264b8766e8e6249bdbca494bcfb3a121239615e68875c"
+    },
+    "reviewed_at": "2026-12-24T19:42:19Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "9de4a9640b5e182bbd6dbeb21d7d9bb61b8c6b9e",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "repository": "rolottr/erdos-699-binomial-gcd",
+    "repository_url": "https://github.com/rolottr/erdos-699-binomial-gcd",
+    "tree_url": "https://github.com/rolottr/erdos-699-binomial-gcd/tree/9de4a9640b5e182bbd6dbeb21d7d9bb61b8c6b9e"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "yax38mhiomhv"
+  },
+  "title": "Uniform Prime-Divisor Families, Index-3 Covered Families and Exact Upstream Reductions for Erdős Problem #699",
+  "trust": {
+    "challenge_bytes": 14622,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Algebra.IsPrimePow",
+      "Mathlib.Algebra.Ring.Parity",
+      "Mathlib.Data.Nat.Choose.Basic",
+      "Mathlib.Data.Nat.Prime.Basic",
+      "Mathlib.Data.Nat.Squarefree"
+    ],
+    "challenge_lines": 287,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "c0b86740d62137e01fc8767a28560c7c5fec732db0b4d2688ade8a283f54e957",
+    "evidence_path": "evidence/PALOMAR-2026-12-25-000053-v1/8ed10f3f2ee79d37c624c8087688995f6b3b448e89ccece77abfe27889908d3e/",
+    "evidence_tree_sha256": "8ed10f3f2ee79d37c624c8087688995f6b3b448e89ccece77abfe27889908d3e",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.37.0/bin/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.37.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "5d75a8ef6f9430cc355bb036bca280c55199f8dff7ba8fd0fff9bd905cbd443f",
+    "protected_config_sha256": "1356e7f4767bae1e51ecddb880baa6d86e95bdaa1042743a98c6b90a562c110f",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 51638021838,
+    "solution_sha256": "4e2a87bb9ae23b95d5813c6d244af5d081d925558b2da1ca626170623ba42eb2",
+    "tool_digests": {
+      "bwrap": "d4ad7ecccb6d56c12790262511d959080d05e911e4b90ef893ac9a84c73ffbe4",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "2242a9c340f63af2aab8b8475030e2fcffaa3f24a46ce6851747a797e9e6b429",
+      "lean": "d42bdbe506509e88ecadfef183c0df6f55ddb4dd0c7a9933cb224000c0688490",
+      "leanchecker": "437c52be453b0bd769f2c9f852f4a8f1668888a8e7c50b063722e534c5993dd0",
+      "leanexport": "4f5226680a15811444273975284fcb78cf7f8e6af7afa6312ab41a5b945b8542",
+      "nanoda_bin": "5c34d6124b19dfd23c7d0377b520893cf8adec5c23fa0c809dde9e38eb201ffe"
+    },
+    "toolchain_commit": "8ace68f13a4e75a6379035dc8cb6366221ca8c1d",
+    "verified_at": "2026-12-24T17:55:06Z",
+    "workflow_commit": "063828e4d5a13cb3a5f7a5f853b3c320e2d980dc",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51638021838"
+  },
+  "version": 1
+}

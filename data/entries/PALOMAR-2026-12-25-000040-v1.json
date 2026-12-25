@@ -1,0 +1,682 @@
+{
+  "abstract": "A cut S of H leaves c(H−S) ≥ 2 components. Over these cuts, toughness is the minimum of |S|/c(H−S) and scattering number the maximum of c(H−S) − |S|. Without cuts the values are +∞ and −∞, respectively. For chordal G on n vertices and F⊆E(G), one Turing machine computes both values for G−F and an optimal toughness cut (if one exists) within C 2^(3|F|)(n+1)^k steps. For G itself, these outputs and all individually toughness-preserving edges take polynomial time. Deciding whether deleting F preserves toughness is in coNP. It is coNP-complete even for split graphs with clique K, independent complement V(G)∖K, F exactly the edges inside K, and toughness one both initially and after deleting any single e∈F. This class is polynomial-time recognizable. Unless P=coNP, no polynomial factor in |F| can replace the exponential. Hardness and this lower bound assume Katona and Varga’s coNP-completeness theorem for 1-toughness on 6-regular bipartite graphs. Lean proves 10 of 10 compared theorems, six under this premise. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/chordal-toughness-under-edge-deletions",
+  "authors": [
+    {
+      "name": "Tyler B. Hughes"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-25-000040-v1/d43eee55eadf3b9dddec60724a3f32d73060e92905633071420069b640abc34a/",
+    "artifact_tree_sha256": "d43eee55eadf3b9dddec60724a3f32d73060e92905633071420069b640abc34a",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-24T17:51:43Z",
+    "renderer_commit": "063828e4d5a13cb3a5f7a5f853b3c320e2d980dc",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO",
+      "cs.DS",
+      "cs.CC",
+      "cs.DM"
+    ],
+    "msc2020": [
+      "05C40",
+      "05C85",
+      "68Q17",
+      "68Q25"
+    ]
+  },
+  "first_registered_on": "2026-12-25",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "Arxiv221000383MinimallDeepenBf.chordal_deletion_algorithm",
+      "Arxiv221000383MinimallDeepenBf.chordal_polynomial",
+      "Arxiv221000383MinimallDeepenBf.preserve_inCoNP",
+      "Arxiv221000383MinimallDeepenBf.inC_polyTime",
+      "Arxiv221000383MinimallDeepenBf.preserve_coNPComplete",
+      "Arxiv221000383MinimallDeepenBf.preserve_C_coNPComplete",
+      "Arxiv221000383MinimallDeepenBf.preserve_C_coNPComplete_promise",
+      "Arxiv221000383MinimallDeepenBf.no_polynomial_factor",
+      "Arxiv221000383MinimallDeepenBf.no_polynomial_decision",
+      "Arxiv221000383MinimallDeepenBf.chordal_toughness_deletion"
+    ]
+  },
+  "id": "PALOMAR-2026-12-25-000040",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-25T02:39:11Z",
+    "receipt_sha256": "3b3454259cb49e7c67d08f53d84c993e43d12fe8098012a165f308fbc7639551",
+    "repositories": [
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000040-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000040-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000040-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000040-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000040-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000040-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000040-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000040-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000040-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "3b16dab2dcb8267923f24862c7ca0381c1d8edef",
+        "fork_repository": "PalomarArchive/mathdiscoveries--chordal-toughness-under-edge-deletions--6faa75b466d8",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000040-v1/3b16dab2dcb8267923f24862c7ca0381c1d8edef",
+        "source_repository": "mathdiscoveries/chordal-toughness-under-edge-deletions"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Tyler B. Hughes"
+          }
+        ],
+        "identifier": "https://doi.org/10.5281/zenodo.25604364",
+        "location": "https://doi.org/10.5281/zenodo.25604364",
+        "relationship": "formalizes",
+        "title": "Toughness of chordal graphs after edge deletions: an FPT algorithm and coNP-hardness of preservation",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Gyula Y. Katona"
+          },
+          {
+            "name": "Kitti Varga"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/1910.08752",
+        "location": "Theorem 1.12 (see also Theorem 1.10), published as Theorem 10 in Discussiones Mathematicae Graph Theory 43 (2023), 401–419, doi:10.7151/dmgt.2372",
+        "relationship": "background",
+        "title": "Strengthening some complexity results on toughness of graphs",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Clément Dallard"
+          },
+          {
+            "name": "Blas Fernández"
+          },
+          {
+            "name": "Gyula Y. Katona"
+          },
+          {
+            "name": "Martin Milanič"
+          },
+          {
+            "name": "Kitti Varga"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2210.00383",
+        "location": "Theorem 3.2, conditions 1 and 2",
+        "relationship": "background",
+        "title": "On minimally tough chordal graphs",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Gyula Y. Katona"
+          },
+          {
+            "name": "Kitti Varga"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/1802.00055",
+        "location": "Theorem 4.2 and Lemma 4.3",
+        "relationship": "background",
+        "title": "Minimal toughness in special graph classes",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Lilian Markenzon"
+          },
+          {
+            "name": "Christina F. E. M. Waga"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2101.02095",
+        "location": "Theorem 12",
+        "relationship": "background",
+        "title": "Linear time determination of the scattering number for strictly chordal graphs",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Hajo Broersma"
+          },
+          {
+            "name": "Jiří Fiala"
+          },
+          {
+            "name": "Petr A. Golovach"
+          },
+          {
+            "name": "Tomáš Kaiser"
+          },
+          {
+            "name": "Daniël Paulusma"
+          },
+          {
+            "name": "Andrzej Proskurowski"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/1301.5953",
+        "location": "Corollary 1",
+        "relationship": "background",
+        "title": "Linear-time algorithms for scattering number and Hamilton-connectivity of interval graphs",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Gyula Y. Katona"
+          },
+          {
+            "name": "Humara Khan"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2209.00376",
+        "location": "Theorem 10",
+        "relationship": "background",
+        "title": "Minimally tough chordal graphs with toughness at most 1/2",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "J. Pascal Gollin"
+          },
+          {
+            "name": "Martin Milanič"
+          },
+          {
+            "name": "Laura Ogrin"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2603.05100",
+        "location": "Theorem 1.1",
+        "relationship": "background",
+        "title": "Minimal toughness in subclasses of weakly chordal graphs",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Douglas Bauer"
+          },
+          {
+            "name": "Hajo Broersma"
+          },
+          {
+            "name": "Edward Schmeichel"
+          }
+        ],
+        "identifier": "https://doi.org/10.1007/s00373-006-0649-0",
+        "location": "Page 18, Theorem 82 and the discussion before Theorem 83",
+        "relationship": "background",
+        "title": "Toughness in Graphs - A Survey",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Gerhard J. Woeginger"
+          }
+        ],
+        "identifier": "https://doi.org/10.1016/S0012-365X(98)00156-3",
+        "location": "Abstract",
+        "relationship": "background",
+        "title": "The toughness of split graphs",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Douglas Bauer"
+          },
+          {
+            "name": "S. Louis Hakimi"
+          },
+          {
+            "name": "Edward Schmeichel"
+          }
+        ],
+        "identifier": "https://doi.org/10.1016/0166-218X(90)90001-S",
+        "location": "Abstract; Discrete Applied Mathematics 28 (1990), 191-195",
+        "relationship": "background",
+        "title": "Recognizing tough graphs is NP-hard",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Jean-Claude Picard"
+          }
+        ],
+        "identifier": "https://doi.org/10.1287/mnsc.22.11.1268",
+        "location": "Abstract; Management Science 22 (1976)",
+        "relationship": "background",
+        "title": "Maximal closure of a graph and applications to combinatorial problems",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "D. R. Fulkerson"
+          },
+          {
+            "name": "O. A. Gross"
+          }
+        ],
+        "identifier": "https://doi.org/10.2140/pjm.1965.15.835",
+        "location": "Section 7 and Theorem 7.1; Pacific Journal of Mathematics 15 (1965)",
+        "relationship": "background",
+        "title": "Incidence matrices and interval graphs",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "G. A. Dirac"
+          }
+        ],
+        "identifier": "https://doi.org/10.1007/BF02992776",
+        "location": "Abhandlungen aus dem Mathematischen Seminar der Universität Hamburg 25 (1961)",
+        "relationship": "background",
+        "title": "On rigid circuit graphs",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Dieter Kratsch"
+          },
+          {
+            "name": "Jenő Lehel"
+          },
+          {
+            "name": "Haiko Müller"
+          }
+        ],
+        "identifier": "https://doi.org/10.1016/0012-365X(95)00190-8",
+        "location": "End of Section 2 and Theorems 4.2 and 4.3, prose of the unofficial transcription",
+        "relationship": "background",
+        "title": "Toughness, hamiltonicity and split graphs",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Fengwei Li"
+          },
+          {
+            "name": "Xiaoyan Zhang"
+          },
+          {
+            "name": "Hajo Broersma"
+          }
+        ],
+        "identifier": "https://doi.org/10.1016/j.dam.2019.01.004",
+        "location": "Theorem 2.3",
+        "relationship": "background",
+        "title": "A polynomial algorithm for weighted scattering number in interval graphs",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Vitorino"
+          }
+        ],
+        "identifier": "https://dspacemainprd01.lib.uwaterloo.ca/server/api/core/bitstreams/dd30b741-670e-4b44-b805-8f6552aa2559/content",
+        "location": "Theorem 3.11; thesis, University of Waterloo (2026)",
+        "relationship": "background",
+        "title": "Computing and Bounding the Scattering Number of Graphs",
+        "type": "other"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Li"
+          },
+          {
+            "name": "Zhang"
+          },
+          {
+            "name": "Zhang"
+          }
+        ],
+        "identifier": "https://doi.org/10.1080/00207160701365721",
+        "location": "Abstract",
+        "relationship": "background",
+        "title": "Vulnerability parameters of split graphs",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Lilian Markenzon"
+          },
+          {
+            "name": "Christina F. E. M. Waga"
+          }
+        ],
+        "identifier": "https://doi.org/10.1111/itor.12319",
+        "location": "Abstract and the restatement in Theorem 4 of arXiv:2101.02095",
+        "relationship": "background",
+        "title": "Toughness and Hamiltonicity of strictly chordal graphs",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Hajo Broersma"
+          }
+        ],
+        "identifier": "https://research.utwente.nl/files/6412568/362-1405-1-PB.pdf",
+        "location": "Computational complexity discussion, chordal graphs",
+        "relationship": "background",
+        "title": "How tough is toughness?",
+        "type": "other"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Ali Uyar"
+          }
+        ],
+        "identifier": "https://doi.org/10.5281/zenodo.24765187",
+        "location": "Section 2, pp. 5–6 (2026)",
+        "relationship": "background",
+        "title": "Fifty-Nine Open Problems from the Left to Solve Catalogue: Proofs of Special Cases, Counterexamples and Certified Computations",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Yi Yu"
+          }
+        ],
+        "identifier": "https://doi.org/10.5281/zenodo.24907387",
+        "location": "Lemma 5 and the proof of Theorem 2 (2026)",
+        "relationship": "background",
+        "title": "Kriesell's conjecture holds when the vertices of degree larger than three lie on one edge",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Tim Kemp"
+          }
+        ],
+        "identifier": "https://essay.utwente.nl/fileshare/file/82685/Kemp-MA-EEMCS.pdf",
+        "location": "Master’s thesis, University of Twente (2020), Sections 4.4–4.5, equation (4.1) and Algorithm 4.2",
+        "relationship": "background",
+        "title": "An algorithmic approach to a conjecture of Chvátal on toughness and hamiltonicity of graphs",
+        "type": "other"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "arxiv-2302-07657-dynamic-flows-with-time-depende-prove",
+        "note": "The modules Stack, Tree, Feasible, Arith, Residual and Cuts (polynomial-time functions over Mathlib's Turing machines, and minimum cuts) are adapted from the DynamicFlows package by the same author. The identifier is the source package slug.",
+        "relationship": "adapts"
+      },
+      {
+        "identifier": "two-sides-colouring-numbers-deepen-3e97ab7fe63f",
+        "note": "The module Simulate (simulation of Mathlib's Turing machines) is adapted from the TwoSidesColouringNumbersDeepen3 package by the same author. The identifier is the source package slug.",
+        "relationship": "adapts"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Tyler B. Hughes"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-25T02:38:47Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "248e2df9927bb3af9d2c7f6fa92f31b62dbd559f",
+    "report": {
+      "sha256": "98c953b62a5346de790a16ce5da9cf10f7e360338ef897633417064b61c30c54"
+    },
+    "reviewed_at": "2026-12-24T18:24:08Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "3b16dab2dcb8267923f24862c7ca0381c1d8edef",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "repository": "mathdiscoveries/chordal-toughness-under-edge-deletions",
+    "repository_url": "https://github.com/mathdiscoveries/chordal-toughness-under-edge-deletions",
+    "tree_url": "https://github.com/mathdiscoveries/chordal-toughness-under-edge-deletions/tree/3b16dab2dcb8267923f24862c7ca0381c1d8edef"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "hn69o1cxh5e5"
+  },
+  "title": "Toughness of chordal graphs after edge deletions: an FPT algorithm and coNP-hardness of preservation",
+  "trust": {
+    "challenge_bytes": 17087,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Algebra.Order.Field.Rat",
+      "Mathlib.Combinatorics.SimpleGraph.Bipartite",
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected",
+      "Mathlib.Combinatorics.SimpleGraph.CycleGraph",
+      "Mathlib.Combinatorics.SimpleGraph.DeleteEdges",
+      "Mathlib.Computability.TuringMachine.Computable",
+      "Mathlib.Data.Finset.Lattice.Fold",
+      "Mathlib.Data.Fintype.Powerset",
+      "Mathlib.Data.Nat.Bits",
+      "Mathlib.Data.Set.Card",
+      "Mathlib.Order.WithBot"
+    ],
+    "challenge_lines": 360,
+    "level": "high",
+    "reasons": [
+      "Challenge exceeds the preferred audit surface"
+    ]
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "6ea62f98b937f81a960a8b04dbe3fe752f8a86e26557bf136514afd9ccacf097",
+    "evidence_path": "evidence/PALOMAR-2026-12-25-000040-v1/aa4a67b35b81c766d2e1ef2d8b5e54eb715dfc755e29d3dcd818aecda506574f/",
+    "evidence_tree_sha256": "aa4a67b35b81c766d2e1ef2d8b5e54eb715dfc755e29d3dcd818aecda506574f",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "46c78c29c974ebabb5db1568ff36e0a2e061abd058d9e2a0bd733971fa69f109",
+    "protected_config_sha256": "55b72897aa7bb0f69ff5e9421c5141b1e113775012843fa644984b8658fa5063",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 51631546056,
+    "solution_sha256": "7f832c4c98421d46cf3e239ab6a7ed369a3622e89e29f48472a78860021aecaf",
+    "tool_digests": {
+      "bwrap": "9b7411fec8ed772191fe0dccf049e5f52797c534a545bb3f40bcfd794267241a",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-24T17:13:46Z",
+    "workflow_commit": "063828e4d5a13cb3a5f7a5f853b3c320e2d980dc",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51631546056"
+  },
+  "version": 1
+}
