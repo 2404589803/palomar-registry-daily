@@ -1,0 +1,320 @@
+{
+  "abstract": "All numbered results of the paper. A fluid of constant viscosity mu and thermal diffusivity alpha fills an open set of finite volume in three-dimensional space, between solid walls at rest, with openings. The velocity has no divergence and vanishes at the walls. The temperature T, counted from that of the entering fluid and divided by the difference D to the heated walls, obeys the heat equation with this flow, is 1 on the heated wall G of area A and 0 at the inlets and on cold walls. The other walls are insulated, and at the outlets the normal derivative is 0. q is the long-time mean of alpha times the integral of the normal derivative of T over G, that is, the mean heat per time divided by rho c D. P is the long-time mean of 2 mu times the integral of |e|^2, with the rate of strain e, the power that viscosity turns into heat. q_* = (alpha A^2 P/(4 mu))^(1/3) and lambda = alpha A/q_*. Openings and cold walls are at ordinary distance at least h from G (in Theorem 5.2, at least hW, with hW >= h or, when there are edges, hW >= R/2). Conditions that stand in the definitions and are not proved for concrete domains: for t > 0 the velocity is continuously differentiable in the fluid and continuous up to the walls, and the temperature is twice continuously differentiable in the fluid, continuous up to G and differentiable in time; the divergence theorem holds for the fields that the proofs use, with boundary values as limits along the normals, the fundamental theorem of calculus in time holds for the integrals of w T (with every bounded Lipschitz weight w) and of T^2, T, u, grad T and the strain are square integrable at each time, and the integral of T^2 stays bounded at all times (this is the paper's \"regular enough for the integrations by parts\"); and the volume element (1 - kappa_1 s)(1 - kappa_2 s) in normal coordinates (Faces.tube). For walls with edges, both the one-to-one coordinates of an edge up to 2h (when h < R/2, as Theorem 5.2 uses for h' < R/2) and the glued Lipschitz function delta in space (using the ordinary distance from G on normals and d beyond edges) are proved in Lean from the coordinate conditions of EdgedWalls. Three facts that the paper reads off from its ball condition are asked as hypotheses there: near an edge the distance from G is at least the smaller of the height and the distance from a heated end; points beyond an edge that are nearer to a heated end wall lie on its normals; and when there are edges, the set of points on normals is open. (lemma_3_1) Lemma 3.1: for k > 0, 2k int g f^2 J <= int f'^2 J on (0, h) with g(s) = k sech^2(ks), for J >= 0 that does not increase and f absolutely continuous with f(0) = 0, with equality for J = 1, h = infinity, f = tanh(ks). (theorem_3_2) Theorem 3.2: for heated walls without edges that are flat or bend towards the fluid, q <= alpha A k (1 - t^2/3)/t + P/(12 mu alpha k^2 t^2) for every k > 0, with t = tanh(kh), and q <= q_* coth^2(h/lambda) if P > 0. (proposition_3_3, proposition_3_3_conduction) Proposition 3.3: without cold walls, for 0 <= T <= 1 at the openings and without conduction of heat through the openings in sum at each time, an idealization, the same limits with the factor 1 - epsilon/2, where epsilon = q/V is the mean temperature of the leaving fluid, whose mean volume per time is V > 0. If no heat is conducted in through the openings in sum at each time, and epsilon V is the mean of the heat that leaves with the fluid, q >= epsilon V, and for q > 0 the factor is 1 - eta/2 with eta = epsilon^2 V/q. (theorem_4_1) Theorem 4.1: if G also has straight rims, square edges or edges of thin plates, or rims around ducts, of total length l, and 0 <= T <= 1, two more terms c_1 alpha l/t^2 + c_2 (l P/mu)^(1/2)/(2kt), and q <= (q_* + c_2 (alpha l q_*)^(1/2) + c_1 alpha l) coth^2(h/lambda) if P > 0, with c_1 = 0.60, c_2 = 1.18 for rims, 0.60 and 1.44 for square edges, 1.21 and 7.6 for thin plates. (trial_functions_fit) In the plane across an edge the function that takes the place of the distance has a Lipschitz constant and has the values that the proof uses; the full gluing in space is proved in HeatLimit/OwnSteps.lean. (appendix_A_constants) The integrals of Appendix A in closed form and the bounds that give the constants c_1 and c_2. (temperature_range) If 0 <= T <= 1 at the start, this holds at all times, for a T that is regular enough for the integrations by parts with the negative parts of T and 1 - T. (start_does_not_matter) For the walls of Theorem 5.2, two temperatures for the same flow, same inlets at each time and same boundary values, with a difference that is regular enough, have the same mean heat, if both means and the mean power exist. (theorem_5_1) Theorem 5.1: for walls without edges that may bend away from the fluid with principal radii of curvature of at least R, q <= (2/3 alpha A k + P/(12 mu alpha k^2))/S^2 for k > 0 with S = tanh(kh/(1 + h/R)) - 2 ln 2/(kR) > 0, and q <= q_*/S^2 with k = 1/lambda, if P > 0 and S > 0 for this k. (theorem_5_2) Theorem 5.2: edges and curvature together, for all allowed k and h' <= h (with edges, h' < R/2 and wall description height hW >= h or hW >= R/2), with edges for 0 <= T <= 1, and q <= K q_* for P > 0. (theorem_5_2_factor, theorem_5_2_monotone) For P > 0 the right side has a smallest value, which is taken. K is this value divided by q_*. K does not grow with P, has an explicit bound, and does not grow with h or R, for P > 0. (eight_times_the_power) The limit K q_* at the power 8P is at most twice the limit at the power P > 0. (corollary_6_1) Corollary 6.1, under the hypotheses of Theorem 5.2 (so with edges for 0 <= T <= 1) and P > 0: St <= (K/2)(f/Pr)^(1/3), with a reference velocity U > 0, St = q/(U A) and f = 2P/(rho U^3 A) for the area A of the heated walls, and Pr = mu/(rho alpha). (corollary_6_2, corollary_6_2_without_power) Corollary 6.2: a lower bound for A^2 P if a heat Q > 0 per time is taken from the walls, under the hypotheses of Theorem 5.2 (so with edges for 0 <= T <= 1) with K and P > 0, and for the walls of Theorem 3.2 in a form in which the power does not enter on the other side. (corollary_6_3_a, corollary_6_3_b) Corollary 6.3: the limits for uneven temperatures between 0 and 1, at the start too, for temperatures continuous on G and equal on both faces of a thin plate, and for each of two fluids and a solid wall with disjoint interiors, two faces with no common point, one constant diffusivity and heat capacity in the solid, constant entering temperatures 0 and 1, continuous temperature and heat flux at the faces, bounded integral of T^2 in the solid, and all temperatures at the start between them, for given comparison solutions with their mean heats. (corollary_6_4) Corollary 6.4: the limit for the uptake and for the absorption of dissolved substances, for the walls of Theorem 5.2, C > 0 and P > 0, and with edges for concentrations between 0 and C. (corollary_6_5) Corollary 6.5: natural convection between two plates at the distance H, with insulated side walls and no openings, for the Boussinesq equations with a kinetic energy that is finite at the start and any further body force whose long-time mean work is zero (such as the Coriolis force): for Nu > 1, Nu <= N coth^2 N with N = ((Nu - 1) Ra/4)^(1/3), and P <= mu alpha^2 A (Nu - 1) Ra/H^3, with equality if the kinetic energy stays bounded. (proposition_6_6, proposition_6_6_convection) Proposition 6.6: for two such plates, any forces and P > 0, qH/(alpha A) <= N_2 coth^2 N_2 with N_2 = (P H^3/(64 mu alpha^2 A))^(1/3), and in natural convection as in Corollary 6.5 with Nu > 1 the same for N_2 = ((Nu - 1) Ra/64)^(1/3). (large_Ra) For every eps > 0, all large Ra and all Nu > 1 these two bounds give Nu <= (1/2 + eps) Ra^(1/2) and Nu <= (1/8 + eps) Ra^(1/2). (example_without_edges, example_with_a_rim, example_two_plates) One device each for Theorem 3.2, for Theorems 4.1 and 5.2 (one rim, R = infinity, temperature 1 everywhere, so no heat flows) and for Proposition 6.6, each with positive power and no openings. There is no example for Proposition 3.3, square edges, thin plates, walls that bend away, Corollary 6.3 or the Boussinesq equations.",
+  "authors": [
+    {
+      "name": "Dave Goel"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-25-000207-v1/8b9c4c1edf53768401883d57419d373cff365d436ccfd1e311312df451766246/",
+    "artifact_tree_sha256": "8b9c4c1edf53768401883d57419d373cff365d436ccfd1e311312df451766246",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-25T13:48:45Z",
+    "renderer_commit": "e6254aed82dfc3bace3b4a7109c2c29a1cca56e8",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.AP",
+      "physics.flu-dyn"
+    ],
+    "msc2020": [
+      "76R05",
+      "80A19",
+      "76R10",
+      "76M30"
+    ]
+  },
+  "first_registered_on": "2026-12-25",
+  "formalization": {
+    "challenge_path": "lean/RegistryChallenge.lean",
+    "comparator_config_path": "lean/comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "lean/formalization.yaml",
+    "lakefile_path": "lean/lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "lean/RegistrySolution.lean",
+    "theorem_names": [
+      "HeatLimit.Paper.lemma_3_1",
+      "HeatLimit.Paper.theorem_3_2",
+      "HeatLimit.Paper.proposition_3_3",
+      "HeatLimit.Paper.proposition_3_3_conduction",
+      "HeatLimit.Paper.theorem_4_1",
+      "HeatLimit.Paper.trial_functions_fit",
+      "HeatLimit.Paper.appendix_A_constants",
+      "HeatLimit.Paper.temperature_range",
+      "HeatLimit.Paper.start_does_not_matter",
+      "HeatLimit.Paper.theorem_5_1",
+      "HeatLimit.Paper.theorem_5_2",
+      "HeatLimit.Paper.theorem_5_2_factor",
+      "HeatLimit.Paper.theorem_5_2_monotone",
+      "HeatLimit.Paper.eight_times_the_power",
+      "HeatLimit.Paper.corollary_6_1",
+      "HeatLimit.Paper.corollary_6_2",
+      "HeatLimit.Paper.corollary_6_2_without_power",
+      "HeatLimit.Paper.corollary_6_3_a",
+      "HeatLimit.Paper.corollary_6_3_b",
+      "HeatLimit.Paper.corollary_6_4",
+      "HeatLimit.Paper.corollary_6_5",
+      "HeatLimit.Paper.proposition_6_6",
+      "HeatLimit.Paper.proposition_6_6_convection",
+      "HeatLimit.Paper.large_Ra",
+      "HeatLimit.Paper.example_without_edges",
+      "HeatLimit.Paper.example_with_a_rim",
+      "HeatLimit.Paper.example_two_plates"
+    ]
+  },
+  "id": "PALOMAR-2026-12-25-000207",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-25T17:44:22Z",
+    "receipt_sha256": "44c5f4c269d843f593da3c6e547b8c887bf3bce94c1d1efc320d12c6a9faefdf",
+    "repositories": [
+      {
+        "commit": "930890f22b4c01e5120033f87343aac8414f0bc0",
+        "fork_repository": "PalomarArchive/david44hello--paper_heat_transfer_limit--521411223c13",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000207-v1/930890f22b4c01e5120033f87343aac8414f0bc0",
+        "source_repository": "david44hello/paper_heat_transfer_limit"
+      },
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000207-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000207-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000207-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000207-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000207-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000207-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000207-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000207-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000207-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "name": "Dave Goel"
+          }
+        ],
+        "identifier": "10.5281/zenodo.25605707",
+        "location": "https://doi.org/10.5281/zenodo.25605707",
+        "relationship": "formalizes",
+        "title": "Eight Times the Power at Most Doubles the Proven Limit on the Heat a Flow Can Take from a Wall",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Dave Goel"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-25T17:43:58Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "248e2df9927bb3af9d2c7f6fa92f31b62dbd559f",
+    "report": {
+      "sha256": "9d55d8bf85a683b354d13bfbd92939ae22173881bec1c0a9995245975e199cb4"
+    },
+    "reviewed_at": "2026-12-25T14:05:55Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "930890f22b4c01e5120033f87343aac8414f0bc0",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "project_path": "lean",
+    "repository": "david44hello/paper_heat_transfer_limit",
+    "repository_url": "https://github.com/david44hello/paper_heat_transfer_limit",
+    "tree_url": "https://github.com/david44hello/paper_heat_transfer_limit/tree/930890f22b4c01e5120033f87343aac8414f0bc0/lean"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "2fhlaepds7yj"
+  },
+  "title": "A limit on the heat that a flow takes from walls, for a given dissipated power",
+  "trust": {
+    "challenge_bytes": 67300,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Analysis.Calculus.ContDiff.Basic",
+      "Mathlib.Analysis.Calculus.Gradient.Basic",
+      "Mathlib.Analysis.InnerProductSpace.Calculus",
+      "Mathlib.Analysis.InnerProductSpace.PiL2",
+      "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+      "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+      "Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp",
+      "Mathlib.Data.EReal.Basic",
+      "Mathlib.MeasureTheory.Function.AbsolutelyContinuous",
+      "Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic",
+      "Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.Topology.MetricSpace.HausdorffDistance"
+    ],
+    "challenge_lines": 984,
+    "level": "high",
+    "reasons": [
+      "Challenge exceeds the preferred audit surface"
+    ]
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "d26332ed362e70edde9d08424cb1717f2d8a0705221739d2d82b60eb5da20bf8",
+    "evidence_path": "evidence/PALOMAR-2026-12-25-000207-v1/c68973532784612a4572b176a30c1a6f1caa701b25404588e3cd6e1e693d7312/",
+    "evidence_tree_sha256": "c68973532784612a4572b176a30c1a6f1caa701b25404588e3cd6e1e693d7312",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "550e4281d8df6f442232dff320625cdad92f18ddd4226898af22ae16753bb038",
+    "protected_config_sha256": "e69319e3399d6179d14288b49bf064970ca7c4110f106757f298ce54e18bd108",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 51791702504,
+    "solution_sha256": "4b21609aea8aab92abff04c2aea57efd29dbc83d6b38744d45453f24022d8094",
+    "tool_digests": {
+      "bwrap": "bbdeb8a029543c8570b0b4fc8c41900449e39effed43c65b280189444c5bfe0b",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-25T13:28:20Z",
+    "workflow_commit": "b3d78093e93301e243d36678236afbfa3bced66a",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51791702504"
+  },
+  "version": 1
+}

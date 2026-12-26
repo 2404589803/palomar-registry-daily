@@ -1,0 +1,305 @@
+{
+  "abstract": "Self-contained Lean 4 (v4.36.0, Mathlib fc4f59e5, 24 P1 module files, 51,526 lines total; 23 non-Challenge modules with zero sorry, zero native_decide, zero custom axioms, and zero proof warnings) unconditionally disproving Conjecture 4.3 of Jonathan Davidson (arXiv:2610.09474) via Arxiv2610_09474.not_chromaticNumber_le_three_of_not_isIntegral (canonical unescaped Palomar namespace wrapper for the exact negation of upstream Arxiv.«2610.09474».chromaticNumber_le_three_of_not_isIntegral over the verbatim definition monomialCayleyGraph from google-deepmind/formal-conjectures, FormalConjectures/Arxiv/2610.09474/MonomialCayleyGraphs.lean). Conjecture 4.3 asserted that for every complex number alpha of modulus 1 that is algebraic over Q and not an algebraic integer, the monomial Cayley graph Gamma_alpha on Z[alpha] satisfies chromaticNumber <= 3; Davidson proved this whenever the primitive integer minimal polynomial has leading coefficient at least 3, leaving leading coefficient 2 open. This formalization constructs an explicit counterexample from the trace sextic F(Y) = 1 + Y(Y^2 - 4)(Y + 1)(2Y^2 - 3) = 2Y^6 + 2Y^5 - 11Y^4 - 11Y^3 + 12Y^2 + 12Y + 1: (1) NonVacuity.lean proves via the intermediate value theorem on [-1/2, 0] and four-point evaluation F(-2) = F(-1) = F(0) = F(2) = 1 (ruling out any non-unit integer factor of degree <= 3) that there exists z : Complex with ||z|| = 1, IsAlgebraic Q z, not IsIntegral Z z, and P(z) = 0 for the reciprocal degree-12 polynomial P(X) = X^6 F(X + X^-1) of l1-norm 19 (selecting one of the two complex conjugate roots without fixing its imaginary sign); (2) Lift.lean lifts any hypothetical proper 3-coloring of Gamma_z to commuting permutations hop : Equiv.Perm (R x Z) (via mod-3 winding increments in {-1, +1} that sum to zero on every Cayley square), extracting an infinite sequence k : Nat -> Z in {-5, -3, -1, 1, 3, 5} satisfying the exact integer convolution bound |3 * dot v w| <= mass (convolve w) on every finite window; (3) Language.lean, Symmetry.lean, Blocks.lean, Cuts0..7.lean, Branches0..4.lean, and Certificate.lean verify a 6,404-node elimination DAG (1,583 leaf inequalities checked by the Lean kernel via decide on pure integer arithmetic, 4,821 six-way branching steps with reversal and negation symmetries, and 945 shared prefix blocks) proving no such sequence exists (Bad []), hence not Colorable 3 and not_chromaticNumber_le_three_of_not_isIntegral in Disproof.lean. The exact upper bound chi(Gamma_z) = 4, exact degree 12 over Q, and the finite-radius subgraph obstruction appear only in the supplementary note docs/PROOF_v1.md and are not part of the audited Lean theorem. Davidson's Conjecture 4.7 (chromaticNumber <= 4 for all ||alpha|| = 1) remains open and is not addressed here.",
+  "authors": [
+    {
+      "name": "Romain Kocupyr"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-25-000121-v1/f097559095fd1887a5d922077c7db8b9e38cf62d313f5df5a32af110b72a7602/",
+    "artifact_tree_sha256": "f097559095fd1887a5d922077c7db8b9e38cf62d313f5df5a32af110b72a7602",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-24T17:28:28Z",
+    "renderer_commit": "063828e4d5a13cb3a5f7a5f853b3c320e2d980dc",
+    "verso_commit": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO",
+      "math.NT"
+    ],
+    "msc2020": [
+      "05C15",
+      "05C25",
+      "11R04"
+    ]
+  },
+  "first_registered_on": "2026-12-25",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "Arxiv2610_09474.not_chromaticNumber_le_three_of_not_isIntegral"
+    ]
+  },
+  "id": "PALOMAR-2026-12-25-000121",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-25T10:25:37Z",
+    "receipt_sha256": "ed4893d54a0074d4b156ec0279f4d284048a5c94fdb873da87c0ac8a002a2aba",
+    "repositories": [
+      {
+        "commit": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000121-v1/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000121-v1/b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000121-v1/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000121-v1/4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000121-v1/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000121-v1/054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000121-v1/2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000121-v1/ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "50810f72af7618bee62fe9800dc26e806c188703",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000121-v1/50810f72af7618bee62fe9800dc26e806c188703",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "f8b9cf4f7636cb8d13b6a9d1c83bd1b4f3ec255b",
+        "fork_repository": "PalomarArchive/RoaminS--monomial-cayley-disproof-lean4--c03f7f9e8db8",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000121-v1/f8b9cf4f7636cb8d13b6a9d1c83bd1b4f3ec255b",
+        "source_repository": "RoaminS/monomial-cayley-disproof-lean4"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "name": "Jonathan Davidson"
+          }
+        ],
+        "relationship": "background",
+        "title": "Coloring Monomial Cayley Graphs: The One-Parameter Case",
+        "type": "article"
+      },
+      {
+        "authors": [
+          {
+            "name": "The Formal Conjectures Authors"
+          }
+        ],
+        "license": "Apache-2.0",
+        "relationship": "formalizes",
+        "title": "Formal Conjectures: Arxiv/2610.09474/MonomialCayleyGraphs.lean",
+        "type": "software"
+      },
+      {
+        "authors": [
+          {
+            "name": "Romain Kocupyr"
+          }
+        ],
+        "relationship": "formalizes",
+        "title": "Supplementary proof note for monomial-cayley-disproof-lean4 (docs/PROOF_v1.md)",
+        "type": "other"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures",
+        "note": "Reproduces Arxiv.«2610.09474».monomialCayleyGraph verbatim from FormalConjectures/Arxiv/2610.09474/MonomialCayleyGraphs.lean (Apache-2.0) and proves the exact negation of Arxiv.«2610.09474».chromaticNumber_le_three_of_not_isIntegral.",
+        "relationship": "builds-on"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Romain Kocupyr"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-25T10:25:08Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "248e2df9927bb3af9d2c7f6fa92f31b62dbd559f",
+    "report": {
+      "sha256": "b2f110d1ca946bdbac1dc882b872edce53e69b67d6b74daddb418a41921dd0c9"
+    },
+    "reviewed_at": "2026-12-24T17:52:13Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": [
+      "The Formal Conjectures entry uses `formalizes`, which identifies the upstream file as a source of the counterexample being formalized. The entry's own note identifies the upstream contribution as the graph definition and the open conjecture statement. Use `other` for this source relationship and retain the explanation and the `builds-on` attribution in `related_formalizations`."
+    ]
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "f8b9cf4f7636cb8d13b6a9d1c83bd1b4f3ec255b",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "repository": "RoaminS/monomial-cayley-disproof-lean4",
+    "repository_url": "https://github.com/RoaminS/monomial-cayley-disproof-lean4",
+    "tree_url": "https://github.com/RoaminS/monomial-cayley-disproof-lean4/tree/f8b9cf4f7636cb8d13b6a9d1c83bd1b4f3ec255b"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "6dx5g89lmsgu"
+  },
+  "title": "Formal Disproof of Davidson's Conjecture 4.3 on Coloring Monomial Cayley Graphs in Lean 4",
+  "trust": {
+    "challenge_bytes": 813,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib"
+    ],
+    "challenge_lines": 23,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "7a8fe29d8565632caf810c3ab38feb37bf795ad3e940ac0bb84af3c5c01c7e95",
+    "evidence_path": "evidence/PALOMAR-2026-12-25-000121-v1/760956cf72c95281c1572fda7c5eebc8581922e5851a8464050b1d53681dc1fa/",
+    "evidence_tree_sha256": "760956cf72c95281c1572fda7c5eebc8581922e5851a8464050b1d53681dc1fa",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "29dc8013267eebf0921d287c4d423109a5968e23bcebabeaf501fdc97517d2bc",
+    "protected_config_sha256": "085ae339ed7fbc6a227f0a8345514539b0a0493d7e223904bb1be9a5103d3cdc",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 51628589427,
+    "solution_sha256": "37180b614aaac3ad98f3d432a23161bcabc6805f1284aaa49566ded583d9720b",
+    "tool_digests": {
+      "bwrap": "4ef5629ed39333c6f64388ae6e98361098ebd91e4fb3864743f48bb9d32e7403",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2",
+      "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "verified_at": "2026-12-24T16:57:33Z",
+    "workflow_commit": "063828e4d5a13cb3a5f7a5f853b3c320e2d980dc",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51628589427"
+  },
+  "version": 1
+}

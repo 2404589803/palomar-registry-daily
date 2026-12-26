@@ -1,0 +1,339 @@
+{
+  "abstract": "Six compared core theorems formalizing all main results of the paper on exact phase separation in the projected t-J model on the d-dimensional periodic cubic lattice (Z/LZ)^d (d >= 1, L > 0 with 4 | L, N = L^d): Theorem 1.1, Corollary 1.2 (finite volume and thermodynamic limit), Corollary 1.3 parts (i) and (ii), and the abstract outside-n-largest-clusters bound (with an added electron counterpart). Six additional results (the Section 1 exchange-density limit, Lemmas 2.1-2.3, the Section 1 finite-range complex hopping extension, and finite-volume ground-state existence) are proved in the same StrongExchangeTJ library and checked by Lean 4 and PrintAxioms.lean without being listed in comparator.json. Theorem 1.1 requires no bound on |t|/J; the finite-volume corollaries require |t| < lambda_L J, the thermodynamic limit requires |t| < lambda J, and the abstract n-largest-clusters bound is stated for J > 16 d (2d - 1) |t|. The fermionic Fock space with Jordan-Wigner signs, no-double-occupancy projection Pi, Hamiltonian H = -t Pi (sum_{<x,y>,sigma} (c^dag_{x,sigma} c_{y,sigma} + c^dag_{y,sigma} c_{x,sigma})) Pi - J sum_{<x,y>} P_{xy} summed over undirected nearest-neighbor bonds of (Z/LZ)^d, spin-1/2 operators S_x^a = (1/2) sum_{sigma,tau} c^dag_{x,sigma} sigma^a_{sigma,tau} c_{x,tau}, Heisenberg singlet projection P_{xy} = (1/4) n_x n_y - S_x . S_y (including the -(J/4) n_x n_y offset relative to +J sum S_x . S_y), boundary operator B (diagonal in site occupancy with eigenvalue b(S) = |{(x,y) in S x (Lambda \\ S) : x ~ y}|), b_min(n) = min_{|S|=n} b(S), A(S) = max eigenvalue of sum_{<x,y> subseteq S} P_{xy} on H_S, a_L = A(Lambda)/N, lambda_L = (a_L - d/2)/(2d), lambda = (a - d/2)/(2d), gamma_L = (a_L/(2d))(J/(lambda_L J - |t|)), ground energies E(N_e), density-operator ground states (trace-1 positive operators supported in the N_e-electron sector, covering pure and mixed states), and connected-component cluster observables in the periodic torus graph are defined concretely. Proved and compared in RegistryChallenge.lean: (1) Theorem 1.1 (operator lower bound H >= -a_L J N_e + (lambda_L J - |t|) B and dimer trial state bounds a_L >= d/2 + 1/(8(2d-1)), lambda_L >= 1/(16 d (2d-1))); (2) Corollary 1.2 (for J > 0, 0 <= N_e <= L^d, and |t| < lambda_L J, two-sided finite-volume bounds in terms of b_min(N_e) and ground-state <B> <= gamma_L b_min(N_e); and for J > 0, |t| < lambda J, 0 <= delta <= 1, and L_k -> infty with L_k > 0, 4 | L_k, N_e(k) <= L_k^d, and N_e(k)/L_k^d -> 1 - delta, thermodynamic limit E(N_e(k))/L_k^d -> -a J (1 - delta)); (3) Corollary 1.3 part (i) by a direct count in one dimension, and part (ii) for both holes and electrons via a self-contained slice induction for the discrete torus edge-isoperimetric inequality; and (4) the abstract bound (plus an added electron counterpart, which the paper does not print and which follows from Corollary 1.3 (ii) and (1.3)) on the expected fractions of holes and electrons outside the n largest clusters <= C n^{-1/d} (for n >= 1) in every ground state with 1 <= h <= L^d - 1 holes for J > 16 d (2d - 1) |t|. Also proved in StrongExchangeTJ (not in comparator.json): Section 1 exchange-density limit a = lim_{m->infty} a_{4(m+1)}, Lemmas 2.1-2.3 (reflection positivity with holes, chessboard estimate, static exchange bound via Anderson's bound), the Section 1 finite-range complex Hermitian hopping extension, and finite-volume ground-state existence. Not formalized: the threshold comparisons (10.4 for d = 1 from the cited exact value a = ln 2; 23.7 and 39.4 from numerical estimates), the free-fermion and pair-binding remarks, the monotonicity-in-J remark, the upper bound of Corollary 1.2 for all J > 0 without |t| < lambda_L J (Lean states it only for |t| < lambda_L J), the hard-core boson remark, the remark that at most 1/eta clusters have at least eta h holes, the explicit C_d gamma_L n^{-1/d} remark, the convergence of gamma_L and the uniform cluster bound for all large L under lambda J > |t|, the constant 1 for nearest-neighbor complex amplitudes, and the literature discussion.",
+  "authors": [
+    {
+      "name": "Dave Goel"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-25-000239-v1/06de029b096b287a89d8d5d7e2d6a977f28cadf7fe579a12df7c4cd7e4aae1bc/",
+    "artifact_tree_sha256": "06de029b096b287a89d8d5d7e2d6a977f28cadf7fe579a12df7c4cd7e4aae1bc",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-25T16:20:56Z",
+    "renderer_commit": "e6254aed82dfc3bace3b4a7109c2c29a1cca56e8",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math-ph",
+      "cond-mat.str-el"
+    ],
+    "msc2020": [
+      "82B10",
+      "82B20",
+      "82B26",
+      "82D40"
+    ]
+  },
+  "first_registered_on": "2026-12-25",
+  "formalization": {
+    "challenge_path": "lean/RegistryChallenge.lean",
+    "comparator_config_path": "lean/comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "lean/formalization.yaml",
+    "lakefile_path": "lean/lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "lean/RegistrySolution.lean",
+    "theorem_names": [
+      "StrongExchangeTJ.theorem_1_1",
+      "StrongExchangeTJ.corollary_1_2_finite_volume",
+      "StrongExchangeTJ.corollary_1_2_thermodynamic_limit",
+      "StrongExchangeTJ.corollary_1_3_part_i",
+      "StrongExchangeTJ.corollary_1_3_part_ii",
+      "StrongExchangeTJ.abstract_outside_n_largest_clusters"
+    ]
+  },
+  "id": "PALOMAR-2026-12-25-000239",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-25T19:55:58Z",
+    "receipt_sha256": "02b7e18087144522f7b38c075331082fe00cc133a331c368f2118e1479690189",
+    "repositories": [
+      {
+        "commit": "63b3ce97227ce6ced7011a9e00c236fda0bc35bc",
+        "fork_repository": "PalomarArchive/david44hello--paper_strong-exchange-phase-separation-t-j-model--46d0de8cb1c8",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000239-v1/63b3ce97227ce6ced7011a9e00c236fda0bc35bc",
+        "source_repository": "david44hello/paper_strong-exchange-phase-separation-t-j-model"
+      },
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000239-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000239-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000239-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000239-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000239-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000239-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000239-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000239-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000239-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "name": "Dave Goel"
+          }
+        ],
+        "identifier": "10.5281/zenodo.25589225",
+        "location": "https://doi.org/10.5281/zenodo.25589225",
+        "relationship": "formalizes",
+        "title": "Strong Exchange Separates Electrons and Holes in the t-J Model into Two Phases at Every Density",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "P. W. Anderson"
+          }
+        ],
+        "identifier": "10.1103/PhysRev.83.1260",
+        "location": "https://doi.org/10.1103/PhysRev.83.1260",
+        "relationship": "background",
+        "title": "Limits on the Energy of the Antiferromagnetic Ground State",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Elliott Lieb"
+          },
+          {
+            "name": "Daniel Mattis"
+          }
+        ],
+        "identifier": "10.1063/1.1724276",
+        "location": "https://doi.org/10.1063/1.1724276",
+        "relationship": "background",
+        "title": "Ordering Energy Levels of Interacting Spin Systems",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "B. Bollobas"
+          },
+          {
+            "name": "I. Leader"
+          }
+        ],
+        "identifier": "10.1007/BF01275667",
+        "location": "https://doi.org/10.1007/BF01275667",
+        "relationship": "background",
+        "title": "Edge-isoperimetric inequalities in the grid",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Dave Goel"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-25T19:55:39Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "248e2df9927bb3af9d2c7f6fa92f31b62dbd559f",
+    "report": {
+      "sha256": "3aa3ecca18c8310be71d8d4009aa3f7bb40ee62378a4202094017e1f40380ee9"
+    },
+    "reviewed_at": "2026-12-25T16:32:29Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "63b3ce97227ce6ced7011a9e00c236fda0bc35bc",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "project_path": "lean",
+    "repository": "david44hello/paper_strong-exchange-phase-separation-t-j-model",
+    "repository_url": "https://github.com/david44hello/paper_strong-exchange-phase-separation-t-j-model",
+    "tree_url": "https://github.com/david44hello/paper_strong-exchange-phase-separation-t-j-model/tree/63b3ce97227ce6ced7011a9e00c236fda0bc35bc/lean"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "ctr4lu6vj77a"
+  },
+  "title": "Strong Exchange Separates Electrons and Holes in the t-J Model into Two Phases at Every Density",
+  "trust": {
+    "challenge_bytes": 20963,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Analysis.InnerProductSpace.Adjoint",
+      "Mathlib.Analysis.InnerProductSpace.PiL2",
+      "Mathlib.Analysis.InnerProductSpace.Positive",
+      "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+      "Mathlib.Combinatorics.SimpleGraph.Basic",
+      "Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected",
+      "Mathlib.Data.ZMod.Basic",
+      "Mathlib.LinearAlgebra.Matrix.Notation",
+      "Mathlib.LinearAlgebra.Trace",
+      "Mathlib.Order.Filter.AtTopBot.Basic",
+      "Mathlib.Order.LiminfLimsup"
+    ],
+    "challenge_lines": 410,
+    "level": "high",
+    "reasons": [
+      "Challenge exceeds the preferred audit surface"
+    ]
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "829ea41f394007e02c8d06cc96815cff0bb2b4c5b320ddaf5c284fc49b02dff9",
+    "evidence_path": "evidence/PALOMAR-2026-12-25-000239-v1/04c34f67e206f8b64b42b7d58461df255c2554ffcf6d2012c32da618ad686328/",
+    "evidence_tree_sha256": "04c34f67e206f8b64b42b7d58461df255c2554ffcf6d2012c32da618ad686328",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "0edfc8c49a33ea0649280445e14617685364a846473da26d379e8870d0d7eacf",
+    "protected_config_sha256": "2e516ea713b4a760b185464e6457703af505afafff8ad4c08c40ac425a812b76",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 51810543973,
+    "solution_sha256": "dea5c5946771b4e5131efe9355017b0bde15e395309524206b563a66d84ca36e",
+    "tool_digests": {
+      "bwrap": "6c3f9cf992de8084d98ea20007db70c70f12b6a6aa0d5ba033c14289f8700d58",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-25T15:59:49Z",
+    "workflow_commit": "e6254aed82dfc3bace3b4a7109c2c29a1cca56e8",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51810543973"
+  },
+  "version": 1
+}

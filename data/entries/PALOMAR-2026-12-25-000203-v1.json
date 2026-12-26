@@ -1,0 +1,301 @@
+{
+  "abstract": "Proves Theorem 2.4 of Chen and Wu: a connected block graph on n vertices that is not complete can be partitioned into at most floor(n/2) edge-disjoint paths. A complete graph on n vertices can be partitioned into at most ceil(n/2) paths, so Gallai's conjecture (Erdős problem 583, `erdos_583` in Google DeepMind's formal-conjectures) holds for every connected block graph. The statements use the definitions `SimpleGraph.IsDecomposition` and `Erdos583.IsPathSubgraph`, copied verbatim from formal-conjectures, and a new definition `Erdos583.IsBlockGraph`: any two vertices of a cycle are adjacent. For a connected graph this is the usual notion (every block is a clique): a cycle lies inside one block, and by Whitney's theorem any two vertices of a block with at least three vertices lie on a common cycle. The two statements are not in formal-conjectures.\nThe proof works with finite sets of edges and lists of vertices for paths, and reuses the modules Paths, Extend and Tools of `LeanAportes/GallaiTwoDegenerate`. The cliques are decomposed as in Lemma 2.1 and Remark 1 of the paper: K_{2h} into h paths with every vertex an end once (Walecki's zigzags), and K_{2h+1} into h + 1 paths whose ends are any prescribed h + 1 vertices, each twice (the zigzags with their last vertex moved through an extra vertex, the dropped edges forming one more path). The induction is not the paper's induction on the number of blocks. For a connected vertex set U with a root y, by strong induction on |U|, there is a decomposition into d paths with 2d < |U|, or 2d ≤ |U| with y an end of some path, or 2d ≤ |U| + 1 with y an end of two paths and U a clique. If y is a cut vertex, the two sides are glued at y, merging pairs of paths that end at y or first cutting a path that passes through y. Otherwise y and its neighbours form a clique K, and the rest hangs from the vertices of K in pieces meeting K in one vertex each; the pieces are glued on one at a time, and for odd K the ends of the clique decomposition are placed at y or at the pieces that need them. The result is then transferred to `SimpleGraph`, with a walk with no repeated vertices for each path.\nResearch context: Gallai conjectured that every connected graph on n vertices decomposes into at most ceil(n/2) paths. Lovász proved the bound for graphs whose vertices all have odd degree; Pyber, Fan, Bonamy and Perrett (maximum degree at most 5), Botler, Jiménez and Sambinelli, and Anto and Basavaraju (2-degenerate graphs, formalized in `LeanAportes/GallaiTwoDegenerate`) proved it for further classes. Chen and Wu settled block graphs, which include trees and complete graphs and are not 2-degenerate in general (K_4 is a block graph). A non-exhaustive search found no earlier Lean formalization of their result. The audience is researchers on path decompositions and Gallai's conjecture.",
+  "authors": [
+    {
+      "name": "Gonzalo Olivares Velázquez"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-25-000203-v1/7738a21409643f9875b4c1b6b0d1f9f524e365a6d7334960ad06cfc48fcdbf68/",
+    "artifact_tree_sha256": "7738a21409643f9875b4c1b6b0d1f9f524e365a6d7334960ad06cfc48fcdbf68",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-25T08:17:57Z",
+    "renderer_commit": "b3d78093e93301e243d36678236afbfa3bced66a",
+    "verso_commit": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO"
+    ],
+    "msc2020": [
+      "05C38",
+      "05C70"
+    ]
+  },
+  "first_registered_on": "2026-12-25",
+  "formalization": {
+    "challenge_path": "LeanAportes/GallaiBlockGraphs/Challenge.lean",
+    "comparator_config_path": "LeanAportes/GallaiBlockGraphs/comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "LeanAportes/GallaiBlockGraphs/formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+      }
+    ],
+    "solution_path": "LeanAportes/GallaiBlockGraphs/Solution.lean",
+    "theorem_names": [
+      "Erdos583.erdos_583.variants.block_graph",
+      "Erdos583.erdos_583.variants.block_graph_noncomplete"
+    ]
+  },
+  "id": "PALOMAR-2026-12-25-000203",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-25T17:27:54Z",
+    "receipt_sha256": "4fb8298d4c48c6431bc44dc5c2d07ee325b5b0667ec2a3ce4ffdc17ad63f845c",
+    "repositories": [
+      {
+        "commit": "96dd03d1d68c3cef8e66c02ac49c7ff6259a8838",
+        "fork_repository": "PalomarArchive/GurdjieffTrader--lean-aportes--9a53df8657fe",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000203-v1/96dd03d1d68c3cef8e66c02ac49c7ff6259a8838",
+        "source_repository": "GurdjieffTrader/lean-aportes"
+      },
+      {
+        "commit": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000203-v1/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000203-v1/b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000203-v1/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000203-v1/4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000203-v1/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000203-v1/054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000203-v1/2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000203-v1/ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "50810f72af7618bee62fe9800dc26e806c188703",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000203-v1/50810f72af7618bee62fe9800dc26e806c188703",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Xiaohong Chen"
+          },
+          {
+            "name": "Baoyindureng Wu"
+          }
+        ],
+        "identifier": "https://doi.org/10.3934/math.2025066",
+        "relationship": "formalizes",
+        "title": "Gallai's path decomposition conjecture for block graphs",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/6537f5643/FormalConjectures/ErdosProblems/583.lean",
+        "note": "Copies `Erdos583.IsPathSubgraph` verbatim at commit 6537f5643, and `SimpleGraph.IsDecomposition` from FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Decomposition.lean at the same commit. The statement `erdos_583.variants.block_graph` has the form of `erdos_583` with the added hypothesis `IsBlockGraph G`. The open statement `erdos_583` and the other variants in that file are not proved here.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/GurdjieffTrader/lean-aportes/tree/e6989dd26b2aa13fc83c991c558b2b930b26c282/LeanAportes/GallaiTwoDegenerate",
+        "note": "Imports its modules Paths, Extend and Tools (paths as lists of vertices, decompositions of edge sets, reachability), and copies from its Solution the transfer of a decomposition into lists to path subgraphs of a `SimpleGraph`. Its theorem on 2-degenerate graphs is not used.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Combinatorics/SimpleGraph/HamiltonDecomposition/Walecki.lean",
+        "note": "`Walecki.lean` adapts from this file (Apache-2.0, tag v4.36.0) the zigzag i, i + 1, i - 1, ..., i + h on ZMod (2h) and the description of its edges as the pairs {x, y} with x + y in {2i, 2i + 1} (`waleckiPathSubgraph_adj_iff_add_mem`), rewritten for paths as lists of vertices.",
+        "relationship": "adapts"
+      },
+      {
+        "identifier": "https://github.com/lefttosolve2/open-math-agents/blob/HEAD/reductions/Erdos583.erdos_583.R3.H2.R1.H3.R1.lean",
+        "note": "A reduction step of `erdos_583` that proves the ceil(n/2) bound for acyclic graphs, which are block graphs, and leaves the cyclic graphs as open hypotheses. Nothing from it is used here.",
+        "relationship": "independent"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Gonzalo Olivares Velázquez"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-25T17:27:28Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "248e2df9927bb3af9d2c7f6fa92f31b62dbd559f",
+    "report": {
+      "sha256": "b41b81f8d759174c1ff5d06cc429251fd9b0c721172b8826ecd75ef5a2998cbf"
+    },
+    "reviewed_at": "2026-12-25T08:30:09Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "96dd03d1d68c3cef8e66c02ac49c7ff6259a8838",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "repository": "GurdjieffTrader/lean-aportes",
+    "repository_url": "https://github.com/GurdjieffTrader/lean-aportes",
+    "tree_url": "https://github.com/GurdjieffTrader/lean-aportes/tree/96dd03d1d68c3cef8e66c02ac49c7ff6259a8838"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "yi1a7lbdg1pr"
+  },
+  "title": "Gallai's path decomposition for block graphs (Chen and Wu)",
+  "trust": {
+    "challenge_bytes": 3529,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib"
+    ],
+    "challenge_lines": 93,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "15adb43d71febd8be7d08da20442e3e5d2623741e482ab92e463250edc52f57d",
+    "evidence_path": "evidence/PALOMAR-2026-12-25-000203-v1/5ec9fbe489de038562ff3701fb4a3bf8d95c6405c5de4d963c1ee962b1a4edea/",
+    "evidence_tree_sha256": "5ec9fbe489de038562ff3701fb4a3bf8d95c6405c5de4d963c1ee962b1a4edea",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "01274598ccd927f3f64bf40c015ed5866c231b8bc6037b38511df2ab5765db1f",
+    "protected_config_sha256": "19e50fef21b6bc50a907d58e95ead96979d693ee4ce152846734059c22f69e80",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 51748455536,
+    "solution_sha256": "c5a996fc859dec9a09b0d920b70a0968d9b2fd49ee9bfe33e9b04e1a3946f77c",
+    "tool_digests": {
+      "bwrap": "7fb88ec8f51b5b515443cfe642a2bb65c97c2aeaf6c87a931de2626de10b5864",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2",
+      "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "verified_at": "2026-12-25T07:56:25Z",
+    "workflow_commit": "063828e4d5a13cb3a5f7a5f853b3c320e2d980dc",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51748455536"
+  },
+  "version": 1
+}

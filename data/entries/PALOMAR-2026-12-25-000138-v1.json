@@ -1,0 +1,377 @@
+{
+  "abstract": "Sorry-free Lean 4 + Mathlib formalization advancing the 1968 Monomial Dembowski–Ostrom Conjecture and settling open cases of Beierle–Beyne's Digit-Sum Conjecture (Combinatorial Theory 5(2), 2025, #8, arXiv:2407.04570, Conjecture 5.1), formalizing Abdul Rahim Iqbal's preprint (doi:10.5281/zenodo.25582194) end-to-end directly from IsPlanar (fun x : F => x ^ d): (1) Full reduction of Conjecture 5.1 and n = 2: conjecture51_not_two_mod (all primes p, all n >= 1, all d != 1, 2, floor((p+1)/2) mod p-1), beierle_beyne_remark52_unique_obstruction (unique odd composite obstruction (m, r) = (9, 3)), and conjecture51_n2 (all primes p, n = 2); (2) Open Conjecture 5.1 for n = 3 and all primes p > 5: conjecture51_n3; (3) Even Case A, base-P CRT reduction, and Families 1-3 for all n = 3 * 2^k (P = p^r, n = 6r): beierle_beyne_caseA_even (all even n = 2m, m >= 2, p > 5), crt_reduction_3_mul_pow2 (P >= 5), and complete all-r Stickelberger violations for Families 1-3 (family1_violates for p >= 5; family2_violates and family3_violates for primes p >= 5); (4) Complete Family 4 closure for n = 6 (family4_n6_violates, p >= 5) and n = 12 (family4_n12_violates, p >= 5 prime); (5) Self-contained global cyclotomic proof of Stickelberger's monomial degree bound (planar_monomial_stickelberger_bound) together with the Dembowski–Ostrom monomial criterion (isPlanar_do_monomial_iff, odd primes p >= 3) and unconditional end-to-end planar monomial classifications over any finite field of cardinality p^n for n = 1, 2 (p >= 5: planar_monomial_p1, planar_monomial_p2) and n = 3, 2^k, 6, 12 (p > 5: planar_monomial_p3, planar_monomial_pow2, planar_monomial_p6, planar_monomial_p12). Open frontier and scope boundaries: the remaining multi-block boundary regimes of Family 4 at k >= 3 (n = 24, 48, ...), as well as p = 5 (for n >= 3) and p = 3 (where Coulter–Matthews non-DO planar monomials exist), are outside the scope of the unconditional classifications in this submission.",
+  "authors": [
+    {
+      "name": "Abdul Rahim Iqbal"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-25-000138-v1/bf44fa62cff1b75c221a454d89c335285ea94ce43fbdb0468e7835a7760b5551/",
+    "artifact_tree_sha256": "bf44fa62cff1b75c221a454d89c335285ea94ce43fbdb0468e7835a7760b5551",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-25T07:31:13Z",
+    "renderer_commit": "063828e4d5a13cb3a5f7a5f853b3c320e2d980dc",
+    "verso_commit": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "classification": {
+    "arxiv": [
+      "math.NT",
+      "math.CO"
+    ],
+    "msc2020": [
+      "11T06",
+      "11T24",
+      "11A63",
+      "11R18",
+      "51E15"
+    ]
+  },
+  "first_registered_on": "2026-12-25",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [
+      "DembowskiOstromPlanar.IsPlanar",
+      "DembowskiOstromPlanar.digitSum",
+      "DembowskiOstromPlanar.starOp",
+      "DembowskiOstromPlanar.ViolatesStickelberger",
+      "DembowskiOstromPlanar.pack6"
+    ],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "DembowskiOstromPlanar.beierle_beyne_remark52_unique_obstruction",
+      "DembowskiOstromPlanar.conjecture51_not_two_mod",
+      "DembowskiOstromPlanar.conjecture51_n2",
+      "DembowskiOstromPlanar.conjecture51_n3",
+      "DembowskiOstromPlanar.beierle_beyne_caseA_even",
+      "DembowskiOstromPlanar.crt_reduction_3_mul_pow2",
+      "DembowskiOstromPlanar.family1_violates",
+      "DembowskiOstromPlanar.family2_violates",
+      "DembowskiOstromPlanar.family3_violates",
+      "DembowskiOstromPlanar.family4_n6_violates",
+      "DembowskiOstromPlanar.family4_n12_violates",
+      "DembowskiOstromPlanar.isPlanar_do_monomial_iff",
+      "DembowskiOstromPlanar.planar_monomial_stickelberger_bound",
+      "DembowskiOstromPlanar.planar_monomial_p1",
+      "DembowskiOstromPlanar.planar_monomial_p2",
+      "DembowskiOstromPlanar.planar_monomial_p3",
+      "DembowskiOstromPlanar.planar_monomial_pow2",
+      "DembowskiOstromPlanar.planar_monomial_p6",
+      "DembowskiOstromPlanar.planar_monomial_p12"
+    ]
+  },
+  "id": "PALOMAR-2026-12-25-000138",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-25T11:45:52Z",
+    "receipt_sha256": "c70806a1a4c9887163ca69d6d7fa3eba6826a9ffc4d7b2a4a9d7d874063a1cde",
+    "repositories": [
+      {
+        "commit": "f7b82ecea49546b083245baf137ea7dedd120249",
+        "fork_repository": "PalomarArchive/abdulrahimiqbal--dembowski-ostrom-planar--1573b389bf5d",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000138-v1/f7b82ecea49546b083245baf137ea7dedd120249",
+        "source_repository": "abdulrahimiqbal/dembowski-ostrom-planar"
+      },
+      {
+        "commit": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000138-v1/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000138-v1/b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000138-v1/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000138-v1/4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000138-v1/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000138-v1/054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000138-v1/2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000138-v1/ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "50810f72af7618bee62fe9800dc26e806c188703",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000138-v1/50810f72af7618bee62fe9800dc26e806c188703",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "name": "Abdul Rahim Iqbal"
+          }
+        ],
+        "identifier": "doi:10.5281/zenodo.25582194",
+        "location": "https://zenodo.org/records/25582194",
+        "relationship": "formalizes",
+        "title": "Beierle–Beyne's Digit-Sum Conjecture and Classification of Planar Monomials over F_{p^6} and F_{p^{12}}",
+        "type": "preprint"
+      },
+      {
+        "authors": [
+          {
+            "name": "Christof Beierle"
+          },
+          {
+            "name": "Tim Beyne"
+          }
+        ],
+        "identifier": "arXiv:2407.04570",
+        "location": "https://arxiv.org/abs/2407.04570 (Combinatorial Theory 5(2), 2025, #8)",
+        "relationship": "adapts",
+        "title": "Classification of planar monomials over F_{p^{2^k}}",
+        "type": "article"
+      },
+      {
+        "authors": [
+          {
+            "name": "Peter Dembowski"
+          },
+          {
+            "name": "Theodore G. Ostrom"
+          }
+        ],
+        "location": "Mathematische Zeitschrift 103 (1968), 239-258",
+        "relationship": "background",
+        "title": "Planes of order n with collineation groups of order n^2",
+        "type": "article"
+      },
+      {
+        "authors": [
+          {
+            "name": "Erich Bergman"
+          },
+          {
+            "name": "Robert S. Coulter"
+          },
+          {
+            "name": "Ilaria Villa"
+          }
+        ],
+        "location": "Finite Fields and Their Applications 78 (2022), 101959",
+        "relationship": "independently-proves",
+        "title": "Classifying planar monomials over fields of order a prime cubed",
+        "type": "article"
+      },
+      {
+        "authors": [
+          {
+            "name": "Robert S. Coulter"
+          },
+          {
+            "name": "Felix Lazebnik"
+          }
+        ],
+        "location": "Finite Fields and Their Applications 18 (2012), 316-336",
+        "relationship": "adapts",
+        "title": "On the classification of planar monomials over fields of square order",
+        "type": "article"
+      },
+      {
+        "authors": [
+          {
+            "name": "Ludwig Stickelberger"
+          }
+        ],
+        "location": "Mathematische Annalen 37 (1890), 321-367",
+        "relationship": "background",
+        "title": "Ueber eine Verallgemeinerung der Kreistheilung",
+        "type": "article"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Abdul Rahim Iqbal"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-25T11:45:32Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "248e2df9927bb3af9d2c7f6fa92f31b62dbd559f",
+    "report": {
+      "sha256": "c582a6125c6a64bfc4e8a7696e7ba878b101fa89f41c7f8860a78dac3e2694ee"
+    },
+    "reviewed_at": "2026-12-25T07:44:54Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": [
+      "The metadata cites d = 19 over F_{5^3} to explain the p > 5 cutoff. At p = 5, the theorem already excludes the residue class (p + 1)/2 modulo p − 1, and 19 belongs to that class because 19 ≡ 3 mod 4. This example therefore gives no evidence that the stated digit-sum implication fails at p = 5. Remove it as a justification for the cutoff, or give an example that satisfies the other hypotheses. The Lean statement can remain as written."
+    ]
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "f7b82ecea49546b083245baf137ea7dedd120249",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "repository": "abdulrahimiqbal/dembowski-ostrom-planar",
+    "repository_url": "https://github.com/abdulrahimiqbal/dembowski-ostrom-planar",
+    "tree_url": "https://github.com/abdulrahimiqbal/dembowski-ostrom-planar/tree/f7b82ecea49546b083245baf137ea7dedd120249"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "9hd3me0inuu2"
+  },
+  "title": "Beierle–Beyne's Digit-Sum Conjecture (n = 2, 3) and Classification of Planar Monomials over F_{p^6} and F_{p^{12}} (p > 5)",
+  "trust": {
+    "challenge_bytes": 15208,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib"
+    ],
+    "challenge_lines": 283,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "560bdb458e982ae639b7b73dfd5128e58c2346612b8d79d87f2d7623700ba623",
+    "evidence_path": "evidence/PALOMAR-2026-12-25-000138-v1/1e8c0a6b3f8c2dfe88af7316690bd4dd81ae73d279acc6fb8564b3e7909973b2/",
+    "evidence_tree_sha256": "1e8c0a6b3f8c2dfe88af7316690bd4dd81ae73d279acc6fb8564b3e7909973b2",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "87f733478e495d96a87daa52756903ffcb93dc45eed575055f6134de3075b7dd",
+    "protected_config_sha256": "4747eaa3dce3f9258331a789f5723e44d8525f03b7708a66dae487b0519141cb",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 51743045472,
+    "solution_sha256": "8ddaf9d648023d410593fbfcb0a099ed2610b370257fdd5e56a5fb40aa183e21",
+    "tool_digests": {
+      "bwrap": "5d6fcf74845633235da452a27481364f26f235c35c6f1aa9dffbb653bf3aa909",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2",
+      "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "verified_at": "2026-12-25T07:12:39Z",
+    "workflow_commit": "063828e4d5a13cb3a5f7a5f853b3c320e2d980dc",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51743045472"
+  },
+  "version": 1
+}

@@ -1,0 +1,347 @@
+{
+  "abstract": "Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization (zero sorry, zero native_decide) of the operational Stem-Greedy Splitting and Doubling (SGSD) decision-tree policies, universal Chvatal greedy minority-cover obstacle certificates, and linear single-blocker lower bounds for general Decision Region Determination (DRD) with overlapping decision regions, arbitrary finite test outcome alphabets, and nonuniform rational test costs (adapting and formalizing Voskresenskii, doi:10.5281/zenodo.25430043): (1) Existence and universal H_m = sum_{k=1}^m 1/k harmonic approximation over every execution of Chvatal's weighted greedy minority-cover rule (GreedyCover), paired with the greedy obstacle lower-bound contrapositive (NoCheapCover); (2) Operational OPT-oblivious minimax SGSD policy (SgsdMinimaxTree): proves execution existence for every feasible DRD instance and proves that EVERY decision tree produced by SgsdMinimaxTree is valid and achieves worst-case path cost at most floor(log_2 |U|) * H_{|U|} * B against every valid decision tree of worst-case path cost <= B; (3) Operational OPT-oblivious expected-cost SGSD policy (SgsdExpectedTree, Section 3 / Theorem 1 of doi:10.5281/zenodo.25430043): specifies the complete zero-cost/zero-mass preprocessing, budget-doubling and exact beta*-restart phase loop (where restart-budget activity not-ParkedAt at B and parkedness on [2a, B) are evaluated relative to the phase's chosen majority map b, while the round chooses a majority map anew so an equal-count tie choice can immediately park the round without issuing a query), existential Step-1 GreedyCover stem termination (requiring Step 1 whenever ANY tied GreedyCover execution meets the H_m * B cost cap, as round_step2 is gated by not-Step1Available), and Step-2 maximum weighted minority-density splitting under the pre-query spend threshold tau < 4 B checked before each Step-2 query (allowing a final B-affordable query to bring round spending up to 5 B), proving execution existence for every feasible finite DRD instance and proving that EVERY decision tree produced by SgsdExpectedTree is valid and achieves expected query cost 3 * E[cost(t_alg, U)] <= 16 * (5 + H_{|U|}) * floor(log_2 |U|) * E[cost(t_opt, U)] (and E[cost(t_alg, U)] <= 7 * (5 + H_{|U|}) * floor(log_2 |U|) * E[cost(t_opt, U)]) against every valid decision tree t_opt on U; and (4) Exact (3/4)|I|(|I|+1) vs. 2|I| (Theta(|U|) * OPT) U-summed expected-cost separation on a DRD instance with finite target support U (|U| = |I|) and Boolean outcomes, proved when both unrestricted trees and SingleBlockerTree policies are required to be globally valid on every hypothesis h : H (including hypotheses outside U).",
+  "authors": [
+    {
+      "name": "Aleksei Voskresenskii"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-25-000164-v1/29254c402d7e8d9a1adcfa7b92d48faaf827cd6524cbc3fffc2dca97ee82b747/",
+    "artifact_tree_sha256": "29254c402d7e8d9a1adcfa7b92d48faaf827cd6524cbc3fffc2dca97ee82b747",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-25T09:36:51Z",
+    "renderer_commit": "b3d78093e93301e243d36678236afbfa3bced66a",
+    "verso_commit": "df1f1b371ac1dddb9f817ac91e54f4745ab6e0df"
+  },
+  "classification": {
+    "arxiv": [
+      "cs.DS",
+      "math.OC",
+      "cs.AI"
+    ],
+    "msc2020": [
+      "68W25",
+      "90C27",
+      "68T05"
+    ]
+  },
+  "first_registered_on": "2026-12-25",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.37.1",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "a8bf4891aaf66ddc65658bd750547a9bf92d24e9"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "b73b2425e20b658d63cd5ae2ed30be6348834470"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "18f91fdfbd847b5caa9f53cab0431d61a070bb7e"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "18769424d1fbdc9c879be31a1c59d2f3aa5622b1"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "34f029c3662d55f9d83b8231c636030769aaa555"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "DrdSgsd.chvatal_greedy_harmonic_and_obstacle_certificate",
+      "DrdSgsd.sgsd_minimax_policy_polylog_approximation",
+      "DrdSgsd.sgsd_expected_cost_policy_polylog_approximation",
+      "DrdSgsd.single_blocker_linear_separation"
+    ]
+  },
+  "id": "PALOMAR-2026-12-25-000164",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-25T13:39:33Z",
+    "receipt_sha256": "418c8e94d7b32d79fb74ddb242140d2c1f27b1b6861c554ddb077f885eb06d78",
+    "repositories": [
+      {
+        "commit": "ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000164-v1/ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "18769424d1fbdc9c879be31a1c59d2f3aa5622b1",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000164-v1/18769424d1fbdc9c879be31a1c59d2f3aa5622b1",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000164-v1/f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000164-v1/bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000164-v1/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "a8bf4891aaf66ddc65658bd750547a9bf92d24e9",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000164-v1/a8bf4891aaf66ddc65658bd750547a9bf92d24e9",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "b73b2425e20b658d63cd5ae2ed30be6348834470",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000164-v1/b73b2425e20b658d63cd5ae2ed30be6348834470",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "18f91fdfbd847b5caa9f53cab0431d61a070bb7e",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000164-v1/18f91fdfbd847b5caa9f53cab0431d61a070bb7e",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "34f029c3662d55f9d83b8231c636030769aaa555",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000164-v1/34f029c3662d55f9d83b8231c636030769aaa555",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "b5c3910e4f64b901e14709eb1d4566c83f6ca07d",
+        "fork_repository": "PalomarArchive/patators-commits--drd-sgsd-polylog-approximation--e8d267805700",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000164-v1/b5c3910e4f64b901e14709eb1d4566c83f6ca07d",
+        "source_repository": "patators-commits/drd-sgsd-polylog-approximation"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Aleksei Voskresenskii"
+          }
+        ],
+        "identifier": "https://doi.org/10.5281/zenodo.25430043",
+        "license": "CC-BY-4.0",
+        "location": "Zenodo Preprint doi:10.5281/zenodo.25430043 (December 20, 2026), Sections 1-3 (Lemma 1, Lemma 2, and Theorem 1)",
+        "relationship": "adapts",
+        "title": "A Strongly-Polynomial Polylogarithmic Approximation Algorithm for Decision Region Determination",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Shervin Javdani"
+          },
+          {
+            "name": "Yuxin Chen"
+          },
+          {
+            "name": "Amin Karbasi"
+          },
+          {
+            "name": "Andreas Krause"
+          },
+          {
+            "name": "J. Andrew Bagnell"
+          },
+          {
+            "name": "Siddhartha S. Srinivasa"
+          }
+        ],
+        "location": "Proceedings of the 17th International Conference on Artificial Intelligence and Statistics (AISTATS), PMLR 33:430-438, 2014",
+        "relationship": "background",
+        "title": "Near optimal Bayesian active learning for decision making",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Fatemeh Navidi"
+          },
+          {
+            "name": "Prabhanjan Kambadur"
+          },
+          {
+            "name": "Viswanath Nagarajan"
+          }
+        ],
+        "identifier": "https://doi.org/10.1287/opre.2019.1895",
+        "location": "Operations Research, Vol. 68, No. 3, pp. 856-877, 2020",
+        "relationship": "background",
+        "title": "Adaptive submodular ranking and routing",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Vasek Chvatal"
+          }
+        ],
+        "identifier": "https://doi.org/10.1287/moor.4.3.233",
+        "location": "Mathematics of Operations Research, Vol. 4, No. 3, pp. 233-235, 1979",
+        "relationship": "background",
+        "title": "A greedy heuristic for the set-covering problem",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Aleksei Voskresenskii"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-25T13:39:06Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "248e2df9927bb3af9d2c7f6fa92f31b62dbd559f",
+    "report": {
+      "sha256": "4d6f31b0d423f7ec1c8236bd0ed16d832b8cbdcbe6dc604821dee52e01ead109"
+    },
+    "reviewed_at": "2026-12-25T09:57:47Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "b5c3910e4f64b901e14709eb1d4566c83f6ca07d",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "repository": "patators-commits/drd-sgsd-polylog-approximation",
+    "repository_url": "https://github.com/patators-commits/drd-sgsd-polylog-approximation",
+    "tree_url": "https://github.com/patators-commits/drd-sgsd-polylog-approximation/tree/b5c3910e4f64b901e14709eb1d4566c83f6ca07d"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "o70svgtaznyf"
+  },
+  "title": "Polylogarithmic Decision Region Determination: Operational SGSD Minimax and Expected-Cost Policy Guarantees, Universal Chvatal Greedy Covers, and Single-Blocker Lower Bounds",
+  "trust": {
+    "challenge_bytes": 25685,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+      "Mathlib.Data.Fintype.Card",
+      "Mathlib.Data.Nat.Log",
+      "Mathlib.Data.Rat.Cast.Order"
+    ],
+    "challenge_lines": 453,
+    "level": "high",
+    "reasons": [
+      "Challenge exceeds the preferred audit surface"
+    ]
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "7d21651cb9249b2f755bf2c36b0a03c2c5f09925812bb63a5f26dbac9552600f",
+    "evidence_path": "evidence/PALOMAR-2026-12-25-000164-v1/28f8358595b74caae3c1e56b23124b8496f4b3c544d939744207a7009c636653/",
+    "evidence_tree_sha256": "28f8358595b74caae3c1e56b23124b8496f4b3c544d939744207a7009c636653",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.37.1/bin/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.37.1/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "d5aac51d46473d2c89e1ed6db872ebe9d0c0b3abc358f2329f1fe8a785ca5a41",
+    "protected_config_sha256": "95ff5c49a05c320e6c0992f7e49d39f6441e9c85503d68b50eaae0bbe2150cf5",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 51759536646,
+    "solution_sha256": "b29888d0ce182798a4888269bfc98403dd405345fa8761027ce819337435a21d",
+    "tool_digests": {
+      "bwrap": "595d4c41a93519863836e6921d1200c718054ad7566fc5a6d2ddd263eacedd62",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "2242a9c340f63af2aab8b8475030e2fcffaa3f24a46ce6851747a797e9e6b429",
+      "lean": "d42bdbe506509e88ecadfef183c0df6f55ddb4dd0c7a9933cb224000c0688490",
+      "leanchecker": "437c52be453b0bd769f2c9f852f4a8f1668888a8e7c50b063722e534c5993dd0",
+      "leanexport": "4f5226680a15811444273975284fcb78cf7f8e6af7afa6312ab41a5b945b8542",
+      "nanoda_bin": "5c34d6124b19dfd23c7d0377b520893cf8adec5c23fa0c809dde9e38eb201ffe"
+    },
+    "toolchain_commit": "6be762c4573d467cf3159beda61a8e74cc269a36",
+    "verified_at": "2026-12-25T09:14:17Z",
+    "workflow_commit": "b3d78093e93301e243d36678236afbfa3bced66a",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51759536646"
+  },
+  "version": 1
+}

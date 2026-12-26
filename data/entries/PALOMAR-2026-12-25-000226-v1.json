@@ -1,0 +1,590 @@
+{
+  "abstract": "An infection with two infectious stages spreads between cities. People may be vaccinated, immunity may fade, and additional deaths may occur, even among the immune. Does it settle or swing forever? We prove in Lean 4 that this model settles under the conditions below. The main one: the immune have no higher additional death rate than the infected. Without it, settling can fail.\n\nThe model extends the multi-group SAIRS model of Ottaviano, Sensi and Sottile (arXiv:2202.02993) by vaccination of newborns (not only the susceptible) and additional deaths in both stages and among the immune (recovered or vaccinated). Constant rates may vary by city. Infection depends on numbers of infected, not shares. We assume that people enter the second stage and leave it, by recovery or natural death; in every city immunity fades or some newborns are unvaccinated; cities without births have no deaths; and infection can reach every city from every city. R0 is the spectral radius of the next-generation matrix.\n\nIf R0 > 1, there is exactly one equilibrium with infection. It is Lyapunov stable, and every solution starting with somebody who can still infect others converges to it, if every city satisfies one of:\n(A) no additional deaths;\n(B) people recover from the second stage, and either the susceptible are not vaccinated, or (D) holds and the first stage or immunity lasts on average (deaths included) at least as long as the second (weaker inequalities suffice);\n(C) lifelong immunity.\n(D) means: the additional death rate of the immune is at most that of each stage.\n\nIf R0 <= 1, there is no equilibrium with infection. The infection-free state is Lyapunov stable and attracts every solution if every city satisfies (C) or (D) or does not vaccinate the susceptible.\n\n(D) cannot simply be dropped from (B): in some network with R0 > 1, where every city satisfies the rest of (B), by the weaker inequalities, and only the immune have additional deaths, a solution with infection never converges (at unrealistic rates). Other cases are not proved here.\n\nWithout additional deaths, the result contains the source's theorems on extinction, equilibria and global stability for rates allowed here (its printed R0 differs in one index), and a case it leaves open.\n\nOthers published related Lean proofs before us (11-18 December 2026). We read the statements, but neither checked nor used the proofs. Our result contains most of their statements, some fully and others only in part. Details and possibly overlapping papers: see metadata. Limited searches until 25 December 2026 found no proof of the full result.\n\nAn AI model wrote statements, proofs and texts. Lean accepts the proofs without sorry, with standard axioms only. No mathematician has checked them, this text, or whether both agree.",
+  "authors": [
+    {
+      "github": "Justus42",
+      "name": "Justus Jeserigk",
+      "orcid": "0000-0002-4796-075X",
+      "orcid_record_checked_at": "2026-12-25T15:10:49Z"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-25-000226-v1/28d83a7ef276503e6b6523683948f090d9dce9e1812d6c658e0489e3e13d37e1/",
+    "artifact_tree_sha256": "28d83a7ef276503e6b6523683948f090d9dce9e1812d6c658e0489e3e13d37e1",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-25T15:33:28Z",
+    "renderer_commit": "e6254aed82dfc3bace3b4a7109c2c29a1cca56e8",
+    "verso_commit": "df1f1b371ac1dddb9f817ac91e54f4745ab6e0df"
+  },
+  "classification": {
+    "arxiv": [
+      "math.DS",
+      "q-bio.PE"
+    ],
+    "msc2020": [
+      "34D23",
+      "92D30",
+      "37N25"
+    ]
+  },
+  "first_registered_on": "2026-12-25",
+  "formalization": {
+    "challenge_path": "lean/ChallengeNetworkSAIRS.lean",
+    "comparator_config_path": "lean/comparator-network-sairs.json",
+    "definition_names": [],
+    "formalization_metadata_path": "palomar-netzsatz/formalization.yaml",
+    "lakefile_path": "lean/lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.37.1",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "a8bf4891aaf66ddc65658bd750547a9bf92d24e9"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "b73b2425e20b658d63cd5ae2ed30be6348834470"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "18f91fdfbd847b5caa9f53cab0431d61a070bb7e"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "18769424d1fbdc9c879be31a1c59d2f3aa5622b1"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "34f029c3662d55f9d83b8231c636030769aaa555"
+      }
+    ],
+    "solution_path": "lean/SolutionNetworkSAIRS.lean",
+    "theorem_names": [
+      "NetworkSAIRS.solutions",
+      "NetworkSAIRS.extinction",
+      "NetworkSAIRS.convergence",
+      "NetworkSAIRS.not_every_solution_converges"
+    ]
+  },
+  "id": "PALOMAR-2026-12-25-000226",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-25T19:04:23Z",
+    "receipt_sha256": "16083444516be915a6843ea34369e883af18b1660c09b10a2360ab1a543ab73c",
+    "repositories": [
+      {
+        "commit": "81665b34e52db6ba616f50766178613334372e35",
+        "fork_repository": "PalomarArchive/Justus42--sirs-global-stability--1e43a071fb87",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000226-v1/81665b34e52db6ba616f50766178613334372e35",
+        "source_repository": "Justus42/sirs-global-stability"
+      },
+      {
+        "commit": "ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000226-v1/ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "18769424d1fbdc9c879be31a1c59d2f3aa5622b1",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000226-v1/18769424d1fbdc9c879be31a1c59d2f3aa5622b1",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000226-v1/f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000226-v1/bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000226-v1/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "a8bf4891aaf66ddc65658bd750547a9bf92d24e9",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000226-v1/a8bf4891aaf66ddc65658bd750547a9bf92d24e9",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "b73b2425e20b658d63cd5ae2ed30be6348834470",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000226-v1/b73b2425e20b658d63cd5ae2ed30be6348834470",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "18f91fdfbd847b5caa9f53cab0431d61a070bb7e",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000226-v1/18f91fdfbd847b5caa9f53cab0431d61a070bb7e",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "34f029c3662d55f9d83b8231c636030769aaa555",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000226-v1/34f029c3662d55f9d83b8231c636030769aaa555",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Stefania Ottaviano"
+          },
+          {
+            "name": "Mattia Sensi"
+          },
+          {
+            "name": "Sara Sottile"
+          }
+        ],
+        "identifier": "arXiv:2202.02993v2",
+        "location": "https://arxiv.org/abs/2202.02993v2; Math. Methods Appl. Sci. 46 (2023), 14045-14071, doi:10.1002/mma.9303",
+        "relationship": "adapts",
+        "title": "Global stability of multi-group SAIRS epidemic models",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Stefania Ottaviano"
+          },
+          {
+            "name": "Mattia Sensi"
+          },
+          {
+            "name": "Sara Sottile"
+          }
+        ],
+        "identifier": "arXiv:2109.05122v1",
+        "location": "Nonlinear Analysis: Real World Applications 65 (2022), 103501, doi:10.1016/j.nonrwa.2021.103501",
+        "relationship": "background",
+        "title": "Global stability of SAIRS epidemic models",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Asif Ahmed Essak"
+          },
+          {
+            "name": "Brahim Boukanjime"
+          }
+        ],
+        "identifier": "doi:10.1016/j.nonrwa.2023.103887",
+        "location": "Nonlinear Analysis: Real World Applications (2023)",
+        "relationship": "background",
+        "title": "Global stability of an SAIRS epidemic model with vaccinations, transient immunity and treatment",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Avram"
+          },
+          {
+            "name": "Adenane"
+          },
+          {
+            "name": "Halanay"
+          }
+        ],
+        "identifier": "arXiv:2205.03700",
+        "location": "Symmetry 14 (2022), 995, doi:10.3390/sym14050995",
+        "relationship": "background",
+        "title": "New results and open questions for SIR-PH epidemic models with linear birth rate, loss of immunity, vaccination, and disease and vaccination fatalities",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Yoshiaki Muroya"
+          },
+          {
+            "name": "Yoichi Enatsu"
+          },
+          {
+            "name": "Toshikazu Kuniya"
+          }
+        ],
+        "identifier": "doi:10.1016/j.nonrwa.2012.11.005",
+        "location": "Nonlinear Analysis: Real World Applications 14 (2013), 1693-1704",
+        "relationship": "background",
+        "title": "Global stability for a multi-group SIRS epidemic model with varying population sizes",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Yoshiaki Muroya"
+          },
+          {
+            "name": "Toshikazu Kuniya"
+          }
+        ],
+        "identifier": "doi:10.1016/j.aml.2014.07.005",
+        "location": "Applied Mathematics Letters 38 (2014), 73-78",
+        "relationship": "background",
+        "title": "Further stability analysis for a multi-group SIRS epidemic model with varying total population size",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Y. Luo"
+          },
+          {
+            "name": "L. Zhang"
+          },
+          {
+            "name": "Z. Teng"
+          },
+          {
+            "name": "T. Zheng"
+          }
+        ],
+        "identifier": "doi:10.1016/j.matcom.2020.11.002",
+        "location": "Math. Comput. Simul. 182 (2021), 428-455",
+        "relationship": "background",
+        "title": "Analysis of a general multi-group reaction-diffusion epidemic model with nonlinear incidence and temporary acquired immunity",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Q. Tang"
+          },
+          {
+            "name": "Z. Teng"
+          },
+          {
+            "name": "H. Jiang"
+          }
+        ],
+        "identifier": "doi:10.11650/tjm.19.2015.4205",
+        "location": "Taiwanese J. Math. 19 (2015), 1509-1532",
+        "relationship": "background",
+        "title": "Global behaviors for a class of multi-group SIRS epidemic models with nonlinear incidence rate",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Guichen Lu"
+          },
+          {
+            "name": "Zheng-Yi Lu"
+          }
+        ],
+        "identifier": "doi:10.1016/j.nonrwa.2016.12.005",
+        "location": "Nonlinear Analysis: Real World Applications 36 (2017), 20-43; and Global asymptotic stability for the SEIRS models with varying total population size, by the same authors, Mathematical Biosciences 296 (2018), 17-25, doi:10.1016/j.mbs.2017.11.010",
+        "relationship": "background",
+        "title": "Geometric approach to global asymptotic stability for the SEIRS models in epidemiology",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Fan"
+          },
+          {
+            "name": "Hao"
+          },
+          {
+            "name": "Sun"
+          },
+          {
+            "name": "Wei"
+          }
+        ],
+        "identifier": "doi:10.1142/S1793524518500067",
+        "location": "International Journal of Biomathematics (2018)",
+        "relationship": "background",
+        "title": "Global stability of multi-group SEIRS epidemic models with vaccination",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Horst R. Thieme"
+          }
+        ],
+        "identifier": "doi:10.1007/BFb0103284",
+        "location": "Lecture Notes in Mathematics 1017 (1983), 608-615",
+        "relationship": "background",
+        "title": "Global asymptotic stability in epidemic models",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "B. S. Goh"
+          }
+        ],
+        "identifier": "doi:10.1086/283144",
+        "location": "American Naturalist 111 (1977), 135-143",
+        "relationship": "background",
+        "title": "Global stability in many-species systems",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Hongbin Guo"
+          },
+          {
+            "name": "Michael Y. Li"
+          },
+          {
+            "name": "Zhisheng Shuai"
+          }
+        ],
+        "location": "Canadian Applied Mathematics Quarterly 14 (2006), 259-284",
+        "relationship": "background",
+        "title": "Global stability of the endemic equilibrium of multigroup SIR epidemic models",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Somnic"
+          },
+          {
+            "name": "Gasparyan"
+          },
+          {
+            "name": "Rao"
+          }
+        ],
+        "identifier": "doi:10.1080/17513758.2026.2728357",
+        "location": "Journal of Biological Dynamics 20 (2026), 2728357",
+        "relationship": "background",
+        "title": "Stability analysis of a multistage compartmental model of infection",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Avram"
+          },
+          {
+            "name": "Adenane"
+          },
+          {
+            "name": "Halanay"
+          },
+          {
+            "name": "Horvath"
+          },
+          {
+            "name": "Khong"
+          }
+        ],
+        "identifier": "arXiv:2605.24629v1",
+        "location": "https://arxiv.org/abs/2605.24629v1; under a shorter title also in Mathematical Biosciences and Engineering 23 (2026), 2720-2770, doi:10.3934/mbe.2026098",
+        "relationship": "background",
+        "title": "A Perron-Frobenius strong threshold theorem for (A, B, P, φ) balanced bilinear models, and the role of left and right Perron eigenvectors in mathematical epidemiology",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/lefttosolve-bio/left-to-solve-biology/pull/769",
+        "note": "Account CaseyRDolan: the case of one city (Conjecture 15 of arXiv:2109.05122), for all nonnegative rates with alpha > 0 and deltaI + mu > 0, all starts with A > 0 or I > 0 (only A > 0 if betaI = 0). Proof on paper dated 15 December 2026, Lean proof dated 16 December 2026 (UTC; commits 1efa156, e24d06d). Older than our work on it. Statement and parts of the source text read on 23 December 2026, not compiled, not checked and not used here.",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "https://github.com/0thomas/left-to-solve-biology/blob/51fa2e1f95d30f9e0a250075b3309c216386d4da/proofs/sairs-global-stability-conjecture.lean",
+        "note": "Account 0thomas: the case of one city. Assumptions: all rates nonnegative, alpha, deltaI + mu, gamma + mu, betaA + betaI and deltaA + deltaI + nu positive, start in the interior. Lean proof dated 15 December 2026 (UTC), commit 51fa2e1 in the author's fork; pull request 1133 of lefttosolve-bio/left-to-solve-biology contains only the statement. The file states that it builds on pull request 769. Older than our work on it. Statement and parts of the source text read on 23 December 2026, not compiled, not checked and not used here.",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "https://github.com/bigdog69-lab/left-to-solve-biology/blob/59e1e766efa52aaf37888f8e6986a83c40439f5a/proofs/sairs-global-stability-conjecture.lean",
+        "note": "Account bigdog69-lab: the case of one city. Assumptions: mu > 0, alpha > 0, all other rates nonnegative, start in the interior. Lean proof dated 15 December 2026 (UTC), commit 59e1e76 in the author's fork; pull request 989 of lefttosolve-bio/left-to-solve-biology contains only the statement. The file states that it builds on pull request 769. Older than our work on it. Statement and parts of the source text read on 23 December 2026, not compiled, not checked and not used here.",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "https://github.com/wzwzwz9394/left-to-solve-biology/blob/d8d4c93fd6b0a9f26174a928059fa356e1f55419/proofs/ross-macdonald-waning-immunity-global-stability.lean",
+        "note": "Account wzwzwz9394, commit d8d4c93, 11 December 2026 (UTC), a branch of a fork: the same statement on the Ross-Macdonald malaria model as in the next entry, about four days earlier. The statements here contain it in the same way (palomar-netzsatz/RossMacdonald.lean.txt). Source text read on 24 December 2026, not compiled, not checked and not used here.",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "https://github.com/bigdog69-lab/left-to-solve-biology/blob/a679fb5669446dd307d0e0d156aaabdb03e373df/proofs/ross-macdonald-waning-immunity-global-stability.lean",
+        "note": "Account bigdog69-lab, commit a679fb5, 16 December 2026 (UTC): Ross-Macdonald malaria model, humans with fading immunity and mosquitoes, R0 > 1, exactly one equilibrium with infection, stable, all positive starts converge. It allows deaths from the disease and any initial group sizes. After a change of variables the statements here contain it for all rates and starts allowed there, deaths included (two cities, betaA = betaI, deltaA = deltaI, mA = mI, infections only between the two; the humans satisfy condition (B), the mosquitoes (C)). This was derived in Lean from NetworkSAIRS.convergence, for the statement as we transcribed it (palomar-netzsatz/RossMacdonald.lean.txt); the automatic checks do not cover that file. Statement and parts of the source text read on 24 December 2026, not compiled, not checked and not used here.",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "https://github.com/Bakeas/ross-macdonald-global-stability",
+        "note": "Account Bakeas, Lean proof in commit c357a80, 17 December 2026 (UTC), also doi:10.5281/zenodo.25362395: the Ross-Macdonald malaria model with deaths from the disease, for recovery and loss of immunity at rates >= 0 and all nonnegative starts with an infection. We derived this in Lean from NetworkSAIRS.convergence only if both rates are positive (palomar-netzsatz/RossMacdonald.lean.txt). The statements here do not cover the case in which nobody recovers, immunity fades and people die from the disease: the humans are then not Covered. Source text read on 24 December 2026, not compiled, not checked and not used here.",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "https://github.com/facebookresearch/atlas-lean/pull/58530",
+        "note": "Account akiezun, commit 93cf593, 18 December 2026 (UTC), an open pull request: Theorem 3.3 of Guo, Li and Shuai (2006), SIR with any number of groups, lifelong immunity and vaccination, R0 > 1, exactly one equilibrium with infection, stable, convergence from the interior. After a change of variables the statements here contain it for all rates and starts allowed there (betaA = betaI, deltaA = deltaI, gamma = 0 here). This was derived in Lean from NetworkSAIRS.convergence, for the statement as we transcribed it (palomar-netzsatz/GuoLiShuai.lean.txt); the automatic checks do not cover that file. Statement and parts of the source text read on 24 December 2026, not compiled, not checked and not used here.",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "https://github.com/sntntHb/hlth-20760-sir-ph-epidemic-lean4",
+        "note": "First commit 17 December 2026. One population, with deaths from the disease: stability criterion for the characteristic polynomial at the equilibrium (local, not for solutions), for two infectious stages at all rates, and an example with three stages where it fails. For one city with deaths only in the second stage and with vaccination it states that for R0 > 1 all eigenvalues have negative real part (SAIRSFAModel, sairs_fa_endemic_locally_asymptotically_stable). It does not need our condition Covered, so it includes rates for which the statements here say nothing on stability. Statement and parts of the source text read on 24 December 2026, not compiled, not checked and not used here.",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "https://github.com/facebookresearch/atlas-lean/pull/41738",
+        "note": "An open pull request, seen on 23 December 2026 at commit 78e7157 and not used here. Statements without proof about the same model with several groups, on the published theorems only. Its definition of R0 has the same index as ours and says that it corrects the source.",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "https://github.com/facebookresearch/atlas-lean/pull/33137",
+        "note": "An open pull request, seen on 23 December 2026 at commit c21397f and not used here. The model for one population.",
+        "relationship": "independent"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "github": "Justus42",
+        "name": "Justus Jeserigk",
+        "orcid": "0000-0002-4796-075X",
+        "orcid_record_checked_at": "2026-12-25T15:10:49Z"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-25T19:04:05Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "248e2df9927bb3af9d2c7f6fa92f31b62dbd559f",
+    "report": {
+      "sha256": "8c1b15cb409f7b68866ca7a32e4d249ff4ad76b6af2ead2ae817c1d30ed8b9db"
+    },
+    "reviewed_at": "2026-12-25T15:47:47Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "81665b34e52db6ba616f50766178613334372e35",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "project_path": "lean",
+    "repository": "Justus42/sirs-global-stability",
+    "repository_url": "https://github.com/Justus42/sirs-global-stability",
+    "tree_url": "https://github.com/Justus42/sirs-global-stability/tree/81665b34e52db6ba616f50766178613334372e35/lean"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "rkn2o25087e7"
+  },
+  "title": "Epidemic threshold and global stability in a multi-group SAIRS model with vaccination, waning immunity and disease-induced deaths",
+  "trust": {
+    "challenge_bytes": 19675,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib"
+    ],
+    "challenge_lines": 307,
+    "level": "high",
+    "reasons": [
+      "Challenge exceeds the preferred audit surface"
+    ]
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "80fccb4ec9bfa6b64ce4cac1c0b845920351134e058d5069016b4833421318a0",
+    "evidence_path": "evidence/PALOMAR-2026-12-25-000226-v1/bbcf8d0b5c76ec8eb4e2be2db3468ee55f24729e9b76d0eb0adbbaccb3e3fbd0/",
+    "evidence_tree_sha256": "bbcf8d0b5c76ec8eb4e2be2db3468ee55f24729e9b76d0eb0adbbaccb3e3fbd0",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.37.1/bin/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.37.1/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "f90764efbb9b44f6a8e3dc54a0fb30e3018f62b4c7d8072c09657c1558684303",
+    "protected_config_sha256": "d8f30bf6725217a9d9a90d6df4b817a3120ef5d6d583deca1f79126719fb25fd",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 51804891297,
+    "solution_sha256": "7b2212f1aaf2b3ca649725af698c90b6e415f3a567c9adcaae85b947386d3fd0",
+    "tool_digests": {
+      "bwrap": "d7d9526367de4e5ca5bc42136c59252d0552596e312304d9452932b74f13a153",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "2242a9c340f63af2aab8b8475030e2fcffaa3f24a46ce6851747a797e9e6b429",
+      "lean": "d42bdbe506509e88ecadfef183c0df6f55ddb4dd0c7a9933cb224000c0688490",
+      "leanchecker": "437c52be453b0bd769f2c9f852f4a8f1668888a8e7c50b063722e534c5993dd0",
+      "leanexport": "4f5226680a15811444273975284fcb78cf7f8e6af7afa6312ab41a5b945b8542",
+      "nanoda_bin": "5c34d6124b19dfd23c7d0377b520893cf8adec5c23fa0c809dde9e38eb201ffe"
+    },
+    "toolchain_commit": "6be762c4573d467cf3159beda61a8e74cc269a36",
+    "verified_at": "2026-12-25T15:20:13Z",
+    "workflow_commit": "e6254aed82dfc3bace3b4a7109c2c29a1cca56e8",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51804891297"
+  },
+  "version": 1
+}

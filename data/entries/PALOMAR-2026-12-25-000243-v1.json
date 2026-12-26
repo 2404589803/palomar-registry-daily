@@ -1,0 +1,449 @@
+{
+  "abstract": "A Lean 4 formalization of Hiroshi Nagamochi and Toshihide Ibaraki, \"Computing Edge-Connectivity in Multigraphs and Capacitated Graphs\" (SIAM J. Discrete Math. 5, 54-66, 1992).\n\nThe edge-connectivity of a multigraph G = (V, E) is the least number of edges whose removal disconnects it. The paper computes it, with a minimum cut, without any maximum flow: a search of the graph finds an edge whose ends are separated by no cut smaller than the minimum degree, the edge is contracted, and this is repeated. The edge-connectivity is the least of the minimum degrees met on the way. Proved: this characterization, for multigraphs and for networks with real capacities; the lower bounds that the search gives for the maximum flow between the ends of each edge; and the correctness of the algorithms with their running times, O(|E||V|) and O(|E| + k|V|^2), k the edge-connectivity, for a multigraph, and O(|E| + p|V| + |V|^2 log |V|), p the number of adjacent pairs of nodes, for a network.\n\nThe running times are theorems about programs of a random-access machine with unit costs, which the formalization defines. The results from the literature that the proofs use are proved too: the sparse subgraphs of Nagamochi and Ibaraki, the max-flow min-cut theorem, and a priority queue with the amortized bounds of Fibonacci heaps. One lemma, false for a graph without edges, is proved for the other graphs.",
+  "authors": [
+    {
+      "name": "The-Anh Vu-Le"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-25-000243-v1/e7acd58f4125fff317129519dcbda663e0ecb382abdce91bf244a3d52fc5c93c/",
+    "artifact_tree_sha256": "e7acd58f4125fff317129519dcbda663e0ecb382abdce91bf244a3d52fc5c93c",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-25T16:33:09Z",
+    "renderer_commit": "e6254aed82dfc3bace3b4a7109c2c29a1cca56e8",
+    "verso_commit": "c0fce8ca212d6a33d010c3be09bec07dfa3b9ed4"
+  },
+  "classification": {
+    "arxiv": [
+      "cs.DS",
+      "math.CO"
+    ],
+    "msc2020": [
+      "05C85",
+      "05C40",
+      "05C21",
+      "68R10",
+      "68W40"
+    ]
+  },
+  "first_registered_on": "2026-12-25",
+  "formalization": {
+    "challenge_path": "palomar/Nagamochi1992/Challenge.lean",
+    "comparator_config_path": "palomar/Nagamochi1992/comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "palomar/Nagamochi1992/formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.37.0-rc1",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8"
+      },
+      {
+        "name": "cslib-frontier",
+        "repository": "cslib-community/cslib-frontier",
+        "revision": "2a214a6b5c78e50ffe3a27f1f8cf0b8bada34a16"
+      },
+      {
+        "name": "NetSciGraphTheory",
+        "repository": "formal-network-science/lean4-netsci-graph-theory",
+        "revision": "9398f76f922dfb7d16849725dc5824c87f5badb1"
+      },
+      {
+        "name": "NetworkScience",
+        "repository": "formal-network-science/lean4-netsci",
+        "revision": "ac8322235ac11cc6cc045a5c32536273ccbc33b8"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "0d8633efc105d6b15b59a8103614ae0291ee8827"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "146200e1ecbf7397e361475b5c0905adc5fe0670"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "cf947504529b8e2ee114e852133d13e4ac923e9b"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "197b8bdfd8bbfea6dff6ac04170a710b231c3aaa"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "637fdbb8689a3387a82568b07355231f892144d7"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ad0c9f87cfe7b41b93446472004724a1646a22f4"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "87486d547af639cb39c01f0d2f8025aa47d7dde1"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c830de39b67d5d447d854a4e390fff9bb0a9c897"
+      },
+      {
+        "name": "cslib",
+        "repository": "leanprover/cslib",
+        "revision": "5d861be63267a0680e6123f6a0e90a56b4c9fc22"
+      }
+    ],
+    "solution_path": "palomar/Nagamochi1992/Solution.lean",
+    "theorem_names": [
+      "Nagamochi1992Challenge.equation2_1",
+      "Nagamochi1992Challenge.maxFlow_eq_minCut",
+      "Nagamochi1992Challenge.runs_unique",
+      "Nagamochi1992Challenge.exists_isContractionSequence",
+      "Nagamochi1992Challenge.lemma4_2",
+      "Nagamochi1992Challenge.theorem4_1",
+      "Nagamochi1992Challenge.corollary4_1_1",
+      "Nagamochi1992Challenge.corollary4_1_2",
+      "Nagamochi1992Challenge.lemma5_1_1",
+      "Nagamochi1992Challenge.lemma5_1_2",
+      "Nagamochi1992Challenge.exists_isNetworkContractionSequence",
+      "Nagamochi1992Challenge.lemma5_3",
+      "Nagamochi1992Challenge.theorem5_1",
+      "Nagamochi1992Challenge.corollary5_1"
+    ]
+  },
+  "id": "PALOMAR-2026-12-25-000243",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-25T20:10:43Z",
+    "receipt_sha256": "32a8aeac8688bd32533e0147e0f9c408dd7a4c099770ce622aa0eee489deb5c6",
+    "repositories": [
+      {
+        "commit": "2a214a6b5c78e50ffe3a27f1f8cf0b8bada34a16",
+        "fork_repository": "PalomarArchive/cslib-community--cslib-frontier--c6e012158247",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000243-v1/2a214a6b5c78e50ffe3a27f1f8cf0b8bada34a16",
+        "source_repository": "cslib-community/cslib-frontier"
+      },
+      {
+        "commit": "8b0d817a1ef2a510cde1fa489c44a80cf36e13da",
+        "fork_repository": "PalomarArchive/formal-network-science--lean4-nagamochi1992--ee9ed0ad15df",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000243-v1/8b0d817a1ef2a510cde1fa489c44a80cf36e13da",
+        "source_repository": "formal-network-science/lean4-nagamochi1992"
+      },
+      {
+        "commit": "ac8322235ac11cc6cc045a5c32536273ccbc33b8",
+        "fork_repository": "PalomarArchive/formal-network-science--lean4-netsci--af0599f264af",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000243-v1/ac8322235ac11cc6cc045a5c32536273ccbc33b8",
+        "source_repository": "formal-network-science/lean4-netsci"
+      },
+      {
+        "commit": "9398f76f922dfb7d16849725dc5824c87f5badb1",
+        "fork_repository": "PalomarArchive/formal-network-science--lean4-netsci-graph-theory--5065e6f7f0f4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000243-v1/9398f76f922dfb7d16849725dc5824c87f5badb1",
+        "source_repository": "formal-network-science/lean4-netsci-graph-theory"
+      },
+      {
+        "commit": "637fdbb8689a3387a82568b07355231f892144d7",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000243-v1/637fdbb8689a3387a82568b07355231f892144d7",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "87486d547af639cb39c01f0d2f8025aa47d7dde1",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000243-v1/87486d547af639cb39c01f0d2f8025aa47d7dde1",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "cf947504529b8e2ee114e852133d13e4ac923e9b",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000243-v1/cf947504529b8e2ee114e852133d13e4ac923e9b",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "146200e1ecbf7397e361475b5c0905adc5fe0670",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000243-v1/146200e1ecbf7397e361475b5c0905adc5fe0670",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000243-v1/31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "0d8633efc105d6b15b59a8103614ae0291ee8827",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000243-v1/0d8633efc105d6b15b59a8103614ae0291ee8827",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "197b8bdfd8bbfea6dff6ac04170a710b231c3aaa",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000243-v1/197b8bdfd8bbfea6dff6ac04170a710b231c3aaa",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "ad0c9f87cfe7b41b93446472004724a1646a22f4",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000243-v1/ad0c9f87cfe7b41b93446472004724a1646a22f4",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "5d861be63267a0680e6123f6a0e90a56b4c9fc22",
+        "fork_repository": "PalomarArchive/leanprover--cslib--ce4da95284c3",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000243-v1/5d861be63267a0680e6123f6a0e90a56b4c9fc22",
+        "source_repository": "leanprover/cslib"
+      },
+      {
+        "commit": "c830de39b67d5d447d854a4e390fff9bb0a9c897",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000243-v1/c830de39b67d5d447d854a4e390fff9bb0a9c897",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Hiroshi Nagamochi"
+          },
+          {
+            "name": "Toshihide Ibaraki"
+          }
+        ],
+        "identifier": "doi:10.1137/0405004",
+        "location": "SIAM Journal on Discrete Mathematics 5 (1), 54-66 (1992)",
+        "relationship": "formalizes",
+        "title": "Computing Edge-Connectivity in Multigraphs and Capacitated Graphs",
+        "type": "article"
+      },
+      {
+        "authors": [
+          {
+            "name": "Hiroshi Nagamochi"
+          },
+          {
+            "name": "Toshihide Ibaraki"
+          }
+        ],
+        "identifier": "doi:10.1007/BF01758778",
+        "location": "Algorithmica 7, 583-596 (1992)",
+        "relationship": "background",
+        "title": "A linear-time algorithm for finding a sparse k-connected spanning subgraph of a k-connected graph",
+        "type": "article"
+      },
+      {
+        "authors": [
+          {
+            "name": "L. R. Ford"
+          },
+          {
+            "name": "D. R. Fulkerson"
+          }
+        ],
+        "identifier": "doi:10.4153/CJM-1956-045-5",
+        "location": "Canadian Journal of Mathematics 8, 399-404 (1956)",
+        "relationship": "background",
+        "title": "Maximal flow through a network",
+        "type": "article"
+      },
+      {
+        "authors": [
+          {
+            "name": "Michael L. Fredman"
+          },
+          {
+            "name": "Robert Endre Tarjan"
+          }
+        ],
+        "identifier": "doi:10.1145/28869.28874",
+        "location": "Journal of the ACM 34 (3), 596-615 (1987)",
+        "relationship": "background",
+        "title": "Fibonacci heaps and their uses in improved network optimization algorithms",
+        "type": "article"
+      },
+      {
+        "authors": [
+          {
+            "name": "Thomas Dueholm Hansen"
+          },
+          {
+            "name": "Haim Kaplan"
+          },
+          {
+            "name": "Robert E. Tarjan"
+          },
+          {
+            "name": "Uri Zwick"
+          }
+        ],
+        "identifier": "doi:10.1145/3093240",
+        "location": "ACM Transactions on Algorithms 13 (3), article 42 (2017)",
+        "relationship": "background",
+        "title": "Hollow heaps",
+        "type": "article"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/cslib-community/cslib-frontier",
+        "note": "Lean 4 (since October 2026). Its max-flow min-cut theorem is used here. It also has the lemma on the last two nodes of the search, for weights in the natural numbers, the algorithm of Stoer and Wagner in time O(n^3) on a word RAM, the algorithm of Queyranne, and Fibonacci heaps as word-RAM programs, with Dijkstra's algorithm on them; these are not used.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-papers",
+        "note": "Lean 4 (December 2026), PaperLib/Combinatorics/Network/GlobalMinCut.lean: the orders of the search, the lemma on its last two nodes and the recursion by contraction, for weights in an ordered monoid, without running times. Not used.",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-papers-2026",
+        "note": "Lean 4 (December 2026), arxiv/2608.03643, after Clay and Jordan: for simple graphs, the orders of the search, the partition into maximal spanning forests and the certificates for k-edge-connectivity, without running times. Not used.",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "https://github.com/igholami/mincut-lean",
+        "note": "Lean 4 (December 2026): the orders of the search and sparse certificates for real capacities, programs on a word RAM with real registers for the order, in time O(n^2 + nm), and for Matula's 3-approximation, in time O(n^3 + n^2 m), and the correctness of a randomized exact algorithm. Not used.",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "https://github.com/leanprover-community/mathlib4",
+        "note": "Mathlib has the multigraphs with named edges and their edge cuts.",
+        "relationship": "builds-on"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "The-Anh Vu-Le"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-25T20:10:19Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "248e2df9927bb3af9d2c7f6fa92f31b62dbd559f",
+    "report": {
+      "sha256": "540da2e214f36485c954a14670a6eb4c6426d1105404674160425009b1f70476"
+    },
+    "reviewed_at": "2026-12-25T16:45:01Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": [
+      "The `background` label obscures that the development formalizes forest partition and sparse spanning subgraph results from Nagamochi and Ibaraki’s Algorithmica paper. Use `formalizes` and retain the note identifying the proof that takes a different route.",
+      "The `background` label obscures that Hansen and coauthors’ hollow heap supplies the priority queue used in the running-time analysis. Use `adapts` and retain the note identifying the variant of their analysis."
+    ]
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "8b0d817a1ef2a510cde1fa489c44a80cf36e13da",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+    },
+    "repository": "formal-network-science/lean4-nagamochi1992",
+    "repository_url": "https://github.com/formal-network-science/lean4-nagamochi1992",
+    "tree_url": "https://github.com/formal-network-science/lean4-nagamochi1992/tree/8b0d817a1ef2a510cde1fa489c44a80cf36e13da"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "tf54h6z73p0z"
+  },
+  "title": "Nagamochi and Ibaraki 1992: computing edge-connectivity in multigraphs and capacitated graphs",
+  "trust": {
+    "challenge_bytes": 27851,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Algebra.BigOperators.Finprod",
+      "Mathlib.Algebra.Order.Archimedean.Real.Basic",
+      "Mathlib.Combinatorics.Graph.Connected.EdgeCut",
+      "Mathlib.Combinatorics.Graph.Maps",
+      "Mathlib.Combinatorics.Graph.Simple",
+      "Mathlib.Data.ENat.Lattice",
+      "Mathlib.Data.EReal.Basic",
+      "Mathlib.Data.Nat.Log",
+      "Mathlib.Data.Set.Card",
+      "Mathlib.Data.Sym.Sym2",
+      "Mathlib.Logic.Relation",
+      "Mathlib.Order.Lattice.Nat"
+    ],
+    "challenge_lines": 558,
+    "level": "high",
+    "reasons": [
+      "Challenge exceeds the preferred audit surface"
+    ]
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "d512780149df37f23fdb4e55955011e6bc3653751e5aeecfdbfd8576c70484a2",
+    "evidence_path": "evidence/PALOMAR-2026-12-25-000243-v1/a0ef06598b766bead4f3d7273fdd965dba3c63478e40c7bf6295869f078690f9/",
+    "evidence_tree_sha256": "a0ef06598b766bead4f3d7273fdd965dba3c63478e40c7bf6295869f078690f9",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.37.0-rc1/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "827754ca2ae739f458536fbe60d4614259aee5b0fa6f6336908d63339771422f",
+    "protected_config_sha256": "5412ec848ca205798f9241701f0e7f3a61f3e9a85e247966d746b96c677ceaa0",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 51808146658,
+    "solution_sha256": "f233043d112eeca5b81d9ea13da73284593fe218a6c899dc61754bced73d69ea",
+    "tool_digests": {
+      "bwrap": "468d5de36813a9577869cebcc8323032abbfda2fcc158d8a2a5ee768643cd139",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "2242a9c340f63af2aab8b8475030e2fcffaa3f24a46ce6851747a797e9e6b429",
+      "lean": "d42bdbe506509e88ecadfef183c0df6f55ddb4dd0c7a9933cb224000c0688490",
+      "leanchecker": "437c52be453b0bd769f2c9f852f4a8f1668888a8e7c50b063722e534c5993dd0",
+      "leanexport": "4f5226680a15811444273975284fcb78cf7f8e6af7afa6312ab41a5b945b8542",
+      "nanoda_bin": "5c34d6124b19dfd23c7d0377b520893cf8adec5c23fa0c809dde9e38eb201ffe"
+    },
+    "toolchain_commit": "0b77e12952ad39077d80d8bd6b66d601f225c321",
+    "verified_at": "2026-12-25T15:44:08Z",
+    "workflow_commit": "e6254aed82dfc3bace3b4a7109c2c29a1cca56e8",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51808146658"
+  },
+  "version": 1
+}
