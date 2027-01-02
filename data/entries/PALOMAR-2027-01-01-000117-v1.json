@@ -1,0 +1,632 @@
+{
+  "abstract": "For every k >= 1 and finite-rank matroid M, we formalize unconditionally in pure-kernel Lean 4 a sharp one-pass streaming algorithm for packing modular flats of rank 1 <= d_e <= k against the fractional flat benchmark P. Unpruned reverse scan achieves P <= alpha * k * w(T) (alpha >= 1); at alpha = 1, on loop-free k-matroid intersection streams (every arrival a non-loop in every component, matching Algorithm 2 of Garg, Jordan, and Svensson, arXiv:2102.04348v1, after loop discarding), the saved stack contains a k-approximation (resolving Conjecture 23 on loop-free streams), while k + 1 unit-weight linear blocks show sharpness of factor k. Exchange-chain pruning (alpha > 1, L >= 1, q = alpha^(-L)) gives W_del <= q W (sharp on geometric rank-1 streams), <= r L live records (r L + 1 on arrival), and pruned factor alpha * k / (1 - alpha^(-L)), yielding k + epsilon via epsilon_approximation_parameters. Also proved are a 3-way local modularity criterion, monotone and randomized general submodular bounds (f(∅) = 0, alpha > 1), and grouped-column linear matroid parity reductions. https://mathdiscoveries.org/results/arxiv-2102-04348-semi-streaming-algorithms-for-s-synthesis",
+  "authors": [
+    {
+      "name": "Tyler B. Hughes"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2027-01-01-000117-v1/0586241b1e7aa74ef249fa2d50bcef6bc13fdd2ca4295439112630c73e04df55/",
+    "artifact_tree_sha256": "0586241b1e7aa74ef249fa2d50bcef6bc13fdd2ca4295439112630c73e04df55",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2027-01-01T00:43:30Z",
+    "renderer_commit": "e6254aed82dfc3bace3b4a7109c2c29a1cca56e8",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "cs.DS",
+      "math.CO"
+    ],
+    "msc2020": [
+      "05B35",
+      "68W27",
+      "90C27"
+    ]
+  },
+  "first_registered_on": "2027-01-01",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "ModularFlatPacking.reverseScan_guarantees",
+      "ModularFlatPacking.unpruned_fractional_approximation",
+      "ModularFlatPacking.conjecture23_fractional_bound",
+      "ModularFlatPacking.factor_k_sharp_linear_blocks",
+      "ModularFlatPacking.pruned_fractional_approximation",
+      "ModularFlatPacking.pruning_mass_loss_sharp",
+      "ModularFlatPacking.epsilon_approximation_parameters",
+      "ModularFlatPacking.local_modularity_criterion",
+      "ModularFlatPacking.submodular_monotone_approximation",
+      "ModularFlatPacking.submodular_general_approximation",
+      "ModularFlatPacking.FiniteRankMatroid.packing_indicator_isFractionalPacking",
+      "ModularFlatPacking.FiniteRankMatroid.exists_adapted_basis",
+      "ModularFlatPacking.exists_prunedRun",
+      "ModularFlatPacking.uniform_3_4_nonmodular_boundary",
+      "ModularFlatPacking.monotone_submodular_optimal_alpha",
+      "ModularFlatPacking.general_submodular_optimal_alpha",
+      "ModularFlatPacking.kMatroidIntersection_conjecture23",
+      "ModularFlatPacking.gjsAlg2_stack_equivalence_and_conjecture23",
+      "ModularFlatPacking.linearSubspaceMatroid_submodule_isModularFlat",
+      "ModularFlatPacking.linearMatroidParity_grouped_columns_streaming"
+    ]
+  },
+  "id": "PALOMAR-2027-01-01-000117",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2027-01-01T10:03:40Z",
+    "receipt_sha256": "36ac21771887fb71c44abf4deedf4944147251df9dd23ac798ab3da331fdc7c3",
+    "repositories": [
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000117-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000117-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000117-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000117-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000117-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000117-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000117-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000117-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000117-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "cc2a9d21820068eaed49fb202484878d6b6134a2",
+        "fork_repository": "PalomarArchive/mathdiscoveries--arxiv-2102-04348-semi-streaming-algorithms-for-s-synthesis--0b2cb40534c5",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000117-v1/cc2a9d21820068eaed49fb202484878d6b6134a2",
+        "source_repository": "mathdiscoveries/arxiv-2102-04348-semi-streaming-algorithms-for-s-synthesis"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Tyler B. Hughes"
+          }
+        ],
+        "identifier": "https://doi.org/10.5281/zenodo.25531108",
+        "location": "https://doi.org/10.5281/zenodo.25531108",
+        "relationship": "formalizes",
+        "title": "A Sharp One-Pass Bound for Packing Modular Flats and Linear Matroid Parity",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Paritosh Garg"
+          },
+          {
+            "name": "Linus Jordan"
+          },
+          {
+            "name": "Ola Svensson"
+          }
+        ],
+        "identifier": "https://doi.org/10.1007/s10107-022-01858-9",
+        "location": "IPCO 2021 (LNCS 12707, pp. 208-222); Math. Program. 197 (2023), 967-990; arXiv:2102.04348v1 (Algorithms 2 and 5, Theorem 19 with O(delta) term, Proposition 21, and Conjecture 23 on p. 18)",
+        "relationship": "adapts",
+        "title": "Semi-Streaming Algorithms for Submodular Matroid Intersection",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Chien-Chung Huang"
+          },
+          {
+            "name": "Francois Sellier"
+          }
+        ],
+        "identifier": "https://doi.org/10.1007/s00453-024-01272-x",
+        "location": "Algorithmica 86(11) (2024), 3598-3628, doi:10.1007/s00453-024-01272-x; arXiv:2107.13071v3",
+        "relationship": "background",
+        "title": "Semi-streaming Algorithms for Submodular Function Maximization Under b-Matching, Matroid, and Matchoid Constraints",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Paritosh Garg"
+          }
+        ],
+        "identifier": "https://doi.org/10.5075/epfl-thesis-9258",
+        "location": "PhD thesis, EPFL (2022), doi:10.5075/epfl-thesis-9258",
+        "relationship": "background",
+        "title": "Streaming and Matching Problems with Submodular Functions",
+        "type": "other"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Amit Chakrabarti"
+          },
+          {
+            "name": "Sagar Kale"
+          }
+        ],
+        "identifier": "https://doi.org/10.1007/s10107-015-0900-7",
+        "location": "Mathematical Programming 154 (2015), 225-247, doi:10.1007/s10107-015-0900-7; arXiv:1309.2038v2",
+        "relationship": "background",
+        "title": "Submodular maximization meets streaming: matchings, matroids, and more",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Ami Paz"
+          },
+          {
+            "name": "Gregory Schwartzman"
+          }
+        ],
+        "identifier": "https://doi.org/10.1137/1.9781611974782.140",
+        "location": "SODA 2017, pp. 2153-2161, doi:10.1137/1.9781611974782.140; arXiv:1702.04536v2",
+        "relationship": "background",
+        "title": "A (2+epsilon)-approximation for maximum weight matching in the semi-streaming model",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Roie Levin"
+          },
+          {
+            "name": "David Wajc"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2008.10062",
+        "location": "arXiv:2008.10062v2 (2021)",
+        "relationship": "background",
+        "title": "Streaming Submodular Matching Meets the Primal-Dual Method",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Niv Buchbinder"
+          },
+          {
+            "name": "Moran Feldman"
+          },
+          {
+            "name": "Joseph Naor"
+          },
+          {
+            "name": "Roy Schwartz"
+          }
+        ],
+        "identifier": "https://doi.org/10.1137/1.9781611973402.106",
+        "location": "SODA 2014, pp. 1433-1452, doi:10.1137/1.9781611973402.106 (Lemma 2.2, reproduced as Garg-Jordan-Svensson Lemma 13 and Levin-Wajc Lemma 2.2)",
+        "relationship": "background",
+        "title": "Submodular Maximization with Cardinality Constraints",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Henrik Reinstaedtler"
+          },
+          {
+            "name": "S M Ferdous"
+          },
+          {
+            "name": "Alex Pothen"
+          },
+          {
+            "name": "Bora Ucar"
+          },
+          {
+            "name": "Christian Schulz"
+          }
+        ],
+        "identifier": "https://doi.org/10.4230/LIPIcs.ESA.2025.79",
+        "location": "ESA 2025, LIPIcs vol. 351, pp. 79:1-79:19, doi:10.4230/LIPIcs.ESA.2025.79; arXiv:2502.13636v2",
+        "relationship": "background",
+        "title": "Semi-Streaming Algorithms for Hypergraph Matching",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "C.-C. Huang"
+          },
+          {
+            "name": "N. Kakimura"
+          },
+          {
+            "name": "Y. Kobayashi"
+          },
+          {
+            "name": "T. Terao"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2603.17345",
+        "location": "arXiv:2603.17345v1 (2026), doi:10.48550/arXiv.2603.17345",
+        "relationship": "background",
+        "title": "Polynomial Kernels with Reachability for Weighted d-Matroid Intersection",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Hiroshi Hirai"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2608.13972",
+        "location": "arXiv:2608.13972v1 (2026), Equation (1.1), p. 2",
+        "relationship": "background",
+        "title": "Horospherically Convex Optimization for Fractional Subspace Packing and Its Applications",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Dion Gijswijt"
+          },
+          {
+            "name": "Gyula Pap"
+          }
+        ],
+        "identifier": "https://doi.org/10.1016/j.jctb.2013.05.004",
+        "location": "J. Combin. Theory Ser. B 103(4) (2013), 509-520, doi:10.1016/j.jctb.2013.05.004; arXiv:0806.1818v2",
+        "relationship": "background",
+        "title": "An Algorithm for Weighted Fractional Matroid Matching",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Taihei Oki"
+          },
+          {
+            "name": "Tasuku Soma"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2207.07946",
+        "location": "arXiv:2207.07946v2 (2024)",
+        "relationship": "background",
+        "title": "Algebraic Algorithms for Fractional Linear Matroid Parity via Non-Commutative Rank",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "John H. Vande Vate"
+          }
+        ],
+        "identifier": "https://doi.org/10.1016/0095-8956(92)90037-x",
+        "location": "J. Combin. Theory Ser. B 55 (1992), 133-145, doi:10.1016/0095-8956(92)90037-x",
+        "relationship": "background",
+        "title": "Fractional Matroid Matchings",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Jon Lee"
+          },
+          {
+            "name": "Maxim Sviridenko"
+          },
+          {
+            "name": "Jan Vondrak"
+          }
+        ],
+        "identifier": "https://doi.org/10.1137/11083232x",
+        "location": "SIAM J. Comput. 42(1) (2013), 357-379, doi:10.1137/11083232x",
+        "relationship": "background",
+        "title": "Matroid Matching: The Power of Local Search",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Ashwinkumar B. V."
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/1009.5037",
+        "location": "arXiv:1009.5037v2 (2010), doi:10.48550/arXiv.1009.5037",
+        "relationship": "background",
+        "title": "Buyback problem: approximate matroid intersection with cancellation costs",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Moran Feldman"
+          },
+          {
+            "name": "Ashkan Norouzi-Fard"
+          },
+          {
+            "name": "Ola Svensson"
+          },
+          {
+            "name": "Rico Zenklusen"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2204.05154",
+        "location": "arXiv:2204.05154v1 (2022), doi:10.48550/arXiv.2204.05154",
+        "relationship": "background",
+        "title": "Submodular maximization subject to matroid intersection on the fly",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Niv Buchbinder"
+          },
+          {
+            "name": "Moran Feldman"
+          },
+          {
+            "name": "Siyue Liu"
+          },
+          {
+            "name": "Sherry Sarkar"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2605.14296",
+        "location": "arXiv:2605.14296v1 (2026), doi:10.48550/arXiv.2605.14296",
+        "relationship": "background",
+        "title": "Semi-streaming algorithms for submodular maximization under random arrival order",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Vaneet Aggarwal"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2612.12415",
+        "location": "arXiv:2612.12415v1 (2026), doi:10.48550/arXiv.2612.12415",
+        "relationship": "background",
+        "title": "Leading constants for random-order submodular maximization over p-systems",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Tyler B. Hughes"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2027-01-01T10:03:08Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "248e2df9927bb3af9d2c7f6fa92f31b62dbd559f",
+    "report": {
+      "sha256": "c5c57d20be2c0426c5707aec65285fab26f6173d744f22424f1100187dfe127b"
+    },
+    "reviewed_at": "2027-01-01T02:10:30Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "cc2a9d21820068eaed49fb202484878d6b6134a2",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "repository": "mathdiscoveries/arxiv-2102-04348-semi-streaming-algorithms-for-s-synthesis",
+    "repository_url": "https://github.com/mathdiscoveries/arxiv-2102-04348-semi-streaming-algorithms-for-s-synthesis",
+    "tree_url": "https://github.com/mathdiscoveries/arxiv-2102-04348-semi-streaming-algorithms-for-s-synthesis/tree/cc2a9d21820068eaed49fb202484878d6b6134a2"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "agvce0vac2ym"
+  },
+  "title": "A Sharp One-Pass Bound for Packing Modular Flats and Linear Matroid Parity",
+  "trust": {
+    "challenge_bytes": 57497,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+      "Mathlib.Algebra.BigOperators.Ring.Finset",
+      "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+      "Mathlib.Analysis.Real.Sqrt",
+      "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+      "Mathlib.Basic.Real.Basic",
+      "Mathlib.Data.Finset.Card",
+      "Mathlib.Data.Finset.Sort",
+      "Mathlib.Data.Finset.Union",
+      "Mathlib.LinearAlgebra.Dimension.Constructions",
+      "Mathlib.LinearAlgebra.Dimension.DivisionRing",
+      "Mathlib.LinearAlgebra.Dimension.Finite",
+      "Mathlib.LinearAlgebra.Dimension.Finrank",
+      "Mathlib.LinearAlgebra.Dimension.RankNullity",
+      "Mathlib.LinearAlgebra.FiniteDimensional.Defs",
+      "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas",
+      "Mathlib.LinearAlgebra.StdBasis",
+      "Mathlib.Tactic.FinCases",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Push",
+      "Mathlib.Tactic.Tauto"
+    ],
+    "challenge_lines": 992,
+    "level": "high",
+    "reasons": [
+      "Challenge exceeds the preferred audit surface"
+    ]
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "9cbe3a8f143cc06a7ba582256e3ef317be4dd76c857d410ed233297a11e48b73",
+    "evidence_path": "evidence/PALOMAR-2027-01-01-000117-v1/a4be4eaf6e022099aae0928ad73a96262e80387a5ed4706a033c77cb7de72868/",
+    "evidence_tree_sha256": "a4be4eaf6e022099aae0928ad73a96262e80387a5ed4706a033c77cb7de72868",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "b8341c23f2ab6902f61fde4251db7f7fb05777f174dcf91ca7bb21965128ccd7",
+    "protected_config_sha256": "3c191886f1ef8db0508a1a70153e620dbc412a4924781c4f9bc88eebc9e67af9",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 51849006321,
+    "solution_sha256": "cbf799fcba21214076505f0ee62db11a3c9958dbd99ebff888a8732d94f5afe3",
+    "tool_digests": {
+      "bwrap": "317fdd7a27dc96129866dc819ec83b3663f0daba022a73868043dc7039a2c141",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-25T21:18:08Z",
+    "workflow_commit": "e6254aed82dfc3bace3b4a7109c2c29a1cca56e8",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51849006321"
+  },
+  "version": 1
+}

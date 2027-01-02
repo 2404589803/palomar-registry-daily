@@ -1,0 +1,412 @@
+{
+  "abstract": "A Lean 4 formalization of Traag, Waltman and van Eck, \"From Louvain to Leiden: guaranteeing well-connected communities\" (Scientific Reports 9, 5233, 2019).\n\nThe Louvain and the Leiden algorithms look for partitions of the nodes of a network with a high modularity or a high value of the Constant Potts Model. Both are formalized from the paper's pseudo-code, as relations between an input and its possible outputs, and the Leiden algorithm also with the probabilities of its random choices.\n\nProved: the Louvain algorithm may return disconnected and arbitrarily badly connected communities; an optimal partition can be reached from single nodes by non-decreasing moves of single nodes, but not always by greedy ones; each iteration of the Leiden algorithm returns gamma-separated and gamma-connected communities; a partition that an iteration keeps is subpartition gamma-dense and node optimal; the partitions that no iteration can change are the subset optimal ones, and the iterated algorithm almost surely ends at one of them; and the bound on the quality of an optimal partition given by a uniformly gamma-dense one. Some claims are proved with a hypothesis that the paper does not state: gamma <= 1 in the bound, and nodes of positive size (for modularity, no isolated node) in Lemma 2 and for the connectivity of the communities; the claims fail without it.\n\nThe experiments of the paper, and the results of other works that it cites for context, are not formalized.",
+  "authors": [
+    {
+      "name": "The-Anh Vu-Le"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2027-01-01-000044-v1/cb55dba759c13944c52e9952f6ddc5a1504cf332a65cd9fdfcd720b7b308c470/",
+    "artifact_tree_sha256": "cb55dba759c13944c52e9952f6ddc5a1504cf332a65cd9fdfcd720b7b308c470",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-25T18:36:16Z",
+    "renderer_commit": "e6254aed82dfc3bace3b4a7109c2c29a1cca56e8",
+    "verso_commit": "c0fce8ca212d6a33d010c3be09bec07dfa3b9ed4"
+  },
+  "classification": {
+    "arxiv": [
+      "cs.SI",
+      "cs.DS"
+    ],
+    "msc2020": [
+      "05C85",
+      "05C82",
+      "90C27",
+      "62H30",
+      "91D30",
+      "60J20",
+      "68W20"
+    ]
+  },
+  "first_registered_on": "2027-01-01",
+  "formalization": {
+    "challenge_path": "palomar/Leiden/Challenge.lean",
+    "comparator_config_path": "palomar/Leiden/comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "palomar/Leiden/formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.37.0-rc1",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8"
+      },
+      {
+        "name": "NetSciCommunityDetection",
+        "repository": "formal-network-science/lean4-netsci-community-detection",
+        "revision": "b7f0ef44effb525bab5de07cbf8169f0895d9a41"
+      },
+      {
+        "name": "NetworkScience",
+        "repository": "formal-network-science/lean4-netsci",
+        "revision": "ac8322235ac11cc6cc045a5c32536273ccbc33b8"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "0d8633efc105d6b15b59a8103614ae0291ee8827"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "146200e1ecbf7397e361475b5c0905adc5fe0670"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "cf947504529b8e2ee114e852133d13e4ac923e9b"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "197b8bdfd8bbfea6dff6ac04170a710b231c3aaa"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "637fdbb8689a3387a82568b07355231f892144d7"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ad0c9f87cfe7b41b93446472004724a1646a22f4"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "87486d547af639cb39c01f0d2f8025aa47d7dde1"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c830de39b67d5d447d854a4e390fff9bb0a9c897"
+      }
+    ],
+    "solution_path": "palomar/Leiden/Solution.lean",
+    "theorem_names": [
+      "LeidenChallenge.quality_cpm",
+      "LeidenChallenge.quality_modularity",
+      "LeidenChallenge.quality_aggregate_bot",
+      "LeidenChallenge.theorem1",
+      "LeidenChallenge.greedy_example",
+      "LeidenChallenge.louvain_separated",
+      "LeidenChallenge.louvain_nodeOptimal",
+      "LeidenChallenge.louvain_disconnected",
+      "LeidenChallenge.louvain_badlyConnected",
+      "LeidenChallenge.exists_leidenIteration",
+      "LeidenChallenge.theorem4",
+      "LeidenChallenge.theorem5",
+      "LeidenChallenge.leiden_isConnected",
+      "LeidenChallenge.theorem6",
+      "LeidenChallenge.theorem7",
+      "LeidenChallenge.lemma8",
+      "LeidenChallenge.theorem11",
+      "LeidenChallenge.corollary12",
+      "LeidenChallenge.leidenLaw_ne_zero_iff",
+      "LeidenChallenge.sum_leidenLaw",
+      "LeidenChallenge.exists_isLeidenProcess",
+      "LeidenChallenge.leiden_converges",
+      "LeidenChallenge.theorem14"
+    ]
+  },
+  "id": "PALOMAR-2027-01-01-000044",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2027-01-01T03:53:07Z",
+    "receipt_sha256": "6863d880c8664bb9b8a8a6ae8128a850ceca138d6a05cb3343571150f9870cbf",
+    "repositories": [
+      {
+        "commit": "0c00300354115f77f58438b397aeb5aa6825d890",
+        "fork_repository": "PalomarArchive/formal-network-science--lean4-leiden--5dc395a31800",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000044-v1/0c00300354115f77f58438b397aeb5aa6825d890",
+        "source_repository": "formal-network-science/lean4-leiden"
+      },
+      {
+        "commit": "ac8322235ac11cc6cc045a5c32536273ccbc33b8",
+        "fork_repository": "PalomarArchive/formal-network-science--lean4-netsci--af0599f264af",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000044-v1/ac8322235ac11cc6cc045a5c32536273ccbc33b8",
+        "source_repository": "formal-network-science/lean4-netsci"
+      },
+      {
+        "commit": "b7f0ef44effb525bab5de07cbf8169f0895d9a41",
+        "fork_repository": "PalomarArchive/formal-network-science--lean4-netsci-community-detection--82bcb770c0fe",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000044-v1/b7f0ef44effb525bab5de07cbf8169f0895d9a41",
+        "source_repository": "formal-network-science/lean4-netsci-community-detection"
+      },
+      {
+        "commit": "637fdbb8689a3387a82568b07355231f892144d7",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000044-v1/637fdbb8689a3387a82568b07355231f892144d7",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "87486d547af639cb39c01f0d2f8025aa47d7dde1",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000044-v1/87486d547af639cb39c01f0d2f8025aa47d7dde1",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "cf947504529b8e2ee114e852133d13e4ac923e9b",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000044-v1/cf947504529b8e2ee114e852133d13e4ac923e9b",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "146200e1ecbf7397e361475b5c0905adc5fe0670",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000044-v1/146200e1ecbf7397e361475b5c0905adc5fe0670",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000044-v1/31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "0d8633efc105d6b15b59a8103614ae0291ee8827",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000044-v1/0d8633efc105d6b15b59a8103614ae0291ee8827",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "197b8bdfd8bbfea6dff6ac04170a710b231c3aaa",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000044-v1/197b8bdfd8bbfea6dff6ac04170a710b231c3aaa",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "ad0c9f87cfe7b41b93446472004724a1646a22f4",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000044-v1/ad0c9f87cfe7b41b93446472004724a1646a22f4",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c830de39b67d5d447d854a4e390fff9bb0a9c897",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000044-v1/c830de39b67d5d447d854a4e390fff9bb0a9c897",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Vincent A. Traag"
+          },
+          {
+            "name": "Ludo Waltman"
+          },
+          {
+            "name": "Nees Jan van Eck"
+          }
+        ],
+        "identifier": "doi:10.1038/s41598-019-41695-z",
+        "location": "Scientific Reports 9, 5233 (2019); arXiv:1810.08473v3",
+        "relationship": "formalizes",
+        "title": "From Louvain to Leiden: guaranteeing well-connected communities",
+        "type": "article"
+      },
+      {
+        "authors": [
+          {
+            "name": "M. E. J. Newman"
+          },
+          {
+            "name": "M. Girvan"
+          }
+        ],
+        "identifier": "doi:10.1103/PhysRevE.69.026113",
+        "location": "Physical Review E 69, 026113 (2004)",
+        "relationship": "background",
+        "title": "Finding and evaluating community structure in networks",
+        "type": "article"
+      },
+      {
+        "authors": [
+          {
+            "name": "V. A. Traag"
+          },
+          {
+            "name": "P. Van Dooren"
+          },
+          {
+            "name": "Y. Nesterov"
+          }
+        ],
+        "identifier": "doi:10.1103/PhysRevE.84.016114",
+        "location": "Physical Review E 84, 016114 (2011)",
+        "relationship": "background",
+        "title": "Narrow scope for resolution-limit-free community detection",
+        "type": "article"
+      },
+      {
+        "authors": [
+          {
+            "name": "Vincent D. Blondel"
+          },
+          {
+            "name": "Jean-Loup Guillaume"
+          },
+          {
+            "name": "Renaud Lambiotte"
+          },
+          {
+            "name": "Etienne Lefebvre"
+          }
+        ],
+        "identifier": "doi:10.1088/1742-5468/2008/10/P10008",
+        "location": "Journal of Statistical Mechanics: Theory and Experiment, P10008 (2008)",
+        "relationship": "background",
+        "title": "Fast unfolding of communities in large networks",
+        "type": "article"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/andreswebs/meso",
+        "note": "Lean 4, directory verification/lean (2026): a model of the Louvain and Leiden algorithms for modularity and the Constant Potts Model. Its documentation and main statements prove that aggregation keeps the quality, that the loops stop, that the refinement phase gives connected communities, and, for the Constant Potts Model, guarantees of a partition that no move of a set of nodes improves, which is a hypothesis there. The random choices, the convergence, the reachability of optimal partitions and the bound of Theorem 14 are not in its documentation. Its proofs were not read or built, and nothing of it is used.",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "https://github.com/formal-network-science/lean4-louvain",
+        "note": "Lean 4, in the same collection: the Louvain algorithm of Blondel et al. (2008), with the gain of a move, the end of its loops, and aggregation. It does not treat the connectivity of the communities. Not used.",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-papers-2022",
+        "note": "Its entry on arXiv:2209.11617 proves the gain formula of the Louvain algorithm and that its aggregation keeps the modularity. Only its public description was read.",
+        "relationship": "independent"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "The-Anh Vu-Le"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2027-01-01T03:52:35Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "248e2df9927bb3af9d2c7f6fa92f31b62dbd559f",
+    "report": {
+      "sha256": "598d68866bc4dc3b4c27266c5f8ae9787b5b0b3f4d9e6e3f422de2d2ec2f73f6"
+    },
+    "reviewed_at": "2026-12-25T19:05:01Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "0c00300354115f77f58438b397aeb5aa6825d890",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+    },
+    "repository": "formal-network-science/lean4-leiden",
+    "repository_url": "https://github.com/formal-network-science/lean4-leiden",
+    "tree_url": "https://github.com/formal-network-science/lean4-leiden/tree/0c00300354115f77f58438b397aeb5aa6825d890"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "bphyq96u36io"
+  },
+  "title": "Leiden: guaranteeing well-connected communities (Traag, Waltman, van Eck 2019)",
+  "trust": {
+    "challenge_bytes": 36853,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Analysis.SpecialFunctions.Exp",
+      "Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected",
+      "Mathlib.Combinatorics.SimpleGraph.Finite",
+      "Mathlib.Data.List.Permutation",
+      "Mathlib.Data.Sym.Card",
+      "Mathlib.Logic.Relation",
+      "Mathlib.MeasureTheory.Measure.Typeclasses.Probability",
+      "Mathlib.Order.Partition.Finpartition"
+    ],
+    "challenge_lines": 697,
+    "level": "high",
+    "reasons": [
+      "Challenge exceeds the preferred audit surface"
+    ]
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "e7018883963cacd13d56bba3d1ba148a559edd307df95ba3faf90afcd83d4d29",
+    "evidence_path": "evidence/PALOMAR-2027-01-01-000044-v1/8436557788789367c5ca391b9550e8f12155eb0a044f520cddd91a8a10950d3a/",
+    "evidence_tree_sha256": "8436557788789367c5ca391b9550e8f12155eb0a044f520cddd91a8a10950d3a",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.37.0-rc1/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "bc8b2db4e94fb42dbcbd476e869b576d06fc2ded261494555574374b3aaeec0b",
+    "protected_config_sha256": "dc04f0410a48fb55c5dfe987fd88dbeb873c45eb3a32ebff988b7dda6751a02f",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 51825964283,
+    "solution_sha256": "c55a9519084f1b9aae3f36857d1f7516c841d15525ad6f615af7feeba42906a2",
+    "tool_digests": {
+      "bwrap": "4375078730b598c91cba605b5a1fc02bedbb33077866ac351025718f9e22a833",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "2242a9c340f63af2aab8b8475030e2fcffaa3f24a46ce6851747a797e9e6b429",
+      "lean": "d42bdbe506509e88ecadfef183c0df6f55ddb4dd0c7a9933cb224000c0688490",
+      "leanchecker": "437c52be453b0bd769f2c9f852f4a8f1668888a8e7c50b063722e534c5993dd0",
+      "leanexport": "4f5226680a15811444273975284fcb78cf7f8e6af7afa6312ab41a5b945b8542",
+      "nanoda_bin": "5c34d6124b19dfd23c7d0377b520893cf8adec5c23fa0c809dde9e38eb201ffe"
+    },
+    "toolchain_commit": "0b77e12952ad39077d80d8bd6b66d601f225c321",
+    "verified_at": "2026-12-25T18:05:04Z",
+    "workflow_commit": "e6254aed82dfc3bace3b4a7109c2c29a1cca56e8",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51825964283"
+  },
+  "version": 1
+}

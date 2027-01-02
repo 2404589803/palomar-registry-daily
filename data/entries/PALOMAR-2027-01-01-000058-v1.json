@@ -1,0 +1,334 @@
+{
+  "abstract": "Standalone Lean 4.35.0 formalization over Mathlib resolving the open question in Remark 2.7 of Michael Simkin (*The number of n-queens configurations*, Advances in Mathematics 427 (2023), 109127, arXiv:2107.13460v3) in the affirmative: on the continuum chessboard `[-1/2, 1/2]²` equipped with the weak topology on Borel probability measures (`ProbabilityMeasure BoardSquare`), the space `Γ` (`Queenons = closure StepQueenons`) of queenons coincides with the space `Γ'` (`SubUniformPermutons`) of all permutons having sub-uniform diagonal marginals, with no absolute-continuity hypothesis (`queenons_eq_subUniformPermutons`). In Simkin's paper, `Γ ⊆ Γ'` follows from weak closedness of `Γ'` (Observation 2.6) and `Γ' ⊆ Γ` is noted in Remark 2.7 when the measure is absolutely continuous with respect to two-dimensional Lebesgue measure (using Observation 3.8 and Lemma 3.5 / Remark 3.10), while the general case—covering singular measures in `Γ'`—was left open. To prove `Γ' ⊆ Γ` for an arbitrary `μ ∈ SubUniformPermutons`, we inset `μ` by `1 - ε`, convolve the inset probability measure against a uniform `ε × ε` box kernel, scale the resulting normalized convolution by `(1 - ε)²`, and add the nonnegative product boundary correction `1 - ψ_ε(x) ψ_ε(y)` to restore total mass `1` and exact uniform coordinate marginals (yielding a `(3 / ε²)`-Lipschitz permuton density `g_ε` whose diagonal strip integrals are bounded by `(1 + ε)(b - a)`). We then mix `(1 - 6ε) g_ε + 6ε κ` with Simkin's `3 × 3` slack step queenon `κ`, and average over a `(3m) × (3m)` grid (`m = ⌈20 / ε³⌉ + 1`) to construct explicit `(3m)`-step queenons converging weakly to `μ`. `Challenge.lean` defines `boardLebesgue`, `gridCell`, `IsPermuton`, `IsNStepPermuton`, `IsStepPermuton`, `HasSubUniformDiagonals`, `StepQueenons`, `Queenons`, and `SubUniformPermutons` and states `queenons_eq_subUniformPermutons` directly on Mathlib interfaces (with a deliberate `sorry` placeholder on the theorem statement in `Challenge.lean` as required by the Comparator format)—all 9 definitions and the headline theorem `queenons_eq_subUniformPermutons` are explicitly audited in `comparator.json`. Scope boundary: Simkin's external characterization identifying `Γ` with the weak limits of empirical measures of `n`-queens configurations (Observation 2.5 and Theorem 2.11 of Simkin 2023) and the illustrative singular example of Pólya's modular `n`-queens limit are expository context not formalized in Lean. `Solution.lean` matches `Challenge.lean` in Lean 4.35.0 under the MIT license across 5 internal modules under `SimkinQueenonClosureImpl/` with zero `sorry` in the verified `Solution` development, zero `native_decide`, zero `_private` constants in `Challenge.lean`, and strictly the three standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).",
+  "authors": [
+    {
+      "name": "Toru Tanaka"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2027-01-01-000058-v1/14e582f8b98491db451b80eb6f1dee50d5b21489ae8175a2e4f0d55756930ca0/",
+    "artifact_tree_sha256": "14e582f8b98491db451b80eb6f1dee50d5b21489ae8175a2e4f0d55756930ca0",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-25T01:26:23Z",
+    "renderer_commit": "063828e4d5a13cb3a5f7a5f853b3c320e2d980dc",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO",
+      "math.PR"
+    ],
+    "msc2020": [
+      "05A16",
+      "05B15",
+      "28A33",
+      "60B10",
+      "68V20"
+    ]
+  },
+  "first_registered_on": "2027-01-01",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [
+      "SimkinQueenonClosure.boardLebesgue",
+      "SimkinQueenonClosure.gridCell",
+      "SimkinQueenonClosure.IsPermuton",
+      "SimkinQueenonClosure.IsNStepPermuton",
+      "SimkinQueenonClosure.IsStepPermuton",
+      "SimkinQueenonClosure.HasSubUniformDiagonals",
+      "SimkinQueenonClosure.StepQueenons",
+      "SimkinQueenonClosure.Queenons",
+      "SimkinQueenonClosure.SubUniformPermutons"
+    ],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "six-vs-seven",
+        "repository": "ObuchiYuki/quadratic-mc-gap",
+        "revision": "ec22ac162020a7700d32292a7115a87e0177fcd1"
+      },
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "SimkinQueenonClosure.queenons_eq_subUniformPermutons"
+    ]
+  },
+  "id": "PALOMAR-2027-01-01-000058",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2027-01-01T05:07:33Z",
+    "receipt_sha256": "2fab45bd52b2fd6d0196451876fba6f8e806a33f2a36614541e066cf91fd6f95",
+    "repositories": [
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000058-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000058-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000058-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000058-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000058-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000058-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000058-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000058-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000058-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "ec22ac162020a7700d32292a7115a87e0177fcd1",
+        "fork_repository": "PalomarArchive/ObuchiYuki--quadratic-mc-gap--b16415e4ce6d",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000058-v1/ec22ac162020a7700d32292a7115a87e0177fcd1",
+        "source_repository": "ObuchiYuki/quadratic-mc-gap"
+      },
+      {
+        "commit": "2a89840385be7f7d2eb3b0b66ca018e6d0d87d9d",
+        "fork_repository": "PalomarArchive/truth-mines--simkin-queenon-closure--779d4241c4c0",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000058-v1/2a89840385be7f7d2eb3b0b66ca018e6d0d87d9d",
+        "source_repository": "truth-mines/simkin-queenon-closure"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Toru Tanaka"
+          }
+        ],
+        "identifier": "https://github.com/tomato414941/truth-mines/tree/892cb3b939c9643c57baeb2c02ef77e0f2cbc6a7/TruthMines/Results/SimkinQueenonClosure",
+        "location": "GitHub repository tomato414941/truth-mines, commit 892cb3b939c9643c57baeb2c02ef77e0f2cbc6a7 (PR #1409, 2026-12-24)",
+        "relationship": "adapts",
+        "title": "Simkin's Question on the Space of Queenons (TruthMines/Results/SimkinQueenonClosure)",
+        "type": "other"
+      },
+      {
+        "authors": [
+          {
+            "name": "Michael Simkin"
+          }
+        ],
+        "identifier": "doi:10.1016/j.aim.2023.109127",
+        "location": "Advances in Mathematics 427 (2023), 109127 (arXiv:2107.13460v3), Section 1.3, Section 2.1 (Definitions 2.1-2.4, Observation 2.6, Remark 2.7), and Section 3 (Observation 3.8, Lemma 3.5, Remark 3.10)",
+        "relationship": "background",
+        "title": "The number of n-queens configurations",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Michael Simkin"
+          }
+        ],
+        "identifier": "arxiv:2107.13460",
+        "location": "arXiv:2107.13460v3, Section 2.1 (Definitions 2.1-2.4, Remark 2.7) and Section 3 (Observation 3.8)",
+        "relationship": "background",
+        "title": "The number of n-queens configurations (arXiv preprint)",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/tomato414941/truth-mines/tree/892cb3b939c9643c57baeb2c02ef77e0f2cbc6a7/TruthMines/Results/SimkinQueenonClosure",
+        "note": "Upstream Lean 4.35.0 repository `tomato414941/truth-mines` at commit `892cb3b939c9643c57baeb2c02ef77e0f2cbc6a7` (PR #1409), carrying forward the exact 5-module closure of `TruthMines.Results.SimkinQueenonClosure.Solution` into the standalone `SimkinQueenonClosureImpl` library under MIT licensing.",
+        "relationship": "adapts"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Toru Tanaka"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2027-01-01T05:07:05Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "248e2df9927bb3af9d2c7f6fa92f31b62dbd559f",
+    "report": {
+      "sha256": "d8a5012224765fff889dd959a9a1df5baec4b19d3dd879c7abeb78d0696600ed"
+    },
+    "reviewed_at": "2026-12-25T01:48:04Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "2a89840385be7f7d2eb3b0b66ca018e6d0d87d9d",
+    "license": {
+      "declared_identifier": "MIT",
+      "detected_identifier": "MIT",
+      "path": "LICENSE",
+      "sha256": "fb33acb3d563cbe4ceaff79b78f7ee45f184a3ca64fcd52c2f9ec61e6c310169"
+    },
+    "repository": "truth-mines/simkin-queenon-closure",
+    "repository_url": "https://github.com/truth-mines/simkin-queenon-closure",
+    "tree_url": "https://github.com/truth-mines/simkin-queenon-closure/tree/2a89840385be7f7d2eb3b0b66ca018e6d0d87d9d"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "tt68af6n9y1b"
+  },
+  "title": "Resolution of Simkin's Question on the Space of Queenons (Γ = Γ')",
+  "trust": {
+    "challenge_bytes": 5206,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+      "Mathlib.MeasureTheory.Measure.ProbabilityMeasure",
+      "Mathlib.MeasureTheory.Measure.Prod"
+    ],
+    "challenge_lines": 105,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "78c5406dfb1bddb06c29902b90fed8158d7799bfddf11d1c68b79cbff207762f",
+    "evidence_path": "evidence/PALOMAR-2027-01-01-000058-v1/94574c09634976496858cc7f576df6bfc60f25ea09128e1aeb263a65f94ba704/",
+    "evidence_tree_sha256": "94574c09634976496858cc7f576df6bfc60f25ea09128e1aeb263a65f94ba704",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "ac69e7eb01016207084bcf092e5f122c33122792f897ad9d9b716674266cbeb8",
+    "protected_config_sha256": "3b19ab9757a47a17d8ae433ae4b6aea83811e1d1ea4836794fc950d9d9dc84e3",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 51697930732,
+    "solution_sha256": "960a2fcbf8eeace75a21ec116258534c9622aca3b17b127bd4d75714c7fa5110",
+    "tool_digests": {
+      "bwrap": "a5e222c91b81013a07a9e534d5ea41eeda534d48c6d34a4dcd08b78e6b13ff0c",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-25T01:10:31Z",
+    "workflow_commit": "063828e4d5a13cb3a5f7a5f853b3c320e2d980dc",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51697930732"
+  },
+  "version": 1
+}

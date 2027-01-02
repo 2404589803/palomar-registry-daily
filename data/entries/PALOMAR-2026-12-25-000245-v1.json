@@ -1,0 +1,370 @@
+{
+  "abstract": "Lean 4 (v4.36.0) kernel-verified formalization of dense and rectification results for Erdős Problem #475 (Graham's Rearrangement Conjecture in F_p \\ {0}), matching the exact IsValidOrdering predicate of FormalConjectures/ErdosProblems/475.lean with zero sorry in Solution.lean and LeanVerifier/* (Challenge.lean deliberately contains the four comparator placeholder sorries), zero native_decide, zero finite-case bitmask tables in Solution.lean's import graph, and only standard Lean axioms [propext, Quot.sound, Classical.choice]. The four compared theorems in comparator.json / Challenge.lean / Solution.lean cover two purely analytic/algebraic regimes: (1) Rectification regime: Erdos475.erdos_475_int formalizes Kravitz's integer rearrangement theorem (arXiv:2407.01835, Theorem 1.3: every finite subset A subseteq Z \\ {0} admits a valid ordering, proved via his positive-before-negative bounded ordering erdos_475_int_bounded), and Erdos475.erdos_475_card_pow_lt proves the explicit finite-field rectification bound |A|^|A| < p for every prime p by combining erdos_475_int_bounded with a self-contained Dirichlet pigeonhole dilation directly in F_p^x (in place of Lev's Freiman-isomorphism Theorem 2.1 used in Kravitz's Theorem 1.2; for every prime p >= 7, Kravitz's logarithmic condition |A| <= log p / log log p implies |A|^|A| < p, and the power condition covers additional cases such as p = 29, |A| = 3); (2) Dense regime (all primes p): Erdos475.erdos_475_dense_ge_sub_four proves the unconditional all-primes dense frontier p <= |A| + 4 (|A| >= p - 4, covering both zero-sum and non-zero-sum subsets) via a closed-form Walecki-FGM 2-arc splice and antipodal parity-reflection construction, extending the non-zero-sum |A| >= p - 3 regime of Hicks-Ollis-Schmitt (arXiv:1809.02684); and Erdos475.erdos_475_dense_ge_sub_five_of_neg_sum_not_mem extends this to the all-primes |A| = p - 5 sub-frontier whenever A.sum id != 0 and -A.sum id not in A via zero-sum complement absorption.",
+  "authors": [
+    {
+      "name": "Jose Antonio Ponce Cerón"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-25-000245-v1/e97d4827e0dcf352bb530a73c15d8b21a91530bfa84932b0368e59faeb3fbcde/",
+    "artifact_tree_sha256": "e97d4827e0dcf352bb530a73c15d8b21a91530bfa84932b0368e59faeb3fbcde",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-25T13:50:43Z",
+    "renderer_commit": "e6254aed82dfc3bace3b4a7109c2c29a1cca56e8",
+    "verso_commit": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "classification": {
+    "arxiv": [
+      "math.NT",
+      "math.CO"
+    ],
+    "msc2020": [
+      "11B75",
+      "05A05",
+      "11A07"
+    ]
+  },
+  "first_registered_on": "2026-12-25",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "Erdos475.erdos_475_int",
+      "Erdos475.erdos_475_card_pow_lt",
+      "Erdos475.erdos_475_dense_ge_sub_four",
+      "Erdos475.erdos_475_dense_ge_sub_five_of_neg_sum_not_mem"
+    ]
+  },
+  "id": "PALOMAR-2026-12-25-000245",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2026-12-25T20:19:38Z",
+    "receipt_sha256": "4f8fb7c1d64df94e1a1d19959288cf4fe7ad9f9aeaf451d634cfda98f462af2a",
+    "repositories": [
+      {
+        "commit": "f0df93239fa2074717f7c985f50785eeb3040fba",
+        "fork_repository": "PalomarArchive/jose-ponce-1--erdos-problem-475--e665a30219fd",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000245-v1/f0df93239fa2074717f7c985f50785eeb3040fba",
+        "source_repository": "jose-ponce-1/erdos-problem-475"
+      },
+      {
+        "commit": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000245-v1/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000245-v1/b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000245-v1/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000245-v1/4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000245-v1/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000245-v1/054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000245-v1/2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000245-v1/ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "50810f72af7618bee62fe9800dc26e806c188703",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000245-v1/50810f72af7618bee62fe9800dc26e806c188703",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Noah Kravitz"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2407.01835",
+        "license": "unknown",
+        "location": "Theorem 1.3 (integer valid ordering) and Theorem 1.2 (rectification to F_p)",
+        "relationship": "adapts",
+        "title": "Rearranging small sets for distinct partial sums",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Jacob Hicks"
+          },
+          {
+            "name": "M. A. Ollis"
+          },
+          {
+            "name": "John R. Schmitt"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/1809.02684",
+        "license": "unknown",
+        "location": "Dense non-zero-sum regime |A| >= p - 3 for prime order p",
+        "relationship": "background",
+        "title": "Distinct Partial Sums in Cyclic Groups: Polynomial Method and Constructive Approaches",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Simone Costa"
+          },
+          {
+            "name": "Stefano Della Fiore"
+          },
+          {
+            "name": "Mattia Fontana"
+          },
+          {
+            "name": "Lluís Vena"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2603.20961",
+        "license": "unknown",
+        "location": "Small-set bound |A| <= 20 for finite abelian groups (|A| <= 22 for zero-sum sets)",
+        "relationship": "background",
+        "title": "Graham conjecture on small sets in abelian groups",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Huy Tuan Pham"
+          },
+          {
+            "name": "Lisa Sauermann"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2602.15797",
+        "license": "unknown",
+        "location": "Asymptotic regime for all sufficiently large primes p >= p_0",
+        "relationship": "background",
+        "title": "On Graham's rearrangement conjecture",
+        "type": "paper"
+      },
+      {
+        "authors": [],
+        "contributors": [
+          {
+            "name": "Thomas Bloom",
+            "role": "problem-list maintainer"
+          }
+        ],
+        "identifier": "https://www.erdosproblems.com/475",
+        "location": "Problem #475",
+        "relationship": "background",
+        "title": "Erdős Problem #475",
+        "type": "other"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/475.lean",
+        "note": "Uses the exact IsValidOrdering predicate from FormalConjectures/ErdosProblems/475.lean (stated inline in Challenge.lean using Mathlib primitives only) and establishes the integer rearrangement theorem, explicit finite-field rectification |A|^|A| < p, dense all-primes frontier p <= |A| + 4, and the |A| = p - 5 zero-sum complement absorption sub-frontier.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-02-000001",
+        "note": "Complementary formalization of the Pham-Sauermann asymptotic intermediate regime C_alpha <= |S| <= p^(1 - alpha) (arXiv:2602.15797v1).",
+        "relationship": "independent"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Jose Antonio Ponce Cerón"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2026-12-25T20:19:17Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "248e2df9927bb3af9d2c7f6fa92f31b62dbd559f",
+    "report": {
+      "sha256": "19231e868b1d0faed72b9fa7103d6d3039ec3da4e9d01eea32701a040e2b56ee"
+    },
+    "reviewed_at": "2026-12-25T14:25:33Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "f0df93239fa2074717f7c985f50785eeb3040fba",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "repository": "jose-ponce-1/erdos-problem-475",
+    "repository_url": "https://github.com/jose-ponce-1/erdos-problem-475",
+    "tree_url": "https://github.com/jose-ponce-1/erdos-problem-475/tree/f0df93239fa2074717f7c985f50785eeb3040fba"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "9njc5h6f3oaq"
+  },
+  "title": "Erdős Problem #475: Unconditional Dense Frontier and Kravitz Rectification for Graham's Rearrangement Conjecture",
+  "trust": {
+    "challenge_bytes": 4763,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Algebra.BigOperators.Group.List.Basic",
+      "Mathlib.Data.Finset.Interval",
+      "Mathlib.Data.ZMod.Basic"
+    ],
+    "challenge_lines": 89,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "a78c9a96ddd79cc1595f10ed1172f7a141f4a19831e058a98ab9432d0d17980c",
+    "evidence_path": "evidence/PALOMAR-2026-12-25-000245-v1/c20c49fc83eeca86fef82b09d97986f6e42c420e15d68a3506d9d958f8d1396e/",
+    "evidence_tree_sha256": "c20c49fc83eeca86fef82b09d97986f6e42c420e15d68a3506d9d958f8d1396e",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "0ee9e5c8e42ad7a7b7f9e5ad753cd6d9959228a26f1b522407e026508cdcad45",
+    "protected_config_sha256": "efc95a9400ed093caf0d92a692fad3ffeb6178fd7e6e43b4cec2dadbb3a878ae",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 51792708129,
+    "solution_sha256": "0cfc9a984d50562bcd33864def894f04e8626a6e59e172eeb783a36abe7c383d",
+    "tool_digests": {
+      "bwrap": "0f3a51d37c259f58573e732a3950683328841563a01a6c92318187af14e2ccab",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2",
+      "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "verified_at": "2026-12-25T13:34:43Z",
+    "workflow_commit": "e6254aed82dfc3bace3b4a7109c2c29a1cca56e8",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51792708129"
+  },
+  "version": 1
+}

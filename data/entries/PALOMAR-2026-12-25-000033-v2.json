@@ -1,0 +1,336 @@
+{
+  "abstract": "A dicut of a digraph is the set of arcs leaving a proper nonempty vertex set that no arc enters, and a dijoin is a set of arcs meeting every dicut. Proves that if every dicut of a finite digraph with at most one arc from any vertex to another has at least k arcs, for some k at least 1, then there are a dijoin and a set of arcs disjoint from it that meets every dicut in at least k - 1 arcs. For k = 2 this gives two disjoint dijoins, which is the second statement. Both statements are copied verbatim from Google DeepMind's formal-conjectures repository, where they are recorded as solved without a formal proof. There an arc is an ordered pair of vertices, so parallel arcs cannot occur: the paper allows them, and what is formalized is its first result for digraphs without parallel arcs. The other results of the paper, on weighted digraphs with a given value of the parameter rho, are not formalized.\nThe proof does not follow the 2023 paper, which lifts the digraph to a bipartite one and quotes theorems of Frank and Tardos and of Fujishige on crossing submodular functions. A proof without the bipartite lift was given by Abdi, Cornuéjols and Zambelli in 2024, in their paper on arc connectivity and submodular flows: the theorem is the case k = 1 of their Theorem 2, whose tau is the k used here. The proof here has the same outline as theirs. It passes to the net outflows at the vertices, finds an integral point there and lifts it to a flow. They quote the box-total dual integrality of the intersection of two base systems; here integrality is proved directly. An extreme point of the polytope of possible net outflows is integral because the tight constraints cut the vertex set into blocks with integer sums, and a dimension count moves any fractional point in two opposite directions. An integral net outflow comes from a nonnegative integer flow, whose support is the dijoin.\nResearch context: Woodall conjectured in 1976 that the arcs contain k disjoint dijoins under this hypothesis, and the conjecture is open. The theorem splits off the first of them and keeps the number of remaining arcs in every dicut at k - 1 or more, as the conjecture would imply. It does not settle the conjecture: the 2023 paper gives an example where the remaining arcs do not split into k - 1 dijoins, and also notes that the theorem fails when arcs of weight zero are allowed, by Schrijver's counterexample to the conjecture of Edmonds and Giles. The audience is researchers in combinatorial optimisation who work on dijoins, submodular flows and packing common bases, and Lean users in graph theory. For them the formal proof gives two reusable statements: a decomposition theorem for zero-sum integer vectors over a ring family of sets (`DijoinComplement.exists_int_point`) and a feasibility theorem for flows without capacities (`DijoinComplement.exists_flow`).",
+  "authors": [
+    {
+      "name": "Gonzalo Olivares Velázquez"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-25-000033-v2/72f237262334c1448a86c7bce0febfe00bbc0747d63cdda922c5d81dd00e1c1f/",
+    "artifact_tree_sha256": "72f237262334c1448a86c7bce0febfe00bbc0747d63cdda922c5d81dd00e1c1f",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2027-01-01T00:24:54Z",
+    "renderer_commit": "e6254aed82dfc3bace3b4a7109c2c29a1cca56e8",
+    "verso_commit": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO"
+    ],
+    "msc2020": [
+      "05C20",
+      "05C70",
+      "90C27"
+    ]
+  },
+  "first_registered_on": "2026-12-25",
+  "formalization": {
+    "challenge_path": "LeanAportes/DijoinComplement/Challenge.lean",
+    "comparator_config_path": "LeanAportes/DijoinComplement/comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "LeanAportes/DijoinComplement/formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+      }
+    ],
+    "solution_path": "LeanAportes/DijoinComplement/Solution.lean",
+    "theorem_names": [
+      "WoodallConjecture.woodall_conjecture.variants.dijoin_and_sub_one",
+      "WoodallConjecture.woodall_conjecture.variants.two"
+    ]
+  },
+  "id": "PALOMAR-2026-12-25-000033",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2027-01-01T18:47:54Z",
+    "receipt_sha256": "6e38e7d67cb6455a7b827d2d38cb35e340c3f63938de452dbf4777f2cc90c15e",
+    "repositories": [
+      {
+        "commit": "d9511c734421ddd3b9f1ae5539509f7e59805043",
+        "fork_repository": "PalomarArchive/GurdjieffTrader--lean-aportes--9a53df8657fe",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000033-v2/d9511c734421ddd3b9f1ae5539509f7e59805043",
+        "source_repository": "GurdjieffTrader/lean-aportes"
+      },
+      {
+        "commit": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000033-v2/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000033-v2/b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000033-v2/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000033-v2/4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000033-v2/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000033-v2/054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000033-v2/2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000033-v2/ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "50810f72af7618bee62fe9800dc26e806c188703",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-25-000033-v2/50810f72af7618bee62fe9800dc26e806c188703",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Ahmad Abdi"
+          },
+          {
+            "name": "Gérard Cornuéjols"
+          },
+          {
+            "name": "Michael Zlatin"
+          }
+        ],
+        "identifier": "https://doi.org/10.1137/22M1506511",
+        "relationship": "formalizes",
+        "title": "On Packing Dijoins in Digraphs and Weighted Digraphs",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Ahmad Abdi"
+          },
+          {
+            "name": "Gérard Cornuéjols"
+          },
+          {
+            "name": "Giacomo Zambelli"
+          }
+        ],
+        "identifier": "https://doi.org/10.1007/s00493-024-00108-0",
+        "relationship": "adapts",
+        "title": "Arc Connectivity and Submodular Flows in Digraphs",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Gérard Cornuéjols"
+          },
+          {
+            "name": "Siyue Liu"
+          },
+          {
+            "name": "R. Ravi"
+          }
+        ],
+        "identifier": "https://doi.org/10.1007/s00493-025-00159-x",
+        "relationship": "formalizes",
+        "title": "Approximately Packing Dijoins via Nowhere-Zero Flows",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/74ceaac195f51a0d17396ba0882964613a3050aa/FormalConjectures/Other/WoodallConjecture.lean",
+        "note": "Copies the definitions `IsDicutShore`, `outArcs` and `IsDijoin` and the statements `woodall_conjecture.variants.dijoin_and_sub_one` and `woodall_conjecture.variants.two` verbatim at commit 74ceaac19, without the `@[category]` attribute. Novelty of the theorem is not claimed: it is from the 2023 paper, and the contribution of this entry is a checked Lean proof of the formal-conjectures statements.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/GurdjieffTrader/lean-aportes/tree/d6a4a6e39dbf21728bc818a215ea44f45b0b5c74/LeanAportes/DijoinsSix",
+        "note": "The theorem of Cornuéjols, Liu and Ravi on floor(k/6) disjoint dijoins, by the same author. It uses the same three definitions. Neither theorem implies the other, and no lemma is shared.",
+        "relationship": "independent"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Combinatorics/Digraph/Dicut.lean",
+        "note": "Definitions and basic properties of dicuts and dijoins, with the statements of the conjectures of Woodall and of Edmonds and Giles. It does not contain the theorem proved here. No code was taken from it.",
+        "relationship": "independent"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Gonzalo Olivares Velázquez"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2027-01-01T18:47:30Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "248e2df9927bb3af9d2c7f6fa92f31b62dbd559f",
+    "report": {
+      "sha256": "96b0969bc3606b7cdc069f96c81a3653bd869d77e283e4da49105c406a21f04c"
+    },
+    "reviewed_at": "2027-01-01T00:51:02Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "d9511c734421ddd3b9f1ae5539509f7e59805043",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "repository": "GurdjieffTrader/lean-aportes",
+    "repository_url": "https://github.com/GurdjieffTrader/lean-aportes",
+    "tree_url": "https://github.com/GurdjieffTrader/lean-aportes/tree/d9511c734421ddd3b9f1ae5539509f7e59805043"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "s4rp56a65977"
+  },
+  "title": "A dijoin whose complement meets every dicut in at least k - 1 arcs (Abdi, Cornuéjols and Zlatin)",
+  "trust": {
+    "challenge_bytes": 3064,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib"
+    ],
+    "challenge_lines": 70,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "bb6696f179baeb494114da45e80031da20223c0fb5d5d925a2e6d0ae961962f2",
+    "evidence_path": "evidence/PALOMAR-2026-12-25-000033-v2/3dfb76c23239ac987ac11f42ab78e774df357530d596ef946f54f0cddf0e5345/",
+    "evidence_tree_sha256": "3dfb76c23239ac987ac11f42ab78e774df357530d596ef946f54f0cddf0e5345",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "4e11cf6b9ec750169008d6ef5503020499f9bc9541d42317ce4177314695b3e8",
+    "protected_config_sha256": "eb4b20df19d0e86309e917cc1ee5706d6c0ca784c7bddb0b93a41c3d818bfacc",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 51836354131,
+    "solution_sha256": "2f496ccfc1fb15468bf2e0f63f54797251ce8ac59fdc7f23062c4bd0ef3c1e65",
+    "tool_digests": {
+      "bwrap": "26449dcaa7978ed488ece42ea71b2b3b495e879a2cc27369fdaf5a795281109b",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2",
+      "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "verified_at": "2026-12-25T19:32:22Z",
+    "workflow_commit": "e6254aed82dfc3bace3b4a7109c2c29a1cca56e8",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51836354131"
+  },
+  "version": 2
+}

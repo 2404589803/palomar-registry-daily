@@ -1,0 +1,318 @@
+{
+  "abstract": "In sociology, researchers must justify the transition from observations to a conclusion about the attribute under study. Respondents' answers can contain errors, and the same set of answers may be compatible with several values of an attribute. This raises a methodological problem: which questions must be asked, and how many suffice, to rule out alternative values and justify identifying the unknown value even when answers are erroneous?\n\nThe work of [Yu. N. Tolstova](https://soc4m.ru/index.php/soc4m/article/view/3867) examines the foundations and conditions of applicability of sociological measurement. [N. S. Babich](https://www.soc4m.ru/index.php/soc4m/article/view/SCPQYW), in his analysis of Tolstova's theoretical legacy, elucidates measurement as model-based observation encompassing concept formation, the selection of observational means, and the interpretation of results. In this approach, the justification of a conclusion depends not only on the answers but also on which alternative states the measurement procedure itself can distinguish. Alemetria formalizes this problem in terms of decision preservation and the informational limitations of observations.\n\nThe proof draws on Alemetria's analytical principles: the [Decision Preservation theorem](https://github.com/alislille/alemetria-decision-preservation), the [theorem on robustness of repetition plans and the criterion for justified classification under observation errors](https://github.com/alislille/alemetria-conclusions-under-data-errors), and the [recoverability criterion via projection LOC-AL](https://zenodo.org/records/22863909). These principles enabled the transition from conditions for justified conclusions to the construction of an adaptive sequence of questions.\n\nWe consider the task of adaptively identifying one of 2ᵐ ordered values by binary answers, allowing at most e errors. [F. Cicalese and M. Rossi](https://arxiv.org/abs/1708.08738v2) posed the question of the number of intervals required to construct an optimal search strategy. A broader question concerning the optimality of bi-interval queries was formulated by [A. Pelc](https://doi.org/10.1016/S0304-3975%2801%2900303-6) in 2002.\n\nWe prove that, for every fixed e ≥ 2, there exists a threshold M(e) such that, for all m ≥ M(e), questions asking whether the unknown value belongs to the union of at most two intervals in the original ordered scale suffice. The strategy attains the information-theoretic minimum number of questions q, namely the least integer q satisfying\n\n2ᵐ · Σᵢ₌₀ᵉ C(q,i) ≤ 2ᵠ.\n\nThe resulting constant upper bound is incompatible with the Θ(e) conjecture stated in the abstract of the original paper and strengthens the O(e) upper bound proposed in its main text. The result does not establish that two intervals are necessary and does not automatically extend to arbitrary m and e. In sociological research, the theorem establishes a mathematical bound on the efficiency of adaptive measurement of a stable ordered attribute when the error bound has been justified in advance; it does not establish the empirical validity of a scale or the reliability of answers.\n\nThe proof is implemented in the Lean 4.36.0 module system using the formalized [Roth–Ridout theorem](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Corollaries/Subspace/RothRidout.lean#L353-L358). Lean kernel verification completed successfully, with no unproved hypotheses in the final proof and no additional axioms beyond Lean's standard axioms.\n\n**Author and AI contributions.** A.V.Blinkova: development of the scientific concept and theoretical-methodological foundations of Alemetria; formulation of the principle of justified conclusions through decision preservation across all states compatible with the observations; formulation of the research problem and selection of the Cicalese–Rossi problem to test the applicability of the developed apparatus. AI: construction of the two-interval strategy, derivation of arithmetic slack using the Roth–Ridout theorem, mathematical proof, formalization, and independent verification in Lean.\n\n[Original code publication](https://github.com/alislille/alemetria-cicalese-rossi/tree/51d3c70a0488dad996107d7f6e25cd12929b6034). Author-owned materials are distributed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/); commercial use without separate authorization is prohibited. This restriction does not apply to mathematical ideas as such. Third-party libraries retain their own licenses.",
+  "authors": [
+    {
+      "name": "A.V.Blinkova"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2027-01-02-000031-v1/ad8f95b16e5861e1acd03a0472515dc34531283a9da01b04507c05ca51ec95df/",
+    "artifact_tree_sha256": "ad8f95b16e5861e1acd03a0472515dc34531283a9da01b04507c05ca51ec95df",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2027-01-02T01:52:39Z",
+    "renderer_commit": "e6254aed82dfc3bace3b4a7109c2c29a1cca56e8",
+    "verso_commit": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO",
+      "math.NT"
+    ],
+    "msc2020": []
+  },
+  "first_registered_on": "2027-01-02",
+  "formalization": {
+    "challenge_path": "RossiCicalese/Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+      }
+    ],
+    "solution_path": "RossiCicalese/Solution.lean",
+    "theorem_names": [
+      "RU8.PinnedRidout.two_intervals_all_fixed_error_budgets"
+    ]
+  },
+  "id": "PALOMAR-2027-01-02-000031",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2027-01-02T04:04:36Z",
+    "receipt_sha256": "82159ad141c579b93c9cf39cf69592208869b9ba6fd5b38bbb2286bf65113ca5",
+    "repositories": [
+      {
+        "commit": "882f617c00d24293263d7a02ba6369c5f01a67db",
+        "fork_repository": "PalomarArchive/alislille--alemetria-cicalese-rossi--a28a47b70a76",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-02-000031-v1/882f617c00d24293263d7a02ba6369c5f01a67db",
+        "source_repository": "alislille/alemetria-cicalese-rossi"
+      },
+      {
+        "commit": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-02-000031-v1/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-02-000031-v1/b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-02-000031-v1/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-02-000031-v1/4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-02-000031-v1/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-02-000031-v1/054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-02-000031-v1/2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-02-000031-v1/ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "50810f72af7618bee62fe9800dc26e806c188703",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-02-000031-v1/50810f72af7618bee62fe9800dc26e806c188703",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "A.V.Blinkova"
+          }
+        ],
+        "identifier": "https://github.com/alislille/alemetria-cicalese-rossi/tree/51d3c70a0488dad996107d7f6e25cd12929b6034",
+        "license": "CC-BY-NC-4.0",
+        "location": "https://github.com/alislille/alemetria-cicalese-rossi/tree/51d3c70a0488dad996107d7f6e25cd12929b6034",
+        "relationship": "adapts",
+        "title": "Alemetria: Two Intervals Suffice for Optimal Search with Erroneous Answers: The Cicalese–Rossi Problem",
+        "type": "other"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Ferdinando Cicalese"
+          },
+          {
+            "name": "Massimiliano Rossi"
+          }
+        ],
+        "identifier": "https://doi.org/10.1016/j.tcs.2019.12.028",
+        "location": "https://arxiv.org/abs/1708.08738v2",
+        "relationship": "background",
+        "title": "On the Multi-Interval Ulam-Rényi Game: for 3 lies 4 intervals suffice",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "D. Ridout"
+          }
+        ],
+        "identifier": "https://doi.org/10.1112/S0025579300001182",
+        "relationship": "background",
+        "title": "Rational approximations to algebraic numbers",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/alislille/alemetria-cicalese-rossi/tree/51d3c70a0488dad996107d7f6e25cd12929b6034",
+        "note": "Exact earlier proof and source-only publication; same theorem in module-system format.",
+        "relationship": "adapts"
+      },
+      {
+        "identifier": "https://github.com/lsernau/abc-lean/tree/6b1a33c1a32933e35fb9584b09ac00f74f4eea16",
+        "note": "598-source dependency closure from this exact commit, modified to use Lean modules; upstream notices and the complete diff provided.",
+        "relationship": "builds-on"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "A.V.Blinkova"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2027-01-02T04:04:17Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "248e2df9927bb3af9d2c7f6fa92f31b62dbd559f",
+    "report": {
+      "sha256": "e562ec02e7ae035e3fef82ea4909a5d8912d72c83c0447f47c447daa37699bbc"
+    },
+    "reviewed_at": "2027-01-02T03:41:10Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": [
+      "The README and registry abstract say the proof draws on Decision Preservation, the results on repetition plans and justified classification, and LOC-AL recoverability. The checked construction obtains its adaptive queries from weight and potential bounds, interval splitting, and a bounded endgame, and the prose identifies no proof step supplied by those three results. Explain where their mathematical content enters the checked argument if they supply a proof step, or describe them as motivation for the problem and its formulation."
+    ]
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "882f617c00d24293263d7a02ba6369c5f01a67db",
+    "license": {
+      "declared_identifier": "CC-BY-NC-4.0",
+      "detected_identifier": "CC-BY-NC-4.0",
+      "path": "LICENSE",
+      "sha256": "41003d4a74749c0220e33dd415042164b5a1093ed401f36277234f772d22d3d0"
+    },
+    "repository": "alislille/alemetria-cicalese-rossi",
+    "repository_url": "https://github.com/alislille/alemetria-cicalese-rossi",
+    "tree_url": "https://github.com/alislille/alemetria-cicalese-rossi/tree/882f617c00d24293263d7a02ba6369c5f01a67db"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "v2zeqgsp507p"
+  },
+  "title": "Alemetria: Two Intervals Suffice for Optimal Search with Erroneous Answers: The Cicalese–Rossi Problem",
+  "trust": {
+    "challenge_bytes": 3953,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Data.Finset.Card",
+      "Mathlib.Data.Fintype.Basic",
+      "Mathlib.Data.Nat.Choose.Sum"
+    ],
+    "challenge_lines": 93,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "3a6fc58a138320f7238844aaa28104fe14fb6350bb7eda709ba10fd0fbd77a0b",
+    "evidence_path": "evidence/PALOMAR-2027-01-02-000031-v1/f7caa364fd0169f2de3a348b17c8e40f7f76e3bc4dd1d3bd4a43a5f7f1f4981c/",
+    "evidence_tree_sha256": "f7caa364fd0169f2de3a348b17c8e40f7f76e3bc4dd1d3bd4a43a5f7f1f4981c",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "57309b1a86728ce177da6cd7f8003f041c43a15cc86377712086cefe6458ba2a",
+    "protected_config_sha256": "2a07ac380c9b4d5b13333ae3a4b44c9c3348400da3e34617f177f7b19b83c720",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 52487445046,
+    "solution_sha256": "534eb3d22c5b63402f901edc69115a665d33b70ffedbede4271e5a2f6abeffd7",
+    "tool_digests": {
+      "bwrap": "b2b9173b3ba102ba5345d0f9c7184508e0dd5c0199fe61964149cb54187e08c7",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2",
+      "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "verified_at": "2026-12-29T09:18:43Z",
+    "workflow_commit": "e6254aed82dfc3bace3b4a7109c2c29a1cca56e8",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/52487445046"
+  },
+  "version": 1
+}

@@ -1,0 +1,450 @@
+{
+  "abstract": "A Lean 4 / Mathlib proof of Theorems 3 and 5 of Kühn, Lapinskas and Osthus, Optimal packings of Hamilton cycles in graphs of high minimum degree (2013; arXiv:1211.3263), and of Theorems 1.1.4 and 1.3.7 and Corollary 1.1.5 of Csaba, Kühn, Lo, Osthus and Treglown, Proof of the 1-factorization and Hamilton decomposition conjectures (Memoirs AMS 244, 2016; arXiv:1401.4159). Graphs are finite and simple, n is the number of vertices and δ(G) the minimum degree. reg_even(G) is the largest degree of an even-regular spanning subgraph of G (KLO.regEven), and reg_even(n, δ) is the minimum of reg_even(G) over the graphs G on n vertices with δ(G) = δ (KLO.regEvenMin). KLO.HasHamiltonPacking G k says that G contains k pairwise edge-disjoint Hamilton cycles, in the sense of Mathlib's IsHamiltonianCycle. (1) KLO.klo_theorem_3 (Theorem 3 of Kühn–Lapinskas–Osthus). For every ε > 0 there is n₀ such that every graph G on n ≥ n₀ vertices with δ(G) ≥ (1/2 + ε)n contains reg_even(n, δ(G))/2 edge-disjoint Hamilton cycles. (2) KLO.klo_theorem_5 (Theorem 5 of Kühn–Lapinskas–Osthus). For every η > 0 there are ε > 0 and n₀ such that every graph G on n ≥ n₀ vertices with (1/2 − ε)n ≤ δ(G) ≤ (1/2 + ε)n satisfies one of: (i) some A with |A| = ⌊n/2⌋ has e(A) ≤ ηn²; (ii) some A with |A| = ⌊n/2⌋ has e(A, V ∖ A) ≤ ηn²; (iii) for some natural number k ≥ max{reg_even(n, δ(G))/2, n/8} + εn, G contains k edge-disjoint Hamilton cycles. (3) KLO.cklot_theorem_1_3_7 (Theorem 1.3.7 of the memoir). For every ε > 0 there is n₀ such that every graph G on n ≥ n₀ vertices with δ(G) ≥ n/2 satisfies (i) or (ii) with ε in place of η, or contains reg_even(n, δ(G))/2 edge-disjoint Hamilton cycles. (4) KLO.cklot_theorem_1_1_4 (Theorem 1.1.4 of the memoir). There is n₀ such that every graph G on n ≥ n₀ vertices with δ(G) ≥ n/2 contains reg_even(n, δ(G))/2 edge-disjoint Hamilton cycles. (5) KLO.cklot_corollary_1_1_5 (Corollary 1.1.5 of the memoir). There is n₀ such that every graph G on n ≥ n₀ vertices with δ(G) ≥ n/2 contains k edge-disjoint Hamilton cycles for some natural number k ≥ (n − 2)/8. The numbers n₀ and ε are existential and not computed, so nothing is claimed for any particular order.",
+  "authors": [
+    {
+      "name": "Juan Pablo Traverso Gianini"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2027-01-01-000210-v1/5a0ed40a25ec8880c7b6eafcb637f2644a9dac0f1ce5ff810f3e954387106ad0/",
+    "artifact_tree_sha256": "5a0ed40a25ec8880c7b6eafcb637f2644a9dac0f1ce5ff810f3e954387106ad0",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2027-01-01T00:35:44Z",
+    "renderer_commit": "e6254aed82dfc3bace3b4a7109c2c29a1cca56e8",
+    "verso_commit": "8fc7a297f14d5adc1a551b5b4ecf283c08bd691f"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO"
+    ],
+    "msc2020": [
+      "05C35",
+      "05C45",
+      "05C70",
+      "68V20"
+    ]
+  },
+  "first_registered_on": "2027-01-01",
+  "formalization": {
+    "challenge_path": "KLOPackingsChallenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0-rc3",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "c55e6e786f49471c72fbddbec5415808896aec1e"
+      },
+      {
+        "name": "robust_expansion_palomar",
+        "repository": "jtraverso/overfull-criteria",
+        "revision": "7d7c28872a1f7e5fdc32cf93e39a5d27c51237c4"
+      },
+      {
+        "name": "walecki",
+        "repository": "jtraverso/walecki-decompositions",
+        "revision": "5e8a6eab7b0c8dacc4eb41b5c480bb90ed449a0e"
+      },
+      {
+        "name": "cklot_hd",
+        "repository": "jtraverso/dense-hamilton-decompositions",
+        "revision": "7243fec7887727e79d09ef3c87530e99556430e1"
+      },
+      {
+        "name": "cklot_two_cliques",
+        "repository": "jtraverso/cklot-two-cliques-hamilton-decompositions",
+        "revision": "9abc84c7fce098c398060c31f78fbce84df19392"
+      },
+      {
+        "name": "cklot_bipartite",
+        "repository": "jtraverso/cklot-bipartite-hamilton-decompositions",
+        "revision": "ae036c39ad1f9825050147a7bde329a4d89f5fca"
+      },
+      {
+        "name": "euler",
+        "repository": "jtraverso/euler-petersen",
+        "revision": "02c3f1a5327c5f066938860bb07e9fce226b36ca"
+      },
+      {
+        "name": "tutte_f_factor",
+        "repository": "jtraverso/tutte-f-factor",
+        "revision": "dc3bbce463c80c499d3e9fa072d13f9145d907d0"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "fb13df72ecefd8ddbf9291021d7f33a8673eb57b"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "29ff470276c725ae01505d55b17148c18fc7dfd3"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "7e81a29bda33a6b257bd37557a6aa6aebe175d96"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "c643bbb3c24f8a25f9c14e3a6b1ceb13d01f3de1"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "a90fbf7b02ff06a0deebf74088dff9e5fe02c9ea"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "37b0ba0b26109cf9f9c541f0f9557e50cfa1a3b9"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "3b7c8101932390d60e92a3f3d917901d5b5a773b"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "843844fa601dd56767b1eb22b7ada5b64d5e567a"
+      },
+      {
+        "name": "egj_pseudorandom",
+        "repository": "jtraverso/pseudorandom-hypergraph-matchings",
+        "revision": "3957f3c0dbc34fd310cb5fecf7941fddc9ef6c8f"
+      }
+    ],
+    "solution_path": "KLOPackingsSolution.lean",
+    "theorem_names": [
+      "KLO.klo_theorem_3",
+      "KLO.klo_theorem_5",
+      "KLO.cklot_theorem_1_3_7",
+      "KLO.cklot_theorem_1_1_4",
+      "KLO.cklot_corollary_1_1_5"
+    ]
+  },
+  "id": "PALOMAR-2027-01-01-000210",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2027-01-01T16:56:30Z",
+    "receipt_sha256": "7b32394ee4335ffc3ff2eead2c6048f0dd2dfd48208cd4c879cf6c4e131389a1",
+    "repositories": [
+      {
+        "commit": "ae036c39ad1f9825050147a7bde329a4d89f5fca",
+        "fork_repository": "PalomarArchive/jtraverso--cklot-bipartite-hamilton-decompositions--3319fe1f652d",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000210-v1/ae036c39ad1f9825050147a7bde329a4d89f5fca",
+        "source_repository": "jtraverso/cklot-bipartite-hamilton-decompositions"
+      },
+      {
+        "commit": "9abc84c7fce098c398060c31f78fbce84df19392",
+        "fork_repository": "PalomarArchive/jtraverso--cklot-two-cliques-hamilton-decompositions--3b5df3ab626c",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000210-v1/9abc84c7fce098c398060c31f78fbce84df19392",
+        "source_repository": "jtraverso/cklot-two-cliques-hamilton-decompositions"
+      },
+      {
+        "commit": "7243fec7887727e79d09ef3c87530e99556430e1",
+        "fork_repository": "PalomarArchive/jtraverso--dense-hamilton-decompositions--edb6d9068083",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000210-v1/7243fec7887727e79d09ef3c87530e99556430e1",
+        "source_repository": "jtraverso/dense-hamilton-decompositions"
+      },
+      {
+        "commit": "02c3f1a5327c5f066938860bb07e9fce226b36ca",
+        "fork_repository": "PalomarArchive/jtraverso--euler-petersen--780912a29df2",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000210-v1/02c3f1a5327c5f066938860bb07e9fce226b36ca",
+        "source_repository": "jtraverso/euler-petersen"
+      },
+      {
+        "commit": "856a0ae99430bfaf0cf733dd69612bc0d45b069b",
+        "fork_repository": "PalomarArchive/jtraverso--klo-hamilton-packings--670aa2078c1c",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000210-v1/856a0ae99430bfaf0cf733dd69612bc0d45b069b",
+        "source_repository": "jtraverso/klo-hamilton-packings"
+      },
+      {
+        "commit": "7d7c28872a1f7e5fdc32cf93e39a5d27c51237c4",
+        "fork_repository": "PalomarArchive/jtraverso--overfull-criteria--2e39e1179caf",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000210-v1/7d7c28872a1f7e5fdc32cf93e39a5d27c51237c4",
+        "source_repository": "jtraverso/overfull-criteria"
+      },
+      {
+        "commit": "3957f3c0dbc34fd310cb5fecf7941fddc9ef6c8f",
+        "fork_repository": "PalomarArchive/jtraverso--pseudorandom-hypergraph-matchings--40c1ca802506",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000210-v1/3957f3c0dbc34fd310cb5fecf7941fddc9ef6c8f",
+        "source_repository": "jtraverso/pseudorandom-hypergraph-matchings"
+      },
+      {
+        "commit": "dc3bbce463c80c499d3e9fa072d13f9145d907d0",
+        "fork_repository": "PalomarArchive/jtraverso--tutte-f-factor--c791dc403ea0",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000210-v1/dc3bbce463c80c499d3e9fa072d13f9145d907d0",
+        "source_repository": "jtraverso/tutte-f-factor"
+      },
+      {
+        "commit": "5e8a6eab7b0c8dacc4eb41b5c480bb90ed449a0e",
+        "fork_repository": "PalomarArchive/jtraverso--walecki-decompositions--15ec67c941b9",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000210-v1/5e8a6eab7b0c8dacc4eb41b5c480bb90ed449a0e",
+        "source_repository": "jtraverso/walecki-decompositions"
+      },
+      {
+        "commit": "a90fbf7b02ff06a0deebf74088dff9e5fe02c9ea",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000210-v1/a90fbf7b02ff06a0deebf74088dff9e5fe02c9ea",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "3b7c8101932390d60e92a3f3d917901d5b5a773b",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000210-v1/3b7c8101932390d60e92a3f3d917901d5b5a773b",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "7e81a29bda33a6b257bd37557a6aa6aebe175d96",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000210-v1/7e81a29bda33a6b257bd37557a6aa6aebe175d96",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "29ff470276c725ae01505d55b17148c18fc7dfd3",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000210-v1/29ff470276c725ae01505d55b17148c18fc7dfd3",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "c55e6e786f49471c72fbddbec5415808896aec1e",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000210-v1/c55e6e786f49471c72fbddbec5415808896aec1e",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "fb13df72ecefd8ddbf9291021d7f33a8673eb57b",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000210-v1/fb13df72ecefd8ddbf9291021d7f33a8673eb57b",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "c643bbb3c24f8a25f9c14e3a6b1ceb13d01f3de1",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000210-v1/c643bbb3c24f8a25f9c14e3a6b1ceb13d01f3de1",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "37b0ba0b26109cf9f9c541f0f9557e50cfa1a3b9",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000210-v1/37b0ba0b26109cf9f9c541f0f9557e50cfa1a3b9",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "843844fa601dd56767b1eb22b7ada5b64d5e567a",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000210-v1/843844fa601dd56767b1eb22b7ada5b64d5e567a",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Daniela Kühn"
+          },
+          {
+            "name": "John Lapinskas"
+          },
+          {
+            "name": "Deryk Osthus"
+          }
+        ],
+        "identifier": "doi:10.1017/S0963548312000569",
+        "license": "all rights reserved",
+        "location": "Theorems 3 and 5 (Combinatorics, Probability and Computing 22 (2013), no. 3, 394–416); numbering of arXiv:1211.3263v1",
+        "relationship": "formalizes",
+        "title": "Optimal packings of Hamilton cycles in graphs of high minimum degree",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "Béla Csaba"
+          },
+          {
+            "name": "Daniela Kühn"
+          },
+          {
+            "name": "Allan Lo"
+          },
+          {
+            "name": "Deryk Osthus"
+          },
+          {
+            "name": "Andrew Treglown"
+          }
+        ],
+        "identifier": "doi:10.1090/memo/1154",
+        "license": "all rights reserved",
+        "location": "Theorems 1.1.4 and 1.3.7 and Corollary 1.1.5 (Memoirs of the American Mathematical Society 244 (2016), no. 1154; arXiv:1401.4159)",
+        "relationship": "formalizes",
+        "title": "Proof of the 1-factorization and Hamilton decomposition conjectures",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "PALOMAR-2026-11-22-000032 (jtraverso/overfull-criteria)",
+        "note": "Hamilton decompositions of even-regular robust expanders (Theorem 9 of Kühn–Lapinskas–Osthus, cms_theorem_5_5), the robust orientation and the sparse robust regular factor (Lemmas 18 and 19). Imported, not copied. The build uses revision 7d7c288 of the repository (PALOMAR-2026-12-19-000079).",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "PALOMAR-2026-12-19-000079 (jtraverso/overfull-criteria @ 7d7c288)",
+        "note": "The revision of overfull-criteria used for the whole build. It replaces the older revisions pinned by the dependencies. Its compared theorem is not used.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "PALOMAR-2026-11-30-000040 (jtraverso/dense-hamilton-decompositions @ 7243fec)",
+        "note": "Graphs of minimum degree (1/2 + ε)n are robust expanders (Lemma 17 of Kühn–Lapinskas–Osthus, isRealRobust_of_minDegree). Its compared theorem is not used.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "PALOMAR-2026-12-09-000030 (jtraverso/cklot-two-cliques-hamilton-decompositions @ 9abc84c)",
+        "note": "Lemma 26 of Kühn–Lapinskas–Osthus (Lemma 1.3.2 of the memoir, CKLOT.trichotomy), Theorem 1.3.9 of the memoir (CKLOT.exists_hamilton_cycles_two_cliques) and the counting of adjacent pairs.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "PALOMAR-2026-12-19-000303 (jtraverso/cklot-hamilton-decomposition-conjectures @ dd2b44a)",
+        "note": "Theorems 1.1.1, 1.1.3, 1.3.5 and 1.3.9 of the memoir. Theorem 1.3.9 is a compared statement there. The package is not a dependency of this one.",
+        "relationship": "other"
+      },
+      {
+        "identifier": "PALOMAR-2026-12-11-000031 (jtraverso/cklot-bipartite-hamilton-decompositions @ ae036c3)",
+        "note": "Theorem 1.3.8 of the memoir (CKLOT.theorem138).",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "PALOMAR-2026-10-18-000005 (jtraverso/tutte-f-factor @ dc3bbce)",
+        "note": "Tutte's f-factor theorem.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "PALOMAR-2026-10-16-000016 (jtraverso/euler-petersen @ 02c3f1a)",
+        "note": "Petersen's 2-factor theorem (Theorem 1.3.10 of the memoir).",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "PALOMAR-2026-11-08-000007 (jtraverso/walecki-decompositions @ 5e8a6ea)",
+        "note": "Used through PALOMAR-2026-12-09-000030.",
+        "relationship": "builds-on"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Juan Pablo Traverso Gianini"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2027-01-01T16:55:57Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "248e2df9927bb3af9d2c7f6fa92f31b62dbd559f",
+    "report": {
+      "sha256": "6be24c10761ebc0b517971e36b8632d9fa84fc7a4df2356ecf426a0cacb73e51"
+    },
+    "reviewed_at": "2027-01-01T02:01:38Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "856a0ae99430bfaf0cf733dd69612bc0d45b069b",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "repository": "jtraverso/klo-hamilton-packings",
+    "repository_url": "https://github.com/jtraverso/klo-hamilton-packings",
+    "tree_url": "https://github.com/jtraverso/klo-hamilton-packings/tree/856a0ae99430bfaf0cf733dd69612bc0d45b069b"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "u68hf1bzw74e"
+  },
+  "title": "Optimal packings of Hamilton cycles in graphs of high minimum degree (Kühn–Lapinskas–Osthus; Csaba–Kühn–Lo–Osthus–Treglown)",
+  "trust": {
+    "challenge_bytes": 6532,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib"
+    ],
+    "challenge_lines": 130,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "55fb869292cc95eb2cdff8afb471acbff1da53410dc284100f67d9e8b0c1ed8b",
+    "evidence_path": "evidence/PALOMAR-2027-01-01-000210-v1/672406879d55015b0cd2322e0cf22008ecc2da5fc8912798218d33a3dda351b4/",
+    "evidence_tree_sha256": "672406879d55015b0cd2322e0cf22008ecc2da5fc8912798218d33a3dda351b4",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0-rc3/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "82ad449b0eb2ad87a407e83beca73d3038313dd5dc467ae1fea5200021d3ce20",
+    "protected_config_sha256": "3856808ef3bdca63ac80b805b27c2153ad73cd5bea694d2f34053499f137365c",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 51863375111,
+    "solution_sha256": "ac6cc8a40a190563b5c3979111f151630b1ae5422eedd3874ca0204a8e5498a8",
+    "tool_digests": {
+      "bwrap": "d54310c6cdb9e04c141aa2f099df3080fa2a674121624eaaa8d5b0b1ef649901",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "9e36e955a251b1313c8eb5b7fa101282d51df109d34d8bb7c1cfdf51985aba29",
+      "leanexport": "c5bc1a10a21e22cbb3671d65987cdef2076833b14182d823ccb2153adf2fa954",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "470d5ce1400764999581fd26d5d72b00d990b0f4",
+    "verified_at": "2026-12-25T23:37:02Z",
+    "workflow_commit": "e6254aed82dfc3bace3b4a7109c2c29a1cca56e8",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51863375111"
+  },
+  "version": 1
+}

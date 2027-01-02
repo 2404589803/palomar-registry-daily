@@ -1,0 +1,327 @@
+{
+  "abstract": "Proves Theorem 3.2 of Botler, Sambinelli, Coelho and Lee: a connected partial 3-tree on n vertices can be partitioned into at most floor(n/2) edge-disjoint paths, unless it is a triangle or K_5 minus an edge. A triangle takes two paths and K_5 minus an edge takes three, so Gallai's conjecture (Erdős problem 583, `erdos_583` in Google DeepMind's formal-conjectures) holds for every connected partial 3-tree. The statements use the definitions `SimpleGraph.IsDecomposition` and `Erdos583.IsPathSubgraph`, copied verbatim from formal-conjectures, and two new definitions: `SimpleGraph.IsKTree k W H` (H is the complete graph on a set W of k vertices, or is obtained from a k-tree on W by adding a new vertex joined to a k-clique) and `SimpleGraph.IsPartialKTree k G` (G is a subgraph of a k-tree). The graphs with at least k vertices and treewidth at most k are exactly the partial k-trees; that equivalence is classical and is not formalized here, so the statements are about partial 3-trees. The two statements are not in formal-conjectures.\nThe proof follows the paper. It works with finite sets of edges and lists of vertices for paths, on the modules of `LeanAportes/GallaiTwoDegenerate`, and goes through a minimal counterexample: Lemma 2.3 and Corollary 2.4 (a path and a cycle of length at most 5 that meet), Proposition 2.8 (the subdivisions of one edge of K_5 minus an edge), the reducing subgraphs and the liftings of Lemmas 2.10 and 2.11, the facts on k-trees, Claims 1 to 8 and Properties 1 to 3. The final case uses two outside theorems, both proved here: Lovász's theorem (a graph in which at most one vertex has positive even degree decomposes into paths with each vertex the end of as many paths as the parity of its degree) and Pyber's theorem (if the vertices of positive even degree induce a forest, floor(n/2) paths suffice). Both proofs are new and rest on Lemmas 3.4 and 3.5 of Fan (2005), also formalized here; Pyber's paper was not consulted. The result is then transferred to `SimpleGraph`, with a walk with no repeated vertices for each path.\nTwo points of the paper needed repair. Proposition 3.1 (in a double centered 3-tree with at least 5 vertices, deleting the two centers leaves a forest) is false as stated: the 3-tree on 1, ..., 7 in which i is adjacent to i - 1, i - 2 and i - 3 has only the terminals 1 and 7, so it is double centered with centers 1 and 7 for lack of other terminals, and deleting them leaves the triangle 2, 3, 4; its base case n = 3 is also not a 3-tree. In the proof of Theorem 3.2 the two centers are adjacent, and with that hypothesis the induction goes through; that is the lemma used here (`KTree.dc_forest`). The connectivity of G - u - v in Claim 8, stated without proof, is proved from Claim 4.\nResearch context: Gallai conjectured that every connected graph on n vertices decomposes into at most ceil(n/2) paths. Lovász proved the bound for graphs whose vertices all have odd degree; Pyber, Fan, Bonamy and Perrett (maximum degree at most 5), Botler, Jiménez and Sambinelli, and Anto and Basavaraju (2-degenerate graphs, formalized in `LeanAportes/GallaiTwoDegenerate`) proved it for further classes. Botler, Sambinelli, Coelho and Lee settled graphs of treewidth at most 3, which include the series-parallel graphs and are not 2-degenerate in general (K_4 has treewidth 3). A non-exhaustive search found no earlier Lean formalization of their result. The audience is researchers on path decompositions and Gallai's conjecture.",
+  "authors": [
+    {
+      "name": "Gonzalo Olivares Velázquez"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2027-01-01-000230-v1/b9b28b82f61b9a7b5fb2aa95d2d9920f4e24c8310ad1e9c63ae06399aaf35c55/",
+    "artifact_tree_sha256": "b9b28b82f61b9a7b5fb2aa95d2d9920f4e24c8310ad1e9c63ae06399aaf35c55",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2027-01-01T00:43:06Z",
+    "renderer_commit": "e6254aed82dfc3bace3b4a7109c2c29a1cca56e8",
+    "verso_commit": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO"
+    ],
+    "msc2020": [
+      "05C38",
+      "05C70",
+      "05C05"
+    ]
+  },
+  "first_registered_on": "2027-01-01",
+  "formalization": {
+    "challenge_path": "LeanAportes/GallaiTreewidthThree/Challenge.lean",
+    "comparator_config_path": "LeanAportes/GallaiTreewidthThree/comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "LeanAportes/GallaiTreewidthThree/formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+      }
+    ],
+    "solution_path": "LeanAportes/GallaiTreewidthThree/Solution.lean",
+    "theorem_names": [
+      "Erdos583.erdos_583.variants.partial_three_tree",
+      "Erdos583.erdos_583.variants.partial_three_tree_floor"
+    ]
+  },
+  "id": "PALOMAR-2027-01-01-000230",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2027-01-01T18:24:10Z",
+    "receipt_sha256": "c968d84ac14d0f5659ab95f305ae02fc34f0661f2c92af099ca05dd79be244bf",
+    "repositories": [
+      {
+        "commit": "cf3b8f1b9d4f1ace0b4735aae6111e20da3f6694",
+        "fork_repository": "PalomarArchive/GurdjieffTrader--lean-aportes--9a53df8657fe",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000230-v1/cf3b8f1b9d4f1ace0b4735aae6111e20da3f6694",
+        "source_repository": "GurdjieffTrader/lean-aportes"
+      },
+      {
+        "commit": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000230-v1/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000230-v1/b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000230-v1/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000230-v1/4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000230-v1/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000230-v1/054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000230-v1/2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000230-v1/ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "50810f72af7618bee62fe9800dc26e806c188703",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000230-v1/50810f72af7618bee62fe9800dc26e806c188703",
+        "source_repository": "leanprover/lean4-cli"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Fábio Botler"
+          },
+          {
+            "name": "Maycon Sambinelli"
+          },
+          {
+            "name": "Rafael S. Coelho"
+          },
+          {
+            "name": "Orlando Lee"
+          }
+        ],
+        "identifier": "https://doi.org/10.1002/jgt.22489",
+        "relationship": "formalizes",
+        "title": "Gallai's path decomposition conjecture for graphs with treewidth at most 3",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Genghua Fan"
+          }
+        ],
+        "identifier": "https://doi.org/10.1016/j.jctb.2004.09.008",
+        "relationship": "formalizes",
+        "title": "Path decompositions and Gallai's conjecture",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "László Pyber"
+          }
+        ],
+        "identifier": "https://doi.org/10.1006/jctb.1996.0012",
+        "relationship": "formalizes",
+        "title": "Covering the edges of a connected graph by paths",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/6537f5643/FormalConjectures/ErdosProblems/583.lean",
+        "note": "Copies `Erdos583.IsPathSubgraph` verbatim at commit 6537f5643, and `SimpleGraph.IsDecomposition` from FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Decomposition.lean at the same commit. The statement `erdos_583.variants.partial_three_tree` has the form of `erdos_583` with the added hypothesis `IsPartialKTree 3 G`. The open statement `erdos_583` and the other variants in that file are not proved here.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/GurdjieffTrader/lean-aportes/tree/e6989dd26b2aa13fc83c991c558b2b930b26c282/LeanAportes/GallaiTwoDegenerate",
+        "note": "Imports its modules (paths as lists of vertices, decompositions of edge sets, reachability, Lemma 1 of Anto and Basavaraju and the theorem on 2-degenerate graphs, used for the small cases), and copies from its Solution the transfer of a decomposition into lists to path subgraphs of a `SimpleGraph`.",
+        "relationship": "builds-on"
+      },
+      {
+        "identifier": "https://github.com/shaikidris/gallai-two-exception/blob/5f4130a2e14b836cfaa86cad6ae59beb9768b9ea/Gallai/Inputs/LovaszDirect.lean",
+        "note": "An Apache-2.0 Lean development on Gallai's conjecture that proves Lovász's theorem independently. Nothing from it is used here.",
+        "relationship": "independent"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Gonzalo Olivares Velázquez"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2027-01-01T18:23:51Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "248e2df9927bb3af9d2c7f6fa92f31b62dbd559f",
+    "report": {
+      "sha256": "7699449f291c20bb1cfaee5d212c9898606500d18477414d82042ed50a1a4b11"
+    },
+    "reviewed_at": "2027-01-01T02:01:16Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "cf3b8f1b9d4f1ace0b4735aae6111e20da3f6694",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "repository": "GurdjieffTrader/lean-aportes",
+    "repository_url": "https://github.com/GurdjieffTrader/lean-aportes",
+    "tree_url": "https://github.com/GurdjieffTrader/lean-aportes/tree/cf3b8f1b9d4f1ace0b4735aae6111e20da3f6694"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "f0raqiws1xmy"
+  },
+  "title": "Gallai's path decomposition for graphs of treewidth at most 3 (Botler, Sambinelli, Coelho and Lee)",
+  "trust": {
+    "challenge_bytes": 4376,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib"
+    ],
+    "challenge_lines": 104,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "3d5077eb67c36b315c8dc3ec4a6c06cd903c5dc396c24a115f6103c0bb105e02",
+    "evidence_path": "evidence/PALOMAR-2027-01-01-000230-v1/524e2f8c3f16b3017fbe01be00ec7abc04952c8b29a31bb037419f7b9c0652ae/",
+    "evidence_tree_sha256": "524e2f8c3f16b3017fbe01be00ec7abc04952c8b29a31bb037419f7b9c0652ae",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "7f345f1c6a32946acd2e3d0923869dcb477a1b104981edb710e112c105c873e4",
+    "protected_config_sha256": "10accc7b12314818898b052dbb9651608f09276c0fdd03bd5fa894c83939d5b0",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 51847900133,
+    "solution_sha256": "6990d3a941ea84f6af7834bc4261b88c632358f612828cf094b78285b7d74e50",
+    "tool_digests": {
+      "bwrap": "a2ebbb0ff789acc53af1bbdf450d6d65fed0dc29f375b35b7ea945398ed651ec",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2",
+      "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "verified_at": "2026-12-25T21:10:35Z",
+    "workflow_commit": "e6254aed82dfc3bace3b4a7109c2c29a1cca56e8",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51847900133"
+  },
+  "version": 1
+}

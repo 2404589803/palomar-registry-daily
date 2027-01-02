@@ -1,0 +1,328 @@
+{
+  "abstract": "Self-contained Lean 4 formalization (v4.36.0, Mathlib fc4f59e5, 108 P1 module files, 27,196 lines total; 107 non-Challenge proof modules with zero sorry, zero native_decide, zero custom axioms, and zero proof warnings) proving Arxiv2611_14913.optimal_coefficient_eq_57 : IsLeast {C : ℝ | IsLinearCoefficient C} 57 over the verbatim definitions Forces, W, and IsLinearCoefficient from google-deepmind/formal-conjectures (FormalConjectures/Arxiv/2611.14913/PolynomialVanDerWaerden.lean, Git object 996ee90cf9de9a888b016ad1418a9a16f3ce57f5, marked research open in upstream as of 2026-12-25). Prior mathematical resolution: O'Neill, Kirkby, and Astra (25 November 2026, https://charlesponeill.com/maths-releases/quadratic-differences/) previously established the value C_4 = 57 (and a stronger asymmetric 39 coefficient on F) via coarse-grid projection and periodic block propagation; this repository adapts that proof strategy into Lean 4 for the common linear coefficient 57 using independently recomputed decision-tree certificates and a two-regime split at E = 2F, claiming no mathematical priority for 57 and not formalizing the asymmetric 39 bound. The lower bound 57 <= C follows from a 57-letter four-colouring avoiding non-zero square differences for (e, f) = (1, 0) (PolyVdW/Lower.lean). The upper bound IsLinearCoefficient 57 reduces to non-negative (E, F) = (|e|, |f|) with E + F > 0 on [0, 57(E + F)] (PolyVdW/Finish.lean), handles the eight degenerate ratios F = jE (1 <= j <= 8) via decision trees j1..j8, closes the far regime E <= 2F on the 358-vertex even-parity grid [0, 10] x [0, 64] (PolyVdW/FarTree.lean), and in the near regime E > 2F uses a 406-vertex even-parity grid [0, 13] x [0, 57] (PolyVdW/NearTree.lean) to force one of 180 15-point periodic blocks refuted for all E > 2F >= 0 by strong-induction strip propagation (PolyVdW/Strip.lean, PolyVdW/Block.lean). All 10 adjacency tables and decision-tree refutations (encoded as base-16,384 natural-number streams) are checked inside Lean's kernel by conversion (rfl), without external oracles. Provenance: the Lean 4 formalization, two-regime split, independently recomputed decision trees, and companion proof note were produced autonomously by OpenAI GPT-6.3 Astra (high, in Codex) adapting O'Neill–Kirkby–Astra inside a pipeline configured and supervised by Romain Kocupyr, with workspace scaffolding, heuristic framing, audit, and packaging assisted by Google Gemini 4 Neon (xhigh, in Antigravity).",
+  "authors": [
+    {
+      "name": "Romain Kocupyr"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2027-01-01-000035-v1/4a8f1482b22c1944146599aaeef920bf1761cfa5ce9f43024cb2b68c39b7758f/",
+    "artifact_tree_sha256": "4a8f1482b22c1944146599aaeef920bf1761cfa5ce9f43024cb2b68c39b7758f",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-25T18:50:50Z",
+    "renderer_commit": "e6254aed82dfc3bace3b4a7109c2c29a1cca56e8",
+    "verso_commit": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO"
+    ],
+    "msc2020": [
+      "05D10",
+      "11B25"
+    ]
+  },
+  "first_registered_on": "2027-01-01",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "Arxiv2611_14913.optimal_coefficient_eq_57"
+    ]
+  },
+  "id": "PALOMAR-2027-01-01-000035",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2027-01-01T03:15:55Z",
+    "receipt_sha256": "4cdfeb1ccd57aa1df9a78dfd1b17e0720b38858039c3413fdc0ac3cc42d4c626",
+    "repositories": [
+      {
+        "commit": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000035-v1/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000035-v1/b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000035-v1/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000035-v1/4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000035-v1/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000035-v1/054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000035-v1/2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000035-v1/ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "50810f72af7618bee62fe9800dc26e806c188703",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000035-v1/50810f72af7618bee62fe9800dc26e806c188703",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "41028f18a48f08a948e5889348f85e57882629e0",
+        "fork_repository": "PalomarArchive/RoaminS--poly-vdw-c4-57-lean4--43902b1e0062",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000035-v1/41028f18a48f08a948e5889348f85e57882629e0",
+        "source_repository": "RoaminS/poly-vdw-c4-57-lean4"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "name": "Ishan Kumthekar"
+          },
+          {
+            "name": "William Gasarch"
+          },
+          {
+            "name": "William Regli"
+          },
+          {
+            "name": "Ian Whitehouse"
+          }
+        ],
+        "relationship": "background",
+        "title": "Exact Values and Bounds for Four Color Quadratic Polynomial van der Waerden Numbers",
+        "type": "article"
+      },
+      {
+        "authors": [
+          {
+            "name": "Charles O'Neill"
+          },
+          {
+            "name": "Max Kirkby"
+          },
+          {
+            "name": "Astra"
+          }
+        ],
+        "relationship": "adapts",
+        "title": "The optimal constant for four-colour quadratic van der Waerden numbers",
+        "type": "article"
+      },
+      {
+        "authors": [
+          {
+            "name": "The Formal Conjectures Authors"
+          }
+        ],
+        "license": "Apache-2.0",
+        "relationship": "other",
+        "title": "Formal Conjectures: Arxiv/2611.14913/PolynomialVanDerWaerden.lean",
+        "type": "software"
+      },
+      {
+        "authors": [
+          {
+            "name": "Romain Kocupyr"
+          }
+        ],
+        "relationship": "other",
+        "title": "Companion proof note for poly-vdw-c4-57-lean4 (docs/PROOF_v1.md)",
+        "type": "other"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures",
+        "note": "Reproduces Forces, W, and IsLinearCoefficient verbatim from FormalConjectures/Arxiv/2611.14913/PolynomialVanDerWaerden.lean (Apache-2.0) and proves Arxiv2611_14913.optimal_coefficient_eq_57 (instantiating the upstream open answer placeholder to 57).",
+        "relationship": "builds-on"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Romain Kocupyr"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2027-01-01T03:15:30Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "248e2df9927bb3af9d2c7f6fa92f31b62dbd559f",
+    "report": {
+      "sha256": "344e3ad1307db06d419fd31882809826fb28875deed1315fe973b5a02e55e27b"
+    },
+    "reviewed_at": "2026-12-25T19:13:50Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": [
+      "The far-case overview says that (u, v) ↦ Fu + Ev embeds the grid into the interval, which implies that all grid points have distinct images. The case E = 0 and F = 1 is covered, yet (0, 0) and (0, 2) both map to 0. Describe how the proof pulls back the interval colouring along the projection and uses the exclusion of F = jE for 1 ≤ j ≤ 8 to ensure that every checked edge has distinct endpoints after projection."
+    ]
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "41028f18a48f08a948e5889348f85e57882629e0",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "repository": "RoaminS/poly-vdw-c4-57-lean4",
+    "repository_url": "https://github.com/RoaminS/poly-vdw-c4-57-lean4",
+    "tree_url": "https://github.com/RoaminS/poly-vdw-c4-57-lean4/tree/41028f18a48f08a948e5889348f85e57882629e0"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "dasv381xep54"
+  },
+  "title": "Formal Proof of the Optimal Four-Color Quadratic Polynomial van der Waerden Coefficient (C_4 = 57) in Lean 4",
+  "trust": {
+    "challenge_bytes": 1688,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib"
+    ],
+    "challenge_lines": 43,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "1b941122bc120d4fc4f6b64c9c545f580ab5e3dd686ed04be2c5cb2d29aeaaa8",
+    "evidence_path": "evidence/PALOMAR-2027-01-01-000035-v1/20bb45968fe5ac46112afca705e2b3ec0291e4f3afb1b0a6c3c259ddbc56dfea/",
+    "evidence_tree_sha256": "20bb45968fe5ac46112afca705e2b3ec0291e4f3afb1b0a6c3c259ddbc56dfea",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "761f805da81c3925495552563d402dca8096617780cf02d89c445921f7e8cc05",
+    "protected_config_sha256": "f459e867658c9383b568db013294260be7f3757fced3838afd336ec93af7d1a0",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 51821631357,
+    "solution_sha256": "d6a5ed4f86c58964ae9e331de5bb41c1add0df84a35a0ae6d00adc4b5675a924",
+    "tool_digests": {
+      "bwrap": "56cc185af5b42f65f597c711221ec3b4765494a316e3670a643d41b772b234ba",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2",
+      "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "verified_at": "2026-12-25T18:13:18Z",
+    "workflow_commit": "e6254aed82dfc3bace3b4a7109c2c29a1cca56e8",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51821631357"
+  },
+  "version": 1
+}

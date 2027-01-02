@@ -1,0 +1,841 @@
+{
+  "abstract": "On a board of blocks of side h = 2^k, a position is kept when the XOR of its remainders lies in a set of labels prescribed for the difference of its block quotients. A move lowers one coordinate, or subtracts (hu, hu) with u ≥ 1, or subtracts (hu, hv) with (u, v) in a set J of pairs of positive integers. Let the label counts on both sides be unbounded, let λ_+, λ_- > 1 be slopes, and let J be finite. Then every Grundy level g occupies each allowed diagonal label in exactly one block. Its blocks lie in bounded strips around the two lines if and only if a number Γ, defined by the label counts and the slopes, is finite. This depends neither on g nor on J. Other parts give a forward estimate for every J, general error terms, the growth of J that the full board allows, and a decision procedure. Lean proves all 21 compared statements. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/bounded-strips-wythoff-games-deleted-diagonals",
+  "authors": [
+    {
+      "name": "Tyler B. Hughes"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2027-01-01-000160-v1/87a6326bf54759fedbba8277137af4b44d2453ed809d770ee3454171b1e68ae8/",
+    "artifact_tree_sha256": "87a6326bf54759fedbba8277137af4b44d2453ed809d770ee3454171b1e68ae8",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2027-01-01T08:42:40Z",
+    "renderer_commit": "e6254aed82dfc3bace3b4a7109c2c29a1cca56e8",
+    "verso_commit": "5136a4b205444dd987fe9fd45706b95b81feeaac"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO",
+      "cs.GT"
+    ],
+    "msc2020": [
+      "91A46",
+      "11B83"
+    ]
+  },
+  "first_registered_on": "2027-01-01",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "4a174c490d8707121c4a9290800489f105d85e07"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "BoundedStripsWythoffGamesDeletedDiagonals.wythoff_strip_theorem",
+      "BoundedStripsWythoffGamesDeletedDiagonals.forward_estimate",
+      "BoundedStripsWythoffGamesDeletedDiagonals.occupancy",
+      "BoundedStripsWythoffGamesDeletedDiagonals.bounded_error_forward",
+      "BoundedStripsWythoffGamesDeletedDiagonals.bounded_error_converse_fails",
+      "BoundedStripsWythoffGamesDeletedDiagonals.exact_criterion",
+      "BoundedStripsWythoffGamesDeletedDiagonals.exact_criterion_upper",
+      "BoundedStripsWythoffGamesDeletedDiagonals.exact_criterion_lower",
+      "BoundedStripsWythoffGamesDeletedDiagonals.exact_criterion_independent",
+      "BoundedStripsWythoffGamesDeletedDiagonals.sublinear_error_iff",
+      "BoundedStripsWythoffGamesDeletedDiagonals.general_error_forward",
+      "BoundedStripsWythoffGamesDeletedDiagonals.general_error_converse",
+      "BoundedStripsWythoffGamesDeletedDiagonals.power_error_admissible",
+      "BoundedStripsWythoffGamesDeletedDiagonals.general_error_converse_fails",
+      "BoundedStripsWythoffGamesDeletedDiagonals.full_board_slopes",
+      "BoundedStripsWythoffGamesDeletedDiagonals.full_board_bounded_iff",
+      "BoundedStripsWythoffGamesDeletedDiagonals.full_board_slopes_iff",
+      "BoundedStripsWythoffGamesDeletedDiagonals.full_board_bounded_violation",
+      "BoundedStripsWythoffGamesDeletedDiagonals.full_board_slopes_violation",
+      "BoundedStripsWythoffGamesDeletedDiagonals.level_formula_decidable",
+      "BoundedStripsWythoffGamesDeletedDiagonals.half_board_example"
+    ]
+  },
+  "id": "PALOMAR-2027-01-01-000160",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2027-01-01T13:14:04Z",
+    "receipt_sha256": "ca68698217e6704d4c2b9dfacebd22533afa8e40e8fcd99986ca681a15dbc2fb",
+    "repositories": [
+      {
+        "commit": "4a174c490d8707121c4a9290800489f105d85e07",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000160-v1/4a174c490d8707121c4a9290800489f105d85e07",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000160-v1/66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000160-v1/a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000160-v1/d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000160-v1/56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000160-v1/dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000160-v1/df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000160-v1/dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000160-v1/c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "01f39435a2f7cb6fa916ad53a69665dd22c87469",
+        "fork_repository": "PalomarArchive/mathdiscoveries--bounded-strips-wythoff-games-deleted-diagonals--ca83b38cf003",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000160-v1/01f39435a2f7cb6fa916ad53a69665dd22c87469",
+        "source_repository": "mathdiscoveries/bounded-strips-wythoff-games-deleted-diagonals"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "participated",
+        "authors": [
+          {
+            "name": "Tyler B. Hughes"
+          }
+        ],
+        "identifier": "https://doi.org/10.5281/zenodo.25643260",
+        "location": "https://doi.org/10.5281/zenodo.25643260",
+        "relationship": "formalizes",
+        "title": "Wythoff-type games with deleted diagonals and extra jumps: when a Grundy level stays near two lines",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Shubham Aggarwal"
+          },
+          {
+            "name": "Jared Geller"
+          },
+          {
+            "name": "Shuvom Sadhuka"
+          },
+          {
+            "name": "Max Yu"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/1612.03068",
+        "location": "Definition 3.1, Theorems 3.1 and 3.2, and Section 4",
+        "relationship": "background",
+        "title": "Generalized Algorithm for Wythoff's Game with Basis Vector (2^b, 2^b)",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Gabriel Nivasch"
+          }
+        ],
+        "identifier": "https://doi.org/10.1017/cbo9780511807251.019",
+        "location": "Theorems 1.1, 2.3 and 2.15; Games of No Chance 3 (2009), 377-410",
+        "relationship": "background",
+        "title": "More on the Sprague–Grundy function for Wythoff's game",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Urban Larsson"
+          },
+          {
+            "name": "Johan Wästlund"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/1207.0765",
+        "location": "Theorem 1.2, Lemma 1.4, Question 2 and Conjecture 4.1",
+        "relationship": "background",
+        "title": "Maharaja Nim, Wythoff's Queen meets the Knight",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Peter Hegarty"
+          },
+          {
+            "name": "Urban Larsson"
+          }
+        ],
+        "identifier": "https://doi.org/10.5281/zenodo.8273216",
+        "location": "Proposition 3.1, Theorem 3.3 and Proposition 3.4; Integers 6 (2006), A3; copy at https://math.colgate.edu/~integers/g3/g3.pdf",
+        "relationship": "background",
+        "title": "Permutations of the Natural Numbers with Prescribed Difference Multisets",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Aviezri Fraenkel"
+          },
+          {
+            "name": "Udi Peled"
+          }
+        ],
+        "identifier": "https://doi.org/10.1017/9780511820809.008",
+        "location": "Theorem 4.3; Games of No Chance 4 (2015), 77-94",
+        "relationship": "background",
+        "title": "Harnessing the unwieldy MEX function",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Daniel Carter"
+          }
+        ],
+        "identifier": "https://dcartermath.github.io/drafts/VVWN.pdf",
+        "location": "Theorems 1 and 2, and Conjecture 3; draft (2022)",
+        "relationship": "background",
+        "title": "Various Variants of Wythoff Nim",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Eric Duchêne"
+          },
+          {
+            "name": "Sylvain Gravier"
+          }
+        ],
+        "identifier": "https://doi.org/10.1016/j.disc.2007.12.089",
+        "location": "Lemma 14 and Proposition 15; Discrete Mathematics 309 (2009), 3595-3608",
+        "relationship": "background",
+        "title": "Geometrical extensions of Wythoff's game",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Urban Larsson"
+          }
+        ],
+        "identifier": "https://math.colgate.edu/~integers/mg2/mg2.pdf",
+        "location": "Theorem 1; Integers 12 (2012)",
+        "relationship": "background",
+        "title": "A generalized diagonal Wythoff Nim",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Boon Suan Ho"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2609.31336",
+        "location": "Theorem 1 and Lemma 6",
+        "relationship": "background",
+        "title": "Greedy queens and the golden ratio",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Urban Larsson"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/0901.4683",
+        "location": "Theorem 2.1; Games of No Chance 4",
+        "relationship": "background",
+        "title": "Restrictions of m-Wythoff Nim and p-complementary Beatty Sequences",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Mirabel Hu"
+          },
+          {
+            "name": "Daniel Sleator"
+          },
+          {
+            "name": "William Tsin"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2408.02851",
+        "location": "Theorem 1",
+        "relationship": "background",
+        "title": "Wythoff's Nim with Finite Alterations",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Urban Larsson"
+          }
+        ],
+        "identifier": "https://cs.uwaterloo.ca/journals/JIS/VOL17/Larsson/larsson5.pdf",
+        "location": "Journal of Integer Sequences 17 (2014), 14.5.7, abstract",
+        "relationship": "background",
+        "title": "Wythoff Nim Extensions and Splitting Sequences",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Bastien Mignoty"
+          },
+          {
+            "name": "Antoine Renard"
+          },
+          {
+            "name": "Michel Rigo"
+          },
+          {
+            "name": "Markus A. Whiteland"
+          }
+        ],
+        "identifier": "https://doi.org/10.1007/s00182-025-00953-3",
+        "location": "Theorems 2.5, 2.15 and 4.2 and the concluding section; International Journal of Game Theory 54 (2025), 35",
+        "relationship": "background",
+        "title": "Automatic proofs in combinatorial game theory",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Antoine Renard"
+          },
+          {
+            "name": "Michel Rigo"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2512.11601",
+        "location": "Corollaries 19 and 20",
+        "relationship": "background",
+        "title": "Variants of Wythoff game with terminal positions or blocking maneuvers",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Jon Kay"
+          },
+          {
+            "name": "Geremías Polanco"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2208.00041",
+        "location": "Abstract and Theorems 2 to 4",
+        "relationship": "background",
+        "title": "Relaxed Wythoff has All Beatty Solutions",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Urban Larsson"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/1206.4485",
+        "location": "Lemma 3 and Theorems 4 and 5",
+        "relationship": "background",
+        "title": "(1,2)-GDWN splits",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Raúl Sánchez Galán"
+          },
+          {
+            "name": "Yijie Xu"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2610.30427",
+        "location": "Section 4, equation (13), and Definition 2.2 with equation (4)",
+        "relationship": "background",
+        "title": "A remoteness formula for generalized Wythoff games",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Matthew Cook"
+          },
+          {
+            "name": "Urban Larsson"
+          },
+          {
+            "name": "Turlough Neary"
+          }
+        ],
+        "identifier": "https://doi.org/10.1007/s11047-016-9581-2",
+        "location": "Section 1, p. 3, and Theorem 1; arXiv:1506.01431v1; Natural Computing 16 (2017), 397-410",
+        "relationship": "background",
+        "title": "A cellular automaton for blocking queen games",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Urban Larsson"
+          },
+          {
+            "name": "Peter Hegarty"
+          },
+          {
+            "name": "Aviezri S. Fraenkel"
+          }
+        ],
+        "identifier": "https://doi.org/10.1016/j.tcs.2010.11.015",
+        "location": "Example 2 with equation (1.8), and Theorem 1.2; arXiv:1005.4162v1; Theoretical Computer Science 412 (2011), 729-735",
+        "relationship": "background",
+        "title": "Invariant and dual subtraction games resolving the Duchêne–Rigo conjecture",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Urban Larsson"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/1201.3350",
+        "location": "Section 3, equation (8), p. 7, and Theorem 1; version 2",
+        "relationship": "background",
+        "title": "Rational Heap Games",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Tanya Khovanova"
+          },
+          {
+            "name": "Shuheng Niu"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/1608.01025",
+        "location": "Section 2.2, equation (2), p. 3, and Theorem 5; version 2",
+        "relationship": "background",
+        "title": "m-Modular Wythoff",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "F. Michel Dekking"
+          },
+          {
+            "name": "Jeffrey Shallit"
+          },
+          {
+            "name": "N. J. A. Sloane"
+          }
+        ],
+        "identifier": "https://doi.org/10.37236/8905",
+        "location": "Full text of Section 6 with Theorem 20 and Corollary 21, and of Theorem 16 with its proof; also Section 2, equation (2), and Section 8, equations (54) and (55); Electronic Journal of Combinatorics 27(1) (2020), P1.52",
+        "relationship": "background",
+        "title": "Queens in Exile: Non-attacking Queens on Infinite Chess Boards",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Robbert Fokkink"
+          },
+          {
+            "name": "Dan Rust"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/1904.08339",
+        "location": "Section 1, p. 2, Theorem 1, Lemma 2 and Section 9; version 2",
+        "relationship": "background",
+        "title": "A modification of Wythoff's Nim",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Benoit Cloitre"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2602.17735",
+        "location": "Full text of Section 2.5 and of Sections 3.1 to 4.4 with the proofs; version 2",
+        "relationship": "background",
+        "title": "The Golden Sieve",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Urban Larsson"
+          },
+          {
+            "name": "Indrajit Saha"
+          },
+          {
+            "name": "Makoto Yokoo"
+          }
+        ],
+        "identifier": "https://doi.org/10.1016/j.tcs.2024.114775",
+        "location": "Section 2.3, p. 8, and Theorem 7; arXiv:2307.12458v4; Theoretical Computer Science 1016 (2024), 114775",
+        "relationship": "background",
+        "title": "Subtraction games in more than one dimension",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Lior Goldberg"
+          },
+          {
+            "name": "Aviezri S. Fraenkel"
+          }
+        ],
+        "identifier": "https://doi.org/10.1016/j.disc.2018.03.003",
+        "location": "Abstract only. The full text could not be opened; Discrete Mathematics 341 (2018), 1675-1687",
+        "relationship": "background",
+        "title": "Patterns in the generalized Fibonacci word, applied to games",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Kahori Komaki"
+          },
+          {
+            "name": "Ryohei Miyadera"
+          },
+          {
+            "name": "Aoi Murakami"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2510.11767",
+        "location": "Definitions 2 and 10, Theorems 2 and 3 and Lemma 8; version 3",
+        "relationship": "background",
+        "title": "A Variant of Wythoff's Game Defined by Hofstadter's G-Sequence",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Jon Asier Bárcena-Petisco"
+          },
+          {
+            "name": "Luis Martínez"
+          },
+          {
+            "name": "María Merino"
+          },
+          {
+            "name": "Juan Manuel Montoya"
+          },
+          {
+            "name": "Antonio Vera-López"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2503.19696",
+        "location": "Corollary 3.3, Theorem 5.1 and Lemma 5.5; version 1",
+        "relationship": "background",
+        "title": "Fibonacci-like partitions and their associated piecewise-defined permutations",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Urban Larsson"
+          }
+        ],
+        "identifier": "https://doi.org/10.37236/607",
+        "location": "Theorem 1.1 and Section 4; Electronic Journal of Combinatorics 18 (2011), P120",
+        "relationship": "background",
+        "title": "Blocking Wythoff Nim",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Urban Larsson"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/0710.3632",
+        "location": "Full text of Section 1.4.5 and of the appendix by P. Hegarty with its proofs; also Section 1.2 and the statement of Proposition 1; version 3",
+        "relationship": "background",
+        "title": "2-pile Nim with a Restricted Number of Move-size Imitations",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Yanxi Li"
+          },
+          {
+            "name": "Wen Wu"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2008.03503",
+        "location": "Theorem 1, p. 2; version 2",
+        "relationship": "background",
+        "title": "Self-similarity of P-positions of (2n+1)-dimensional Wythoff's game",
+        "type": "paper"
+      },
+      {
+        "author_endorsement": "n/a",
+        "authors": [
+          {
+            "name": "Kai Hirokawa"
+          },
+          {
+            "name": "Ryohei Miyadera"
+          },
+          {
+            "name": "Yusuke Sakamoto"
+          },
+          {
+            "name": "Koki Suetsugu"
+          }
+        ],
+        "identifier": "https://doi.org/10.2197/ipsjjip.28.970",
+        "location": "Theorem 3, p. 971; Journal of Information Processing 28 (2020), 970-975",
+        "relationship": "background",
+        "title": "Variant of Wythoff's Game-Corner Two Rooks",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "arxiv-1612-03068-wythoff-grid-conjecture",
+        "note": "A package by the same author on another question from arXiv:1612.03068, the number of cold positions of the (a, a) game in a finite square. No code is shared. The identifier is the package slug.",
+        "relationship": "independent"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Tyler B. Hughes"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2027-01-01T13:13:38Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "248e2df9927bb3af9d2c7f6fa92f31b62dbd559f",
+    "report": {
+      "sha256": "a9c41008bfa041bb6d545049aaf8fa5e874c8d58926730f3875376b4354e2251"
+    },
+    "reviewed_at": "2027-01-01T09:08:49Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "01f39435a2f7cb6fa916ad53a69665dd22c87469",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "repository": "mathdiscoveries/bounded-strips-wythoff-games-deleted-diagonals",
+    "repository_url": "https://github.com/mathdiscoveries/bounded-strips-wythoff-games-deleted-diagonals",
+    "tree_url": "https://github.com/mathdiscoveries/bounded-strips-wythoff-games-deleted-diagonals/tree/01f39435a2f7cb6fa916ad53a69665dd22c87469"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "jgiu78f86h8w"
+  },
+  "title": "Wythoff-type games with deleted diagonals and extra jumps: when a Grundy level stays near two lines",
+  "trust": {
+    "challenge_bytes": 33076,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Algebra.BigOperators.Finprod",
+      "Mathlib.Algebra.Order.Floor.Semiring",
+      "Mathlib.Analysis.Asymptotics.Defs",
+      "Mathlib.Analysis.Real.Sqrt",
+      "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+      "Mathlib.Basic.ENNReal.Real",
+      "Mathlib.Computability.Partrec",
+      "Mathlib.Data.PNat.Basic",
+      "Mathlib.Data.Set.Card",
+      "Mathlib.Logic.Equiv.List",
+      "Mathlib.NumberTheory.Padics.PadicVal.Defs",
+      "Mathlib.Order.Filter.AtTopBot.Basic"
+    ],
+    "challenge_lines": 608,
+    "level": "high",
+    "reasons": [
+      "Challenge exceeds the preferred audit surface"
+    ]
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "eb9fd4e4f3a37bf8ba4f9ab16c8d8ccb853bba053224340c93cffdd894b53903",
+    "evidence_path": "evidence/PALOMAR-2027-01-01-000160-v1/baebdd01d646bb958c2568456c59f34b25764d60e8a508b001394450e1b8f61f/",
+    "evidence_tree_sha256": "baebdd01d646bb958c2568456c59f34b25764d60e8a508b001394450e1b8f61f",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "21284cf1606ff7f5c8799db10cd279946f7c4295978ffdcc18cc1a78c569a3da",
+    "protected_config_sha256": "ae6baf083db305cb64a4f303944303ee645858776df89df22e4e5807825f5602",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 51936268734,
+    "solution_sha256": "a5352576718e6c020a187f5460cf58f1efabd847d514b32b7bbb4607d6a99a9c",
+    "tool_digests": {
+      "bwrap": "0f5d5c0c4037b5943a1989bc9167ccb912f3866ff082f38f60bc2841ed938c3a",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "toolchain_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "verified_at": "2026-12-26T10:46:13Z",
+    "workflow_commit": "e6254aed82dfc3bace3b4a7109c2c29a1cca56e8",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51936268734"
+  },
+  "version": 1
+}

@@ -1,0 +1,523 @@
+{
+  "abstract": "We study the standard single-component, single-orbital three-dimensional nearest-neighbor Bose–Hubbard model H = -t ∑_{⟨x,y⟩} (b†_x b_y + b†_y b_x) + (U/2) ∑_x n_x(n_x - 1) (U > 0) on periodic cubic tori Λ_L = (ℤ/Lℤ)³ in the canonical ensemble at unit filling (N = V = L³, no occupation cutoff, and no external bath). Under the canonical labeled path-integral Gibbs measure—constructed directly with real ordered hop timestamps as well as via Duhamel pure-hop paths and waiting-letter words—the total torus winding W_i = ∑_C W_{C,i} decomposes the Pollock–Ceperley equilibrium superfluid stiffness into intra-cycle (self) and inter-cycle (cross) winding second moments: β L Υ_{i,L} = β F''_{i,L}(0) = E[W_i²] = I_L + J_L, where I_L = E[∑_C W_{C,i}²] and J_L = E[∑_{C≠D} W_{C,i} W_{D,i}]. Write G_L(x, y) = ⟨b†_x b_y⟩ for the one-body correlation function (with operator norm ‖G_L‖ on ℓ²(Λ_L)), P_{2,L} for the probability that two distinct uniformly sampled particle labels lie in the same cycle (for L ≥ 2), r = t/U for the hopping ratio, and s = 2βt²/U for the dimensionless superexchange time. Adapting the canonical path-integral library and fixed-parameter Mott coexistence result Coexist from the companion work (Hexagon 2612.06688v1; mott-cycles-3d-lean), this submission adds the continuous-time and Duhamel path-integral constructions, full integer cycle-winding support, per-cycle self-winding lower bounds, exponential inter-cycle counterflow cancellation, volume-independent macroscopic same-cycle winding probabilities, and prescribed-label signed winding bounds. In the unified flagship theorem joint_winding, we prove that there exist universal constants C > 0 and s₀ ≥ 2048 such that for every s ≥ s₀ there exist R, δ, b, p > 0 and an integer L₀ ≥ 3, depending only on s, such that simultaneously for all integers L ≥ L₀, all physical parameters U, t, β > 0 with 2βt²/U = s and t/U ≤ R, and all three axes i: (1) on the measurable event E_i (macroOpposed) that all three total windings vanish identically (W₁ = W₂ = W₃ = 0) while a single macroscopic permutation cycle C satisfies both |C| ≥ δ L³ and |W_{C,i}| ≥ b √L (automatically forcing an opposite-sign partner cycle), the probability satisfies a volume-independent lower bound Pr(E_i) ≥ p > 0; (2) restricting the first cycle index strictly to macroscopic cycles via S_{δ,i} = ∑_{|C| ≥ δ L³} W_{C,i}² and D_{δ,i} = ∑_{|C| ≥ δ L³} ∑_{D ≠ C} W_{C,i} W_{D,i}, with X_L := E[S_{δ,i}], Y_L := E[D_{δ,i}], and a = p b² > 0, yields a L ≤ ∫_{E_i} S_{δ,i} dμ ≤ X_L ≤ I_L and exact cancellation ∫_{E_i} D_{δ,i} dμ = -∫_{E_i} S_{δ,i} dμ; (3) total winding and equilibrium superfluid stiffness remain exponentially small (0 < I_L + J_L = β L Υ_{i,L} ≤ C exp(-L)), while both the full cancellation ratio (0 < 1 + J_L / I_L ≤ C exp(-L) / (a L)) and the macroscopic-first-index cancellation ratio (|1 + Y_L / X_L| ≤ exp(-L/2) / (a L), via the per-cycle absolute residual bound E[∑_C |W_{C,i}² + ∑_{D≠C} W_{C,i} W_{D,i}|] ≤ exp(-L/2)) vanish exponentially, with J_L / L ≤ -a/2, Y_L / L ≤ -a/2, and Pr(∃j, W_j ≠ 0) ≤ 3 C exp(-L); (4) the adapted fixed-parameter Mott coexistence package (Coexist) holds at each (U, t, β) in the regime (positive liminf_{L→∞} P_{2,L}, ‖G_L‖ bounded in L with ‖G_L‖ / L³ → 0, and exponential decay of |G_L(x, y)| and Υ_{i,L} for all L ≥ 3, with coexistence constants depending on (U, s, t/U)); and (5) with 1 ≤ δ L³ / 2, for any prescribed subset P of distinct particle labels with |P| ≤ δ L³ / 2 and either orientation u ∈ {+1, -1}, the event F_u(P) that all three total windings vanish and all particles in P belong to a single cycle C with |C| ≥ δ L³ and u W_{C,i} ≥ b √L satisfies exact sign symmetry Pr(F_+(P)) = Pr(F_-(P)) ≥ (p/2)(δ/2)^{|P|} (yielding volume-uniform disjoint signed probabilities for every fixed k = |P| ≥ 1 in fixed_tags; an additional downstream corollary in scripts/Downstream.lean—outside comparator.json—verifies the corresponding conditional probabilities given purely that P lies in a common macroscopic cycle). All twenty-five comparison targets in MottWinding are proved from first principles in Lean 4.36.0 using only Lean's three standard axioms and are independently verified by both Lean's default kernel and con-ron.",
+  "authors": [
+    {
+      "github": "takkyu2",
+      "name": "Kou Misaki",
+      "orcid": "0009-0002-7439-7066",
+      "orcid_record_checked_at": "2026-12-25T16:05:00Z"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2027-01-01-000002-v1/022f114798fc6a96db096ebad6717ccd6a49b93f7b574f86a4bc102bdcf2001b/",
+    "artifact_tree_sha256": "022f114798fc6a96db096ebad6717ccd6a49b93f7b574f86a4bc102bdcf2001b",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2026-12-25T16:35:45Z",
+    "renderer_commit": "e6254aed82dfc3bace3b4a7109c2c29a1cca56e8",
+    "verso_commit": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "classification": {
+    "arxiv": [
+      "math-ph",
+      "cond-mat.quant-gas"
+    ],
+    "msc2020": [
+      "82B10",
+      "82B20",
+      "82B41"
+    ]
+  },
+  "first_registered_on": "2027-01-01",
+  "formalization": {
+    "challenge_path": "Challenge.lean",
+    "comparator_config_path": "comparator.json",
+    "definition_names": [],
+    "formalization_metadata_path": "formalization.yaml",
+    "lakefile_path": "lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+      }
+    ],
+    "solution_path": "Solution.lean",
+    "theorem_names": [
+      "MottWinding.timed_law",
+      "MottWinding.timed_wq",
+      "MottWinding.timed_cancellation",
+      "MottWinding.giant_cancellation",
+      "MottWinding.path_law",
+      "MottWinding.ordered_wq",
+      "MottWinding.model",
+      "MottWinding.finite",
+      "MottWinding.wq",
+      "MottWinding.uniform",
+      "MottWinding.w3",
+      "MottWinding.fixed_parameters",
+      "MottWinding.exact_event",
+      "MottWinding.integrals",
+      "MottWinding.uniform_integrals",
+      "MottWinding.ordered_time",
+      "MottWinding.physical_limits",
+      "MottWinding.full_support",
+      "MottWinding.macro_moment",
+      "MottWinding.macro_pair",
+      "MottWinding.macro_winding",
+      "MottWinding.macro_cancellation",
+      "MottWinding.tagged_winding",
+      "MottWinding.fixed_tags",
+      "MottWinding.joint_winding"
+    ]
+  },
+  "id": "PALOMAR-2027-01-01-000002",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2027-01-01T00:51:47Z",
+    "receipt_sha256": "6065135a54c2b1bcaa21179961be07bd79d409a0908de3bca12283c64390f1c0",
+    "repositories": [
+      {
+        "commit": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000002-v1/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000002-v1/b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000002-v1/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000002-v1/4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000002-v1/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000002-v1/054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000002-v1/2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000002-v1/ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "50810f72af7618bee62fe9800dc26e806c188703",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000002-v1/50810f72af7618bee62fe9800dc26e806c188703",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "dd73f1d12dbf092341e874f9b71236dbe1f1932c",
+        "fork_repository": "PalomarArchive/takkyu2--mott-winding-lean--025b0c4bb171",
+        "ref": "refs/tags/palomar/PALOMAR-2027-01-01-000002-v1/dd73f1d12dbf092341e874f9b71236dbe1f1932c",
+        "source_repository": "takkyu2/mott-winding-lean"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "authors": [
+          {
+            "github": "takkyu2",
+            "name": "Kou Misaki",
+            "orcid": "0009-0002-7439-7066",
+            "orcid_record_checked_at": "2026-12-25T16:05:00Z"
+          }
+        ],
+        "identifier": "https://hexagonmath.org/2612.06688v1",
+        "location": "Hexagon 2612.06688v1 (2026)",
+        "relationship": "adapts",
+        "title": "Macroscopic Permutation Cycles Without Superfluidity in the Three-Dimensional Bose–Hubbard Model",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "R. P. Feynman"
+          }
+        ],
+        "identifier": "https://doi.org/10.1103/PhysRev.91.1291",
+        "location": "Physical Review 91, 1291–1301 (1953)",
+        "relationship": "background",
+        "title": "Atomic Theory of the λ Transition in Helium",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "E. L. Pollock"
+          },
+          {
+            "name": "D. M. Ceperley"
+          }
+        ],
+        "identifier": "https://doi.org/10.1103/PhysRevB.36.8343",
+        "location": "Physical Review B 36, 8343–8352 (1987)",
+        "relationship": "background",
+        "title": "Path-integral computation of superfluid densities",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "András Sütő"
+          }
+        ],
+        "identifier": "https://doi.org/10.1088/0305-4470/26/18/031",
+        "location": "Journal of Physics A: Mathematical and General 26, 4689–4710 (1993)",
+        "relationship": "background",
+        "title": "Percolation transition in the Bose gas",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "D. M. Ceperley"
+          }
+        ],
+        "identifier": "https://doi.org/10.1103/RevModPhys.67.279",
+        "location": "Reviews of Modern Physics 67, 279–355 (1995)",
+        "relationship": "background",
+        "title": "Path integrals in the theory of condensed helium",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Markus Holzmann"
+          },
+          {
+            "name": "Werner Krauth"
+          }
+        ],
+        "identifier": "https://doi.org/10.1103/PhysRevLett.83.2687",
+        "location": "Physical Review Letters 83, 2687–2690 (1999)",
+        "relationship": "background",
+        "title": "Transition Temperature of the Homogeneous, Weakly Interacting Bose Gas",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "András Sütő"
+          }
+        ],
+        "identifier": "https://doi.org/10.1088/0305-4470/35/33/303",
+        "location": "Journal of Physics A: Mathematical and General 35, 6995–7002 (2002)",
+        "relationship": "background",
+        "title": "Percolation transition in the Bose gas: II",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "A. B. Kuklov"
+          },
+          {
+            "name": "B. V. Svistunov"
+          }
+        ],
+        "identifier": "https://doi.org/10.1103/PhysRevLett.90.100401",
+        "location": "Physical Review Letters 90, 100401 (2003)",
+        "relationship": "background",
+        "title": "Counterflow Superfluidity of Two-Species Ultracold Atoms in a Commensurate Optical Lattice",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "D. M. Ceperley"
+          },
+          {
+            "name": "B. Bernu"
+          }
+        ],
+        "identifier": "https://doi.org/10.1103/PhysRevLett.93.155303",
+        "location": "Physical Review Letters 93, 155303 (2004)",
+        "relationship": "background",
+        "title": "Ring Exchanges and the Supersolid Phase of ⁴He",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Daniel Ueltschi"
+          }
+        ],
+        "identifier": "https://doi.org/10.1103/PhysRevLett.97.170601",
+        "location": "Physical Review Letters 97, 170601 (2006)",
+        "relationship": "background",
+        "title": "Relation between Feynman Cycles and Off-Diagonal Long-Range Order",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Alessandro Barp"
+          },
+          {
+            "name": "Edoardo Gabriele Barp"
+          },
+          {
+            "name": "François-Xavier Briol"
+          },
+          {
+            "name": "Daniel Ueltschi"
+          }
+        ],
+        "identifier": "https://doi.org/10.1088/1751-8113/48/34/345002",
+        "location": "Journal of Physics A: Mathematical and Theoretical 48, 345002 (2015)",
+        "relationship": "background",
+        "title": "A numerical study of the 3D random interchange and random loop models",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Dor Elboim"
+          },
+          {
+            "name": "Allan Sly"
+          }
+        ],
+        "identifier": "https://arxiv.org/abs/2211.17023v3",
+        "location": "arXiv:2211.17023v3",
+        "relationship": "background",
+        "title": "Infinite cycles in the interchange process in five dimensions",
+        "type": "paper"
+      },
+      {
+        "authors": [
+          {
+            "name": "Kou Misaki"
+          }
+        ],
+        "identifier": "https://hexagonmath.org/2612.06176v2",
+        "location": "Hexagon 2612.06176v2 (2026)",
+        "relationship": "background",
+        "title": "Absence of infinite and macroscopic cycles in random interchange on the square lattice",
+        "type": "paper"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/takkyu2/mott-cycles-3d-lean/tree/82a6dc751da1b069ceb72b3b45ade49bfd58ea05",
+        "note": "Upstream Apache-2.0 companion formalization (Zenodo Concept DOI https://doi.org/10.5281/zenodo.25577104) establishing macroscopic permutation cycles without condensation or superfluidity in the three-dimensional unit-filling Bose–Hubbard model. The 373 modules in Mott/ and BaseSolution.lean (upstream Solution.lean) are adapted from that library with localized row-boundary shadow and deletion-budget generalizations in five Mott/ modules (Brief.lean, ChooseCuts.lean, CutScale.lean, PlotLimit.lean, Sizing.lean) that leave all upstream model definitions and theorems intact; the 655 modules in Winding/, PublicSpec.lean, Specification.lean, and Solution.lean are original to this repository. The verification scripts (scripts/Interface.lean, scripts/check.py, scripts/verify.sh, scripts/compare.sh) are also adapted from that repository.",
+        "relationship": "adapts"
+      },
+      {
+        "identifier": "https://github.com/takkyu2/interchange-3d4d-lean/tree/5d1555d90b27f211e54e1e42fbe9199107dd509f",
+        "note": "Companion Apache-2.0 formalization establishing infinite and macroscopic cycles for unweighted random interchange in dimensions three and four; cited only for comparison with the physical canonical Bose–Hubbard model proved here. No code or proof is shared.",
+        "relationship": "other"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Kou Misaki"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2027-01-01T00:51:23Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "248e2df9927bb3af9d2c7f6fa92f31b62dbd559f",
+    "report": {
+      "sha256": "9203a5d6150320e033b4a060d587d5ada3fb9d36933527dc6d74ddb35b753bd6"
+    },
+    "reviewed_at": "2026-12-25T16:54:30Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": []
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "dd73f1d12dbf092341e874f9b71236dbe1f1932c",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "repository": "takkyu2/mott-winding-lean",
+    "repository_url": "https://github.com/takkyu2/mott-winding-lean",
+    "tree_url": "https://github.com/takkyu2/mott-winding-lean/tree/dd73f1d12dbf092341e874f9b71236dbe1f1932c"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "kv7830aytapw"
+  },
+  "title": "Macroscopic Cycle Winding and Exponential Counterflow Cancellation in the Three-Dimensional Bose–Hubbard Mott Insulator",
+  "trust": {
+    "challenge_bytes": 50414,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib.Algebra.BigOperators.Field",
+      "Mathlib.Algebra.BigOperators.Fin",
+      "Mathlib.Algebra.BigOperators.Option",
+      "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+      "Mathlib.Analysis.Calculus.Deriv.Comp",
+      "Mathlib.Analysis.Calculus.Deriv.Mul",
+      "Mathlib.Analysis.Calculus.Deriv.Slope",
+      "Mathlib.Analysis.Calculus.SmoothSeries",
+      "Mathlib.Analysis.InnerProductSpace.PiL2",
+      "Mathlib.Analysis.Matrix.Normed",
+      "Mathlib.Analysis.Normed.Algebra.MatrixExponential",
+      "Mathlib.Analysis.Real.Sqrt",
+      "Mathlib.Analysis.SpecialFunctions.Exponential",
+      "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
+      "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
+      "Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv",
+      "Mathlib.Basic.Real.Basic",
+      "Mathlib.Data.EReal.Basic",
+      "Mathlib.Data.Fintype.BigOperators",
+      "Mathlib.Data.Fintype.EquivFin",
+      "Mathlib.Data.Fintype.Perm",
+      "Mathlib.Data.List.OfFn",
+      "Mathlib.Data.Nat.Dist",
+      "Mathlib.GroupTheory.Perm.Cycle.Basic",
+      "Mathlib.GroupTheory.Perm.Fin",
+      "Mathlib.LinearAlgebra.Matrix.Bilinear",
+      "Mathlib.LinearAlgebra.Matrix.Trace",
+      "Mathlib.Logic.Equiv.Basic",
+      "Mathlib.Logic.Equiv.Fin.Rotate",
+      "Mathlib.MeasureTheory.Constructions.Pi",
+      "Mathlib.MeasureTheory.Integral.Bochner.Set",
+      "Mathlib.MeasureTheory.Integral.Bochner.SumMeasure",
+      "Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic",
+      "Mathlib.MeasureTheory.Measure.WithDensity",
+      "Mathlib.Topology.Algebra.InfiniteSum.Real"
+    ],
+    "challenge_lines": 835,
+    "level": "high",
+    "reasons": [
+      "Challenge exceeds the preferred audit surface"
+    ]
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "1225b2cb08941ecd7c9918f615f191a7193180b0e463a8b30f690b9a55a75c8b",
+    "evidence_path": "evidence/PALOMAR-2027-01-01-000002-v1/a7884e1ffbd0891e3875b99b456ce7376d3ddf2b7a485fb9465646a421dcceed/",
+    "evidence_tree_sha256": "a7884e1ffbd0891e3875b99b456ce7376d3ddf2b7a485fb9465646a421dcceed",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "6c6543822277b924bc6eec8fbdc6fcb053b001af557a5462ebde19e0abd8d023",
+    "protected_config_sha256": "97b6397110adb40251d947cfc7bbff9912b6bcadb262e4208d2d727f961ab7f4",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 51811345091,
+    "solution_sha256": "5fb6450b14fc5b7dc72461d6e299413e12593df6bd8aca7e2c1ff505bca0becf",
+    "tool_digests": {
+      "bwrap": "8d96b459267cb043a6af961486535b83070afeabb409d4f13698850b1e1c931b",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2",
+      "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "verified_at": "2026-12-25T16:18:06Z",
+    "workflow_commit": "e6254aed82dfc3bace3b4a7109c2c29a1cca56e8",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51811345091"
+  },
+  "version": 1
+}

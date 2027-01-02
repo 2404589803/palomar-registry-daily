@@ -1,0 +1,337 @@
+{
+  "abstract": "A Lean 4 proof of Theorem 1.1 of H. A. Helfgott, Major arcs for Goldbach's problem, arXiv 1305.2897v4, page 3. Let x >= 10^8, let chi be a primitive Dirichlet character mod q with 1 <= q <= r = 300000, and let delta be real with |delta| <= 4r/q. With the one sided Gaussian weight eta heart, e^{-t^2/2} for t > 0 and 0 otherwise, the twisted prime sum, the sum over n >= 1 of Lambda(n) chi(n) e(delta n / x) eta heart(n / x), equals I_{q=1} times the Fourier transform of eta heart at -delta times x, plus E x, with |E| at most 5.281 · 10^-22 + x^{-1/2} (650400 / sqrt q + 112). The theorem is proved conditionally on two cited inputs, taken as explicit hypotheses and never as axioms. HelfgottInput is Platt's verification of the generalized Riemann hypothesis for Dirichlet L-functions as Helfgott quotes it in Section 1.2 of the paper: every zero with 0 < Re s < 1 of the L-function of a primitive character mod q lies on Re s = 1/2 up to height 10^8/q for odd q <= 3 · 10^5, and up to height max(10^8/q, 200 + 7.5 · 10^7/q) for even q <= 4 · 10^5. BookZeroCount is the zero counting bound of display 3.95 of Helfgott's book, Part I, page 86: for chi primitive and T >= 1, N(T, chi) = (T / 2 pi) log(qT / 2 pi e) up to an error of absolute value at most 0.15 log qT + 3.389. Neither input is proved here. Ternary Goldbach is Helfgott's theorem and binary Goldbach is open; neither is claimed. Claude and Codex agents wrote the Lean code, with ported PrimeNumberTheoremAnd files credited to their authors in PORTING.md; it is offered for human audit.",
+  "authors": [
+    {
+      "name": "Steve Hubbard"
+    }
+  ],
+  "challenge_render": {
+    "artifact_path": "renders/PALOMAR-2026-12-15-000064-v2/044eb9371fa39ec4cb25d2d1f839934bdc99d46c760b05f9f0a10591d96c95a2/",
+    "artifact_tree_sha256": "044eb9371fa39ec4cb25d2d1f839934bdc99d46c760b05f9f0a10591d96c95a2",
+    "bwrap_source_tag": "v0.12.0",
+    "entrypoint": "Challenge/index.html",
+    "format": "verso-html",
+    "rendered_at": "2027-01-01T17:18:56Z",
+    "renderer_commit": "e6254aed82dfc3bace3b4a7109c2c29a1cca56e8",
+    "verso_commit": "8fc7a297f14d5adc1a551b5b4ecf283c08bd691f"
+  },
+  "classification": {
+    "arxiv": [
+      "math.NT"
+    ],
+    "msc2020": [
+      "11P32",
+      "11L20",
+      "11M26"
+    ]
+  },
+  "first_registered_on": "2026-12-15",
+  "formalization": {
+    "challenge_path": "entries/helfgottmajor/ChallengeHelfgottMajor.lean",
+    "comparator_config_path": "entries/helfgottmajor/comparator-helfgottmajor.json",
+    "definition_names": [
+      "LeanLab.HelfgottMajor.ZeroCount1623.stripZeros",
+      "LeanLab.HelfgottMajor.ZeroCount1623.mult",
+      "LeanLab.HelfgottMajor.ZeroCount1623.halfWeight",
+      "LeanLab.HelfgottMajor.ZeroCount1623.bookCount",
+      "LeanLab.HelfgottMajor.ZeroCount1623.bookMain",
+      "LeanLab.HelfgottMajor.ZeroCount1623.bookError",
+      "LeanLab.HelfgottArcs.e",
+      "LeanLab.HelfgottArcs.fhat",
+      "LeanLab.HelfgottArcs.Schi",
+      "LeanLab.HelfgottArcs.etaHeart",
+      "LeanLab.HelfgottArcs.HelfgottInput",
+      "LeanLab.HelfgottArcs.MajorShape",
+      "LeanLab.HelfgottMajor.MainHyps123.BookZeroCount",
+      "LeanLab.HelfgottMajor.Decomp123.Theorem11"
+    ],
+    "formalization_metadata_path": "entries/helfgottmajor/formalization.yaml",
+    "lakefile_path": "entries/helfgottmajor/lakefile.toml",
+    "lean_toolchain": "leanprover/lean4:v4.35.0-rc3",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "c55e6e786f49471c72fbddbec5415808896aec1e"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "fb13df72ecefd8ddbf9291021d7f33a8673eb57b"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "29ff470276c725ae01505d55b17148c18fc7dfd3"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "7e81a29bda33a6b257bd37557a6aa6aebe175d96"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "c643bbb3c24f8a25f9c14e3a6b1ceb13d01f3de1"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "a90fbf7b02ff06a0deebf74088dff9e5fe02c9ea"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "37b0ba0b26109cf9f9c541f0f9557e50cfa1a3b9"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "3b7c8101932390d60e92a3f3d917901d5b5a773b"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "843844fa601dd56767b1eb22b7ada5b64d5e567a"
+      }
+    ],
+    "solution_path": "entries/helfgottmajor/SolutionHelfgottMajor.lean",
+    "theorem_names": [
+      "LeanLab.HelfgottMajor.SplitGaussian123.major_arcs_of_book_zero_count"
+    ]
+  },
+  "id": "PALOMAR-2026-12-15-000064",
+  "preservation": {
+    "archive_owner": "PalomarArchive",
+    "archived_at": "2027-01-01T19:36:28Z",
+    "receipt_sha256": "54469611fbea7c70d291c5b90618aee5bcdf4ff6d4461bd5f2e3a3d1fa3438de",
+    "repositories": [
+      {
+        "commit": "a90fbf7b02ff06a0deebf74088dff9e5fe02c9ea",
+        "fork_repository": "PalomarArchive/leanprover-community--aesop--01b46b609077",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000064-v2/a90fbf7b02ff06a0deebf74088dff9e5fe02c9ea",
+        "source_repository": "leanprover-community/aesop"
+      },
+      {
+        "commit": "3b7c8101932390d60e92a3f3d917901d5b5a773b",
+        "fork_repository": "PalomarArchive/leanprover-community--batteries--1b4c776305c9",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000064-v2/3b7c8101932390d60e92a3f3d917901d5b5a773b",
+        "source_repository": "leanprover-community/batteries"
+      },
+      {
+        "commit": "7e81a29bda33a6b257bd37557a6aa6aebe175d96",
+        "fork_repository": "PalomarArchive/leanprover-community--import-graph--e0a79261b05a",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000064-v2/7e81a29bda33a6b257bd37557a6aa6aebe175d96",
+        "source_repository": "leanprover-community/import-graph"
+      },
+      {
+        "commit": "29ff470276c725ae01505d55b17148c18fc7dfd3",
+        "fork_repository": "PalomarArchive/leanprover-community--LeanSearchClient--9de355ab5f53",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000064-v2/29ff470276c725ae01505d55b17148c18fc7dfd3",
+        "source_repository": "leanprover-community/LeanSearchClient"
+      },
+      {
+        "commit": "c55e6e786f49471c72fbddbec5415808896aec1e",
+        "fork_repository": "PalomarArchive/leanprover-community--mathlib4--67b3d817d8a2",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000064-v2/c55e6e786f49471c72fbddbec5415808896aec1e",
+        "source_repository": "leanprover-community/mathlib4"
+      },
+      {
+        "commit": "fb13df72ecefd8ddbf9291021d7f33a8673eb57b",
+        "fork_repository": "PalomarArchive/leanprover-community--plausible--fb632f6f7bf4",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000064-v2/fb13df72ecefd8ddbf9291021d7f33a8673eb57b",
+        "source_repository": "leanprover-community/plausible"
+      },
+      {
+        "commit": "c643bbb3c24f8a25f9c14e3a6b1ceb13d01f3de1",
+        "fork_repository": "PalomarArchive/leanprover-community--ProofWidgets4--26014acbbaff",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000064-v2/c643bbb3c24f8a25f9c14e3a6b1ceb13d01f3de1",
+        "source_repository": "leanprover-community/ProofWidgets4"
+      },
+      {
+        "commit": "37b0ba0b26109cf9f9c541f0f9557e50cfa1a3b9",
+        "fork_repository": "PalomarArchive/leanprover-community--quote4--90d31d153685",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000064-v2/37b0ba0b26109cf9f9c541f0f9557e50cfa1a3b9",
+        "source_repository": "leanprover-community/quote4"
+      },
+      {
+        "commit": "843844fa601dd56767b1eb22b7ada5b64d5e567a",
+        "fork_repository": "PalomarArchive/leanprover--lean4-cli--df175a7fc790",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000064-v2/843844fa601dd56767b1eb22b7ada5b64d5e567a",
+        "source_repository": "leanprover/lean4-cli"
+      },
+      {
+        "commit": "09703b2ac2cdb16c604cec9952747377be9bb03c",
+        "fork_repository": "PalomarArchive/sthubbar--goldbach-lean--98d36766e5ae",
+        "ref": "refs/tags/palomar/PALOMAR-2026-12-15-000064-v2/09703b2ac2cdb16c604cec9952747377be9bb03c",
+        "source_repository": "sthubbar/goldbach-lean"
+      }
+    ]
+  },
+  "provenance": {
+    "mathematical_sources": [
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "H. A. Helfgott"
+          }
+        ],
+        "identifier": "arXiv:1305.2897",
+        "license": "unknown",
+        "location": "arXiv 1305.2897v4, Section 1.1, Theorem 1.1 on page 3; the GRH verification quoted in Section 1.2",
+        "relationship": "formalizes",
+        "title": "Major arcs for Goldbach's problem",
+        "type": "preprint"
+      },
+      {
+        "author_endorsement": "not-contacted",
+        "authors": [
+          {
+            "name": "H. A. Helfgott"
+          }
+        ],
+        "identifier": "https://webusers.imj-prg.fr/~harald.helfgott/anglais/PartI.pdf",
+        "license": "unknown",
+        "location": "book draft of December 15, 2019, Part I, Section 3.7.3.3, display 3.95 on page 86, with displays 3.62 and 3.63",
+        "relationship": "other",
+        "title": "The ternary Goldbach problem",
+        "type": "book"
+      }
+    ],
+    "related_formalizations": [
+      {
+        "identifier": "https://github.com/leanprover-community/mathlib4/tree/v4.35.0-rc3",
+        "note": "Dirichlet characters, DirichletCharacter.LFunction, the von Mangoldt function and the Fourier transform are Mathlib's, at v4.35.0-rc3.",
+        "relationship": "other"
+      },
+      {
+        "identifier": "https://github.com/sthubbar/goldbach-lean/tree/main/entries/helfgott62",
+        "note": "Lemma 6.1 and Proposition 6.2 of Helfgott's ternary Goldbach paper, the minor arcs to major arcs step.",
+        "relationship": "other"
+      },
+      {
+        "identifier": "https://github.com/sthubbar/goldbach-lean/tree/main/entries/helfgottplatt2013",
+        "note": "Proth's criterion and Theorem 4.1 of Helfgott and Platt 2013, ternary Goldbach up to 8.875 · 10^30 from the paper's computations as hypotheses.",
+        "relationship": "other"
+      },
+      {
+        "identifier": "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd",
+        "note": "Fifteen files under LeanLab/PNTPort/StrongPNT, Mellin and residue calculus on rectangles, bounds for zeta, the conjugation symmetry of zeta and the strong prime number theorem, written by the PrimeNumberTheoremAnd contributors, and five files under LeanLab/PNTSieve, the Selberg sieve and the Brun-Titchmarsh inequality, written by Arend Mellendijk, are ported from this Apache-2.0 project with small fixes for Mathlib v4.35.0-rc3, listed in PORTING.md; each file carries a notice. Bridge.lean, Tactic/LinearCombinationPrime.lean, a re-export of Mathlib's, and BrunTitchmarshAP.lean in those folders are lab-written. Commit c39a751132c88b6e8080b74c74023fd95b3d8be0, files under LeanLab/PNTPort/StrongPNT/ and LeanLab/PNTSieve/. Credits: the PrimeNumberTheoremAnd project contributors and Arend Mellendijk. Licence: Apache-2.0. Author endorsement: not contacted.",
+        "relationship": "adapts"
+      },
+      {
+        "identifier": "https://github.com/sthubbar/goldbach-lean/tree/main/entries/gallagher1975",
+        "note": "The Selberg sieve and Brun-Titchmarsh files under LeanLab/PNTSieve are the copies in this entry. Source: entry gallagher1975 of this repository, by Steve Hubbard with AI agents, licence Apache-2.0; ported third party files keep their own notices. Details are in PORTING.md.",
+        "relationship": "other"
+      }
+    ],
+    "repository_role": "substantive-development",
+    "responsible_maintainers": [
+      {
+        "name": "Steve Hubbard"
+      }
+    ],
+    "result_origin": "source-based"
+  },
+  "registered_at": "2027-01-01T19:36:08Z",
+  "review": {
+    "outcome": "neutral",
+    "policy_commit": "248e2df9927bb3af9d2c7f6fa92f31b62dbd559f",
+    "report": {
+      "sha256": "4d778e872c96a1ad66b281bf53e4bd60ad3e726f6a694b671146c93e07ce2a5c"
+    },
+    "reviewed_at": "2027-01-01T18:04:14Z",
+    "reviewer_models": [
+      "codex:gpt-6.2-sol"
+    ],
+    "warnings": [
+      "The metadata says that replacing 3.389 with 3.42 in the one-sided zero-count bound follows from Trudgian’s published two-sided table. For a non-real character, the two-sided count splits into the positive-height counts of the character and its conjugate, with the appropriate endpoint weights. Halving the two-sided error bounds the average of those counts and leaves the error for each individual count uncontrolled by that halved bound. Revise the prose to distinguish the numerical comparison of the error expressions from a bound for each character, or cite a separate one-sided estimate. The Lean theorem explicitly assumes the one-sided bound with 3.389."
+    ]
+  },
+  "schema_version": 5,
+  "source": {
+    "commit": "09703b2ac2cdb16c604cec9952747377be9bb03c",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "project_path": "entries/helfgottmajor",
+    "repository": "sthubbar/goldbach-lean",
+    "repository_url": "https://github.com/sthubbar/goldbach-lean",
+    "tree_url": "https://github.com/sthubbar/goldbach-lean/tree/09703b2ac2cdb16c604cec9952747377be9bb03c/entries/helfgottmajor"
+  },
+  "status": "registered",
+  "submission": {
+    "authorization": {
+      "relationship": "maintainer"
+    },
+    "submission_id": "6kxvdb7of50k"
+  },
+  "title": "Major arcs for Goldbach's problem: Theorem 1.1",
+  "trust": {
+    "challenge_bytes": 11592,
+    "challenge_dependencies": [
+      {
+        "provenance": "allowlisted",
+        "repository": "leanprover-community/mathlib4"
+      }
+    ],
+    "challenge_imports": [
+      "Mathlib"
+    ],
+    "challenge_lines": 211,
+    "level": "high",
+    "reasons": []
+  },
+  "verification": {
+    "bwrap_source_tag": "v0.12.0",
+    "challenge_sha256": "f5a141703e53b205f7cfeed5155dae804b67a53fd9789af32dcf02c1dda69893",
+    "evidence_path": "evidence/PALOMAR-2026-12-15-000064-v2/c12f5822ae62aecd658bbe806e3bd14a369d7e4877205d6b7f3ce324f937227c/",
+    "evidence_tree_sha256": "c12f5822ae62aecd658bbe806e3bd14a369d7e4877205d6b7f3ce324f937227c",
+    "kernels": [
+      {
+        "argv": [
+          "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.35.0-rc3/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "mechanical_report_sha256": "80c0986548e854a449be4570fd1321878d9586ca703973aed9f441ef34924a25",
+    "protected_config_sha256": "db14c9f08b220d833fc66393105cadf5031c5b60b312a29aa072552091a0d43b",
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "run_id": 52159325989,
+    "solution_sha256": "c44bcbd342a24130d62677eec283ad7ee838c747c689c339b19a6c404faf8441",
+    "tool_digests": {
+      "bwrap": "8b8fefacf752b85717eb06b41b99da4a3aea4772b17667bed019842156a848b3",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "leanchecker": "9e36e955a251b1313c8eb5b7fa101282d51df109d34d8bb7c1cfdf51985aba29",
+      "leanexport": "c5bc1a10a21e22cbb3671d65987cdef2076833b14182d823ccb2153adf2fa954",
+      "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "toolchain_commit": "470d5ce1400764999581fd26d5d72b00d990b0f4",
+    "verified_at": "2026-12-27T19:39:54Z",
+    "workflow_commit": "e6254aed82dfc3bace3b4a7109c2c29a1cca56e8",
+    "workflow_path": ".github/workflows/submission.yml",
+    "workflow_run_attempt": 1,
+    "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/52159325989"
+  },
+  "version": 2
+}
